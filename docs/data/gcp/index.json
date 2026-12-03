@@ -1,0 +1,160 @@
+{
+  "services": [
+    {
+      "id": "bigquery",
+      "folder": "BIGQUERY",
+      "title": "BigQuery",
+      "role": "Serverless Data Warehouse",
+      "desc": "Partitioning, clustering, slots, query optimization, streaming inserts, and BigQuery ML theory & scenarios.",
+      "totalDocs": 3,
+      "totalPages": 128,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A PART 1",
+        "THEORY Q&A PART 2"
+      ]
+    },
+    {
+      "id": "dataflow",
+      "folder": "DATAFLOW",
+      "title": "Cloud Dataflow",
+      "role": "Batch & Stream ETL",
+      "desc": "Apache Beam pipelines, windowing, watermarks, triggers, autoscaling, and Dataflow troubleshooting.",
+      "totalDocs": 2,
+      "totalPages": 75,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "dataproc",
+      "folder": "DATAPROC",
+      "title": "Cloud Dataproc",
+      "role": "Managed Spark & Hadoop",
+      "desc": "Ephemeral clusters, initialization actions, autoscaling, GCS connectors, and Spark/Hadoop tuning.",
+      "totalDocs": 2,
+      "totalPages": 89,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "cloud-composer",
+      "folder": "CLOUD COMPOSER",
+      "title": "Cloud Composer",
+      "role": "Managed Apache Airflow",
+      "desc": "DAG scheduling, Airflow operators, XComs, scaling workers, environment upgrades, and failure handling.",
+      "totalDocs": 2,
+      "totalPages": 132,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "pubsub",
+      "folder": "PUBSUB",
+      "title": "Cloud Pub/Sub",
+      "role": "Event Messaging",
+      "desc": "Topics, subscriptions, pull vs push, ordering keys, dead-letter queues, and exactly-once delivery.",
+      "totalDocs": 2,
+      "totalPages": 58,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "data-fusion",
+      "folder": "DATA FUSION",
+      "title": "Cloud Data Fusion",
+      "role": "Visual ETL / CDAP",
+      "desc": "No-code/low-code data integration, Wrangler transforms, plugins, and pipeline orchestration.",
+      "totalDocs": 2,
+      "totalPages": 79,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "cloud-function",
+      "folder": "CLOUD FUNCTION",
+      "title": "Cloud Functions",
+      "role": "Serverless Compute",
+      "desc": "Event-driven GCS/PubSub triggers, 1st vs 2nd gen functions, concurrency, cold starts, and IAM.",
+      "totalDocs": 2,
+      "totalPages": 54,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "cloud-bigtable",
+      "folder": "CLOUD BIGTABLE",
+      "title": "Cloud Bigtable",
+      "role": "Wide-Column NoSQL",
+      "desc": "Row key design, hotspotting avoidance, replication, latency tuning, and HBase compatibility.",
+      "totalDocs": 2,
+      "totalPages": 41,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    },
+    {
+      "id": "gcs",
+      "folder": "GOOGLE CLOUD STORAGE",
+      "title": "Google Cloud Storage",
+      "role": "Object Storage Lake",
+      "desc": "Storage classes, lifecycle rules, signed URLs, IAM vs ACLs, dual-region, and composite uploads.",
+      "totalDocs": 2,
+      "totalPages": 54,
+      "docTitles": [
+        "SCENARIO BASED Q&A",
+        "THEORY Q&A"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-pde",
+      "folder": "Professional Data Engineer",
+      "title": "Professional Data Engineer",
+      "role": "Certification Track",
+      "desc": "Comprehensive PDE exam prep covering GCP data pipelines, ML, security, reliability, and scenario practice.",
+      "totalDocs": 1,
+      "totalPages": 244,
+      "docTitles": [
+        "Professional Data Engineer"
+      ]
+    },
+    {
+      "id": "cert-ace",
+      "folder": "Associate Cloud Engineer",
+      "title": "Associate Cloud Engineer",
+      "role": "Certification Track",
+      "desc": "Foundational GCP IAM, compute, networking, storage, CLI operations, and billing exam preparation.",
+      "totalDocs": 1,
+      "totalPages": 153,
+      "docTitles": [
+        "Associate Cloud Engineer"
+      ]
+    },
+    {
+      "id": "cert-pca",
+      "folder": "Professional Data Architect",
+      "title": "Professional Cloud Architect",
+      "role": "Certification Track",
+      "desc": "Enterprise architecture, reliability, migration, compliance, and case-study practice questions.",
+      "totalDocs": 1,
+      "totalPages": 177,
+      "docTitles": [
+        "Professional Cloud Architect"
+      ]
+    }
+  ]
+}

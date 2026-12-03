@@ -1,0 +1,135 @@
+[
+  {
+    "id": "sql",
+    "folder": "SQL",
+    "title": "SQL Mastery",
+    "badge": "Query & Analytics",
+    "desc": "Notes, window functions, 175+ theory Q&As, 170+ SQL & LeetCode coding problems, cheatsheets, and books.",
+    "totalDocs": 9,
+    "totalPages": 536,
+    "subfolderNames": [
+      "Books",
+      "Cheatsheets",
+      "Coding Q&A",
+      "Concepts",
+      "Notes",
+      "Theoretical Q&A"
+    ]
+  },
+  {
+    "id": "pyspark",
+    "folder": "PYSPARK",
+    "title": "PySpark & Spark",
+    "badge": "Distributed Compute",
+    "desc": "Core Spark architecture, 100 functions, data cleaning, ETL patterns, SQL vs PySpark, 166+ theory & scenario Q&As.",
+    "totalDocs": 13,
+    "totalPages": 233,
+    "subfolderNames": [
+      "Books",
+      "Cheatsheets",
+      "Coding Q&A",
+      "Notes",
+      "SQL vs PySpark",
+      "Theoretical Q&A"
+    ]
+  },
+  {
+    "id": "python",
+    "folder": "PYTHON",
+    "title": "Python, Pandas & NumPy",
+    "badge": "Programming",
+    "desc": "Python cheatsheets, 100+ basic & DE coding programs, 40 NumPy + 70 Pandas problems, hands-on & theory Q&As.",
+    "totalDocs": 13,
+    "totalPages": 388,
+    "subfolderNames": [
+      "Books",
+      "Cheatsheets",
+      "Coding Q&A",
+      "Theoretical Q&A"
+    ]
+  },
+  {
+    "id": "data-modeling",
+    "folder": "DATA MODELING",
+    "title": "Data Modeling",
+    "badge": "Schema Design",
+    "desc": "Dimensional modeling, star & snowflake schemas, slowly changing dimensions, and interview design rounds.",
+    "totalDocs": 1,
+    "totalPages": 37,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "data-warehousing",
+    "folder": "DATA WAREHOSUING",
+    "title": "Data Warehousing",
+    "badge": "OLAP & Warehouses",
+    "desc": "Data warehouse architecture, Kimball vs Inmon, OLTP vs OLAP, partitioning, clustering, and ETL/ELT.",
+    "totalDocs": 1,
+    "totalPages": 28,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "system-design",
+    "folder": "SYSTEM DESIGN FOR DEs",
+    "title": "System Design for DEs",
+    "badge": "Architecture",
+    "desc": "Batch & streaming architectures, scalability, fault tolerance, backpressure, and end-to-end DE design.",
+    "totalDocs": 3,
+    "totalPages": 54,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "dsa",
+    "folder": "DSA FOR DATA ENGINEERS",
+    "title": "DSA for Data Engineers",
+    "badge": "Algorithms",
+    "desc": "Curated Data Structures & Algorithms notes and problem patterns tailored for Data Engineering interviews.",
+    "totalDocs": 2,
+    "totalPages": 100,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "git",
+    "folder": "GIT",
+    "title": "Git & Version Control",
+    "badge": "Workflow",
+    "desc": "Git cheatsheets, branching strategies, rebase vs merge, and interview Q&A.",
+    "totalDocs": 3,
+    "totalPages": 21,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "linux",
+    "folder": "LINUX",
+    "title": "Linux Commands",
+    "badge": "Shell & Ops",
+    "desc": "Essential Linux filesystem, process, text-processing, networking, and pipeline shell commands.",
+    "totalDocs": 1,
+    "totalPages": 9,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  },
+  {
+    "id": "cicd",
+    "folder": "CICD",
+    "title": "CI/CD for Data Pipelines",
+    "badge": "DevOps",
+    "desc": "Continuous integration, automated testing, deployment workflows, and DataOps best practices.",
+    "totalDocs": 1,
+    "totalPages": 19,
+    "subfolderNames": [
+      "Core Guides"
+    ]
+  }
+]

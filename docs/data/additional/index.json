@@ -1,0 +1,99 @@
+{
+  "interviews": {
+    "companyCount": 30,
+    "docCount": 32,
+    "pageCount": 140
+  },
+  "personalNotes": {
+    "groupCount": 6,
+    "docCount": 14,
+    "pageCount": 61
+  },
+  "resumes": {
+    "guideCount": 4,
+    "templateCount": 6
+  },
+  "careerModules": [
+    {
+      "id": "roadmap",
+      "folder": "ROADMAP WITH FREE RESOURCES",
+      "title": "GCP Data Engineer Roadmap",
+      "badge": "Roadmap",
+      "desc": "Structured step-by-step roadmap with curated free learning resources.",
+      "totalDocs": 1,
+      "totalPages": 3
+    },
+    {
+      "id": "behavioral",
+      "folder": "BEHAVIORAL INTERVIEW FOR DEs",
+      "title": "Behavioral Interview Q&A",
+      "badge": "Behavioral",
+      "desc": "STAR-method answers, leadership principles, and DE behavioral scenarios.",
+      "totalDocs": 1,
+      "totalPages": 16
+    },
+    {
+      "id": "product-sense",
+      "folder": "PRODUCT SENSE INTERVIEW FOR DEs",
+      "title": "Product Sense for DEs",
+      "badge": "Product Sense",
+      "desc": "Metrics design, data product thinking, and business case frameworks.",
+      "totalDocs": 1,
+      "totalPages": 7
+    },
+    {
+      "id": "linkedin",
+      "folder": "LINKEDIN",
+      "title": "LinkedIn Profile Optimization",
+      "badge": "Profile",
+      "desc": "Headline, about section, experience pointers, and recruiter visibility tips.",
+      "totalDocs": 1,
+      "totalPages": 8
+    },
+    {
+      "id": "naukri",
+      "folder": "NAUKRI PROFILE",
+      "title": "Naukri Profile & Prompts",
+      "badge": "Profile",
+      "desc": "Naukri profile setup guide and AI prompts to craft impactful bullet points.",
+      "totalDocs": 2,
+      "totalPages": 8
+    },
+    {
+      "id": "referrals",
+      "folder": "REFERAL TEMPLATE",
+      "title": "Referral Templates",
+      "badge": "Outreach",
+      "desc": "Ready-to-use cold outreach templates for Hiring Managers and LinkedIn connections.",
+      "totalDocs": 2,
+      "totalPages": 2
+    },
+    {
+      "id": "blogs",
+      "folder": "DATA ENGG. BLOGS",
+      "title": "Data Engineering Blogs",
+      "badge": "Reading",
+      "desc": "Top engineering blogs to stay sharp on modern data architecture.",
+      "totalDocs": 1,
+      "totalPages": 1
+    },
+    {
+      "id": "github-repos",
+      "folder": "DATA ENGG. GITHUB REPOS",
+      "title": "GitHub Repos for DEs",
+      "badge": "Open Source",
+      "desc": "Curated GitHub repositories with projects, exercises, and DE frameworks.",
+      "totalDocs": 1,
+      "totalPages": 2
+    },
+    {
+      "id": "datasets-doc",
+      "folder": "DATASETS to PRACTICE",
+      "title": "Practice Datasets Guide",
+      "badge": "Datasets",
+      "desc": "Curated public datasets for building Data Engineering portfolio pipelines.",
+      "totalDocs": 1,
+      "totalPages": 1
+    }
+  ]
+}

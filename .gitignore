@@ -1,0 +1,10 @@
+# Keep raw root source folders & binary documents strictly local (only push /docs web app)
+/ADDITIONAL/
+/CORE TOPICS/
+/GCP/
+/MINI PROJECTS/
+*.pdf
+*.docx
+*.txt
+.DS_Store
+Thumbs.db
