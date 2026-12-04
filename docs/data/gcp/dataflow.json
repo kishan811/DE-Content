@@ -25,9 +25,9 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "Dataflow is a good fit?",
+          "title": "1. Your team wants to migrate Spark ETL jobs into GCP. How would you explain why Dataflow is a good fit?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q1",
           "sourcePages": [
             2,
             3
@@ -78,8 +78,8 @@
         },
         {
           "id": "sec-2",
-          "title": "3. A client is debating between writing Beam pipelines vs using Data Fusion. How would",
-          "type": "coding-problem",
+          "title": "3. A client is debating between writing Beam pipelines vs using Data Fusion. How would you decide?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             3,
@@ -88,10 +88,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you decide?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by mapping requirements: if the workload demands custom, complex transforms, event-time semantics, or unified batch+stream behavior, Beam (Dataflow) is usually the better technical fit because it offers expressive APIs and fine-grained control. Beam is a developerfirst choice - code-centric, testable, and ideal when you need custom logic, advanced windowing, or reusable SDKs across environments."
@@ -112,8 +108,8 @@
         },
         {
           "id": "sec-3",
-          "title": "4. Your job requires infrastructure-free scaling. How does Dataflow’s serverless design",
-          "type": "coding-problem",
+          "title": "4. Your job requires infrastructure-free scaling. How does Dataflow’s serverless design help?",
+          "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
             4
@@ -121,10 +117,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "help?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d explain that Dataflow’s value is you don’t manage servers or clusters yourself. Unlike Spark on Dataproc where you size and tune clusters manually, Dataflow automatically provisions and scales worker resources based on load. If your pipeline suddenly gets a spike of data, Dataflow spins up more workers; if load drops, it scales down - all without the team having to intervene. That means you’re not paying for idle compute, and you’re not firefighting capacity issues when traffic surges."
@@ -145,8 +137,8 @@
         },
         {
           "id": "sec-4",
-          "title": "5. You must convince management that using Apache Beam with Dataflow provides future",
-          "type": "coding-problem",
+          "title": "5. You must convince management that using Apache Beam with Dataflow provides future flexibility. How would you explain?",
+          "type": "interview_question",
           "badge": "Q5",
           "sourcePages": [
             5
@@ -154,10 +146,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "flexibility. How would you explain?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d frame it in terms of future-proofing and avoiding lock-in. Apache Beam is an open-source programming model that’s portable across multiple runners - Dataflow, Spark, Flink, and others. If we build our pipelines in Beam, we’re not tied to one runtime forever. Today we get the benefits of Dataflow’s serverless scaling, but if in the future cost, compliance, or hybrid-cloud strategy changes, we can move the same Beam pipelines to another runner with minimal changes."
@@ -178,8 +166,8 @@
         },
         {
           "id": "sec-5",
-          "title": "6. You need to process 10TB of historical logs once and then stream new events daily. How",
-          "type": "coding-problem",
+          "title": "6. You need to process 10TB of historical logs once and then stream new events daily. How would you design this hybrid pipeline?",
+          "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
             5
@@ -187,10 +175,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you design this hybrid pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a clear separation of concerns: treat the 10TB historical load as a one-time bulk job and new events as an ongoing streaming job. For the history, use a bulk-efficient path - stage files in GCS (Parquet/Avro preferred), then use BigQuery load jobs or a Dataflow batch job to ingest into partitioned staging tables. Bulk load is cheaper, faster, and more resilient for large one-time imports than trying to stream 10TB through a streaming pipeline."
@@ -215,8 +199,8 @@
         },
         {
           "id": "sec-6",
-          "title": "7. A business requires daily reports at 7 AM from yesterday’s data. Would you use batch or",
-          "type": "coding-problem",
+          "title": "7. A business requires daily reports at 7 AM from yesterday’s data. Would you use batch or streaming? Why?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             6
@@ -224,10 +208,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "streaming? Why?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d choose batch for this use case. A daily 7 AM report has a fixed latency requirement (data up to end-of-day yesterday), so a scheduled batch that runs in a predictable window is simpler, cheaper, and easier to reason about than maintaining a full streaming pipeline for data that only needs to be fresh once per day."
@@ -252,7 +232,7 @@
         },
         {
           "id": "sec-7",
-          "title": "A pipeline must calculate rolling metrics every minute. Which mode would you choose?",
+          "title": "8. A pipeline must calculate rolling metrics every minute. Which mode would you choose?",
           "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
@@ -282,8 +262,8 @@
         },
         {
           "id": "sec-8",
-          "title": "9. Your streaming pipeline has high cost. How would you decide if switching to batch is",
-          "type": "coding-problem",
+          "title": "9. Your streaming pipeline has high cost. How would you decide if switching to batch is viable?",
+          "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
             7
@@ -291,10 +271,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "viable?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by quantifying the true latency requirement: ask which consumers need data in real time and what “real time” means in seconds or minutes. If stakeholders can tolerate minutesto-hours latency, batch or micro-batch becomes a candidate; if they need sub-second visibility (fraud, alerts), streaming may be non-negotiable. Put those SLAs in clear, measurable terms and map them to business impact before changing architecture."
@@ -319,8 +295,8 @@
         },
         {
           "id": "sec-9",
-          "title": "10. Your team wants to unify historical + real-time datasets in one pipeline. How would you",
-          "type": "coding-problem",
+          "title": "10. Your team wants to unify historical + real-time datasets in one pipeline. How would you achieve this?",
+          "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
             8
@@ -328,10 +304,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "achieve this?"
-            },
             {
               "kind": "paragraph",
               "text": "Design a canonical ingestion layer that both paths write into: store raw events from historical loads (bulk GCS files) and streaming events (Pub/Sub) into the same staging schema in BigQuery or as partitioned Parquet files in GCS. Ensure both flows produce the same envelope (unique id, event_ts, schema_version, source_tag, batch_id) so downstream logic sees a single, consistent input format regardless of origin."
@@ -356,8 +328,8 @@
         },
         {
           "id": "sec-10",
-          "title": "11. You must transform records, filter errors, and log metrics. Which Beam constructs",
-          "type": "coding-problem",
+          "title": "11. You must transform records, filter errors, and log metrics. Which Beam constructs would you use?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             8,
@@ -366,10 +338,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you use?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a ParDo with a custom DoFn as the primary workhorse - it’s the simplest, most flexible place to put per-record transformations (parsing, type-casting, enrichment). Inside the DoFn I’ll perform the transform logic and emit the clean record to the main output only when it passes validation. ParDo lets you encapsulate complex, multi-step logic in one place and keeps the pipeline readable."
@@ -390,8 +358,8 @@
         },
         {
           "id": "sec-11",
-          "title": "12. You’re asked to aggregate purchase data by customer. Which Beam transform would",
-          "type": "coding-problem",
+          "title": "12. You’re asked to aggregate purchase data by customer. Which Beam transform would you pick?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             9
@@ -399,10 +367,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you pick?"
-            },
             {
               "kind": "paragraph",
               "text": "For per-customer aggregation the canonical pattern is KeyBy (or Map to (customerId, record)) followed by CombinePerKey (or GroupByKey + a combiner) - CombinePerKey is preferred when you can express the aggregation as a combiner (sum, count, min/max, or a custom combiner that maintains intermediate state). CombinePerKey is efficient because it does local preaggregation before shuffling, which reduces network IO on large datasets."
@@ -427,7 +391,7 @@
         },
         {
           "id": "sec-12",
-          "title": "A lookup table is needed inside a transform. How would you implement this?",
+          "title": "13. A lookup table is needed inside a transform. How would you implement this?",
           "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
@@ -446,7 +410,17 @@
             },
             {
               "kind": "paragraph",
-              "text": "If the lookup is large or cannot be broadcast, do a distributed join: convert the lookup into a PCollection and perform a CoGroupByKey (i.e., key both the main records and the lookup by the join key and then join). This pattern scales because it shuffles both sides by key, but you should repartition and possibly pre-aggregate the lookup side to reduce size. For very large lookups that are queried heavily, consider materializing them in an external low-latency store (Bigtable, Memorystore/Redis) and perform async I/O from DoFn - use asynchronous DoFns to batch and parallelize network calls to avoid high latency."
+              "text": "If the lookup is large or cannot be broadcast, do a distributed join: convert the lookup into a PCollection and perform a CoGroupByKey (i.e., key both the main records and the lookup by the"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "join key and then join). This pattern scales because it shuffles both sides by key, but you should",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "repartition and possibly pre-aggregate the lookup side to reduce size. For very large lookups that are queried heavily, consider materializing them in an external low-latency store (Bigtable, Memorystore/Redis) and perform async I/O from DoFn - use asynchronous DoFns to batch and parallelize network calls to avoid high latency."
             },
             {
               "kind": "paragraph",
@@ -460,7 +434,7 @@
         },
         {
           "id": "sec-13",
-          "title": "You want to split output into multiple categories. How would you achieve this?",
+          "title": "14. You want to split output into multiple categories. How would you achieve this?",
           "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
@@ -493,7 +467,7 @@
         },
         {
           "id": "sec-14",
-          "title": "A requirement asks for keeping session state per user. How would you design this?",
+          "title": "15. A requirement asks for keeping session state per user. How would you design this?",
           "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
@@ -526,8 +500,8 @@
         },
         {
           "id": "sec-15",
-          "title": "16. You need hourly aggregations of streaming events. Which windowing strategy would",
-          "type": "coding-problem",
+          "title": "16. You need hourly aggregations of streaming events. Which windowing strategy would you use?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             12
@@ -535,10 +509,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you use?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use event-time, fixed (tumbling) hourly windows aligned to the clock (e.g., window start at 00:00, 01:00, etc.). Event-time windows ensure aggregates reflect when events actually happened, not when they were processed, which is critical for correctness when sources have variable delays. Fixed hourly windows are simple to reason about and map directly to reporting partitions."
@@ -563,8 +533,8 @@
         },
         {
           "id": "sec-16",
-          "title": "17. A pipeline must produce partial results before all data arrives. How would you",
-          "type": "coding-problem",
+          "title": "17. A pipeline must produce partial results before all data arrives. How would you configure triggers?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             12,
@@ -573,10 +543,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "configure triggers?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use the watermark-based end-of-window trigger for the “final” result and add early triggers to emit partial results before the watermark. Concretely, use AfterWatermark.pastEndOfWindow() as the main trigger and add .withEarlyFirings(AfterProcessingTime.pastFirstElement().plusDelayOf(Duration.standardSeco nds(...))) (or an AfterPane.elementCount trigger) to emit early panes at a regular cadence or after a certain number of elements."
@@ -597,7 +563,7 @@
         },
         {
           "id": "sec-17",
-          "title": "Your events arrive late by 10 minutes. How would you adjust windows?",
+          "title": "18. Your events arrive late by 10 minutes. How would you adjust windows?",
           "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
@@ -630,8 +596,8 @@
         },
         {
           "id": "sec-18",
-          "title": "19. A client wants results to be updated instead of duplicated. Which accumulation mode",
-          "type": "coding-problem",
+          "title": "19. A client wants results to be updated instead of duplicated. Which accumulation mode would you choose?",
+          "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
             14
@@ -639,10 +605,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you choose?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d choose accumulating mode (ACCUMULATING_FIRED_PANES) so each firing for a given window represents the aggregate of everything seen so far rather than emitting independent, disjoint panes. That way downstream consumers can update the previously shown value (replace or merge) instead of treating each pane as a separate, additive row."
@@ -667,8 +629,8 @@
         },
         {
           "id": "sec-19",
-          "title": "20. You see data missing in windows due to watermark misalignment. How would you fix",
-          "type": "coding-problem",
+          "title": "20. You see data missing in windows due to watermark misalignment. How would you fix it?",
+          "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
             14
@@ -676,10 +638,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "First I’d verify the root cause: check whether the pipeline is assigning event timestamps correctly (use WithTimestamps on the real event-time field) and inspect watermark progress metrics - if the watermark advances past the event times too quickly, late events will be dropped or assigned to the wrong window. Often the problem is wrong timestamp extraction or relying on processing-time instead of event-time."
@@ -704,8 +662,8 @@
         },
         {
           "id": "sec-20",
-          "title": "21. IoT events sometimes arrive an hour late. How would you design your pipeline to",
-          "type": "coding-problem",
+          "title": "21. IoT events sometimes arrive an hour late. How would you design your pipeline to handle this?",
+          "type": "interview_question",
           "badge": "Q21",
           "sourcePages": [
             15
@@ -715,17 +673,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "handle this?"
-            },
-            {
-              "kind": "paragraph",
               "text": "Start by treating event-time as the source of truth and make sure every message carries a reliable event timestamp; assign that timestamp in the pipeline (WithTimestamps) so all downstream windowing uses event-time, not processing-time. That gives you correct grouping even when messages arrive late. Use a windowing + allowed-lateness strategy that explicitly covers the observed tail - for hourlate events set allowedLateness >= 1 hour (add a safety margin) so windows remain open to incorporate late arrivals rather than dropping them. Combine this with appropriate triggers: emit early partial results for low-latency needs and rely on the final firing after allowed-lateness for authoritative values. Because keeping windows open for an hour increases state, limit per-key state size with TTLs and compact accumulators; if sessions or keys are extremely high-cardinality, shard state or offload long-term session snapshots to a durable store (Bigtable) and only keep short-term incremental state in the runner. Tune state retention to balance memory and correctness. Persist every raw event immediately to an immutable archive (GCS or BigQuery raw table) as the first step. That archive becomes your source of truth for replays/backfills and lets you re-run window computations for any late-arrival window deterministically if you need to fix historical aggregates. Make sink writes idempotent and update-friendly - write windowed results keyed by window_start + dimension and use MERGE/upsert semantics (or insertId with dedupe) so late updates replace prior partial values instead of creating duplicates. Finally, monitor late-event rates, watermark lag, and window-update frequencies and include runbooks for backfill and reprocessing when SLA violations occur."
             }
           ]
         },
         {
           "id": "sec-21",
-          "title": "A watermark is advancing too quickly, dropping late data. What would you do?",
+          "title": "22. A watermark is advancing too quickly, dropping late data. What would you do?",
           "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
@@ -752,8 +706,8 @@
         },
         {
           "id": "sec-22",
-          "title": "23. A downstream system requires complete accuracy, but your pipeline is discarding late",
-          "type": "coding-problem",
+          "title": "23. A downstream system requires complete accuracy, but your pipeline is discarding late events. How would you redesign?",
+          "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
             16
@@ -763,18 +717,14 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "events. How would you redesign?"
-            },
-            {
-              "kind": "paragraph",
               "text": "Accept that when absolute accuracy is required you must move from optimistic streaming-only finalization to an authoritative, replayable model: persist every raw event to an immutable changelog (GCS or a BigQuery raw table) as soon as it arrives, and treat streaming computations as speculative/near-real-time views while the changelog is the single source of truth for final calculations. Adopt a two-phase output model: emit provisional/early results for low-latency consumers but mark them clearly as provisional; produce authoritative final aggregates only after a deterministic window (watermark + allowed-lateness) or after an explicit reconciliation job that reprocesses the changelog for the affected time ranges. The reconciliation job writes final, versioned results into the downstream system using idempotent MERGE/upsert semantics. Make all writes idempotent and versioned: key final rows by entity + window + version and use MERGE so replays or late-updates overwrite previous values. Keep a last_update_ts and source_batch_id to allow downstream systems to detect and accept newer authoritative updates. For transaction-critical flows consider adding a commit-state column (pending/committed) so consumers only treat committed rows as authoritative. If the downstream system cannot accept updates easily, add a reconciliation layer that emits compensating transactions (reversals/deltas) rather than overwrites, or use an intermediate staging table where finalization happens and the downstream pulls only finalized snapshots. Provide a deterministic replay API or tool that can re-run slices of the changelog to repair any gaps. Finally, instrument reconciliation: build automated parity checks (row counts, key-level checksums) between changelog and downstream state, alert on mismatches, and run periodic backfills. Document SLAs for provisional vs final data and include runbooks so operators can reprocess, audit, and certify that downstream state is finally accurate."
             }
           ]
         },
         {
           "id": "sec-23",
-          "title": "24. Your pipeline is overloaded with late events. How would you balance latency vs",
-          "type": "coding-problem",
+          "title": "24. Your pipeline is overloaded with late events. How would you balance latency vs accuracy?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             16,
@@ -783,10 +733,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "accuracy?"
-            },
             {
               "kind": "paragraph",
               "text": "First I’d quantify the problem: measure how late events are, their volume, and their business impact - which consumers need low latency and which need accurate, final results. With concrete numbers I can make an explicit tradeoff instead of guessing: e.g., 80% of events arrive within 2 minutes but 20% arrive up to an hour late and they affect settlement totals vs dashboard KPIs differently."
@@ -801,14 +747,24 @@
             },
             {
               "kind": "paragraph",
-              "text": "Fourth, reduce operational pressure by pre-aggregating or buffering problem sources: if a small subset of sources causes most late events, isolate them, buffer their events a bit longer, or apply separate windowing for them so they don’t delay the global watermark. Also consider micro-batching (1–5 minute windows) as a middle ground - lower cost and simpler semantics than per-event streaming, but much fresher than daily batch. Finally, make the behavior transparent and automatable: document SLAs for provisional vs final data, expose freshness/late-arrival metrics on dashboards, and automate reconciliation (replay from raw archive/GCS) when finalization finds discrepancies. That way stakeholders know when to trust provisional numbers and you have an auditable path to correct final results."
+              "text": "Fourth, reduce operational pressure by pre-aggregating or buffering problem sources: if a small subset of sources causes most late events, isolate them, buffer their events a bit longer, or apply separate windowing for them so they don’t delay the global watermark. Also consider micro-batching (1–5 minute windows) as a middle ground - lower cost and simpler semantics than per-event streaming, but much fresher than daily batch. Finally, make the behavior transparent and automatable: document SLAs for provisional vs final data, expose freshness/late-arrival metrics on dashboards, and automate reconciliation (replay"
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "from raw archive/GCS) when finalization finds discrepancies. That way stakeholders know",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "when to trust provisional numbers and you have an auditable path to correct final results."
             }
           ]
         },
         {
           "id": "sec-24",
-          "title": "25. You need to capture all late events separately for audits. How would you implement",
-          "type": "coding-problem",
+          "title": "25. You need to capture all late events separately for audits. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
             17
@@ -816,10 +772,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat late events as first-class citizens and capture them at the ingest boundary into an immutable audit store immediately - write every raw event (with producer timestamp, ingestion timestamp, topic/partition metadata, and pipeline version) to a GCS archive or a BigQuery raw changelog table before any filtering or transformation. That guarantees you have the original payload for forensic analysis regardless of pipeline behavior."
@@ -844,8 +796,8 @@
         },
         {
           "id": "sec-25",
-          "title": "26. You must clean, normalize, and enrich records before writing to BigQuery. Which Beam",
-          "type": "coding-problem",
+          "title": "26. You must clean, normalize, and enrich records before writing to BigQuery. Which Beam transforms would you use?",
+          "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
             18
@@ -853,10 +805,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "transforms would you use?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by assigning proper event timestamps if they aren’t already present using WithTimestamps, so downstream windowing and late-data handling work correctly. Getting timestamps right early avoids subtle bugs later and makes enrichment logic (like time-based joins) deterministic."
@@ -881,8 +829,8 @@
         },
         {
           "id": "sec-26",
-          "title": "27. You’re asked to join a large dataset with a smaller reference dataset. How would you",
-          "type": "coding-problem",
+          "title": "27. You’re asked to join a large dataset with a smaller reference dataset. How would you design this?",
+          "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
             18,
@@ -891,10 +839,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d first measure the small dataset’s size and update frequency. If it’s small enough to fit comfortably in worker memory (tens of MBs to a few hundred MBs depending on cluster), I’d broadcast it as a side input (AsDict) and perform a fast in-memory lookup inside a ParDo. That gives the lowest-latency and simplest implementation with minimal shuffle."
@@ -915,8 +859,8 @@
         },
         {
           "id": "sec-27",
-          "title": "28. You need to route events to multiple sinks based on event type. How would you",
-          "type": "coding-problem",
+          "title": "28. You need to route events to multiple sinks based on event type. How would you partition them?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             19
@@ -924,10 +868,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "partition them?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d centralize the routing rules in one deterministic function and implement them in a ParDo that either uses tagged outputs (side outputs) or returns a typed routing key. Tagged outputs are great for Beam/Dataflow: the DoFn evaluates event type and emits the record to the appropriate PCollection for each sink (BigQuery table, Pub/Sub topic, GCS path), and one record can be emitted to multiple tags if needed."
@@ -952,8 +892,8 @@
         },
         {
           "id": "sec-28",
-          "title": "29. A business wants per-key aggregations on billions of records. How would you",
-          "type": "coding-problem",
+          "title": "29. A business wants per-key aggregations on billions of records. How would you implement this efficiently?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             19,
@@ -962,10 +902,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this efficiently?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by choosing a scalable, distributed aggregation primitive - in Beam that’s KeyBy + CombinePerKey (or a well-designed CombineFn). CombinePerKey lets the runner do local preaggregation before the global shuffle, which drastically reduces network I/O for huge volumes. Design the combiner to be associative and commutative so it can safely reduce partial results on workers before the full shuffle."
@@ -982,7 +918,13 @@
             },
             {
               "kind": "paragraph",
-              "text": "for distinct counts, t-digest for quantiles, or Count-Min Sketch for heavy-hitter estimation. These give orders-of-magnitude lower memory and shuffle requirements and are often acceptable for dashboards or alerts. If exact results are required, make sure your combiner and merge logic preserve determinism and that your sink supports idempotent writes (so retries don’t double-count)."
+              "text": "for distinct counts, t-digest for quantiles, or Count-Min Sketch for heavy-hitter estimation. These give orders-of-magnitude lower memory and shuffle requirements and are often acceptable for dashboards or alerts. If exact results are required, make sure your combiner and"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "merge logic preserve determinism and that your sink supports idempotent writes (so retries\ndon't double-count).",
+              "origin": "text"
             },
             {
               "kind": "paragraph",
@@ -996,8 +938,8 @@
         },
         {
           "id": "sec-29",
-          "title": "30. You need to manage per-user state (e.g., session duration). Which Beam feature would",
-          "type": "coding-problem",
+          "title": "30. You need to manage per-user state (e.g., session duration). Which Beam feature would you use?",
+          "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
             20
@@ -1005,10 +947,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you use?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use Beam’s stateful processing with keyed DoFns - specifically per-key StateSpec and TimerSpec inside a DoFn. Key the stream by user_id (or session_id), keep session attributes in per-key state (last activity timestamp, accumulated duration, event buffer) and use timers to emit or expire sessions after inactivity. This gives precise control over session semantics and works well with event-time processing and watermarks."
@@ -1033,8 +971,8 @@
         },
         {
           "id": "sec-30",
-          "title": "31. You need to read data from Pub/Sub and write results into BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "31. You need to read data from Pub/Sub and write results into BigQuery. How would you build this?",
+          "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
             21
@@ -1042,10 +980,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "build this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start with a simple, reliable ingestion path: Pub/Sub → Dataflow (Apache Beam). Pub/Sub gives durable, scalable ingestion and Dataflow is ideal for parsing, validation, enrichment, windowing and best-effort dedup before the sink. Keep the pipeline logic focused - parse the message envelope, assign event timestamps (WithTimestamps), validate schema, and route malformed messages to a dead-letter topic/GCS for later inspection."
@@ -1066,7 +1000,7 @@
         },
         {
           "id": "sec-31",
-          "title": "You want to ingest Avro files from GCS. How would you set it up?",
+          "title": "32. You want to ingest Avro files from GCS. How would you set it up?",
           "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
@@ -1095,8 +1029,8 @@
         },
         {
           "id": "sec-32",
-          "title": "33. A streaming pipeline must write results into Bigtable with low latency. How would you",
-          "type": "coding-problem",
+          "title": "33. A streaming pipeline must write results into Bigtable with low latency. How would you design it?",
+          "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
             22
@@ -1104,10 +1038,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design it?"
-            },
             {
               "kind": "paragraph",
               "text": "For low-latency writes to Bigtable I’d use Pub/Sub → Dataflow → Cloud Bigtable. Dataflow gives you the ability to batch and parallelize writes, and the official Cloud Bigtable connector (or the client libraries in an async DoFn) lets you perform high-throughput, low-latency MutateRows (or BulkMutate) operations while respecting Bigtable best practices for key design and throughput shaping."
@@ -1132,8 +1062,8 @@
         },
         {
           "id": "sec-33",
-          "title": "34. Your team wants to pull change data capture (CDC) from Cloud SQL into BigQuery. How",
-          "type": "coding-problem",
+          "title": "34. Your team wants to pull change data capture (CDC) from Cloud SQL into BigQuery. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q34",
           "sourcePages": [
             23
@@ -1143,17 +1073,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "would you implement this?"
-            },
-            {
-              "kind": "paragraph",
               "text": "I’d pick a managed CDC capture (Datastream) to avoid writing fragile tailing code - Datastream can capture the initial snapshot and then the ongoing binlog/stream of changes from Cloud SQL and publish them to Pub/Sub or GCS as a durable change log. That gives us an ordered, replayable feed and keeps load off the source DB, which is essential for production reliability. Next, build a processing layer (Dataflow/Beam) that subscribes to the CDC feed, parses the CDC envelope (op-type, primary key, commit timestamp, before/after images), normalizes types, and enriches as needed. The job should produce a deterministic envelope: operation, key, commit_ts, payload, and source-offset so downstream steps can dedupe, order, and reconcile. Keep malformed records going to a DLQ for later inspection. For applying changes to BigQuery, avoid blind streaming inserts. Stream changes into a partitioned staging table (or use Storage Write API with insertId for near-real-time) and then run deterministic MERGE statements into the production table keyed by primary key + commit_ts. This staging+MERGE pattern handles inserts/updates/deletes idempotently and supports replays without duplication. Account for the initial snapshot: either let Datastream provide the snapshot or run a controlled export that loads the initial state into BigQuery staging, then resume applying changes from the CDC offset. Make sure the pipeline records the snapshot’s ending offset so you don’t miss or double-apply events. Also keep a raw archive of all CDC events in GCS for audits and reprocessing. Finally, harden ops: monitor replication lag, Pub/Sub backlog, merge latencies and DLQ rates; implement schema-evolution handling (extension JSON or schema registry + alerts); secure connections with VPC/private connectivity and least-privileged service accounts; and create runbooks for replaying from offsets or repairing mismatches (row counts/checksums) so we can restore parity quickly if issues occur."
             }
           ]
         },
         {
           "id": "sec-34",
-          "title": "Schema mismatches occur between input and BigQuery sink. How would you fix them?",
+          "title": "35. Schema mismatches occur between input and BigQuery sink. How would you fix them?",
           "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
@@ -1170,7 +1096,7 @@
         },
         {
           "id": "sec-35",
-          "title": "Your source system produces Avro files. How would you leverage them in Dataflow?",
+          "title": "36. Your source system produces Avro files. How would you leverage them in Dataflow?",
           "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
@@ -1203,8 +1129,8 @@
         },
         {
           "id": "sec-36",
-          "title": "37. You must read JSON from GCS and convert it into BigQuery schema. How would you",
-          "type": "coding-problem",
+          "title": "37. You must read JSON from GCS and convert it into BigQuery schema. How would you design this?",
+          "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             24,
@@ -1213,10 +1139,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d begin with a robust ingest step that reads JSON lines from GCS using a text source (TextIO) and then parse each line in a ParDo/DoFn into a typed object or TableRow. Do the parsing early so you can validate structure, required fields, types and route malformed JSON to a dead-letter sink rather than failing the whole job."
@@ -1237,7 +1159,7 @@
         },
         {
           "id": "sec-37",
-          "title": "Your team prefers Protobuf for streaming events. How would you implement this?",
+          "title": "38. Your team prefers Protobuf for streaming events. How would you implement this?",
           "type": "interview_question",
           "badge": "Q38",
           "sourcePages": [
@@ -1270,8 +1192,8 @@
         },
         {
           "id": "sec-38",
-          "title": "39. You’re asked to validate schema consistency across pipeline stages. How would you",
-          "type": "coding-problem",
+          "title": "39. You’re asked to validate schema consistency across pipeline stages. How would you enforce this?",
+          "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
             26
@@ -1279,10 +1201,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "enforce this?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by declaring a single source of truth for schemas - a schema registry or canonical schema files (Avro/Proto/JSON Schema) stored in source control. At design time, every transform, test, and deployment reads the canonical schema so the same contract is used from ingest -> transforms -> sink. This prevents “one-off” field name mismatches and gives you a single place to review changes."
@@ -1307,8 +1225,8 @@
         },
         {
           "id": "sec-39",
-          "title": "40. Source schema evolves with new fields added. How would you adapt Dataflow",
-          "type": "coding-problem",
+          "title": "40. Source schema evolves with new fields added. How would you adapt Dataflow pipelines?",
+          "type": "interview_question",
           "badge": "Q40",
           "sourcePages": [
             26,
@@ -1317,10 +1235,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipelines?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat schema evolution as an expected event and make ingestion tolerant: land raw inputs into a permissive staging (e.g., a raw JSON/Avro table or a raw_record column) so new fields don’t immediately break downstream processing. That archive becomes your immutable source-oftruth for reprocessing and auditing."
@@ -1341,7 +1255,7 @@
         },
         {
           "id": "sec-40",
-          "title": "A streaming pipeline has backlog building up. How would you diagnose scaling?",
+          "title": "41. A streaming pipeline has backlog building up. How would you diagnose scaling?",
           "type": "interview_question",
           "badge": "Q41",
           "sourcePages": [
@@ -1380,7 +1294,7 @@
         },
         {
           "id": "sec-41",
-          "title": "A batch job runs slowly due to insufficient workers. How would you adjust scaling?",
+          "title": "42. A batch job runs slowly due to insufficient workers. How would you adjust scaling?",
           "type": "interview_question",
           "badge": "Q42",
           "sourcePages": [
@@ -1410,7 +1324,7 @@
         },
         {
           "id": "sec-42",
-          "title": "Your job is hitting worker limits. How would you address horizontal scaling?",
+          "title": "43. Your job is hitting worker limits. How would you address horizontal scaling?",
           "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
@@ -1443,7 +1357,7 @@
         },
         {
           "id": "sec-43",
-          "title": "You see uneven distribution of workload. How would you fix data skew?",
+          "title": "44. You see uneven distribution of workload. How would you fix data skew?",
           "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
@@ -1473,7 +1387,7 @@
         },
         {
           "id": "sec-44",
-          "title": "Your pipeline has a hot key issue. How would you redesign it?",
+          "title": "45. Your pipeline has a hot key issue. How would you redesign it?",
           "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
@@ -1506,8 +1420,8 @@
         },
         {
           "id": "sec-45",
-          "title": "46. A pipeline fuses multiple steps causing bottlenecks. How would you handle fusion",
-          "type": "coding-problem",
+          "title": "46. A pipeline fuses multiple steps causing bottlenecks. How would you handle fusion optimization?",
+          "type": "interview_question",
           "badge": "Q46",
           "sourcePages": [
             30
@@ -1515,10 +1429,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "optimization?"
-            },
             {
               "kind": "paragraph",
               "text": "First, recognize why fusion is a problem: the runner (Beam/Dataflow or a Spark optimizer) has merged multiple transforms into a single execution unit, which can make bundles/containers do too much work, grow memory, and create long GC pauses or slow tail tasks. In interviews I say: treat fusion as an optimizer doing its job - then intentionally introduce logical materialization points where the optimizer should stop fusing. These act like short checkpoints so work is spread across stages."
@@ -1543,7 +1453,7 @@
         },
         {
           "id": "sec-46",
-          "title": "A job spends too much time shuffling. How would you optimize?",
+          "title": "47. A job spends too much time shuffling. How would you optimize?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -1572,7 +1482,7 @@
         },
         {
           "id": "sec-47",
-          "title": "Your pipeline suffers from hot key aggregation. What strategies would you apply?",
+          "title": "48. Your pipeline suffers from hot key aggregation. What strategies would you apply?",
           "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
@@ -1605,7 +1515,7 @@
         },
         {
           "id": "sec-48",
-          "title": "Latency is high in streaming mode. How would you leverage the Streaming Engine?",
+          "title": "49. Latency is high in streaming mode. How would you leverage the Streaming Engine?",
           "type": "interview_question",
           "badge": "Q49",
           "sourcePages": [
@@ -1644,7 +1554,7 @@
         },
         {
           "id": "sec-49",
-          "title": "A pipeline processes many small files from GCS. How would you optimize ingestion?",
+          "title": "50. A pipeline processes many small files from GCS. How would you optimize ingestion?",
           "type": "interview_question",
           "badge": "Q50",
           "sourcePages": [
@@ -1677,7 +1587,7 @@
         },
         {
           "id": "sec-50",
-          "title": "Some messages fail due to transient API errors. How would you handle retries?",
+          "title": "51. Some messages fail due to transient API errors. How would you handle retries?",
           "type": "interview_question",
           "badge": "Q51",
           "sourcePages": [
@@ -1710,7 +1620,7 @@
         },
         {
           "id": "sec-51",
-          "title": "You need to capture failed records for reprocessing. How would you design a DLQ?",
+          "title": "52. You need to capture failed records for reprocessing. How would you design a DLQ?",
           "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
@@ -1743,7 +1653,7 @@
         },
         {
           "id": "sec-52",
-          "title": "Poison-pill messages are crashing your job. How would you detect and handle them?",
+          "title": "53. Poison-pill messages are crashing your job. How would you detect and handle them?",
           "type": "interview_question",
           "badge": "Q53",
           "sourcePages": [
@@ -1776,8 +1686,8 @@
         },
         {
           "id": "sec-53",
-          "title": "54. Permanent errors must be separated from transient ones. How would you implement",
-          "type": "coding-problem",
+          "title": "54. Permanent errors must be separated from transient ones. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
             34,
@@ -1786,10 +1696,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by defining clear error classes and detection logic up front - what counts as transient (timeouts, 429/5xx, network blips) and what counts as permanent (schema violations, missing required fields, authentication errors). Encode this classification in the pipeline’s error handler so each caught exception is mapped to a category immediately (don’t rely on ad-hoc string matching; use error codes/types where possible)."
@@ -1810,7 +1716,7 @@
         },
         {
           "id": "sec-54",
-          "title": "Duplicate records appear in sinks after retries. How would you ensure idempotency?",
+          "title": "55. Duplicate records appear in sinks after retries. How would you ensure idempotency?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -1843,7 +1749,7 @@
         },
         {
           "id": "sec-55",
-          "title": "A pipeline shows backlog growing in Pub/Sub input. How would you debug?",
+          "title": "56. A pipeline shows backlog growing in Pub/Sub input. How would you debug?",
           "type": "interview_question",
           "badge": "Q56",
           "sourcePages": [
@@ -1873,7 +1779,7 @@
         },
         {
           "id": "sec-56",
-          "title": "You want to measure throughput for a Dataflow job. How would you monitor it?",
+          "title": "57. You want to measure throughput for a Dataflow job. How would you monitor it?",
           "type": "interview_question",
           "badge": "Q57",
           "sourcePages": [
@@ -1902,7 +1808,7 @@
         },
         {
           "id": "sec-57",
-          "title": "You need to track custom metrics for business KPIs. How would you add counters?",
+          "title": "58. You need to track custom metrics for business KPIs. How would you add counters?",
           "type": "interview_question",
           "badge": "Q58",
           "sourcePages": [
@@ -1928,7 +1834,7 @@
         },
         {
           "id": "sec-58",
-          "title": "A job appears stuck but is not failing. What steps would you take?",
+          "title": "59. A job appears stuck but is not failing. What steps would you take?",
           "type": "interview_question",
           "badge": "Q59",
           "sourcePages": [
@@ -1961,7 +1867,7 @@
         },
         {
           "id": "sec-59",
-          "title": "Memory usage is climbing over time in workers. How would you debug memory leaks?",
+          "title": "60. Memory usage is climbing over time in workers. How would you debug memory leaks?",
           "type": "interview_question",
           "badge": "Q60",
           "sourcePages": [
@@ -1994,8 +1900,8 @@
         },
         {
           "id": "sec-60",
-          "title": "61. Your team wants to reuse pipelines with parameterized configs. How would you use",
-          "type": "coding-problem",
+          "title": "61. Your team wants to reuse pipelines with parameterized configs. How would you use templates?",
+          "type": "interview_question",
           "badge": "Q61",
           "sourcePages": [
             38
@@ -2005,15 +1911,21 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "templates?"
-            },
-            {
-              "kind": "paragraph",
               "text": "I’d explain that Dataflow templates are designed exactly for this use case - separating pipeline code from runtime parameters so non-developers can launch jobs without changing code. I’d build the pipeline as normal in Beam, but instead of hardcoding things like input path, output table, window duration, I’d declare them as pipeline options (--input, --output, -windowDuration)."
             },
             {
               "kind": "paragraph",
-              "text": "Then I’d compile the pipeline into a classic template (-templateLocation=gs://.../template.json). At runtime, anyone can launch the job with gcloud dataflow jobs run and provide different parameter values. That way, the same pipeline binary is reused for dev/test/prod simply by changing parameters."
+              "text": "Then I’d compile the pipeline into a classic template (--"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "templateLocation=gs://.../template.json). At runtime, anyone can launch the job with gcloud",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "dataflow jobs run and provide different parameter values. That way, the same pipeline binary is reused for dev/test/prod simply by changing parameters."
             },
             {
               "kind": "paragraph",
@@ -2031,8 +1943,8 @@
         },
         {
           "id": "sec-61",
-          "title": "62. You must deploy a job that includes custom libraries. How would you use Flex",
-          "type": "coding-problem",
+          "title": "62. You must deploy a job that includes custom libraries. How would you use Flex templates?",
+          "type": "interview_question",
           "badge": "Q62",
           "sourcePages": [
             39
@@ -2040,10 +1952,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "templates?"
-            },
             {
               "kind": "paragraph",
               "text": "Flex templates solve the limitation of classic templates, where you’re restricted to pre-built SDKs. If I need to bundle custom code, third-party libraries, or non-Java/Python dependencies, I’d use a Flex template. That means I package my pipeline in a Docker container that includes the Beam SDK, my pipeline code, and any custom libraries or binaries."
@@ -2068,8 +1976,8 @@
         },
         {
           "id": "sec-62",
-          "title": "63. Your company uses multiple programming languages. How would you use portable",
-          "type": "coding-problem",
+          "title": "63. Your company uses multiple programming languages. How would you use portable pipelines?",
+          "type": "interview_question",
           "badge": "Q63",
           "sourcePages": [
             39
@@ -2077,10 +1985,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipelines?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d explain that Beam’s portability framework lets you write a pipeline in one SDK (say Python) and run it on a runner implemented in another language (like Java/Dataflow). That’s possible because Beam introduced a Universal Local Runner (UDF portability layer) where transforms and DoFns can cross language boundaries using containerized SDK harnesses."
@@ -2105,8 +2009,8 @@
         },
         {
           "id": "sec-63",
-          "title": "64. A CI/CD pipeline must deploy Dataflow jobs automatically. How would you implement",
-          "type": "coding-problem",
+          "title": "64. A CI/CD pipeline must deploy Dataflow jobs automatically. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q64",
           "sourcePages": [
             40
@@ -2114,10 +2018,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a single source of truth: keep pipeline code, tests, and deployment configs in Git. Put small, fast unit tests and Beam SDK unit tests in CI so every PR validates transforms and schema logic. Build steps should produce a repeatable artifact - for classic templates that’s a template JSON in GCS; for Flex templates that’s a Docker image pushed to Artifact Registry plus a template spec - and store the artifact with a versioned tag (git SHA)."
@@ -2142,7 +2042,7 @@
         },
         {
           "id": "sec-64",
-          "title": "A running pipeline needs updates with minimal downtime. How would you handle it?",
+          "title": "65. A running pipeline needs updates with minimal downtime. How would you handle it?",
           "type": "interview_question",
           "badge": "Q65",
           "sourcePages": [
@@ -2172,9 +2072,9 @@
         },
         {
           "id": "sec-65",
-          "title": "IAM role would you give?",
+          "title": "66. A developer needs permission only to launch pipelines but not manage others. Which IAM role would you give?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q66",
           "sourcePages": [
             41
           ],
@@ -2197,8 +2097,8 @@
         },
         {
           "id": "sec-66",
-          "title": "67. Pipelines are failing due to insufficient service account privileges. How would you fix",
-          "type": "coding-problem",
+          "title": "67. Pipelines are failing due to insufficient service account privileges. How would you fix this?",
+          "type": "interview_question",
           "badge": "Q67",
           "sourcePages": [
             42
@@ -2206,10 +2106,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "First, diagnose the exact permission failure: inspect pipeline logs and the error message (it usually names the missing permission, e.g., bigquery.datasets.update or storage.objects.create). Don’t guess - the precise error tells you which permission is missing and on which resource, which keeps fixes minimal and safe."
@@ -2234,7 +2130,7 @@
         },
         {
           "id": "sec-67",
-          "title": "You must encrypt data at rest using CMEK. How would you configure this?",
+          "title": "68. You must encrypt data at rest using CMEK. How would you configure this?",
           "type": "interview_question",
           "badge": "Q68",
           "sourcePages": [
@@ -2264,8 +2160,8 @@
               "text": "roles/cloudkms.cryptoKeyEncrypterDecrypter (for encrypt/decrypt) or more restricted roles if you separate duties. Without this role, writes to CMEK-protected resources will fail at runtime, so test key access in a dev environment before production rollout."
             },
             {
-              "kind": "subheading",
-              "text": "Then configure each resource to use the key"
+              "kind": "paragraph",
+              "text": "Then configure each resource to use the key:"
             },
             {
               "kind": "list",
@@ -2286,7 +2182,7 @@
       "category": "Cloud Dataflow",
       "kind": "",
       "pageCount": 27,
-      "sectionCount": 48,
+      "sectionCount": 35,
       "source": {
         "document": "GCP/GCP SERVICES/DATAFLOW/THEORY Q&A.pdf",
         "pageCount": 27,
@@ -2297,7 +2193,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "What is the relationship between Apache Beam and Cloud Dataflow?",
+          "title": "1. What is the relationship between Apache Beam and Cloud Dataflow?",
           "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
@@ -2318,8 +2214,8 @@
         },
         {
           "id": "sec-2",
-          "title": "2. How does Dataflow’s serverless model simplify infrastructure management for data",
-          "type": "coding-problem",
+          "title": "2. How does Dataflow’s serverless model simplify infrastructure management for data pipelines?",
+          "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
             2
@@ -2327,10 +2223,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipelines?"
-            },
             {
               "kind": "paragraph",
               "text": "The best part about Dataflow is that I don’t have to worry about provisioning or managing servers. Normally, with something like Spark or Flink clusters, I’d have to size the cluster, handle scaling up or down, manage worker nodes, monitor failures, and tune resources. With Dataflow’s serverless model, all of that is handled automatically by Google Cloud."
@@ -2343,7 +2235,7 @@
         },
         {
           "id": "sec-3",
-          "title": "What is the role of the control plane vs worker nodes in Dataflow execution?",
+          "title": "3. What is the role of the control plane vs worker nodes in Dataflow execution?",
           "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
@@ -2372,7 +2264,7 @@
         },
         {
           "id": "sec-4",
-          "title": "Why is separating orchestration from compute important in Dataflow?",
+          "title": "4. Why is separating orchestration from compute important in Dataflow?",
           "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
@@ -2393,7 +2285,7 @@
         },
         {
           "id": "sec-5",
-          "title": "How does Dataflow autoscaling work internally for jobs?",
+          "title": "5. How does Dataflow autoscaling work internally for jobs?",
           "type": "interview_question",
           "badge": "Q5",
           "sourcePages": [
@@ -2418,8 +2310,8 @@
         },
         {
           "id": "sec-6",
-          "title": "6. How does Apache Beam provide a unified model for batch and streaming pipelines in",
-          "type": "coding-problem",
+          "title": "6. How does Apache Beam provide a unified model for batch and streaming pipelines in Dataflow?",
+          "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
             3
@@ -2427,10 +2319,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataflow?"
-            },
             {
               "kind": "paragraph",
               "text": "Apache Beam was designed with a single programming model that can describe both batch and streaming pipelines. Instead of having two separate systems one for batch and one for streaming Beam gives me one API where I just focus on describing my data transformations."
@@ -2447,7 +2335,7 @@
         },
         {
           "id": "sec-7",
-          "title": "In which scenarios would you choose batch processing over streaming in Dataflow?",
+          "title": "7. In which scenarios would you choose batch processing over streaming in Dataflow?",
           "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
@@ -2468,8 +2356,8 @@
         },
         {
           "id": "sec-8",
-          "title": "8. What are the trade-offs between batch and streaming pipelines in terms of cost and",
-          "type": "coding-problem",
+          "title": "8. What are the trade-offs between batch and streaming pipelines in terms of cost and latency?",
+          "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             4
@@ -2477,10 +2365,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "latency?"
-            },
             {
               "kind": "paragraph",
               "text": "Batch pipelines are cheaper in most cases because they run once, finish, and then resources are released. But the trade-off is latency I won’t get immediate results since data is processed in scheduled intervals. So I get lower cost, but higher delay."
@@ -2497,8 +2381,8 @@
         },
         {
           "id": "sec-9",
-          "title": "9. What is the Streaming Engine in Dataflow and how does it improve pipeline",
-          "type": "coding-problem",
+          "title": "9. What is the Streaming Engine in Dataflow and how does it improve pipeline performance?",
+          "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
             4
@@ -2506,10 +2390,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "performance?"
-            },
             {
               "kind": "paragraph",
               "text": "The Streaming Engine is a feature in Dataflow that separates the state management and shuffle operations from the worker nodes and moves them into a managed service. Normally, in streaming pipelines, workers have to handle heavy tasks like storing state, checkpointing, and shuffling data. This makes them resource-heavy and sometimes slows down scaling."
@@ -2526,7 +2406,7 @@
         },
         {
           "id": "sec-10",
-          "title": "How can a batch pipeline be migrated into a streaming design in Dataflow?",
+          "title": "10. How can a batch pipeline be migrated into a streaming design in Dataflow?",
           "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
@@ -2552,7 +2432,7 @@
         },
         {
           "id": "sec-11",
-          "title": "What is a PCollection in the Apache Beam model?",
+          "title": "11. What is a PCollection in the Apache Beam model?",
           "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
@@ -2577,7 +2457,7 @@
         },
         {
           "id": "sec-12",
-          "title": "What is the purpose of a PTransform in a Dataflow pipeline?",
+          "title": "12. What is the purpose of a PTransform in a Dataflow pipeline?",
           "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
@@ -2602,7 +2482,7 @@
         },
         {
           "id": "sec-13",
-          "title": "What is the role of a ParDo in Beam-based pipelines?",
+          "title": "13. What is the role of a ParDo in Beam-based pipelines?",
           "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
@@ -2627,7 +2507,7 @@
         },
         {
           "id": "sec-14",
-          "title": "How are side inputs and side outputs used in Beam pipelines?",
+          "title": "14. How are side inputs and side outputs used in Beam pipelines?",
           "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
@@ -2652,7 +2532,7 @@
         },
         {
           "id": "sec-15",
-          "title": "What is the difference between stateful and stateless processing in Dataflow?",
+          "title": "15. What is the difference between stateful and stateless processing in Dataflow?",
           "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
@@ -2677,8 +2557,8 @@
         },
         {
           "id": "sec-16",
-          "title": "16. What are the main types of windows supported in Dataflow (e.g., fixed, sliding,",
-          "type": "coding-problem",
+          "title": "16. What are the main types of windows supported in Dataflow (e.g., fixed, sliding, session)?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             6,
@@ -2694,11 +2574,7 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "session)?"
-            },
-            {
-              "kind": "subheading",
-              "text": "The three main types of windows in Dataflow are"
+              "text": "The three main types of windows in Dataflow are:"
             },
             {
               "kind": "list",
@@ -2710,8 +2586,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Triggers decide when to emit results for a window"
+              "kind": "paragraph",
+              "text": "Triggers decide when to emit results for a window:"
             },
             {
               "kind": "list",
@@ -2752,7 +2628,7 @@
         },
         {
           "id": "sec-17",
-          "title": "What challenges arise when mapping schemas between Dataflow and GCP sinks?",
+          "title": "35. What challenges arise when mapping schemas between Dataflow and GCP sinks?",
           "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
@@ -2791,11 +2667,50 @@
         },
         {
           "id": "sec-18",
-          "title": "How does Dataflow handle JSON and Parquet formats?",
+          "title": "37. How does Dataflow handle JSON and Parquet formats?",
           "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             13,
+            14
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dataflow can work with both JSON and Parquet using the I/O connectors in Beam."
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "For JSON, Dataflow typically reads line-delimited JSON from GCS. Each line is parsed into a record in a PCollection. Since JSON is text-based and schema-less, it’s flexible but heavier to process and larger in storage. Writing JSON is straightforward because I can serialize PCollection elements back into JSON strings. JSON is great for interoperability but less efficient than Avro or Parquet.",
+                "For Parquet, Dataflow uses ParquetIO. Parquet is a columnar format, so it’s very efficient for analytics and queries in systems like BigQuery. When Dataflow writes Parquet, it organizes data by column, which makes aggregations and scans much faster downstream. So Dataflow handles JSON for flexibility and human readability, but Parquet for performance and efficient analytics. 38. What is Protobuf and why is it used in streaming pipelines? Protobuf (Protocol Buffers) is a serialization format developed by Google. It’s compact, fast, and strongly typed. Unlike JSON, it requires a predefined schema, which ensures data consistency across systems. In streaming pipelines, Protobuf is often used because messages need to be transmitted quickly and reliably. Pub/Sub messages, for example, are often encoded as Protobuf. It reduces the size of each message, which lowers network costs and speeds up processing. Another advantage is backward and forward compatibility if I add a new field in the schema, older clients can still process messages without errors, as long as defaults are managed. That makes Protobuf very suitable for evolving real-time data pipelines. 39. What is the purpose of the Beam Schema API? The Beam Schema API provides a way to attach schemas to PCollections and work with structured data instead of just raw Java/Python objects. With schemas, I can define fields and types for my records, and then apply SQL-like transformations. The purpose is to make pipelines easier to develop and maintain. For example, with schema- aware PCollections, I can use Beam SQL to run queries directly, like"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "SELECT userId, COUNT(*)\nFROM clicks GROUP BY userId. Without the schema API, I'd have to manually write DoFns to",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "parse and group fields."
+            },
+            {
+              "kind": "paragraph",
+              "text": "It also improves interoperability when writing to sinks like BigQuery, schema-aware PCollections can map directly to table schemas. So overall, the Schema API makes pipelines more declarative, less error-prone, and easier to integrate with structured data systems."
+            }
+          ]
+        },
+        {
+          "id": "sec-19",
+          "title": "40. How is schema evolution handled in Dataflow pipelines?",
+          "type": "interview_question",
+          "badge": "Q40",
+          "sourcePages": [
             14,
             15,
             16,
@@ -2812,22 +2727,24 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "Dataflow can work with both JSON and Parquet using the I/O connectors in Beam."
+              "text": "Schema evolution is about how pipelines deal with changes in data structure over time. In"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dataflow, this depends on the file format or data source:"
             },
             {
               "kind": "list",
               "ordered": false,
               "items": [
-                "For JSON, Dataflow typically reads line-delimited JSON from GCS. Each line is parsed into a record in a PCollection. Since JSON is text-based and schema-less, it’s flexible but heavier to process and larger in storage. Writing JSON is straightforward because I can serialize PCollection elements back into JSON strings. JSON is great for interoperability but less efficient than Avro or Parquet.",
-                "For Parquet, Dataflow uses ParquetIO. Parquet is a columnar format, so it’s very efficient for analytics and queries in systems like BigQuery. When Dataflow writes Parquet, it organizes data by column, which makes aggregations and scans much faster downstream. So Dataflow handles JSON for flexibility and human readability, but Parquet for performance and efficient analytics. 38. What is Protobuf and why is it used in streaming pipelines? Protobuf (Protocol Buffers) is a serialization format developed by Google. It’s compact, fast, and strongly typed. Unlike JSON, it requires a predefined schema, which ensures data consistency across systems. In streaming pipelines, Protobuf is often used because messages need to be transmitted quickly and reliably. Pub/Sub messages, for example, are often encoded as Protobuf. It reduces the size of each message, which lowers network costs and speeds up processing. Another advantage is backward and forward compatibility if I add a new field in the schema, older clients can still process messages without errors, as long as defaults are managed. That makes Protobuf very suitable for evolving real-time data pipelines. 39. What is the purpose of the Beam Schema API? The Beam Schema API provides a way to attach schemas to PCollections and work with structured data instead of just raw Java/Python objects. With schemas, I can define fields and types for my records, and then apply SQL-like transformations. The purpose is to make pipelines easier to develop and maintain. For example, with schema- aware PCollections, I can use Beam SQL to run queries directly, like SELECT userId, COUNT(*) FROM clicks GROUP BY userId. Without the schema API, I’d have to manually write DoFns to parse and group fields. It also improves interoperability when writing to sinks like BigQuery, schema-aware PCollections can map directly to table schemas. So overall, the Schema API makes pipelines more declarative, less error-prone, and easier to integrate with structured data systems. 40. How is schema evolution handled in Dataflow pipelines? Schema evolution is about how pipelines deal with changes in data structure over time. In Dataflow, this depends on the file format or data source:",
                 "With Avro or Protobuf, schema evolution is built in. I can add new fields with defaults or mark fields as optional, and old pipelines will still work. This makes it safer to update schemas without breaking compatibility.",
                 "With Parquet, schema evolution is supported to some extent (like adding columns), but removing or renaming fields can be tricky.",
                 "With BigQuery, schema evolution rules are stricter I can add nullable fields, but dropping or changing types requires more planning. In practice, I handle schema evolution in Dataflow pipelines by designing transforms to be flexible: using default values for missing fields, adding explicit type conversions, and versioning schemas when making bigger changes. This way, pipelines keep running smoothly even when the upstream data structure changes. 41. How does autoscaling work in batch pipelines in Dataflow? In batch pipelines, Dataflow autoscaling is based on how quickly workers are completing tasks. The pipeline divides input data into bundles, and the control plane monitors worker progress. If workers are processing too slowly or there’s a large backlog of work, Dataflow adds more workers. If the work is finishing quickly and workers are idle, it scales down to save costs. The key point is that batch jobs have a finite amount of data, so scaling decisions focus on finishing the workload as efficiently as possible. Once all data is processed, the job ends and all workers are released. 42. How does autoscaling differ in streaming pipelines? In streaming pipelines, autoscaling is continuous because the job runs indefinitely. Instead of looking at a finite backlog of work, Dataflow monitors metrics like Pub/Sub backlog, watermark progress, and system lag. If backlog grows and events are not being processed fast enough, Dataflow adds more workers. If workers are underutilized and the backlog is small, it scales down. Unlike batch, streaming has to balance throughput and latency scaling too slowly can increase lag, while scaling too aggressively can increase cost. So the difference is: batch scaling is about finishing a known workload, while streaming scaling is about keeping up with an unbounded, continuously changing data flow. 43. How does Dataflow handle horizontal scaling of workers? Dataflow handles horizontal scaling by adding or removing worker instances dynamically. Each worker processes a subset of the pipeline’s data. When scaling out, new workers are assigned partitions of the work, and tasks are redistributed. For batch jobs, this often means splitting input data into smaller bundles and giving them to new workers. For streaming jobs, it may mean redistributing partitions of the stream or parallelizing transformations across more workers. The important part is that scaling is transparent to the user. I don’t need to manually reassign tasks the control plane manages it, ensuring that data is balanced across workers and fault tolerance is preserved. 44. What is backpressure in streaming pipelines? Backpressure happens when downstream parts of the pipeline can’t keep up with the rate of incoming data. For example, if Pub/Sub is producing 10,000 events per second but my pipeline can only process 5,000, the backlog grows. This can cause latency to increase because events are waiting in the queue longer before being processed. In extreme cases, it can cause resource bottlenecks or even dropped data if the system can’t keep up. Dataflow monitors backpressure using lag metrics and uses autoscaling to try to catch up. But designing efficient transforms and avoiding bottlenecks is also important to reduce backpressure. 45. What is the “hot key” problem in scaling, and how can it impact performance? The hot key problem happens when one key in a key-based operation (like GroupByKey or aggregation) gets a much larger share of data than others. Since Beam assigns all values for a key to the same worker, that worker becomes overloaded while others sit idle. For example, if I’m grouping transactions by country and 80% of the data is for “US,” then the worker handling “US” has way more work than others. This causes imbalance, slows down processing, and cancels out the benefits of horizontal scaling. It impacts performance because even if I add more workers, the hot key bottleneck remains. To solve it, I can use techniques like key salting (splitting the hot key into subkeys), pre-aggregating data, or redesigning the partitioning strategy to distribute the load more evenly. 46. What is fusion optimization in Beam/Dataflow? Fusion optimization is when Dataflow combines multiple pipeline steps into a single stage to avoid unnecessary data movement. For example, if I have a series of simple transforms like map → filter → map, instead of launching separate workers for each, Dataflow fuses them together so the same worker can execute all steps in one go. The benefit is reduced overhead less serialization, less shuffling, and fewer worker handoffs. It improves performance and lowers cost. However, in some cases fusion can cause bottlenecks if heavy operations are combined. That’s why Dataflow sometimes applies “fusion breaking” at shuffle points to balance efficiency with scalability. 47. Why are shuffle operations expensive in Dataflow pipelines? Shuffle operations are expensive because they require redistributing data across workers based on keys. For example, in a GroupByKey or join, all values for the same key must be sent to the same worker. This means network transfer, serialization, and disk writes are involved. The pipeline has to buffer, sort, and persist intermediate data to ensure fault tolerance. All of this adds latency and resource usage. Because of this, shuffles are often the most costly part of a Dataflow job. That’s why we try to minimize unnecessary shuffles by using combiners, aggregations, or careful pipeline design. 48. What are common strategies to mitigate hot key issues in Dataflow?"
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Some common strategies I use to handle hot keys are"
+              "kind": "paragraph",
+              "text": "Some common strategies I use to handle hot keys are:"
             },
             {
               "kind": "list",
@@ -2891,8 +2808,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "There are several ways to deploy Dataflow jobs"
+              "kind": "paragraph",
+              "text": "There are several ways to deploy Dataflow jobs:"
             },
             {
               "kind": "list",
@@ -2930,8 +2847,8 @@
           ]
         },
         {
-          "id": "sec-19",
-          "title": "How would you design Dataflow pipelines with least privilege access in mind?",
+          "id": "sec-20",
+          "title": "70. How would you design Dataflow pipelines with least privilege access in mind?",
           "type": "interview_question",
           "badge": "Q70",
           "sourcePages": [
@@ -2956,9 +2873,36 @@
                 "If the pipeline reads from GCS and writes to BigQuery, the service account only needs Storage Object Viewer and BigQuery Data Editor.",
                 "If it doesn’t touch Pub/Sub or Bigtable, I wouldn’t grant those roles.",
                 "For staging/temp GCS buckets, I’d give permissions only for that specific bucket, not all buckets in the project.",
-                "I’d also use separate service accounts for different pipelines, so permissions are isolated. This minimizes the blast radius if credentials are compromised and aligns with security best practices. 71. How would you design a batch ETL pipeline from GCS to BigQuery using Dataflow? I’d explain it like I’m describing the design to an interviewer: First I’d define inputs, outputs, and SLAs e.g., files land in a specific GCS bucket, job must finish within a few hours, and BigQuery table is partitioned by date. Then the pipeline design steps: 1. 2. Ingestion: use TextIO / AvroIO / ParquetIO (choose based on file format) to read files from the GCS path. If files are large, let Dataflow split them for parallel reads; if many tiny files, combine them into larger logical bundles before heavy processing. Schema & parsing: parse raw lines into typed records (use Beam Schema, Avro/Parquet readers or custom DoFn). Validate fields, coerce types, and apply default values for missing fields. Emit invalid records to a side output / DLQ for later inspection. 3. Transformations & enrichment: apply filtering, normalization, derived columns, joins with small lookup tables (side inputs) or external lookups (Bigtable/Cloud SQL). Use CombinePerKey or GroupByKey carefully prefer combiners to reduce shuffle size. 4. Aggregation / deduplication: if needed, deduplicate using unique keys or using windowing with event-time semantics if records contain timestamps (use stateful DoFns if necessary). 5. Write staging: for batch, prefer BigQuery load jobs for efficiency use BigQueryIO.write() in batch mode which writes to GCS temp files and issues a load job. Configure write disposition (WRITE_TRUNCATE vs WRITE_APPEND) and partition/clustering options in BigQuery. 6. Monitoring & retries: emit custom counters for processed / failed rows; send failed rows to DLQ; rely on Dataflow retry semantics for transient errors; ensure idempotency"
+                "I’d also use separate service accounts for different pipelines, so permissions are isolated. This minimizes the blast radius if credentials are compromised and aligns with security best practices. 71. How would you design a batch ETL pipeline from GCS to BigQuery using Dataflow? I’d explain it like I’m describing the design to an interviewer: First I’d define inputs, outputs, and SLAs e.g., files land in a specific GCS bucket, job must finish within a few hours, and BigQuery table is partitioned by date. Then the pipeline design steps: 1. 2. Ingestion: use TextIO / AvroIO / ParquetIO (choose based on file format) to read files"
               ]
             },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "from the GCS path. If files are large, let Dataflow split them for parallel reads; if many",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "tiny files, combine them into larger logical bundles before heavy processing."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Schema & parsing: parse raw lines into typed records (use Beam Schema, Avro/Parquet readers or custom DoFn). Validate fields, coerce types, and apply default values for missing fields. Emit invalid records to a side output / DLQ for later inspection."
+            }
+          ]
+        },
+        {
+          "id": "sec-21",
+          "title": "6. Monitoring & retries: emit custom counters for processed / failed rows; send failed rows to DLQ; rely on Dataflow retry semantics for transient errors; ensure idempotency",
+          "type": "coding-problem",
+          "badge": "Q6",
+          "sourcePages": [
+            24
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
             {
               "kind": "code",
               "language": "SQL",
@@ -2968,8 +2912,8 @@
           ]
         },
         {
-          "id": "sec-20",
-          "title": "7. required. Operational concerns: use templates (Flex template if custom deps needed), set",
+          "id": "sec-22",
+          "title": "7. required. Operational concerns: use templates (Flex template if custom deps needed), set appropriate worker machine types, autoscaling enabled, and test with representative data volumes. Secure with least-privilege service account and CMEK/VPC-SC if",
           "type": "coding-problem",
           "badge": "Q7",
           "sourcePages": [
@@ -2980,17 +2924,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "appropriate worker machine types, autoscaling enabled, and test with representative data volumes. Secure with least-privilege service account and CMEK/VPC-SC if"
-            },
-            {
-              "kind": "paragraph",
               "text": "In a sentence: read from GCS with format-aware IO, validate & transform with Beam transforms, reduce shuffles with combiners, and load into BigQuery via batch load jobs while capturing bad data and monitoring job health."
             }
           ]
         },
         {
-          "id": "sec-21",
-          "title": "How would you design a streaming analytics pipeline from Pub/Sub to BigQuery?",
+          "id": "sec-23",
+          "title": "72. How would you design a streaming analytics pipeline from Pub/Sub to BigQuery?",
           "type": "interview_question",
           "badge": "Q72",
           "sourcePages": [
@@ -3018,8 +2958,8 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "4. Aggregation & enrichment: perform aggregations (CombinePerKey) or joins",
+          "id": "sec-24",
+          "title": "4. Aggregation & enrichment: perform aggregations (CombinePerKey) or joins (CoGroupByKey) as needed. For static reference data, use side inputs (small datasets) or read from Bigtable with caching patterns. Use the Streaming Engine to offload",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -3030,30 +2970,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "(CoGroupByKey) as needed. For static reference data, use side inputs (small datasets) or read from Bigtable with caching patterns. Use the Streaming Engine to offload state/shuffle if heavy state is expected."
+              "text": "state/shuffle if heavy state is expected."
             }
           ]
         },
         {
-          "id": "sec-23",
-          "title": "5. Deduplication & idempotency: because Pub/Sub is at-least-once, use dedupe logic",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            25
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "(unique event IDs with state or BigQuery insertId) before final sink to avoid duplicates."
-            }
-          ]
-        },
-        {
-          "id": "sec-24",
-          "title": "6. Sink to BigQuery: use BigQueryIO.write() in streaming insert mode or use streaming to",
+          "id": "sec-25",
+          "title": "6. Sink to BigQuery: use BigQueryIO.write() in streaming insert mode or use streaming to staging (e.g., write to GCS and trigger periodic load jobs) if throughput or cost constraints require batching. Provide schema mapping and handle quotas (batching is",
           "type": "coding-problem",
           "badge": "Q6",
           "sourcePages": [
@@ -3064,30 +2987,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "staging (e.g., write to GCS and trigger periodic load jobs) if throughput or cost constraints require batching. Provide schema mapping and handle quotas (batching is cheaper; streaming inserts are real-time but costlier)."
-            }
-          ]
-        },
-        {
-          "id": "sec-25",
-          "title": "7. Observability & error handling: create metrics for lag, throughput, error counts. Alert on",
-          "type": "coding-problem",
-          "badge": "Q7",
-          "sourcePages": [
-            25
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "growing backlog or watermark stalling. Route poison messages to DLQ. Use autoscaling and tune worker types."
+              "text": "cheaper; streaming inserts are real-time but costlier)."
             }
           ]
         },
         {
           "id": "sec-26",
-          "title": "8. deployments and drain/replace for updates. Deployment & ops: package as Flex template if custom libraries are needed; ensure",
+          "title": "8. deployments and drain/replace for updates. Deployment & ops: package as Flex template if custom libraries are needed; ensure service account has Pub/Sub subscriber and BigQuery writer roles; use versioned",
           "type": "coding-problem",
           "badge": "Q8",
           "sourcePages": [
@@ -3098,17 +3004,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "service account has Pub/Sub subscriber and BigQuery writer roles; use versioned"
-            },
-            {
-              "kind": "paragraph",
               "text": "In short: read events from Pub/Sub with event-time, parse/validate, window & aggregate with careful triggers and dedupe, then stream/append to BigQuery while monitoring backlog and handling errors."
             }
           ]
         },
         {
           "id": "sec-27",
-          "title": "How would you enrich streaming data with static reference data in Dataflow?",
+          "title": "73. How would you enrich streaming data with static reference data in Dataflow?",
           "type": "interview_question",
           "badge": "Q73",
           "sourcePages": [
@@ -3125,7 +3027,7 @@
         },
         {
           "id": "sec-28",
-          "title": "1. Small, mostly-static lookup (fits in memory): load the reference dataset as a side input",
+          "title": "1. Small, mostly-static lookup (fits in memory): load the reference dataset as a side input either as an in-memory map via View.asMap() or use Beam Schema API to pass structured data. Side inputs are broadcast to workers and are very fast for lookups.",
           "type": "coding-problem",
           "badge": "Q1",
           "sourcePages": [
@@ -3135,93 +3037,18 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": "either as an in-memory map via View.asMap() or use Beam Schema API to pass structured data. Side inputs are broadcast to workers and are very fast for lookups."
-            }
-          ]
-        },
-        {
-          "id": "sec-29",
-          "title": "2. Medium/updating reference data: periodically read the reference from a source",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Medium/updating reference data: periodically read the reference from a source (GCS/BigQuery) and refresh the side input. You can implement a small timer-driven DoFn that reloads data on a schedule and swaps the in-memory map atomically.",
+                "Large or high-change reference data: use an external low-latency store such as Bigtable or Memorystore (Redis). Workers query Bigtable for enrichment to reduce RPCs, implement local caching in the worker with TTLs, or use a read-through cache pattern. Be cautious of read hot-spots and design keys to avoid throttling.",
+                "Implementation details: do enrichment inside ParDo for each event. If using side inputs, be careful with memory footprint; if using external stores, batch lookups where possible or use async I/O (if supported) to avoid blocking.",
+                "Consistency concerns: if reference data changes and strict consistency is required, coordinate updates (versioning) or accept eventual consistency and design for idempotency in downstream sinks."
+              ]
+            },
             {
               "kind": "paragraph",
-              "text": "(GCS/BigQuery) and refresh the side input. You can implement a small timer-driven DoFn that reloads data on a schedule and swaps the in-memory map atomically."
-            }
-          ]
-        },
-        {
-          "id": "sec-30",
-          "title": "3. Large or high-change reference data: use an external low-latency store such as Bigtable",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "or Memorystore (Redis). Workers query Bigtable for enrichment to reduce RPCs, implement local caching in the worker with TTLs, or use a read-through cache pattern. Be cautious of read hot-spots and design keys to avoid throttling."
-            }
-          ]
-        },
-        {
-          "id": "sec-31",
-          "title": "4. Implementation details: do enrichment inside ParDo for each event. If using side inputs,",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "be careful with memory footprint; if using external stores, batch lookups where possible or use async I/O (if supported) to avoid blocking."
-            }
-          ]
-        },
-        {
-          "id": "sec-32",
-          "title": "5. Consistency concerns: if reference data changes and strict consistency is required,",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "coordinate updates (versioning) or accept eventual consistency and design for idempotency in downstream sinks."
-            }
-          ]
-        },
-        {
-          "id": "sec-33",
-          "title": "6. Testing & performance: simulate production QPS to ensure lookup latency and",
-          "type": "coding-problem",
-          "badge": "Q6",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "throughput are acceptable. Monitor read latency and cache hit ratio."
+              "text": "6. Testing & performance: simulate production QPS to ensure lookup latency and throughput are acceptable. Monitor read latency and cache hit ratio."
             },
             {
               "kind": "paragraph",
@@ -3230,9 +3057,9 @@
           ]
         },
         {
-          "id": "sec-34",
-          "title": "74. How would you design an IoT pipeline in Dataflow that handles late and out-of-order",
-          "type": "coding-problem",
+          "id": "sec-29",
+          "title": "74. How would you design an IoT pipeline in Dataflow that handles late and out-of-order events?",
+          "type": "interview_question",
           "badge": "Q74",
           "sourcePages": [
             26
@@ -3242,17 +3069,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "events?"
-            },
-            {
-              "kind": "paragraph",
               "text": "IoT requires careful handling of event-time, lateness, and scale. My design approach:"
             }
           ]
         },
         {
-          "id": "sec-35",
-          "title": "1. 2. 3. Ingest: events land in Pub/Sub (or IoT Core) and pipeline reads from Pub/Sub. Ensure",
+          "id": "sec-30",
+          "title": "1. 2. 3. Ingest: events land in Pub/Sub (or IoT Core) and pipeline reads from Pub/Sub. Ensure devices add event timestamps to messages.",
           "type": "coding-problem",
           "badge": "Q1",
           "sourcePages": [
@@ -3261,10 +3084,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "devices add event timestamps to messages."
-            },
             {
               "kind": "paragraph",
               "text": "Event-time semantics: use event-time as primary timestamp. Assign timestamps at ingestion using message attribute or parse from payload."
@@ -3276,93 +3095,8 @@
           ]
         },
         {
-          "id": "sec-36",
-          "title": "4. Watermarks & allowed lateness: configure watermarks conservatively based on",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "observed delays and set allowed lateness to a duration that captures most late events but doesn’t keep windows open forever (e.g., few minutes to hours depending on device network characteristics)."
-            }
-          ]
-        },
-        {
-          "id": "sec-37",
-          "title": "5. Triggers: use early firings for low-latency partial results (so dashboards see near-real-",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "time aggregates) and on-time + late firings to refine results. Choose accumulation mode based on whether you want running totals or fresh snapshots."
-            }
-          ]
-        },
-        {
-          "id": "sec-38",
-          "title": "6. Deduplication and ordering: use event IDs and stateful DoFn to dedupe. If ordering per",
-          "type": "coding-problem",
-          "badge": "Q6",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "device is required, use state + timers to buffer and reorder events within a bounded delay window."
-            }
-          ]
-        },
-        {
-          "id": "sec-39",
-          "title": "7. Scalability & state: since IoT often has per-device state, use Streaming Engine to offload",
-          "type": "coding-problem",
-          "badge": "Q7",
-          "sourcePages": [
-            27
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "state management, and design keys (deviceId) to avoid hot keys; shard hot devices with salting if needed."
-            }
-          ]
-        },
-        {
-          "id": "sec-40",
-          "title": "8. Storage & serving: write cleaned/aggregated data to BigQuery for analytics and to",
-          "type": "coding-problem",
-          "badge": "Q8",
-          "sourcePages": [
-            27
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Bigtable or Cloud Bigtable for low-latency lookups / serving. Persist raw events to GCS for reprocessing."
-            }
-          ]
-        },
-        {
-          "id": "sec-41",
-          "title": "9. Monitoring & SLOs: monitor watermark lag, pub/sub backlog, and error counts. Create",
+          "id": "sec-31",
+          "title": "9. Monitoring & SLOs: monitor watermark lag, pub/sub backlog, and error counts. Create alerts for rising lateness or spikes in out-of-order deliveries.",
           "type": "coding-problem",
           "badge": "Q9",
           "sourcePages": [
@@ -3372,25 +3106,11 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": "alerts for rising lateness or spikes in out-of-order deliveries."
-            }
-          ]
-        },
-        {
-          "id": "sec-42",
-          "title": "10. Fault tolerance: design idempotent sinks, use DLQs for poison messages, and test with",
-          "type": "coding-problem",
-          "badge": "Q10",
-          "sourcePages": [
-            27
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "simulated out-of-order and late arrivals."
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Fault tolerance: design idempotent sinks, use DLQs for poison messages, and test with simulated out-of-order and late arrivals."
+              ]
             },
             {
               "kind": "paragraph",
@@ -3399,8 +3119,8 @@
           ]
         },
         {
-          "id": "sec-43",
-          "title": "How would you migrate a Spark job into Dataflow using Apache Beam portability?",
+          "id": "sec-32",
+          "title": "75. How would you migrate a Spark job into Dataflow using Apache Beam portability?",
           "type": "interview_question",
           "badge": "Q75",
           "sourcePages": [
@@ -3410,48 +3130,26 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "subheading",
-              "text": "I’d present a practical migration approach with risk mitigation"
-            }
-          ]
-        },
-        {
-          "id": "sec-44",
-          "title": "1. Understand the job: catalog transformations, data sources/sinks, windowing, stateful",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            27
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+              "kind": "paragraph",
+              "text": "I’d present a practical migration approach with risk mitigation:"
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Understand the job: catalog transformations, data sources/sinks, windowing, stateful ops, joins, shuffle patterns, and resource usage. Identify Spark-specific constructs that need reimplementation (e.g., custom RDD logic, accumulators).",
+                "Map semantics to Beam: translate Spark transformations to equivalent Beam transforms map→ParDo, flatMap→ParDo, groupByKey/reduceByKey→GroupByKey/CombinePerKey. For SQL-based Spark jobs, consider Beam SQL where possible."
+              ]
+            },
             {
               "kind": "paragraph",
-              "text": "ops, joins, shuffle patterns, and resource usage. Identify Spark-specific constructs that need reimplementation (e.g., custom RDD logic, accumulators)."
+              "text": "3. rewrite using Beam’s windowing, triggers, and state/timers. Handle state and windowing: if Spark Structured Streaming uses event-time/windowing,"
             }
           ]
         },
         {
-          "id": "sec-45",
-          "title": "2. Map semantics to Beam: translate Spark transformations to equivalent Beam",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            27
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "transforms map→ParDo, flatMap→ParDo, groupByKey/reduceByKey→GroupByKey/CombinePerKey. For SQL-based Spark jobs, consider Beam SQL where possible."
-            }
-          ]
-        },
-        {
-          "id": "sec-46",
-          "title": "4. 5. 6. Reuse logic: move language-agnostic business logic into portable modules (for",
+          "id": "sec-33",
+          "title": "4. 5. 6. Reuse logic: move language-agnostic business logic into portable modules (for example, if using Scala/Java UDFs, port them to Java Beam DoFns). Consider cross- language transforms via Beam portability if you need to reuse code in a different SDK.",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -3460,10 +3158,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "example, if using Scala/Java UDFs, port them to Java Beam DoFns). Consider crosslanguage transforms via Beam portability if you need to reuse code in a different SDK."
-            },
             {
               "kind": "paragraph",
               "text": "Data formats and I/O: replace Spark IOs with Beam IO connectors (GCS/BigQuery/Bigtable/PubSub/Avro/Parquet/Protobuf). Pay special attention to streaming semantics (Spark micro-batches vs Beam true streaming)."
@@ -3475,7 +3169,7 @@
           ]
         },
         {
-          "id": "sec-47",
+          "id": "sec-34",
           "title": "7. Deployment & ops: package into Flex template or container if custom deps are needed.",
           "type": "coding-problem",
           "badge": "Q7",
@@ -3492,8 +3186,8 @@
           ]
         },
         {
-          "id": "sec-48",
-          "title": "8. Rollout plan: run both systems in parallel (shadow mode) to validate outputs, compare",
+          "id": "sec-35",
+          "title": "8. Rollout plan: run both systems in parallel (shadow mode) to validate outputs, compare latencies and costs, and then cut over when confident.",
           "type": "coding-problem",
           "badge": "Q8",
           "sourcePages": [
@@ -3502,10 +3196,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "latencies and costs, and then cut over when confident."
-            },
             {
               "kind": "paragraph",
               "text": "In short: understand Spark job semantics, map transforms to Beam idioms, handle windowing/state differences explicitly, test thoroughly, and run a parallel validation before full migration."

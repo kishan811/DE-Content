@@ -18,7 +18,7 @@
           "category": "DSA for Data Engineers",
           "kind": "pdf-text",
           "pageCount": 71,
-          "sectionCount": 100,
+          "sectionCount": 89,
           "source": {
             "document": "CORE TOPICS/DSA FOR DATA ENGINEERS/DSA FOR DATA ENGINEERS.pdf",
             "pageCount": 71,
@@ -68,8 +68,8 @@
                   "text": "A significantly more efficient approach leverages a hash table (Python dictionary). As you iterate through the list, for each element num at index i, compute its complement as target - num."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Immediately check if this complement exists in the hash map"
+                  "kind": "paragraph",
+                  "text": "Immediately check if this complement exists in the hash map:"
                 },
                 {
                   "kind": "list",
@@ -368,8 +368,8 @@
                   "text": "We approach this by using a window defined by two pointers: left and right. We start both pointers at the beginning of the array. The idea is to expand the right pointer step by step to"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "include more elements in the window, and for each new element"
+                  "kind": "paragraph",
+                  "text": "include more elements in the window, and for each new element:"
                 },
                 {
                   "kind": "list",
@@ -409,16 +409,16 @@
                   "text": "Logic Explanation This is a classic problem that can be solved efficiently using Kadane’s Algorithm. The idea is to keep track of the maximum subarray sum ending at each position as we iterate through the"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "array. At every index, we decide whether to"
+                  "kind": "paragraph",
+                  "text": "array. At every index, we decide whether to:"
                 }
               ]
             },
             {
               "id": "sec-10",
-              "title": "2. Start a new subarray from the current number.",
+              "title": "1. Extend the previous subarray by including the current number, or 2. Start a new subarray from the current number.",
               "type": "coding-problem",
-              "badge": "Q2",
+              "badge": "Q1",
               "sourcePages": [
                 10
               ],
@@ -426,8 +426,8 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "To do this, we maintain two variables"
+                  "kind": "paragraph",
+                  "text": "To do this, we maintain two variables:"
                 },
                 {
                   "kind": "list",
@@ -516,8 +516,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "The final result at index i will be the product of these two parts"
+                  "kind": "paragraph",
+                  "text": "The final result at index i will be the product of these two parts:"
                 },
                 {
                   "kind": "code",
@@ -575,8 +575,8 @@
                   "text": "Now we walk the array in reverse to multiply each answer[i] by the product of all elements to the right. We use a variable R initialized as 1 to represent the running"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "product from the right. At each step, we do"
+                  "kind": "paragraph",
+                  "text": "product from the right. At each step, we do:"
                 },
                 {
                   "kind": "code",
@@ -670,16 +670,16 @@
                   "text": "A more optimal solution uses the idea of array reversal. The core insight is that rotating the array"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "to the right by k positions is equivalent to"
+                  "kind": "paragraph",
+                  "text": "to the right by k positions is equivalent to:"
                 }
               ]
             },
             {
               "id": "sec-17",
-              "title": "3. Reversing the remaining n - k elements.",
+              "title": "1. Reversing the entire array, 2. Reversing the first k elements, 3. Reversing the remaining n - k elements.",
               "type": "coding-problem",
-              "badge": "Q3",
+              "badge": "Q1",
               "sourcePages": [
                 15,
                 16
@@ -862,6 +862,17 @@
                 {
                   "kind": "subheading",
                   "text": "Here's how the approach works"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "We use two pointers: start and end to define a sliding window."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "2. We maintain a variable current_sum to keep track of the sum of the current window."
                 }
               ]
             },
@@ -1163,14 +1174,14 @@
                   "text": "Logic Explanation Reversing a list means rearranging its elements in the opposite order. Python offers several ways to do this, ranging from built-in slicing to in-place swaps."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Let’s look at three commonly used and efficient approaches"
+                  "kind": "paragraph",
+                  "text": "Let’s look at three commonly used and efficient approaches:"
                 }
               ]
             },
             {
               "id": "sec-34",
-              "title": "1. Using Slicing [::-1] (Most Pythonic)",
+              "title": "1. Using Slicing [::-1] (Most Pythonic) This is the simplest and most readable way.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -1181,13 +1192,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "This is the simplest and most readable way. list[::-1] creates a reversed copy of the original list. It does not modify the original list unless explicitly assigned."
+                  "text": "list[::-1] creates a reversed copy of the original list. It does not modify the original list unless explicitly assigned."
                 }
               ]
             },
             {
               "id": "sec-35",
-              "title": "2. Using the reverse() Method (In-Place)",
+              "title": "2. Using the reverse() Method (In-Place) This reverses the list in-place, meaning the original list is modified.",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -1198,13 +1209,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "This reverses the list in-place, meaning the original list is modified. It returns None."
+                  "text": "It returns None."
                 }
               ]
             },
             {
               "id": "sec-36",
-              "title": "3. Using the reversed() Function",
+              "title": "3. Using the reversed() Function This returns an iterator, so we need to convert it back to a list.",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
@@ -1215,13 +1226,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "This returns an iterator, so we need to convert it back to a list. Does not modify the original list."
+                  "text": "Does not modify the original list."
                 }
               ]
             },
             {
               "id": "sec-37",
-              "title": "4. Manual Two-Pointer Swap (In-Place)",
+              "title": "4. Manual Two-Pointer Swap (In-Place) Useful when you want full control or are asked to implement it manually in interviews.",
               "type": "coding-problem",
               "badge": "Q4",
               "sourcePages": [
@@ -1230,10 +1241,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Useful when you want full control or are asked to implement it manually in interviews."
-                },
                 {
                   "kind": "subheading",
                   "text": "Example Usage"
@@ -1474,12 +1481,15 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "o If the stack is empty → it's invalid because there’s no opening bracket to match it."
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "If the stack is empty → it's invalid because there’s no opening bracket to match it. o Otherwise, we pop from the stack and check if the popped opening bracket matches the current closing bracket using a mapping."
+                  ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "o Otherwise, we pop from the stack and check if the popped opening bracket matches the current closing bracket using a mapping."
+                  "text": "4. If at any point the match fails, we return False."
                 }
               ]
             },
@@ -1536,7 +1546,7 @@
             },
             {
               "id": "sec-49",
-              "title": "2. Stack-based approach — useful when s is very long and frequent slicing becomes",
+              "title": "2. Stack-based approach — useful when s is very long and frequent slicing becomes inefficient.",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -1546,10 +1556,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "inefficient."
-                },
                 {
                   "kind": "paragraph",
                   "text": "We'll go with the stack-based approach, which is both clean and efficient:"
@@ -1577,7 +1583,7 @@
             },
             {
               "id": "sec-50",
-              "title": "25. - Find First Non-Repeating Character in a String",
+              "title": "25. - Find First Non-Repeating Character in a String Problem Statement Given a string consisting of lowercase or uppercase letters, find the first non-repeating character and return it. If there is no such character, return a special value or message indicating that.",
               "type": "coding-problem",
               "badge": "Q25",
               "sourcePages": [
@@ -1587,10 +1593,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Problem Statement Given a string consisting of lowercase or uppercase letters, find the first non-repeating character and return it. If there is no such character, return a special value or message indicating that."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Logic Explanation To solve this problem, we need to find the first character in the string that appears only once — meaning it is non-repeating. The simplest and most efficient way to do this is by using a two-"
@@ -1667,31 +1669,14 @@
                   "text": "Logic Explanation The goal is to find the longest starting substring (prefix) that is common to all strings in the input list."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "A simple and efficient way to do this is by using vertical scanning"
+                  "kind": "paragraph",
+                  "text": "A simple and efficient way to do this is by using vertical scanning:"
                 }
               ]
             },
             {
               "id": "sec-52",
-              "title": "2. For each character position, we check whether all other strings have the same",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                37
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "character at that position."
-                }
-              ]
-            },
-            {
-              "id": "sec-53",
-              "title": "4. If we finish scanning the entire first string without any mismatch, then the whole first",
+              "title": "4. If we finish scanning the entire first string without any mismatch, then the whole first string is the common prefix.",
               "type": "coding-problem",
               "badge": "Q4",
               "sourcePages": [
@@ -1700,10 +1685,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "string is the common prefix."
-                },
                 {
                   "kind": "paragraph",
                   "text": "This solution works efficiently because we stop checking as soon as a mismatch is found. It also guarantees that we never check beyond the shortest string length."
@@ -1731,7 +1712,7 @@
               ]
             },
             {
-              "id": "sec-54",
+              "id": "sec-53",
               "title": "27. - Length of Last Word",
               "type": "coding-problem",
               "badge": "Q27",
@@ -1750,8 +1731,8 @@
                   "text": "Logic Explanation"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "To find the length of the last word, we need to handle cases where"
+                  "kind": "paragraph",
+                  "text": "To find the length of the last word, we need to handle cases where:"
                 },
                 {
                   "kind": "list",
@@ -1772,7 +1753,7 @@
               ]
             },
             {
-              "id": "sec-55",
+              "id": "sec-54",
               "title": "28. - Reverse String",
               "type": "coding-problem",
               "badge": "Q28",
@@ -1797,24 +1778,7 @@
               ]
             },
             {
-              "id": "sec-56",
-              "title": "1. Use two pointers — one starting at the beginning (left) and one at the end (right) of the",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                39
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "list."
-                }
-              ]
-            },
-            {
-              "id": "sec-57",
+              "id": "sec-55",
               "title": "4. Continue this process until the two pointers meet or cross.",
               "type": "coding-problem",
               "badge": "Q4",
@@ -1843,7 +1807,7 @@
               ]
             },
             {
-              "id": "sec-58",
+              "id": "sec-56",
               "title": "29. - Minimum Window Substring",
               "type": "coding-problem",
               "badge": "Q29",
@@ -1868,58 +1832,7 @@
               ]
             },
             {
-              "id": "sec-59",
-              "title": "3. Track the frequency of each character in t using a dictionary called need. Expand the right pointer to include characters from s into the window and update a",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                40
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "window frequency map accordingly."
-                }
-              ]
-            },
-            {
-              "id": "sec-60",
-              "title": "4. When the current window contains all the characters from t (i.e., when the current",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                40
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "window satisfies the need), try shrinking the window from the left to find the smallest valid window."
-                }
-              ]
-            },
-            {
-              "id": "sec-61",
-              "title": "5. During this shrinking phase, keep checking if the current window is the smallest seen so",
-              "type": "coding-problem",
-              "badge": "Q5",
-              "sourcePages": [
-                40
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "far and update the result accordingly."
-                }
-              ]
-            },
-            {
-              "id": "sec-62",
+              "id": "sec-57",
               "title": "6. Continue expanding and shrinking the window until the end of s is reached.",
               "type": "coding-problem",
               "badge": "Q6",
@@ -1949,8 +1862,8 @@
               ]
             },
             {
-              "id": "sec-63",
-              "title": "30. - Valid Anagram",
+              "id": "sec-58",
+              "title": "30. - Valid Anagram Problem Statement Given two strings s and t, return true if t is an anagram of s, and false otherwise. An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, using all the original letters exactly once.",
               "type": "coding-problem",
               "badge": "Q30",
               "sourcePages": [
@@ -1960,10 +1873,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Problem Statement Given two strings s and t, return true if t is an anagram of s, and false otherwise. An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, using all the original letters exactly once."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Logic Explanation To determine whether two strings are anagrams, we need to check that:"
@@ -1995,7 +1904,7 @@
               ]
             },
             {
-              "id": "sec-64",
+              "id": "sec-59",
               "title": "31. - Most Common Word",
               "type": "coding-problem",
               "badge": "Q31",
@@ -2020,7 +1929,7 @@
               ]
             },
             {
-              "id": "sec-65",
+              "id": "sec-60",
               "title": "1. Clean and normalize the input:",
               "type": "coding-problem",
               "badge": "Q1",
@@ -2055,7 +1964,7 @@
               ]
             },
             {
-              "id": "sec-66",
+              "id": "sec-61",
               "title": "32. – Find the Index of the First Occurrence in a String",
               "type": "coding-problem",
               "badge": "Q32",
@@ -2078,47 +1987,13 @@
                   "text": "There are multiple ways to solve this, including advanced algorithms like KMP (Knuth-Morris- Pratt), but for most real-world and interview purposes, a sliding window comparison works well and is easy to implement."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Here's the step-by-step logic for the sliding window approach"
-                }
-              ]
-            },
-            {
-              "id": "sec-67",
-              "title": "2. We only need to iterate from index 0 to n - m in haystack because a match can't start",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                46
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
                   "kind": "paragraph",
-                  "text": "beyond that."
+                  "text": "Here's the step-by-step logic for the sliding window approach:"
                 }
               ]
             },
             {
-              "id": "sec-68",
-              "title": "3. At each index i, take a substring of length m from haystack starting at i, and compare it",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                46
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "to needle."
-                }
-              ]
-            },
-            {
-              "id": "sec-69",
+              "id": "sec-62",
               "title": "5. If no match is found throughout the loop, return -1.",
               "type": "coding-problem",
               "badge": "Q5",
@@ -2143,8 +2018,8 @@
               ]
             },
             {
-              "id": "sec-70",
-              "title": "33. - Remove Characters from the First String Which Are Present in the Second",
+              "id": "sec-63",
+              "title": "33. - Remove Characters from the First String Which Are Present in the Second String",
               "type": "coding-problem",
               "badge": "Q33",
               "sourcePages": [
@@ -2153,10 +2028,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "String"
-                },
                 {
                   "kind": "paragraph",
                   "text": "Problem Statement Given two strings, the task is to remove all characters from the first string that are present in the second string. Return the updated first string after these removals."
@@ -2184,7 +2055,7 @@
               ]
             },
             {
-              "id": "sec-71",
+              "id": "sec-64",
               "title": "3. Finally, we join and return the characters that are kept.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -2221,7 +2092,7 @@
               ]
             },
             {
-              "id": "sec-72",
+              "id": "sec-65",
               "title": "34. – Longest Palindromic Substring",
               "type": "coding-problem",
               "badge": "Q34",
@@ -2246,7 +2117,7 @@
               ]
             },
             {
-              "id": "sec-73",
+              "id": "sec-66",
               "title": "Why Expand Around Center?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -2262,8 +2133,8 @@
                   "text": "Any palindrome mirrors around its center. So for each character (or pair of characters) in the"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "string, we can try to expand outward to check for palindromes"
+                  "kind": "paragraph",
+                  "text": "string, we can try to expand outward to check for palindromes:"
                 },
                 {
                   "kind": "list",
@@ -2286,7 +2157,7 @@
               ]
             },
             {
-              "id": "sec-74",
+              "id": "sec-67",
               "title": "35. - Add Two Numbers",
               "type": "coding-problem",
               "badge": "Q35",
@@ -2306,7 +2177,17 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "We use a dummy node to keep track of the result list and a pointer called current to keep adding new nodes. At each step, we add digits from both lists (if available) along with any carry from the previous step. If a list is shorter, we treat its missing digits as zero. If the sum at any position is 10 or more, we set carry = sum // 10, and the current node’s value becomes sum % 10."
+                  "text": "We use a dummy node to keep track of the result list and a pointer called current to keep adding new nodes. At each step, we add digits from both lists (if available) along with any carry"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "from the previous step. If a list is shorter, we treat its missing digits as zero. If the sum at any",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "position is 10 or more, we set carry = sum // 10, and the current node’s value becomes sum % 10."
                 },
                 {
                   "kind": "paragraph",
@@ -2327,7 +2208,7 @@
               ]
             },
             {
-              "id": "sec-75",
+              "id": "sec-68",
               "title": "36. - Remove Nth Node From End of List",
               "type": "coding-problem",
               "badge": "Q36",
@@ -2380,7 +2261,7 @@
               ]
             },
             {
-              "id": "sec-76",
+              "id": "sec-69",
               "title": "37. - Odd Even Linked List",
               "type": "coding-problem",
               "badge": "Q37",
@@ -2405,24 +2286,7 @@
               ]
             },
             {
-              "id": "sec-77",
-              "title": "2. Traverse the list once and connect the odd nodes to each other and the even nodes to",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                52
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "each other in parallel."
-                }
-              ]
-            },
-            {
-              "id": "sec-78",
+              "id": "sec-70",
               "title": "3. After the traversal, link the last node of the odd list to the head of the even list.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -2459,7 +2323,7 @@
               ]
             },
             {
-              "id": "sec-79",
+              "id": "sec-71",
               "title": "38. - Remove Duplicates from Sorted List",
               "type": "coding-problem",
               "badge": "Q38",
@@ -2500,7 +2364,7 @@
               ]
             },
             {
-              "id": "sec-80",
+              "id": "sec-72",
               "title": "39. - Intersection of Two Linked Lists",
               "type": "coding-problem",
               "badge": "Q39",
@@ -2549,7 +2413,7 @@
               ]
             },
             {
-              "id": "sec-81",
+              "id": "sec-73",
               "title": "40. - Remove Linked List Elements",
               "type": "coding-problem",
               "badge": "Q40",
@@ -2604,7 +2468,7 @@
               ]
             },
             {
-              "id": "sec-82",
+              "id": "sec-74",
               "title": "41. - Palindrome Linked List",
               "type": "coding-problem",
               "badge": "Q41",
@@ -2629,65 +2493,14 @@
                   "text": "Logic Explanation To determine if a linked list is a palindrome, we need to compare the first half of the list with the reversed second half. A palindrome reads the same forward and backward, so if both halves match in order, the list is a palindrome."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "The most efficient way to do this without using extra space is"
-                }
-              ]
-            },
-            {
-              "id": "sec-83",
-              "title": "1. Find the middle of the list using the fast and slow pointer technique. The slow pointer",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                56
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
                   "kind": "paragraph",
-                  "text": "moves one step at a time while the fast pointer moves two steps. When the fast pointer reaches the end, the slow pointer will be at the middle."
+                  "text": "The most efficient way to do this without using extra space is:"
                 }
               ]
             },
             {
-              "id": "sec-84",
-              "title": "2. Reverse the second half of the list starting from the middle node. We do this in-place",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                56
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "by modifying the next pointers of the nodes."
-                }
-              ]
-            },
-            {
-              "id": "sec-85",
-              "title": "3. Compare the first half and the reversed second half. We start one pointer from the",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                56
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "beginning of the list and the other from the head of the reversed half. If all corresponding nodes match, it’s a palindrome."
-                }
-              ]
-            },
-            {
-              "id": "sec-86",
-              "title": "4. Optionally, restore the original list structure by reversing the second half again,",
+              "id": "sec-75",
+              "title": "4. Optionally, restore the original list structure by reversing the second half again, though the problem does not require this.",
               "type": "coding-problem",
               "badge": "Q4",
               "sourcePages": [
@@ -2697,10 +2510,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "though the problem does not require this."
-                },
                 {
                   "kind": "paragraph",
                   "text": "This approach avoids using additional space for arrays or stacks and completes the task in linear time."
@@ -2724,7 +2533,7 @@
               ]
             },
             {
-              "id": "sec-87",
+              "id": "sec-76",
               "title": "42. - Middle of the Linked List",
               "type": "coding-problem",
               "badge": "Q42",
@@ -2769,7 +2578,7 @@
               ]
             },
             {
-              "id": "sec-88",
+              "id": "sec-77",
               "title": "43. - Partition List",
               "type": "coding-problem",
               "badge": "Q43",
@@ -2789,8 +2598,8 @@
                   "text": "Logic Explanation"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "The goal is to rearrange the nodes in the linked list such that"
+                  "kind": "paragraph",
+                  "text": "The goal is to rearrange the nodes in the linked list such that:"
                 },
                 {
                   "kind": "list",
@@ -2818,7 +2627,7 @@
               ]
             },
             {
-              "id": "sec-89",
+              "id": "sec-78",
               "title": "44. - Linked List Cycle",
               "type": "coding-problem",
               "badge": "Q44",
@@ -2872,7 +2681,7 @@
               ]
             },
             {
-              "id": "sec-90",
+              "id": "sec-79",
               "title": "45. - Swap Nodes in Pairs",
               "type": "coding-problem",
               "badge": "Q45",
@@ -2926,7 +2735,7 @@
               ]
             },
             {
-              "id": "sec-91",
+              "id": "sec-80",
               "title": "46. - Reverse Linked List",
               "type": "coding-problem",
               "badge": "Q46",
@@ -2964,7 +2773,7 @@
               ]
             },
             {
-              "id": "sec-92",
+              "id": "sec-81",
               "title": "3. Move prev and current one step forward.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -2998,7 +2807,7 @@
               ]
             },
             {
-              "id": "sec-93",
+              "id": "sec-82",
               "title": "47. - Merge Two Sorted Lists",
               "type": "coding-problem",
               "badge": "Q47",
@@ -3049,7 +2858,7 @@
               ]
             },
             {
-              "id": "sec-94",
+              "id": "sec-83",
               "title": "48. - Linked List Cycle",
               "type": "coding-problem",
               "badge": "Q48",
@@ -3094,7 +2903,7 @@
               ]
             },
             {
-              "id": "sec-95",
+              "id": "sec-84",
               "title": "49. - Validate Binary Search Tree",
               "type": "coding-problem",
               "badge": "Q49",
@@ -3139,7 +2948,7 @@
               ]
             },
             {
-              "id": "sec-96",
+              "id": "sec-85",
               "title": "50. - Lowest Common Ancestor of a Binary Search Tree",
               "type": "coding-problem",
               "badge": "Q50",
@@ -3185,7 +2994,7 @@
               ]
             },
             {
-              "id": "sec-97",
+              "id": "sec-86",
               "title": "51. - Search in a Binary Search Tree",
               "type": "coding-problem",
               "badge": "Q51",
@@ -3204,8 +3013,8 @@
                   "text": "Logic Explanation"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "This problem takes advantage of the Binary Search Tree property"
+                  "kind": "paragraph",
+                  "text": "This problem takes advantage of the Binary Search Tree property:"
                 },
                 {
                   "kind": "list",
@@ -3243,7 +3052,7 @@
               ]
             },
             {
-              "id": "sec-98",
+              "id": "sec-87",
               "title": "52. - Insert into a Binary Search Tree",
               "type": "coding-problem",
               "badge": "Q52",
@@ -3262,8 +3071,8 @@
                   "text": "Logic Explanation"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "To insert a value into a BST, we leverage its core property"
+                  "kind": "paragraph",
+                  "text": "To insert a value into a BST, we leverage its core property:"
                 },
                 {
                   "kind": "list",
@@ -3301,7 +3110,7 @@
               ]
             },
             {
-              "id": "sec-99",
+              "id": "sec-88",
               "title": "54. - Delete Node in a BST",
               "type": "coding-problem",
               "badge": "Q54",
@@ -3320,13 +3129,13 @@
                   "text": "Logic Explanation Deleting a node from a BST is slightly more complex than insertion because we must handle three different cases depending on the number of children the node to be deleted has."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "We search the tree to locate the node with the given key"
+                  "kind": "paragraph",
+                  "text": "We search the tree to locate the node with the given key:"
                 }
               ]
             },
             {
-              "id": "sec-100",
+              "id": "sec-89",
               "title": "3. If it matches, we’ve found the node to delete.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -3338,8 +3147,8 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "Once we find the node, we consider the following deletion cases"
+                  "kind": "paragraph",
+                  "text": "Once we find the node, we consider the following deletion cases:"
                 },
                 {
                   "kind": "list",
@@ -3375,7 +3184,7 @@
           "category": "DSA for Data Engineers",
           "kind": "pdf-text",
           "pageCount": 29,
-          "sectionCount": 58,
+          "sectionCount": 31,
           "source": {
             "document": "CORE TOPICS/DSA FOR DATA ENGINEERS/DSA NOTES.pdf",
             "pageCount": 29,
@@ -3408,23 +3217,6 @@
             },
             {
               "id": "sec-2",
-              "title": "1. In data engineering interviews the level of DSA questions would be easy to medium",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "leetcode questions and questions will be from basics data structures which mentioned below. So, don’t waste your time mastering DSA as well as don’t waste time to practice hard Leetcode questions."
-                }
-              ]
-            },
-            {
-              "id": "sec-3",
               "title": "2. DSA gets asked in only Top Product Based Companies for Data Engineers -",
               "type": "coding-problem",
               "badge": "Q2",
@@ -3499,7 +3291,7 @@
               ]
             },
             {
-              "id": "sec-4",
+              "id": "sec-3",
               "title": "What is an Array?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -3519,46 +3311,12 @@
               ]
             },
             {
-              "id": "sec-5",
+              "id": "sec-4",
               "title": "Why Use Arrays?",
               "type": "interview_question",
               "badge": "Q&A",
               "sourcePages": [
-                4
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Arrays are used because they offer several advantages"
-                }
-              ]
-            },
-            {
-              "id": "sec-6",
-              "title": "3. Versatility: They can be used to implement other data structures like lists, stacks, and",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
                 4,
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "queues. Basic Operations on Arrays"
-                }
-              ]
-            },
-            {
-              "id": "sec-7",
-              "title": "4. Traversing: Iterating through the elements of an array.",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
                 5,
                 6,
                 7
@@ -3566,6 +3324,23 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Arrays are used because they offer several advantages:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Efficiency: Accessing an element in an array is very fast, with a time complexity of O(1).",
+                    "Simplicity: Arrays are straightforward to implement and use.",
+                    "Versatility: They can be used to implement other data structures like lists, stacks, and queues. Basic Operations on Arrays",
+                    "Initialization: Creating an array.",
+                    "Accessing Elements: Retrieving elements using their index.",
+                    "Updating Elements: Modifying elements at a specific index.",
+                    "Traversing: Iterating through the elements of an array."
+                  ]
+                },
                 {
                   "kind": "paragraph",
                   "text": "Example Code: Array Initialization and Basic Operations in Python Let's start with a simple example of how to initialize and perform basic operations on an array in Python."
@@ -3631,8 +3406,8 @@
                   "text": "Applications of Arrays"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Arrays are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Arrays are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -3646,7 +3421,7 @@
               ]
             },
             {
-              "id": "sec-8",
+              "id": "sec-5",
               "title": "What is a String?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -3663,48 +3438,10 @@
               ]
             },
             {
-              "id": "sec-9",
+              "id": "sec-6",
               "title": "Why Use Strings?",
               "type": "interview_question",
               "badge": "Q&A",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Strings are used because they offer several advantages"
-                }
-              ]
-            },
-            {
-              "id": "sec-10",
-              "title": "3. Built-in Functions: Many programming languages provide a wide range of built-in",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "functions for string manipulation."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations on Strings"
-                }
-              ]
-            },
-            {
-              "id": "sec-11",
-              "title": "5. Traversal: Iterating through the characters of a string.",
-              "type": "coding-problem",
-              "badge": "Q5",
               "sourcePages": [
                 7,
                 8,
@@ -3713,6 +3450,33 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Strings are used because they offer several advantages:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Ease of Use: Strings provide a simple and intuitive way to handle text.",
+                    "Versatility: They can represent words, sentences, or entire documents.",
+                    "Built-in Functions: Many programming languages provide a wide range of built-in functions for string manipulation."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Basic Operations on Strings 1. Initialization: Creating a string."
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Accessing Characters: Retrieving characters using their index.",
+                    "Concatenation: Combining strings.",
+                    "Slicing: Extracting a part of a string.",
+                    "Traversal: Iterating through the characters of a string."
+                  ]
+                },
                 {
                   "kind": "paragraph",
                   "text": "Example Code: String Initialization and Basic Operations in Python Let's start with a simple example of how to initialize and perform basic operations on a string in Python."
@@ -3779,8 +3543,8 @@
                   "text": "Applications of Strings"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Strings are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Strings are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -3794,7 +3558,7 @@
               ]
             },
             {
-              "id": "sec-12",
+              "id": "sec-7",
               "title": "What is a Stack?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -3805,54 +3569,24 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "A stack is a collection of elements with two main operations"
+                  "kind": "paragraph",
+                  "text": "A stack is a collection of elements with two main operations:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Push: Adding an element to the top of the stack.",
+                    "Pop: Removing the element from the top of the stack."
+                  ]
                 }
               ]
             },
             {
-              "id": "sec-13",
+              "id": "sec-8",
               "title": "Why Use Stacks?",
               "type": "interview_question",
               "badge": "Q&A",
-              "sourcePages": [
-                9
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Stacks are useful because they provide"
-                }
-              ]
-            },
-            {
-              "id": "sec-14",
-              "title": "3. Applicability: Suitable for various applications like expression evaluation, function call",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                9
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "management, and undo mechanisms."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations on Stacks"
-                }
-              ]
-            },
-            {
-              "id": "sec-15",
-              "title": "3. 4. Is Empty: Check if the stack is empty. Peek/Top: Retrieve the top element without removing it.",
-              "type": "coding-problem",
-              "badge": "Q3",
               "sourcePages": [
                 9,
                 10,
@@ -3862,23 +3596,41 @@
               "reviewFlags": [],
               "blocks": [
                 {
+                  "kind": "subheading",
+                  "text": "Stacks are useful because they provide"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Simplicity: Easy to implement and use.",
+                    "Efficiency: Fast operations with O(1) time complexity for both push and pop.",
+                    "Applicability: Suitable for various applications like expression evaluation, function call management, and undo mechanisms."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Basic Operations on Stacks 1. Push: Add an element to the top."
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Pop: Remove the top element."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "3. 4. Is Empty: Check if the stack is empty. Peek/Top: Retrieve the top element without removing it."
+                },
+                {
                   "kind": "paragraph",
                   "text": "Example Code: Stack Implementation and Basic Operations in Python Let's implement a stack using a Python list and perform basic operations."
                 },
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "class Stack:\n  def __init__(self):",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "self.stack ="
-                },
-                {
-                  "kind": "code",
-                  "language": "Python",
-                  "code": "def push(self, item):\n    self.stack.append(item)\n  def pop(self):\n    if not self.is_empty():\n      return self.stack.pop()\n    return \"Stack is empty\"\n  def peek(self):\n    if not self.is_empty():\n      return self.stack[-1]\n    return \"Stack is empty\"\n  def is_empty(self):\n    return len(self.stack) == 0\n  def size(self):\n    return len(self.stack)\n# Initialize a stack\nstack = Stack()\n# Push elements onto the stack\nstack.push(10)\nstack.push(20)\nstack.push(30)\n# Pop elements from the stack\nprint(\"Popped item:\", stack.pop()) # Output: 30\n# Peek the top element\nprint(\"Top item:\", stack.peek()) # Output: 20\n# Check if the stack is empty\nprint(\"Is stack empty?\", stack.is_empty()) # Output: False\n# Size of the stack\nprint(\"Size of the stack:\", stack.size()) # Output: 2",
+                  "code": "class Stack:\n  def __init__(self):\n    self.stack =\n  def push(self, item):\n    self.stack.append(item)\n  def pop(self):\n    if not self.is_empty():\n      return self.stack.pop()\n    return \"Stack is empty\"\n  def peek(self):\n    if not self.is_empty():\n      return self.stack[-1]\n    return \"Stack is empty\"\n  def is_empty(self):\n    return len(self.stack) == 0\n  def size(self):\n    return len(self.stack)\n# Initialize a stack\nstack = Stack()\n# Push elements onto the stack\nstack.push(10)\nstack.push(20)\nstack.push(30)\n# Pop elements from the stack\nprint(\"Popped item:\", stack.pop()) # Output: 30\n# Peek the top element\nprint(\"Top item:\", stack.peek()) # Output: 20\n# Check if the stack is empty\nprint(\"Is stack empty?\", stack.is_empty()) # Output: False\n# Size of the stack\nprint(\"Size of the stack:\", stack.size()) # Output: 2",
                   "origin": "text"
                 },
                 {
@@ -3886,8 +3638,8 @@
                   "text": "Applications of Stacks"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Stacks are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Stacks are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -3902,7 +3654,7 @@
               ]
             },
             {
-              "id": "sec-16",
+              "id": "sec-9",
               "title": "What is a Queue?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -3913,54 +3665,24 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "A queue is a collection of elements with two main operations"
+                  "kind": "paragraph",
+                  "text": "A queue is a collection of elements with two main operations:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Enqueue: Adding an element to the end of the queue.",
+                    "Dequeue: Removing the element from the front of the queue."
+                  ]
                 }
               ]
             },
             {
-              "id": "sec-17",
+              "id": "sec-10",
               "title": "Why Use Queues?",
               "type": "interview_question",
               "badge": "Q&A",
-              "sourcePages": [
-                11
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Queues are useful because they provide"
-                }
-              ]
-            },
-            {
-              "id": "sec-18",
-              "title": "3. Applicability: Suitable for various applications like scheduling, buffering, and resource",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                11
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "management."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations on Queues"
-                }
-              ]
-            },
-            {
-              "id": "sec-19",
-              "title": "3. 4. Is Empty: Check if the queue is empty. Front: Retrieve the front element without removing it.",
-              "type": "coding-problem",
-              "badge": "Q3",
               "sourcePages": [
                 11,
                 12,
@@ -3970,23 +3692,41 @@
               "reviewFlags": [],
               "blocks": [
                 {
+                  "kind": "subheading",
+                  "text": "Queues are useful because they provide"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Order Preservation: Maintains the order of elements as they are added and removed.",
+                    "Efficiency: Fast operations with O(1) time complexity for both enqueue and dequeue.",
+                    "Applicability: Suitable for various applications like scheduling, buffering, and resource management."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Basic Operations on Queues 1. Enqueue: Add an element to the end."
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Dequeue: Remove the front element."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "3. 4. Is Empty: Check if the queue is empty. Front: Retrieve the front element without removing it."
+                },
+                {
                   "kind": "paragraph",
                   "text": "Example Code: Queue Implementation and Basic Operations in Python Let's implement a queue using a Python list and perform basic operations."
                 },
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "class Queue:\n  def __init__(self):",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "self.queue ="
-                },
-                {
-                  "kind": "code",
-                  "language": "Python",
-                  "code": "def enqueue(self, item):\n    self.queue.append(item)\n  def dequeue(self):\n    if not self.is_empty():\n      return self.queue.pop(0)\n    return \"Queue is empty\"\n  def front(self):\n    if not self.is_empty():\n      return self.queue[0]\n    return \"Queue is empty\"\n  def is_empty(self):\n    return len(self.queue) == 0\n  def size(self):\n    return len(self.queue)\n# Initialize a queue\nqueue = Queue()\n# Enqueue elements into the queue\nqueue.enqueue(10)\nqueue.enqueue(20)\nqueue.enqueue(30)\n# Dequeue elements from the queue\nprint(\"Dequeued item:\", queue.dequeue()) # Output: 10\n# Front element\nprint(\"Front item:\", queue.front()) # Output: 20\n# Check if the queue is empty\nprint(\"Is queue empty?\", queue.is_empty()) # Output: False\n# Size of the queue\nprint(\"Size of the queue:\", queue.size()) # Output: 2",
+                  "code": "class Queue:\n  def __init__(self):\n    self.queue =\n  def enqueue(self, item):\n    self.queue.append(item)\n  def dequeue(self):\n    if not self.is_empty():\n      return self.queue.pop(0)\n    return \"Queue is empty\"\n  def front(self):\n    if not self.is_empty():\n      return self.queue[0]\n    return \"Queue is empty\"\n  def is_empty(self):\n    return len(self.queue) == 0\n  def size(self):\n    return len(self.queue)\n# Initialize a queue\nqueue = Queue()\n# Enqueue elements into the queue\nqueue.enqueue(10)\nqueue.enqueue(20)\nqueue.enqueue(30)\n# Dequeue elements from the queue\nprint(\"Dequeued item:\", queue.dequeue()) # Output: 10\n# Front element\nprint(\"Front item:\", queue.front()) # Output: 20\n# Check if the queue is empty\nprint(\"Is queue empty?\", queue.is_empty()) # Output: False\n# Size of the queue\nprint(\"Size of the queue:\", queue.size()) # Output: 2",
                   "origin": "text"
                 },
                 {
@@ -3994,8 +3734,8 @@
                   "text": "Applications of Queues"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Queues are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Queues are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4010,7 +3750,7 @@
               ]
             },
             {
-              "id": "sec-20",
+              "id": "sec-11",
               "title": "What is Hashing?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4027,65 +3767,10 @@
               ]
             },
             {
-              "id": "sec-21",
+              "id": "sec-12",
               "title": "Why Use Hashing?",
               "type": "interview_question",
               "badge": "Q&A",
-              "sourcePages": [
-                13
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Hashing offers several benefits"
-                }
-              ]
-            },
-            {
-              "id": "sec-22",
-              "title": "1. Efficiency: Provides constant time complexity, O(1), for insertion, deletion, and search",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                13
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "operations."
-                }
-              ]
-            },
-            {
-              "id": "sec-23",
-              "title": "3. Applicability: Used in various scenarios, including hash tables, hash maps, and",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                13
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "caches."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations in Hashing"
-                }
-              ]
-            },
-            {
-              "id": "sec-24",
-              "title": "4. Search: Retrieves an element from the hash table using its key.",
-              "type": "coding-problem",
-              "badge": "Q4",
               "sourcePages": [
                 13,
                 14,
@@ -4095,23 +3780,39 @@
               "reviewFlags": [],
               "blocks": [
                 {
+                  "kind": "subheading",
+                  "text": "Hashing offers several benefits"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Efficiency: Provides constant time complexity, O(1), for insertion, deletion, and search operations.",
+                    "Scalability: Handles large datasets efficiently.",
+                    "Applicability: Used in various scenarios, including hash tables, hash maps, and caches."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Basic Operations in Hashing 1. Hash Function: Converts a key into a hash code."
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Insertion: Adds an element to the hash table.",
+                    "Deletion: Removes an element from the hash table.",
+                    "Search: Retrieves an element from the hash table using its key."
+                  ]
+                },
+                {
                   "kind": "paragraph",
                   "text": "Example Code: Hash Table Implementation in Python Let's implement a simple hash table in Python using a list to store the data and a basic hash function."
                 },
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "class HashTable:\n  def __init__(self, size):\n    self.size = size\n    self.table = [None] * size\n  def hash_function(self, key):\n    return hash(key) % self.size\n  def insert(self, key, value):\n    index = self.hash_function(key)\n    if self.table[index] is None:\n      self.table[index] =",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "self.table[index].append((key, value))"
-                },
-                {
-                  "kind": "code",
-                  "language": "Python",
-                  "code": "def delete(self, key):\n    index = self.hash_function(key)\n    if self.table[index] is not None:\n      for i, (k, v) in enumerate(self.table[index]):\n        if k == key:\n          del self.table[index][i]\n          return \"Key deleted\"\n    return \"Key not found\"\n  def search(self, key):\n    index = self.hash_function(key)\n    if self.table[index] is not None:\n      for k, v in self.table[index]:\n        if k == key:\n          return v\n    return \"Key not found\"\n# Initialize a hash table\nhash_table = HashTable(10)\n# Insert elements into the hash table\nhash_table.insert(\"name\", \"Maahi\")\nhash_table.insert(\"age\", 30)\nhash_table.insert(\"city\", \"Mumbai\")\n# Search for an element\nprint(\"Search for 'name':\", hash_table.search(\"name\")) # Output: Maahi\n# Delete an element\nprint(hash_table.delete(\"age\")) # Output: Key deleted\n# Search for a deleted element\nprint(\"Search for 'age':\", hash_table.search(\"age\")) # Output: Key not found",
+                  "code": "class HashTable:\n  def __init__(self, size):\n    self.size = size\n    self.table = [None] * size\n  def hash_function(self, key):\n    return hash(key) % self.size\n  def insert(self, key, value):\n    index = self.hash_function(key)\n    if self.table[index] is None:\n      self.table[index] =\n    self.table[index].append((key, value))\n  def delete(self, key):\n    index = self.hash_function(key)\n    if self.table[index] is not None:\n      for i, (k, v) in enumerate(self.table[index]):\n        if k == key:\n          del self.table[index][i]\n          return \"Key deleted\"\n    return \"Key not found\"\n  def search(self, key):\n    index = self.hash_function(key)\n    if self.table[index] is not None:\n      for k, v in self.table[index]:\n        if k == key:\n          return v\n    return \"Key not found\"\n# Initialize a hash table\nhash_table = HashTable(10)\n# Insert elements into the hash table\nhash_table.insert(\"name\", \"Maahi\")\nhash_table.insert(\"age\", 30)\nhash_table.insert(\"city\", \"Mumbai\")\n# Search for an element\nprint(\"Search for 'name':\", hash_table.search(\"name\")) # Output: Maahi\n# Delete an element\nprint(hash_table.delete(\"age\")) # Output: Key deleted\n# Search for a deleted element\nprint(\"Search for 'age':\", hash_table.search(\"age\")) # Output: Key not found",
                   "origin": "text"
                 },
                 {
@@ -4119,8 +3820,8 @@
                   "text": "Applications of Hashing"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Hashing is used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Hashing is used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4135,7 +3836,7 @@
               ]
             },
             {
-              "id": "sec-25",
+              "id": "sec-13",
               "title": "What is Binary Search?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4152,7 +3853,7 @@
               ]
             },
             {
-              "id": "sec-26",
+              "id": "sec-14",
               "title": "Why Use Binary Search?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4169,46 +3870,8 @@
               ]
             },
             {
-              "id": "sec-27",
-              "title": "1. Efficiency: It has a time complexity of O(log n), making it much faster than linear search",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                15
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "for large datasets."
-                }
-              ]
-            },
-            {
-              "id": "sec-28",
-              "title": "3. Applicability: Useful for searching in sorted data structures like arrays, lists, and binary",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                15
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "search trees."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations in Binary Search"
-                }
-              ]
-            },
-            {
-              "id": "sec-29",
-              "title": "1. 2. 3. Mid Calculation: Calculate the middle index of the current search interval.",
+              "id": "sec-15",
+              "title": "1. Efficiency: It has a time complexity of O(log n), making it much faster than linear search for large datasets.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -4219,6 +3882,18 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Simplicity: Easy to implement with recursive or iterative approaches.",
+                    "Applicability: Useful for searching in sorted data structures like arrays, lists, and binary search trees."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Basic Operations in Binary Search 1. 2. 3. Mid Calculation: Calculate the middle index of the current search interval."
+                },
                 {
                   "kind": "paragraph",
                   "text": "Comparison: Compare the target value with the middle element."
@@ -4252,8 +3927,8 @@
                   "text": "Applications of Binary Search"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Binary search is used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Binary search is used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4268,7 +3943,7 @@
               ]
             },
             {
-              "id": "sec-30",
+              "id": "sec-16",
               "title": "What is a Prime Number?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4285,7 +3960,7 @@
               ]
             },
             {
-              "id": "sec-31",
+              "id": "sec-17",
               "title": "Why are Prime Numbers Important?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4298,23 +3973,15 @@
                 {
                   "kind": "subheading",
                   "text": "Prime numbers are important because"
-                }
-              ]
-            },
-            {
-              "id": "sec-32",
-              "title": "3. Computer Science: They are used in algorithms and data structures to optimize",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                17
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "processes like hashing."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Cryptography: They are the basis for various encryption algorithms, including RSA.",
+                    "Mathematics: They are used in proofs, theories, and functions within number theory.",
+                    "Computer Science: They are used in algorithms and data structures to optimize processes like hashing."
+                  ]
                 },
                 {
                   "kind": "paragraph",
@@ -4327,7 +3994,7 @@
               ]
             },
             {
-              "id": "sec-33",
+              "id": "sec-18",
               "title": "3. If \\( n \\) is not divisible by any of these integers, it is a prime number.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -4364,8 +4031,8 @@
                   "text": "Applications of Prime Numbers"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Prime numbers are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Prime numbers are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4380,7 +4047,7 @@
               ]
             },
             {
-              "id": "sec-34",
+              "id": "sec-19",
               "title": "What is Dynamic Programming?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4397,7 +4064,7 @@
               ]
             },
             {
-              "id": "sec-35",
+              "id": "sec-20",
               "title": "Why Use Dynamic Programming?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4410,46 +4077,35 @@
                 {
                   "kind": "subheading",
                   "text": "DP is advantageous because"
-                }
-              ]
-            },
-            {
-              "id": "sec-36",
-              "title": "3. Applicability: Useful for a wide range of problems, including optimization and",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                19
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "combinatorial problems."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Efficiency: Significantly reduces computation time by avoiding redundant calculations.",
+                    "Simplicity: Provides a structured approach to solve complex problems.",
+                    "Applicability: Useful for a wide range of problems, including optimization and combinatorial problems."
+                  ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Key Concepts in Dynamic Programming"
+                  "text": "Key Concepts in Dynamic Programming 1. same subproblems are solved multiple times. Overlapping Subproblems: DP is effective when subproblems overlap, meaning the"
                 }
               ]
             },
             {
-              "id": "sec-37",
-              "title": "3. 4. subproblems. Memoization: Storing the results of expensive function calls and returning the cached",
+              "id": "sec-21",
+              "title": "3. 4. subproblems. Memoization: Storing the results of expensive function calls and returning the cached result when the same inputs occur again.",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
                 19,
-                20
+                20,
+                21
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "result when the same inputs occur again."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Tabulation: Building a table in a bottom-up approach to store the results of"
@@ -4479,8 +4135,8 @@
                   "text": "Applications of Dynamic Programming"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Dynamic Programming is used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Dynamic Programming is used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4495,40 +4151,17 @@
                 {
                   "kind": "paragraph",
                   "text": "Here are a few classic problems commonly solved using dynamic programming:"
-                }
-              ]
-            },
-            {
-              "id": "sec-38",
-              "title": "1. Knapsack Problem: Determining the maximum value that can be obtained by selecting",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                20
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Knapsack Problem: Determining the maximum value that can be obtained by selecting items with given weights and values within a weight limit."
+                  ]
+                },
                 {
                   "kind": "paragraph",
-                  "text": "items with given weights and values within a weight limit."
-                }
-              ]
-            },
-            {
-              "id": "sec-39",
-              "title": "2. 3. 4. Longest Common Subsequence: Finding the longest subsequence common to two",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                20
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "sequences."
+                  "text": "Longest Common Subsequence: Finding the longest subsequence common to two sequences."
                 },
                 {
                   "kind": "paragraph",
@@ -4536,29 +4169,12 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Edit Distance: Calculating the minimum number of operations required to transform one string into another."
+                  "text": "Edit Distance: Calculating the minimum number of operations required to transform one string into another. 9. Trees: Representing Hierarchical Data Trees are a fundamental data structure in computer science, used to represent hierarchical relationships. They are particularly useful for organizing data that naturally forms a hierarchy, such as file systems, organizational structures, and database indexes. A tree consists of nodes connected by edges, with one node designated as the root."
                 }
               ]
             },
             {
-              "id": "sec-40",
-              "title": "9. Trees: Representing Hierarchical Data",
-              "type": "coding-problem",
-              "badge": "Q9",
-              "sourcePages": [
-                21
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Trees are a fundamental data structure in computer science, used to represent hierarchical relationships. They are particularly useful for organizing data that naturally forms a hierarchy, such as file systems, organizational structures, and database indexes. A tree consists of nodes connected by edges, with one node designated as the root."
-                }
-              ]
-            },
-            {
-              "id": "sec-41",
+              "id": "sec-22",
               "title": "What is a Tree?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4575,10 +4191,10 @@
               ]
             },
             {
-              "id": "sec-42",
-              "title": "2. Binary Search Tree (BST): A binary tree where the left child contains values less than",
-              "type": "coding-problem",
-              "badge": "Q2",
+              "id": "sec-23",
+              "title": "Types of Trees",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 21
               ],
@@ -4586,30 +4202,21 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "the parent node, and the right child contains values greater than the parent node."
-                }
-              ]
-            },
-            {
-              "id": "sec-43",
-              "title": "3. Balanced Trees (e.g., AVL, Red-Black Tree): BSTs that automatically balance",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                21
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Binary Tree: Each node has at most two children (left and right).",
+                    "Binary Search Tree (BST): A binary tree where the left child contains values less than the parent node, and the right child contains values greater than the parent node."
+                  ]
+                },
                 {
                   "kind": "paragraph",
-                  "text": "themselves to ensure O(log n) time complexity for insertion, deletion, and search."
+                  "text": "3. Balanced Trees (e.g., AVL, Red-Black Tree): BSTs that automatically balance themselves to ensure O(log n) time complexity for insertion, deletion, and search."
                 }
               ]
             },
             {
-              "id": "sec-44",
+              "id": "sec-24",
               "title": "Why Use Trees?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4626,12 +4233,15 @@
               ]
             },
             {
-              "id": "sec-45",
+              "id": "sec-25",
               "title": "1. 2. Hierarchical Structure: Naturally represent hierarchical data.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
-                21
+                21,
+                22,
+                23,
+                24
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -4639,25 +4249,13 @@
                 {
                   "kind": "paragraph",
                   "text": "Efficiency: Enable efficient search, insertion, and deletion operations."
-                }
-              ]
-            },
-            {
-              "id": "sec-46",
-              "title": "3. Flexibility: Support various operations and properties, making them suitable for a wide",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                21,
-                22,
-                23
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "range of applications."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Flexibility: Support various operations and properties, making them suitable for a wide range of applications."
+                  ]
                 },
                 {
                   "kind": "paragraph",
@@ -4678,12 +4276,8 @@
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "class TreeNode:\n  def __init__(self, key):\n    self.left = None\n    self.right = None\n    self.val = key\nclass BinarySearchTree:\n  def __init__(self):\n    self.root = None\n  def insert(self, root, key):\n    if root is None:\n      return TreeNode(key)\n    else:\n      if root.val < key:\n        root.right = self.insert(root.right, key)\n      else:\n        root.left = self.insert(root.left, key)\n    return root\n  def search(self, root, key):\n    if root is None or root.val == key:\n      return root\n    if root.val < key:\n      return self.search(root.right, key)\n    return self.search(root.left, key)\n  def inorder(self, root):\n    if root:\n      self.inorder(root.left)\n      print(root.val, end=\" \")\n      self.inorder(root.right)\n# Example usage\nbst = BinarySearchTree()\nroot = None\nkeys = [20, 8, 22, 4, 12, 10, 14]\nfor key in keys:\n  root = bst.insert(root, key)\nprint(\"In-order traversal of the BST:\")",
+                  "code": "class TreeNode:\n  def __init__(self, key):\n    self.left = None\n    self.right = None\n    self.val = key\nclass BinarySearchTree:\n  def __init__(self):\n    self.root = None\n  def insert(self, root, key):\n    if root is None:\n      return TreeNode(key)\n    else:\n      if root.val < key:\n        root.right = self.insert(root.right, key)\n      else:\n        root.left = self.insert(root.left, key)\n    return root\n  def search(self, root, key):\n    if root is None or root.val == key:\n      return root\n    if root.val < key:\n      return self.search(root.right, key)\n    return self.search(root.left, key)\n  def inorder(self, root):\n    if root:\n      self.inorder(root.left)\n      print(root.val, end=\" \")\n      self.inorder(root.right)\n# Example usage\nbst = BinarySearchTree()\nroot = None\nkeys = [20, 8, 22, 4, 12, 10, 14]\nfor key in keys:\n  root = bst.insert(root, key)\nprint(\"In-order traversal of the BST:\")\nbst.inorder(root) # Output: 4 8 10 12 14 20 22",
                   "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "bst.inorder(root) # Output: 4 8 10 12 14 20 22"
                 },
                 {
                   "kind": "code",
@@ -4693,29 +4287,20 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Tree Traversal Techniques"
-                }
-              ]
-            },
-            {
-              "id": "sec-47",
-              "title": "4. Level-Order Traversal: Visit nodes level by level – Used for breadth-first search.",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                23,
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Applications of Trees"
+                  "text": "Tree Traversal Techniques 1. In-Order Traversal: Left, Root, Right (LNR) – Used for BSTs to get sorted order."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Trees are used in various applications, such as"
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Pre-Order Traversal: Root, Left, Right (NLR) – Used to create a copy of the tree.",
+                    "Post-Order Traversal: Left, Right, Root (LRN) – Used to delete the tree.",
+                    "Level-Order Traversal: Visit nodes level by level – Used for breadth-first search. Applications of Trees"
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Trees are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4730,7 +4315,7 @@
               ]
             },
             {
-              "id": "sec-48",
+              "id": "sec-26",
               "title": "What is a Linked List?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4747,24 +4332,7 @@
               ]
             },
             {
-              "id": "sec-49",
-              "title": "2. Pointer: A reference to the next node in the sequence",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Unlike arrays, linked lists do not store elements in contiguous memory. Instead, each node points to the next, allowing dynamic memory allocation."
-                }
-              ]
-            },
-            {
-              "id": "sec-50",
+              "id": "sec-27",
               "title": "Why Use Linked Lists?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4775,16 +4343,25 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "Linked lists are useful because they offer"
+                  "kind": "paragraph",
+                  "text": "Linked lists are useful because they offer:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Dynamic Size: Memory is allocated as needed, making it efficient for unpredictable or frequently changing data.",
+                    "Efficient Insertions/Deletions: Adding or removing elements is faster, especially in the middle or beginning (O(1) for head).",
+                    "Flexibility: Can easily grow or shrink during runtime without the need to reallocate memory."
+                  ]
                 }
               ]
             },
             {
-              "id": "sec-51",
-              "title": "1. Dynamic Size: Memory is allocated as needed, making it efficient for unpredictable or",
-              "type": "coding-problem",
-              "badge": "Q1",
+              "id": "sec-28",
+              "title": "Types of Linked Lists",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 24
               ],
@@ -4792,47 +4369,20 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "frequently changing data."
-                }
-              ]
-            },
-            {
-              "id": "sec-52",
-              "title": "2. Efficient Insertions/Deletions: Adding or removing elements is faster, especially in the",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Singly Linked List: Each node points to the next node."
+                  ]
+                },
                 {
                   "kind": "paragraph",
-                  "text": "middle or beginning (O(1) for head)."
+                  "text": "2. previous node. Doubly Linked List: Nodes contain two pointers—one to the next and one to the"
                 }
               ]
             },
             {
-              "id": "sec-53",
-              "title": "3. Flexibility: Can easily grow or shrink during runtime without the need to reallocate",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "memory."
-                }
-              ]
-            },
-            {
-              "id": "sec-54",
+              "id": "sec-29",
               "title": "1. 2. 3. 4. Insertion: Add a new node to the list (at head, tail, or middle).",
               "type": "coding-problem",
               "badge": "Q1",
@@ -4860,27 +4410,7 @@
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "class Node:\n  def __init__(self, data):\n    self.data = data\n    self.next = None\nclass LinkedList:\n  def __init__(self):\n    self.head = None\n  def insert_at_end(self, data):\n    new_node = Node(data)\n    if not self.head:\n      self.head = new_node",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "return"
-                },
-                {
-                  "kind": "code",
-                  "language": "Python",
-                  "code": "current = self.head\n  while current.next:\n    current = current.next\n  current.next = new_node\ndef delete(self, key):\n  current = self.head\n  if current and current.data == key:\n    self.head = current.next",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "return"
-                },
-                {
-                  "kind": "code",
-                  "language": "Python",
-                  "code": "prev = None\n    while current and current.data != key:\n      prev = current\n      current = current.next\n    if current:\n      prev.next = current.next\n  def traverse(self):\n    current = self.head\n    while current:\n      print(current.data, end=\" -> \")\n      current = current.next\n    print(\"None\")\n# Example usage\nll = LinkedList()\nll.insert_at_end(10)\nll.insert_at_end(20)\nll.insert_at_end(30)\nprint(\"Linked list:\")\nll.traverse()\nll.delete(20)\nprint(\"After deleting 20:\")\nll.traverse()",
+                  "code": "class Node:\n  def __init__(self, data):\n    self.data = data\n    self.next = None\nclass LinkedList:\n  def __init__(self):\n    self.head = None\n  def insert_at_end(self, data):\n    new_node = Node(data)\n    if not self.head:\n      self.head = new_node\n      return\n    current = self.head\n    while current.next:\n      current = current.next\n    current.next = new_node\n  def delete(self, key):\n    current = self.head\n    if current and current.data == key:\n      self.head = current.next\n      return\n    prev = None\n    while current and current.data != key:\n      prev = current\n      current = current.next\n    if current:\n      prev.next = current.next\n  def traverse(self):\n    current = self.head\n    while current:\n      print(current.data, end=\" -> \")\n      current = current.next\n    print(\"None\")\n# Example usage\nll = LinkedList()\nll.insert_at_end(10)\nll.insert_at_end(20)\nll.insert_at_end(30)\nprint(\"Linked list:\")\nll.traverse()\nll.delete(20)\nprint(\"After deleting 20:\")\nll.traverse()",
                   "origin": "text"
                 },
                 {
@@ -4888,8 +4418,8 @@
                   "text": "Applications of Linked Lists"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Linked lists are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "Linked lists are used in various applications, such as:"
                 },
                 {
                   "kind": "list",
@@ -4904,7 +4434,7 @@
               ]
             },
             {
-              "id": "sec-55",
+              "id": "sec-30",
               "title": "What is a Binary Search Tree?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -4929,48 +4459,10 @@
               ]
             },
             {
-              "id": "sec-56",
+              "id": "sec-31",
               "title": "Why Use Binary Search Trees?",
               "type": "interview_question",
               "badge": "Q&A",
-              "sourcePages": [
-                27
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "BSTs are advantageous because"
-                }
-              ]
-            },
-            {
-              "id": "sec-57",
-              "title": "3. Dynamic Dataset Handling: BSTs handle inserts and deletes without shifting elements",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                27
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "(unlike arrays)."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Basic Operations in BST"
-                }
-              ]
-            },
-            {
-              "id": "sec-58",
-              "title": "4. Deletion: Remove a node and restructure tree if necessary.",
-              "type": "coding-problem",
-              "badge": "Q4",
               "sourcePages": [
                 27,
                 28,
@@ -4980,8 +4472,30 @@
               "reviewFlags": [],
               "blocks": [
                 {
+                  "kind": "subheading",
+                  "text": "BSTs are advantageous because"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Efficient Search: Provides O(log n) time for search, insert, and delete (if balanced).",
+                    "Sorted Structure: In-order traversal gives sorted order of elements.",
+                    "Dynamic Dataset Handling: BSTs handle inserts and deletes without shifting elements (unlike arrays)."
+                  ]
+                },
+                {
                   "kind": "paragraph",
-                  "text": "Example Code: BST Implementation in Python"
+                  "text": "Basic Operations in BST 1. Insertion: Add a node while maintaining BST property."
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Search: Locate a node using binary search logic.",
+                    "Traversal: Visit nodes (in-order, pre-order, post-order).",
+                    "Deletion: Remove a node and restructure tree if necessary. Example Code: BST Implementation in Python"
+                  ]
                 },
                 {
                   "kind": "code",
@@ -4994,8 +4508,8 @@
                   "text": "Applications of BST"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "BSTs are used in various applications, such as"
+                  "kind": "paragraph",
+                  "text": "BSTs are used in various applications, such as:"
                 },
                 {
                   "kind": "list",

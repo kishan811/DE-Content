@@ -15,7 +15,7 @@
           "category": "GCP Data Engineer Roadmap",
           "kind": "career-guide",
           "pageCount": 3,
-          "sectionCount": 8,
+          "sectionCount": 7,
           "source": {
             "document": "ADDITIONAL/ROADMAP WITH FREE RESOURCES/GCP DATA ENGINEER ROADMAP.pdf",
             "pageCount": 3,
@@ -163,23 +163,6 @@
             },
             {
               "id": "sec-7",
-              "title": "5. Pyspark",
-              "type": "coding-problem",
-              "badge": "Q5",
-              "sourcePages": [
-                3
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://www.youtube.com/playlist?list=PLTsNSGeIpGnFiErPovNizG_2IP2RvrgnK"
-                }
-              ]
-            },
-            {
-              "id": "sec-8",
               "title": "8. AWS Projects –",
               "type": "coding-problem",
               "badge": "Q8",
@@ -270,8 +253,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Examples of behavioral interview questions include"
+                  "kind": "paragraph",
+                  "text": "Examples of behavioral interview questions include:"
                 },
                 {
                   "kind": "list",
@@ -519,8 +502,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Team Collaboration and Communication Story"
+                  "kind": "paragraph",
+                  "text": "Team Collaboration and Communication Story:"
                 },
                 {
                   "kind": "list",
@@ -991,17 +974,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Situation: In the midst of a data warehouse expansion project, we received urgent requests"
-                },
-                {
-                  "kind": "code",
-                  "language": "SQL",
-                  "code": "from the sales and marketing teams for additional data analytics capabilities to support a new",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "product launch."
+                  "text": "Situation: In the midst of a data warehouse expansion project, we received urgent requests from the sales and marketing teams for additional data analytics capabilities to support a new product launch."
                 },
                 {
                   "kind": "paragraph",
@@ -1155,8 +1128,8 @@
                   "text": "The product sense interview for a data engineer aims to assess the candidate’s ability to understand business objectives, design and interpret metrics, and make data-driven recommendations to improve products or solve specific problems. In this interview, candidates might be presented with a hypothetical or real-life business scenario and asked to identify key performance indicators (KPIs), design experiments, analyze data, and offer insights. The questions are designed to test not just technical skills in data manipulation and analysis, but also the candidate’s understanding of how data impacts product decisions and business outcomes. Communication skills are also crucial, as candidates must effectively convey their thought process, rationale, and recommendations."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Questions typically fit into one of three categories"
+                  "kind": "paragraph",
+                  "text": "Questions typically fit into one of three categories:"
                 },
                 {
                   "kind": "list",
@@ -1168,14 +1141,14 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "You should use a two step framework on this question"
+                  "kind": "paragraph",
+                  "text": "You should use a two step framework on this question:"
                 }
               ]
             },
             {
               "id": "sec-2",
-              "title": "1. 2. Narrow down the dimensions which are most impacted by the drop",
+              "title": "1. 2. Narrow down the dimensions which are most impacted by the drop Identify internal or external factors which could cause the drop",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -1188,10 +1161,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Identify internal or external factors which could cause the drop"
-                },
                 {
                   "kind": "steps",
                   "items": [
@@ -1297,8 +1266,8 @@
                   "text": "By focusing on these areas, the data can provide actionable insights that can help us adjust our recommendation algorithm for better alignment with business goals. In this type of product sense"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "interview, soft skills are key"
+                  "kind": "paragraph",
+                  "text": "interview, soft skills are key:"
                 },
                 {
                   "kind": "paragraph",
@@ -1346,7 +1315,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "1. Profile Photo",
+              "title": "1. Profile Photo Your LinkedIn photo is the first thing people notice, especially when you're applying for data engineering jobs. A good photo makes you look professional and trustworthy, no need for a fancy shoot! My own photo was just taken at a restaurant by my partner.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -1361,10 +1330,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Your LinkedIn photo is the first thing people notice, especially when you're applying for data engineering jobs. A good photo makes you look professional and trustworthy, no need for a fancy shoot! My own photo was just taken at a restaurant by my partner."
-                },
                 {
                   "kind": "subheading",
                   "text": "Quick Tips for a Great LinkedIn Photo"
@@ -1497,7 +1462,7 @@
           "category": "Naukri Profile & Prompts",
           "kind": "career-guide",
           "pageCount": 7,
-          "sectionCount": 2,
+          "sectionCount": 1,
           "source": {
             "document": "ADDITIONAL/NAUKRI PROFILE/NAUKRI PROFILE SETUP.pdf",
             "pageCount": 7,
@@ -1508,26 +1473,9 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "1. First thing you need to do is go to settings -> and make sure you have selected",
+              "title": "2. You should mention full name properly Example - ( ) 3. Inside the Basic details - Mention your work status, Total experience, Current salary, Salry breakdown, Current location.",
               "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Immediately looking for a job option"
-                }
-              ]
-            },
-            {
-              "id": "sec-2",
-              "title": "3. Inside the Basic details - Mention your work status, Total experience, Current salary, Salry",
-              "type": "coding-problem",
-              "badge": "Q3",
+              "badge": "Q2",
               "sourcePages": [
                 3,
                 4,
@@ -1538,10 +1486,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "breakdown, Current location."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Most Important is Notice period –"
@@ -1614,24 +1558,24 @@
                   "text": "Quantifiable Impact (not just % - can include data volume, time saved, frequency,"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "automation count, etc.)"
+                  "kind": "paragraph",
+                  "text": "automation count, etc.):"
                 },
                 {
                   "kind": "paragraph",
                   "text": "Impact Made (what value it created - e.g., improved performance, reduced latency,"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "enabled real-time analytics, etc.)"
+                  "kind": "paragraph",
+                  "text": "enabled real-time analytics, etc.):"
                 },
                 {
                   "kind": "paragraph",
                   "text": "Please use this structure to generate action-oriented bullet points for my experience"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "section, just like the example below"
+                  "kind": "paragraph",
+                  "text": "section, just like the example below:"
                 },
                 {
                   "kind": "subheading",
@@ -1888,250 +1832,35 @@
           "category": "GitHub Repos for DEs",
           "kind": "career-guide",
           "pageCount": 2,
-          "sectionCount": 14,
+          "sectionCount": 1,
           "source": {
             "document": "ADDITIONAL/DATA ENGG. GITHUB REPOS/GITHUB REPOS FOR DEs.pdf",
             "pageCount": 2,
             "extraction": "pdf-geometry",
             "ocrPages": [],
-            "reviewFlags": []
+            "reviewFlags": [
+              "Empty section fallback triggered."
+            ]
           },
           "sections": [
             {
               "id": "sec-1",
-              "title": "1. Data Engineering Zoomcamp – Alexey Grigorev (DataTalksClub)",
-              "type": "coding-problem",
-              "badge": "Q1",
+              "title": "GITHUB REPOS FOR DEs",
+              "type": "reference",
+              "badge": "Note",
               "sourcePages": [
                 1
               ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
-                }
-              ]
-            },
-            {
-              "id": "sec-2",
-              "title": "2. The Data Engineering Cookbook – Andreas Kretz (Learn Data Engineering)",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                1
+              "origin": "pdf-geometry",
+              "reviewFlags": [
+                "No extractable body text after boilerplate filtering; verify source document."
               ],
-              "origin": "text",
-              "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "https://github.com/AndreasKretz/Data-Engineering-Cookbook"
-                }
-              ]
-            },
-            {
-              "id": "sec-3",
-              "title": "3. Awesome Data Engineering – Igor Barinov",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/igorbarinov/awesome-data-engineering"
-                }
-              ]
-            },
-            {
-              "id": "sec-4",
-              "title": "4. Data Engineer Roadmap – datastack.tv",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/datastacktv/data-engineer-roadmap"
-                }
-              ]
-            },
-            {
-              "id": "sec-5",
-              "title": "5. Data Engineering HowTo – Adylzhan Khashtamov",
-              "type": "coding-problem",
-              "badge": "Q5",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/Adylzhan/data-engineering-howto"
-                }
-              ]
-            },
-            {
-              "id": "sec-6",
-              "title": "6. Data Engineering Practice – Daniel Beach",
-              "type": "coding-problem",
-              "badge": "Q6",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/beachmachine/data-engineering-practice"
-                }
-              ]
-            },
-            {
-              "id": "sec-7",
-              "title": "7. Data Engineering Wiki – Data Engineering Community",
-              "type": "coding-problem",
-              "badge": "Q7",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/DataEngineeringWiki/awesome-data-engineering"
-                }
-              ]
-            },
-            {
-              "id": "sec-8",
-              "title": "8. PySpark Example Project – Alex Ioannides, PhD",
-              "type": "coding-problem",
-              "badge": "Q8",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/alexioannides/pyspark-example-project"
-                }
-              ]
-            },
-            {
-              "id": "sec-9",
-              "title": "9. Awesome Open Source Data Engineering – Gunnar Morling",
-              "type": "coding-problem",
-              "badge": "Q9",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/gunnarmorling/awesome-opensource-data-engineering"
-                }
-              ]
-            },
-            {
-              "id": "sec-10",
-              "title": "10. Data Engineer Nanodegree Projects (Udacity) – Amir KROUDIR",
-              "type": "coding-problem",
-              "badge": "Q10",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/AmirKROUDIR/Data-Engineer-Nanodegree-Projects-Udacity"
-                }
-              ]
-            },
-            {
-              "id": "sec-11",
-              "title": "11. Google Data Engineering (Coursera) – Steven Black",
-              "type": "coding-problem",
-              "badge": "Q11",
-              "sourcePages": [
-                1
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/StevenBlack/google-data-engineering-coursera"
-                }
-              ]
-            },
-            {
-              "id": "sec-12",
-              "title": "12. DataCamp – Data Engineer with Python Course – Franco Ortiz",
-              "type": "coding-problem",
-              "badge": "Q12",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/franco-ortiz/datacamp-Data-Engineer-with-Python-course"
-                }
-              ]
-            },
-            {
-              "id": "sec-13",
-              "title": "13. Data Engineer Portfolio – Anh Tuan Hoang",
-              "type": "coding-problem",
-              "badge": "Q13",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/anhtran0410/data-engineer-portfolio"
-                }
-              ]
-            },
-            {
-              "id": "sec-14",
-              "title": "14. Data Engineering Project with HDFS and Kafka – Ahmet Furkan DEMIR",
-              "type": "coding-problem",
-              "badge": "Q14",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "https://github.com/furkandemir/Data-Engineering-Project-with-HDFS-and-Kafka"
+                  "kind": "callout",
+                  "tone": "review",
+                  "title": "Empty Extract",
+                  "text": "No text blocks extracted from source document."
                 }
               ]
             }

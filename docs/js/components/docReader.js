@@ -1082,7 +1082,7 @@ export function renderDocumentReader({
   pageSliceStart = 0,
   pageTurnDir = 'none',
   bookFocusMode = false,
-  bookIndexOpen = true,
+  bookIndexOpen = false,
   codeBlocksCollector = null,
   logicalPagesCollector = null
 }) {

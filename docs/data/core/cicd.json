@@ -29,7 +29,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "What is CI/CD?",
+              "title": "1. What is CI/CD?",
               "type": "interview_question",
               "badge": "Q1",
               "sourcePages": [
@@ -106,8 +106,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Each type of data artifact requires its own versioning strategy"
+                  "kind": "paragraph",
+                  "text": "Each type of data artifact requires its own versioning strategy:"
                 },
                 {
                   "kind": "list",
@@ -234,7 +234,19 @@
                   "kind": "list",
                   "ordered": false,
                   "items": [
-                    "Rolling Deployment: Gradually replaces old instances with new ones, one at a time or in batches. In one data platform setup, we updated Airflow DAGs across worker nodes using rolling updates to avoid job interruption.",
+                    "Rolling Deployment: Gradually replaces old instances with new ones, one at a time or in batches. In one data platform setup, we updated Airflow DAGs across worker nodes"
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "Text",
+                  "code": "using rolling updates to avoid job interruption.",
+                  "origin": "text"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
                     "Blue-Green Deployment: Maintains two environments — Blue (current), and Green (new). Once testing is done in Green, traffic is switched over. I used this with a REST API that triggered data pipelines — Blue ran the stable code, and Green was tested in parallel before switching.",
                     "Canary Deployment: Releases new changes to a small portion of users or data first, then gradually increases exposure. For example, we tested a new PySpark logic with 5% of incoming data batches to monitor impact before full rollout. These strategies are key in data engineering for ensuring data quality and avoiding production outages. 27. How would you rollback a failed data pipeline deployment?"
                   ]
@@ -344,7 +356,7 @@
             },
             {
               "id": "sec-4",
-              "title": "How often should CI/CD agents be updated or cleaned?",
+              "title": "40. How often should CI/CD agents be updated or cleaned?",
               "type": "interview_question",
               "badge": "Q40",
               "sourcePages": [
@@ -399,8 +411,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Data migrations must be versioned and safely rolled out"
+                  "kind": "paragraph",
+                  "text": "Data migrations must be versioned and safely rolled out:"
                 },
                 {
                   "kind": "list",

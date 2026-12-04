@@ -316,8 +316,8 @@
                   "text": "Please note that the above are simplified schema definitions for demonstration purposes. In a"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "real-world scenario, there would be other design considerations"
+                  "kind": "paragraph",
+                  "text": "real-world scenario, there would be other design considerations:"
                 },
                 {
                   "kind": "list",
@@ -335,8 +335,8 @@
                   "text": "Scalability and Fault Tolerance"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "The chosen technologies inherently support scaling. For instance"
+                  "kind": "paragraph",
+                  "text": "The chosen technologies inherently support scaling. For instance:"
                 },
                 {
                   "kind": "list",
@@ -565,8 +565,34 @@
                   "items": [
                     "What’s the projected growth rate for the app’s user base in the next year or two?",
                     "Are there plans to introduce more metrics or event types in the future?",
-                    "Do we foresee any architectural changes to the app or the analytics tools in use? Propose high-level data flow and get buy-in The data flow initiates with the iOS app producing engagement events. These events are then sent to a collection layer, potentially comprising an API Gateway or directly to Kafka Producers. These producers publish data to Kafka topics. Depending on the event type or source, different topics might be used. Kafka’s distributed commit log ensures that data is ingested in real-time and provides durability through replication across multiple Kafka brokers. Once inside the Kafka ecosystem, the events can be consumed by Kafka Streams or Kafka Consumers for processing. Kafka Streams allows for stateful and stateless operations, enabling tasks such as filtering, aggregation, or joining data streams. For more complex processing, the data can be consumed by other stream processing frameworks like Apache Flink. These processors enrich, aggregate, and transform the raw engagement events into a format suitable for analytics and visualization. After processing, the resultant data can be published back into another Kafka topic, segregating raw and processed data. Post-processing, the transformed data can be consumed by a data sink or storage system, like Amazon S3 or a real-time database like Apache Druid. This can be easily done using Kafka Connect, which provides connectors to various storage systems, ensuring seamless data flow. These storage systems serve as the data backend for real-time dashboards. This high-level Kafka-based pipeline ensures a robust, scalable, and near real-time data flow, ideal for modeling iOS app engagement for real-time dashboards. Dive deep into the data pipeline design Data Extraction: The iOS app serves as the primary producer, emitting engagement events directly to Kafka topics. As user interactions occur within the app — such as an app installation, a session start or end, or a notification view — the app captures these events and sends them to dedicated Kafka topics. Specifically, “install”, “session”, and “view_notification” topics might be used to segregate events by type. The use of distinct topics allows for easy categorization, consumption, and parallel processing, catering to potentially different data handling needs for each event type. Data Storage: After the initial ingestion into Kafka topics, the raw data remains stored in Kafka’s distributed log system, ensuring durability, fault-tolerance, and scalability. Once processed by the Flink jobs, the transformed and modeled data is then synced to Amazon S3 using Kafka Connect with S3 connectors. S3, being a highly durable storage solution, is used to store this data in the Parquet format. Parquet, a columnar storage format, offers advantages such as data compression and schema evolution, making it ideal for analytical querying and serving as the backend storage for dashboards. Data Transformation: Apache Flink, integrated with Kafka Consumers, fetches the raw events from the Kafka topics. For session-related tasks, Flink handles “sessionization” by grouping sequences of related user activity events, determining session starts and ends based on timestamps or user inactivity gaps. This allows the identification and computation of metrics like session duration, user paths, and bounce rates. Apart from session-related transformations, Flink can perform event enrichment, filtering, and aggregation as needed. Data Modeling: Within the Flink jobs, after basic transformations, the data can be further modeled to create user engagement metrics. These might include daily active users, average session lengths, notification click-through rates, etc. Such metrics can be created by aggregating event data over specific windows (e.g. hourly) and then outputting these aggregated results. The resultant modeled data is then published to another Kafka topic or directly sent to S3, depending on the integration approach. Quality Checks on Raw Data: Before processing, it’s vital to ensure the integrity of the raw data. As the iOS app produces events, validation checks can be implemented to ensure mandatory fields like user_id or timestamp are present. Kafka itself can be configured with log compaction to maintain only the latest event for a specific key, ensuring outdated or duplicate events are minimized. Monitoring tools like Kafka’s built-in Consumer Lag Monitoring or external solutions like Confluent Control Center can track if all produced messages are being consumed, indicating potential data loss. Quality Checks on Processed Data: Post-transformation, the data’s quality must again be validated. Within the Flink job, anomaly detection algorithms can highlight unexpected spikes or drops in metrics. Consistency checks, comparing the sum of sessionized durations against raw events, can ensure no sessions are missed or duplicated. After syncing to S3, tools like Apache Deequ or AWS Glue can be used for further data quality assessments, verifying metrics like uniqueness, completeness, and compliance against predefined benchmarks. The design of your data model in S3, particularly if you’re storing in Parquet format (a columnar storage file format optimized for analytics), would hinge on the analytics and querying patterns you anticipate, the nature of the data, and the tools you intend to use for querying and analysis. Here’s a potential data model structure:"
+                    "Do we foresee any architectural changes to the app or the analytics tools in use? Propose high-level data flow and get buy-in The data flow initiates with the iOS app producing engagement events. These events are then sent to a collection layer, potentially comprising an API Gateway or directly to Kafka Producers. These producers publish data to Kafka topics. Depending on the event type or source, different topics might be used. Kafka’s distributed commit log ensures that data is ingested in real-time and provides durability through replication across multiple Kafka brokers. Once inside the Kafka ecosystem, the events can be consumed by Kafka Streams or Kafka Consumers for processing. Kafka Streams allows for stateful and stateless operations, enabling tasks such as filtering, aggregation, or joining data streams. For more complex processing, the data can be consumed by other stream processing frameworks like Apache Flink. These processors enrich, aggregate, and transform the raw engagement events into a format suitable for analytics and visualization. After processing, the resultant data can be published back into another Kafka topic, segregating raw and processed data. Post-processing, the transformed data can be consumed by a data sink or storage system, like Amazon S3 or a real-time database like Apache Druid. This can be easily done using Kafka Connect, which provides connectors to various storage systems, ensuring seamless data flow. These storage systems serve as the data backend for real-time dashboards. This high-level Kafka-based pipeline ensures a robust, scalable, and near real-time data flow, ideal for modeling iOS app engagement for real-time dashboards. Dive deep into the data pipeline design Data Extraction: The iOS app serves as the primary producer, emitting engagement events directly to Kafka topics. As user interactions occur within the app — such as an app installation, a session start or end, or a notification view — the app captures these events and sends them to dedicated Kafka topics. Specifically, “install”, “session”, and “view_notification” topics might be used to segregate events by type. The use of distinct topics allows for easy categorization, consumption, and parallel processing, catering to potentially different data handling needs for each event type. Data Storage: After the initial ingestion into Kafka topics, the raw data remains stored in Kafka’s distributed log system, ensuring durability, fault-tolerance, and scalability. Once processed by the Flink jobs, the transformed and modeled data is then synced to Amazon S3 using Kafka Connect with S3 connectors. S3, being a highly durable storage solution, is used to store this data in the Parquet format. Parquet, a columnar storage format, offers advantages such as data compression and schema evolution, making it ideal for analytical querying and serving as the backend storage for dashboards. Data Transformation: Apache Flink, integrated with Kafka Consumers, fetches the raw events"
                   ]
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "from the Kafka topics. For session-related tasks, Flink handles \"sessionization\" by grouping",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "sequences of related user activity events, determining session starts and ends based on timestamps or user inactivity gaps. This allows the identification and computation of metrics like session duration, user paths, and bounce rates. Apart from session-related transformations, Flink can perform event enrichment, filtering, and aggregation as needed."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data Modeling: Within the Flink jobs, after basic transformations, the data can be further modeled to create user engagement metrics. These might include daily active users, average session lengths, notification click-through rates, etc. Such metrics can be created by aggregating event data over specific windows (e.g. hourly) and then outputting these aggregated results. The resultant modeled data is then published to another Kafka topic or directly sent to S3, depending on the integration approach."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Quality Checks on Raw Data: Before processing, it’s vital to ensure the integrity of the raw data. As the iOS app produces events, validation checks can be implemented to ensure mandatory fields like user_id or timestamp are present. Kafka itself can be configured with log compaction to maintain only the latest event for a specific key, ensuring outdated or duplicate events are minimized. Monitoring tools like Kafka’s built-in Consumer Lag Monitoring or external solutions like Confluent Control Center can track if all produced messages are being consumed, indicating potential data loss."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "The design of your data model in S3, particularly if you’re storing in Parquet format (a columnar storage file format optimized for analytics), would hinge on the analytics and querying patterns you anticipate, the nature of the data, and the tools you intend to use for querying and analysis."
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Here’s a potential data model structure"
                 },
                 {
                   "kind": "subheading",
@@ -700,8 +726,18 @@
                   "kind": "list",
                   "ordered": false,
                   "items": [
-                    "Ensure you have replication set up for your topics. This not only provides data durability but also allows consumers to read from follower replicas, distributing the read load across multiple brokers. By ensuring thoughtful configuration of partitions, judicious event keying, and regular monitoring, you can make your Kafka system resilient, scalable, and prepared for growth. Deep Dive into Database Design One way to model this data is the “one big table” schema design, the design philosophy typically shifts towards a wider table with each event type or metric represented as its own column. Such a schema design often simplifies querying because you only need to query one table, and it can also optimize storage and query performance for certain access patterns. Here’s what a DDL might look like for a “One Big Table” approach for your daily aggregates: CREATE EXTERNAL TABLE daily_aggregates_with_dimensions ( year INT, month INT, day INT, hour INT, device_type STRING, app_version STRING, country STRING, - You can break down location further if needed (e.g., region, city) total_installs INT, total_sessions INT, total_views INT, … - Any other metrics or dimensions you might want to add in the future ) ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat' LOCATION 's3://your-bucket-name/aggregated/daily_aggregates_with_dimensions/';"
+                    "Ensure you have replication set up for your topics. This not only provides data durability but also allows consumers to read from follower replicas, distributing the read load across multiple brokers. By ensuring thoughtful configuration of partitions, judicious event keying, and regular monitoring, you can make your Kafka system resilient, scalable, and prepared for growth. Deep Dive into Database Design One way to model this data is the “one big table” schema design, the design philosophy typically shifts towards a wider table with each event type or metric represented as its own column. Such a schema design often simplifies querying because you only need to query one table, and it can also optimize storage and query performance for certain access patterns. Here’s what a DDL might look like for a “One Big Table” approach for your daily aggregates: CREATE EXTERNAL TABLE daily_aggregates_with_dimensions ( year INT, month INT, day INT, hour INT, device_type STRING, app_version STRING, country STRING, - You can break down location further if needed (e.g., region, city) total_installs INT, total_sessions INT, total_views INT, … - Any other metrics or dimensions you might want to add in the future )"
                   ]
+                },
+                {
+                  "kind": "code",
+                  "language": "Text",
+                  "code": "ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe'\nSTORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat'",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat' LOCATION 's3://your-bucket-name/aggregated/daily_aggregates_with_dimensions/';"
                 },
                 {
                   "kind": "subheading",
@@ -1105,8 +1141,8 @@
                   "text": "These two acronyms represent different approaches to database transaction management:"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "ACID (Atomicity, Consistency, Isolation, Durability)"
+                  "kind": "paragraph",
+                  "text": "ACID (Atomicity, Consistency, Isolation, Durability):"
                 },
                 {
                   "kind": "list",
@@ -1375,8 +1411,8 @@
                   "text": "Fault Tolerance and High Availability"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Replication: Database replication techniques, challenges"
+                  "kind": "paragraph",
+                  "text": "Replication: Database replication techniques, challenges:"
                 },
                 {
                   "kind": "paragraph",
@@ -1416,8 +1452,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Challenges and considerations for backup and recovery include"
+                  "kind": "paragraph",
+                  "text": "Challenges and considerations for backup and recovery include:"
                 },
                 {
                   "kind": "list",
@@ -1434,8 +1470,8 @@
                   "text": "Optimization and Monitoring"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Query Optimization: For databases and big data systems"
+                  "kind": "paragraph",
+                  "text": "Query Optimization: For databases and big data systems:"
                 },
                 {
                   "kind": "paragraph",
@@ -1533,8 +1569,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Tools like Debezium for capturing and delivering database changes"
+                  "kind": "paragraph",
+                  "text": "Tools like Debezium for capturing and delivering database changes:"
                 },
                 {
                   "kind": "list",
@@ -1568,19 +1604,7 @@
                     "Statelessness : Each request from a client contains all the information needed to process the request, ensuring that the server doesn’t need to retain any session information.",
                     "Client-Server: RESTful services adhere to a client-server model, where the client is responsible for the user interface and user experience, and the server is responsible for managing the data and processing operations.",
                     "Cacheability : Responses from the server can be cached by the client to improve performance.",
-                    "Layered System: Components in a RESTful system can be arranged hierarchically,"
-                  ]
-                },
-                {
-                  "kind": "code",
-                  "language": "SQL",
-                  "code": "where each layer has specific functionality.",
-                  "origin": "text"
-                },
-                {
-                  "kind": "list",
-                  "ordered": false,
-                  "items": [
+                    "Layered System: Components in a RESTful system can be arranged hierarchically, where each layer has specific functionality.",
                     "Communication : Uses standard HTTP methods like GET (retrieve data), POST (create data), PUT (update data), DELETE (remove data), etc. gRPC:",
                     "Description : gRPC is a modern, open-source, and high-performance remote procedure call (RPC) framework initially developed by Google. Unlike REST, which uses HTTP and JSON for communication, gRPC uses Protocol Buffers (protobufs) as its Interface Definition Language (IDL) and for serialization, resulting in more efficient data serialization and transmission."
                   ]
@@ -1661,12 +1685,8 @@
                 {
                   "kind": "code",
                   "language": "SQL",
-                  "code": "from a dataset, making it impossible or impractical to identify the individuals from the",
+                  "code": "from a dataset, making it impossible or impractical to identify the individuals from the\ndata. Methods can include generalization (e.g., replacing an exact age with an age\nrange) or noise addition.",
                   "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "data. Methods can include generalization (e.g., replacing an exact age with an age range) or noise addition."
                 },
                 {
                   "kind": "paragraph",

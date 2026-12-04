@@ -18,7 +18,7 @@
           "category": "Data Modeling",
           "kind": "pdf-text",
           "pageCount": 37,
-          "sectionCount": 64,
+          "sectionCount": 28,
           "source": {
             "document": "CORE TOPICS/DATA MODELING/DATA MODELING.pdf",
             "pageCount": 37,
@@ -128,309 +128,29 @@
                   "kind": "list",
                   "ordered": false,
                   "items": [
-                    "*Bitmap** indexes use bit vectors and are particularly useful for tables with low cardinality columns (i.e., columns with a limited number of distinct values). Finally, **Composite** indexes include multiple columns within a single index, optimizing queries that filter by those columns simultaneously. Certainly! Each type of index comes with its own set of advantages and disadvantages, depending on the use case and the specific characteristics of the data. B-tree: Pros:"
+                    "*Bitmap** indexes use bit vectors and are particularly useful for tables with low cardinality columns (i.e., columns with a limited number of distinct values). Finally, **Composite** indexes include multiple columns within a single index, optimizing queries that filter by those columns simultaneously. Certainly! Each type of index comes with its own set of advantages and disadvantages, depending on the use case and the specific characteristics of the data. B-tree: Pros: 1. Range Queries: B-tree indexes are particularly well-suited for queries that retrieve a range of values since the keys are stored in a sorted manner. 2. Ordered Access: Enables efficient access to data in both ascending and descending order."
                   ]
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "1. Range Queries: B-tree indexes are particularly well-suited for queries that retrieve a range of values since the keys are stored in a sorted manner."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Dynamic: Can grow and shrink dynamically as data is added or removed."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Cons"
                 }
               ]
             },
             {
               "id": "sec-4",
-              "title": "3. Dynamic: Can grow and shrink dynamically as data is added or removed.",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                4
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Cons"
-                }
-              ]
-            },
-            {
-              "id": "sec-5",
-              "title": "1. Space: Can consume more storage than some other types of indexes, especially if the table",
+              "title": "1. Space: Can consume more storage than some other types of indexes, especially if the table has a lot of columns or large values.",
               "type": "coding-problem",
               "badge": "Q1",
-              "sourcePages": [
-                4
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "has a lot of columns or large values."
-                }
-              ]
-            },
-            {
-              "id": "sec-6",
-              "title": "2. Maintenance Overhead: While B-trees dynamically adjust, the process of balancing the tree",
-              "type": "coding-problem",
-              "badge": "Q2",
               "sourcePages": [
                 4,
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "(especially in write-heavy scenarios) can introduce overhead."
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Hash"
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Pros"
-                }
-              ]
-            },
-            {
-              "id": "sec-7",
-              "title": "2. Space-Efficient: Typically, they’re more space-efficient than B-trees for exact-match",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "indexing."
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Cons"
-                }
-              ]
-            },
-            {
-              "id": "sec-8",
-              "title": "1. No Range Queries: They’re not suited for range queries because hash indexes don’t store",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "keys in a sorted manner."
-                }
-              ]
-            },
-            {
-              "id": "sec-9",
-              "title": "2. Collisions: Hashing can lead to collisions where different keys have the same hash value,",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "requiring additional mechanisms to handle them."
-                }
-              ]
-            },
-            {
-              "id": "sec-10",
-              "title": "3. Not Adaptive to Growing Data: The initial size of the hash table might not suit the data volume",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "indefinitely, leading to rehashing."
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Bitmap"
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Pros"
-                }
-              ]
-            },
-            {
-              "id": "sec-11",
-              "title": "2. Combining Indexes: Bitmap indexes can be combined using bitwise operations, which is",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "useful when querying on multiple indexed columns."
-                }
-              ]
-            },
-            {
-              "id": "sec-12",
-              "title": "3. Space-Efficient: Typically use less space than other index types for low-cardinality columns.",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Cons"
-                }
-              ]
-            },
-            {
-              "id": "sec-13",
-              "title": "1. Write Operations: Bitmap indexes can be slower to update, making them less ideal for write-",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "heavy scenarios."
-                }
-              ]
-            },
-            {
-              "id": "sec-14",
-              "title": "2. Not Suitable for High Cardinality: For columns with many unique values, bitmap indexes",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "might be inefficient compared to other index types."
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Composite"
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Pros"
-                }
-              ]
-            },
-            {
-              "id": "sec-15",
-              "title": "1. Multiple Column Queries: Optimized for queries that filter or sort by multiple columns",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "simultaneously."
-                }
-              ]
-            },
-            {
-              "id": "sec-16",
-              "title": "2. Reduced Lookups: Can sometimes reduce the need for the database to access the actual",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "table data if the indexed columns provide the necessary information."
-                },
-                {
-                  "kind": "subheading",
-                  "text": "Cons"
-                }
-              ]
-            },
-            {
-              "id": "sec-17",
-              "title": "1. Size: Composite indexes are typically larger than single-column indexes, consuming more",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "storage."
-                }
-              ]
-            },
-            {
-              "id": "sec-18",
-              "title": "2. Maintenance Overhead: As with B-trees, there’s an overhead in maintaining the index when",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                5
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "performing write operations."
-                }
-              ]
-            },
-            {
-              "id": "sec-19",
-              "title": "3. Order Sensitivity: The order of columns in a composite index is crucial. A query filtering by the",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
                 5,
                 6,
                 7
@@ -439,12 +159,98 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "second column in the index might not utilize the index if the first column isn’t specified in the query. Selecting the right index type depends on understanding the nature of the queries, the characteristics of the data, and the specific requirements of the application."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Maintenance Overhead: While B-trees dynamically adjust, the process of balancing the tree (especially in write-heavy scenarios) can introduce overhead. Hash:"
+                  ]
                 },
                 {
                   "kind": "subheading",
-                  "text": "Benefits of indexing: speed, query performance"
+                  "text": "Pros"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Fast Lookups: Hash indexes provide very fast access for exact-match queries.",
+                    "Space-Efficient: Typically, they’re more space-efficient than B-trees for exact-match indexing."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Cons"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "No Range Queries: They’re not suited for range queries because hash indexes don’t store keys in a sorted manner.",
+                    "Collisions: Hashing can lead to collisions where different keys have the same hash value, requiring additional mechanisms to handle them.",
+                    "Not Adaptive to Growing Data: The initial size of the hash table might not suit the data volume indefinitely, leading to rehashing."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Bitmap"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Pros"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Low Cardinality: Ideal for columns with a limited number of distinct values.",
+                    "Combining Indexes: Bitmap indexes can be combined using bitwise operations, which is useful when querying on multiple indexed columns.",
+                    "Space-Efficient: Typically use less space than other index types for low-cardinality columns."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Cons"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Write Operations: Bitmap indexes can be slower to update, making them less ideal for write- heavy scenarios.",
+                    "Not Suitable for High Cardinality: For columns with many unique values, bitmap indexes might be inefficient compared to other index types."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Composite"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Pros"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Multiple Column Queries: Optimized for queries that filter or sort by multiple columns simultaneously.",
+                    "Reduced Lookups: Can sometimes reduce the need for the database to access the actual table data if the indexed columns provide the necessary information."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Cons"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Size: Composite indexes are typically larger than single-column indexes, consuming more storage.",
+                    "Maintenance Overhead: As with B-trees, there’s an overhead in maintaining the index when performing write operations.",
+                    "Order Sensitivity: The order of columns in a composite index is crucial. A query filtering by the second column in the index might not utilize the index if the first column isn’t specified in the query. Selecting the right index type depends on understanding the nature of the queries, the characteristics of the data, and the specific requirements of the application."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Benefits of indexing: speed, query performance:"
                 },
                 {
                   "kind": "paragraph",
@@ -461,330 +267,26 @@
                 {
                   "kind": "subheading",
                   "text": "Benefits of Partitioning"
-                }
-              ]
-            },
-            {
-              "id": "sec-20",
-              "title": "1. Performance Enhancement: Queries that filter by a partitioning key can access only the",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "relevant partition(s) instead of scanning the entire table. This can significantly improve retrieval times."
-                }
-              ]
-            },
-            {
-              "id": "sec-21",
-              "title": "2. Manageability: Maintaining smaller partitions can be more manageable than a vast,",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "monolithic table. You can efficiently back up, restore, or even archive individual partitions based on need."
-                }
-              ]
-            },
-            {
-              "id": "sec-22",
-              "title": "3. Parallelism: During query execution, multiple partitions can be read concurrently, leveraging",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "parallel processing capabilities of modern systems."
-                }
-              ]
-            },
-            {
-              "id": "sec-23",
-              "title": "4. Maintenance Tasks: Operations like indexing, backups, or even certain updates can be",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "localized to affected partitions, ensuring faster operations and minimizing impact."
-                }
-              ]
-            },
-            {
-              "id": "sec-24",
-              "title": "1. Range Partitioning: Data is partitioned based on ranges of a column’s values, e.g.,",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "partitioning sales data by year or month."
-                }
-              ]
-            },
-            {
-              "id": "sec-25",
-              "title": "2. List Partitioning: Data is partitioned based on a predefined list of column values. An example",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "could be partitioning data based on regions such as “North”, “South”, “East”, and “West”."
-                }
-              ]
-            },
-            {
-              "id": "sec-26",
-              "title": "3. Hash Partitioning: Data is divided based on a hash value of the partitioning column. This",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "method aims to distribute data evenly across partitions but may not be as intuitive for query optimizations based on specific key values."
-                }
-              ]
-            },
-            {
-              "id": "sec-27",
-              "title": "4. Composite Partitioning: Combining multiple partitioning strategies, such as range-list or",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "range-hash."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Considerations"
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Performance Enhancement: Queries that filter by a partitioning key can access only the relevant partition(s) instead of scanning the entire table. This can significantly improve retrieval times.",
+                    "Manageability: Maintaining smaller partitions can be more manageable than a vast, monolithic table. You can efficiently back up, restore, or even archive individual partitions based on need.",
+                    "Parallelism: During query execution, multiple partitions can be read concurrently, leveraging parallel processing capabilities of modern systems.",
+                    "Maintenance Tasks: Operations like indexing, backups, or even certain updates can be localized to affected partitions, ensuring faster operations and minimizing impact."
+                  ]
                 }
               ]
             },
             {
-              "id": "sec-28",
-              "title": "1. Choice of Partition Key: It’s crucial to choose the right column(s) for partitioning. This",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "decision should be based on the primary access patterns, common query filters, and the dataset’s nature."
-                }
-              ]
-            },
-            {
-              "id": "sec-29",
-              "title": "2. Partition Size: Partitions should not be too granular, leading to excessive overhead, or too",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                7
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "large, negating the benefits."
-                }
-              ]
-            },
-            {
-              "id": "sec-30",
-              "title": "3. Maintenance Overhead: While partitioning can aid in data management, introducing many",
-              "type": "coding-problem",
-              "badge": "Q3",
+              "id": "sec-5",
+              "title": "Types of Partitioning",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 7,
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "partitions can also increase complexity, especially in terms of managing schema changes or rebalancing partitions. Partitioning in a distributed data warehouse like AWS Redshift offers a range of benefits tailored to the unique challenges and opportunities of distributed computing. Here are the primary"
-                },
-                {
-                  "kind": "subheading",
-                  "text": "advantages"
-                }
-              ]
-            },
-            {
-              "id": "sec-31",
-              "title": "1. Enhanced Query Performance: In a distributed system, data is spread across multiple nodes.",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "By partitioning data based on common query patterns, Redshift ensures that each node possesses as much relevant data as possible for a query, minimizing data shuffling between nodes. This co-location of related data is known as “data locality”, which greatly boosts query performance."
-                }
-              ]
-            },
-            {
-              "id": "sec-32",
-              "title": "2. Parallel Processing: Distributed systems like Redshift inherently operate using parallel",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "processing. When data is partitioned appropriately, each node can work on a chunk of data simultaneously, expediting aggregate and computation tasks."
-                }
-              ]
-            },
-            {
-              "id": "sec-33",
-              "title": "3. Efficient Data Loads: Redshift utilizes a columnar storage format. When combined with",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "partitioning, data can be loaded, transformed, and encoded more efficiently. This is especially true if data loads align with partition boundaries, such as loading data for a specific date or region."
-                }
-              ]
-            },
-            {
-              "id": "sec-34",
-              "title": "4. Storage Optimization: Redshift can compress data more effectively when it’s partitioned, as",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "each partition often contains similar data. This not only saves on storage costs but also improves query performance since less data needs to be scanned and read into memory."
-                }
-              ]
-            },
-            {
-              "id": "sec-35",
-              "title": "5. Data Pruning: Redshift can skip reading irrelevant partitions based on query predicates. For",
-              "type": "coding-problem",
-              "badge": "Q5",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "instance, if partitions are based on date and a query requests data for a specific month, Redshift will only scan partitions relevant to that month, ignoring the rest."
-                }
-              ]
-            },
-            {
-              "id": "sec-36",
-              "title": "6. Scalability and Elasticity: As data grows, the need to scale the infrastructure becomes",
-              "type": "coding-problem",
-              "badge": "Q6",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "essential. In Redshift, adding more nodes is straightforward, and if data is partitioned, it can be redistributed across nodes with minimal reshuffling, ensuring consistent performance."
-                }
-              ]
-            },
-            {
-              "id": "sec-37",
-              "title": "7. Backup and Recovery: Partitioned data can be backed up or restored more efficiently. If a",
-              "type": "coding-problem",
-              "badge": "Q7",
-              "sourcePages": [
-                8
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "particular node or partition faces an issue, it can be addressed in isolation without impacting the entire cluster."
-                }
-              ]
-            },
-            {
-              "id": "sec-38",
-              "title": "8. Improved Maintenance Tasks: Tasks like Vacuuming (reclaiming space from deleted rows",
-              "type": "coding-problem",
-              "badge": "Q8",
-              "sourcePages": [
                 8,
                 9
               ],
@@ -792,8 +294,35 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "and resorting rows) and Analyzing (updating statistics) can be performed more efficiently on partitioned data. Operations can be localized to impacted partitions, saving computational resources and time."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Range Partitioning: Data is partitioned based on ranges of a column’s values, e.g., partitioning sales data by year or month.",
+                    "List Partitioning: Data is partitioned based on a predefined list of column values. An example could be partitioning data based on regions such as “North”, “South”, “East”, and “West”.",
+                    "Hash Partitioning: Data is divided based on a hash value of the partitioning column. This method aims to distribute data evenly across partitions but may not be as intuitive for query optimizations based on specific key values.",
+                    "Composite Partitioning: Combining multiple partitioning strategies, such as range-list or range-hash."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Considerations"
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Choice of Partition Key: It’s crucial to choose the right column(s) for partitioning. This decision should be based on the primary access patterns, common query filters, and the dataset’s nature.",
+                    "Partition Size: Partitions should not be too granular, leading to excessive overhead, or too large, negating the benefits.",
+                    "Maintenance Overhead: While partitioning can aid in data management, introducing many partitions can also increase complexity, especially in terms of managing schema changes or rebalancing partitions. Partitioning in a distributed data warehouse like AWS Redshift offers a range of benefits tailored to the unique challenges and opportunities of distributed computing. Here are the primary advantages:",
+                    "Enhanced Query Performance: In a distributed system, data is spread across multiple nodes. By partitioning data based on common query patterns, Redshift ensures that each node possesses as much relevant data as possible for a query, minimizing data shuffling between nodes. This co-location of related data is known as “data locality”, which greatly boosts query performance.",
+                    "Parallel Processing: Distributed systems like Redshift inherently operate using parallel processing. When data is partitioned appropriately, each node can work on a chunk of data simultaneously, expediting aggregate and computation tasks.",
+                    "Efficient Data Loads: Redshift utilizes a columnar storage format. When combined with partitioning, data can be loaded, transformed, and encoded more efficiently. This is especially true if data loads align with partition boundaries, such as loading data for a specific date or region.",
+                    "Storage Optimization: Redshift can compress data more effectively when it’s partitioned, as each partition often contains similar data. This not only saves on storage costs but also improves query performance since less data needs to be scanned and read into memory.",
+                    "Data Pruning: Redshift can skip reading irrelevant partitions based on query predicates. For instance, if partitions are based on date and a query requests data for a specific month, Redshift will only scan partitions relevant to that month, ignoring the rest.",
+                    "Scalability and Elasticity: As data grows, the need to scale the infrastructure becomes essential. In Redshift, adding more nodes is straightforward, and if data is partitioned, it can be redistributed across nodes with minimal reshuffling, ensuring consistent performance.",
+                    "Backup and Recovery: Partitioned data can be backed up or restored more efficiently. If a particular node or partition faces an issue, it can be addressed in isolation without impacting the entire cluster.",
+                    "Improved Maintenance Tasks: Tasks like Vacuuming (reclaiming space from deleted rows and resorting rows) and Analyzing (updating statistics) can be performed more efficiently on partitioned data. Operations can be localized to impacted partitions, saving computational resources and time."
+                  ]
                 },
                 {
                   "kind": "paragraph",
@@ -802,8 +331,8 @@
               ]
             },
             {
-              "id": "sec-39",
-              "title": "1. Primary Keys: A primary key is a unique identifier for each row in a database table. It can be a",
+              "id": "sec-6",
+              "title": "1. Primary Keys: A primary key is a unique identifier for each row in a database table. It can be a single column or a combination of columns that guarantee the uniqueness of each record.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -814,55 +343,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "single column or a combination of columns that guarantee the uniqueness of each record. Primary keys are essential for maintaining data integrity, preventing duplicate entries, and providing a unique reference point for other tables."
+                  "text": "Primary keys are essential for maintaining data integrity, preventing duplicate entries, and providing a unique reference point for other tables."
                 }
               ]
             },
             {
-              "id": "sec-40",
-              "title": "2. Foreign Keys: A foreign key is a column or set of columns that reference the primary key of",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                9
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "another table. The purpose of foreign keys is to maintain the relationships between tables and ensure referential integrity. This means that a foreign key value must always match an existing primary key value in the related table or be NULL. Foreign keys help with data consistency, reduce redundancy, and make it easier to enforce constraints and retrieve related information."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Natural and Surrogate Keys"
-                }
-              ]
-            },
-            {
-              "id": "sec-41",
-              "title": "1. Natural Keys: Natural keys (also known as business keys or domain keys) are derived from",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                9
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "the source system data and are used to identify a record based on its inherent attributes. They can be cryptic or easily understandable, depending on the nature of the data. Natural keys have their limitations, as they can be subject to change, and sometimes they may not guarantee uniqueness. However, keeping natural keys in dimension tables as secondary keys can be beneficial for traceability, data validation, and troubleshooting purposes."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "For example, in a table storing employee details, the employee's social security number could serve as a natural key. Similarly, a customer's email address could be a natural key in a customer’s table (assuming each customer has a unique email address)"
-                }
-              ]
-            },
-            {
-              "id": "sec-42",
-              "title": "2. Surrogate Keys: Surrogate keys are system-generated, unique identifiers that have no",
+              "id": "sec-7",
+              "title": "2. Foreign Keys: A foreign key is a column or set of columns that reference the primary key of another table. The purpose of foreign keys is to maintain the relationships between tables and",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -875,7 +362,15 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "business meaning. They are used as primary keys in data warehousing to ensure data integrity and simplify the relationships between tables. Surrogate keys are usually auto-incremented numbers. Surrogate keys are preferred over natural keys for several reasons, including the ability to handle changes in the source data, improved performance, and the support for slowly changing dimensions."
+                  "text": "ensure referential integrity. This means that a foreign key value must always match an existing primary key value in the related table or be NULL. Foreign keys help with data consistency, reduce redundancy, and make it easier to enforce constraints and retrieve related information."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Natural and Surrogate Keys 1. Natural Keys: Natural keys (also known as business keys or domain keys) are derived from the source system data and are used to identify a record based on its inherent attributes. They can be cryptic or easily understandable, depending on the nature of the data. Natural keys have their limitations, as they can be subject to change, and sometimes they may not guarantee uniqueness. However, keeping natural keys in dimension tables as secondary keys can be beneficial for traceability, data validation, and troubleshooting purposes."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "For example, in a table storing employee details, the employee's social security number could serve as a natural key. Similarly, a customer's email address could be a natural key in a customer’s table (assuming each customer has a unique email address) 2. Surrogate Keys: Surrogate keys are system-generated, unique identifiers that have no business meaning. They are used as primary keys in data warehousing to ensure data integrity and simplify the relationships between tables. Surrogate keys are usually auto-incremented numbers. Surrogate keys are preferred over natural keys for several reasons, including the ability to handle changes in the source data, improved performance, and the support for slowly changing dimensions."
                 },
                 {
                   "kind": "paragraph",
@@ -912,7 +407,7 @@
               ]
             },
             {
-              "id": "sec-43",
+              "id": "sec-8",
               "title": "What is a Fact Table?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -936,7 +431,7 @@
               ]
             },
             {
-              "id": "sec-44",
+              "id": "sec-9",
               "title": "What is a Dimension Table?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -973,7 +468,7 @@
               ]
             },
             {
-              "id": "sec-45",
+              "id": "sec-10",
               "title": "What is a Star Schema?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -990,7 +485,7 @@
               ]
             },
             {
-              "id": "sec-46",
+              "id": "sec-11",
               "title": "1. Overview of Star Schema",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1032,7 +527,7 @@
               ]
             },
             {
-              "id": "sec-47",
+              "id": "sec-12",
               "title": "What is Snowflake Schema?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1100,7 +595,7 @@
               ]
             },
             {
-              "id": "sec-48",
+              "id": "sec-13",
               "title": "When to Use?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1117,7 +612,7 @@
               ]
             },
             {
-              "id": "sec-49",
+              "id": "sec-14",
               "title": "What is Galaxy Schema (Fact Constellation)?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1185,7 +680,7 @@
               ]
             },
             {
-              "id": "sec-50",
+              "id": "sec-15",
               "title": "When to Use?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1268,8 +763,8 @@
                   "text": "Example: If a store’s location changes, before updating the main table, the current store record is pushed into a “Store History” table, preserving all details prior to the change."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Type 6 - Combine approaches of types 1,2,3 (1+2+3=6)"
+                  "kind": "paragraph",
+                  "text": "Type 6 - Combine approaches of types 1,2,3 (1+2+3=6):"
                 },
                 {
                   "kind": "paragraph",
@@ -1290,10 +785,10 @@
               ]
             },
             {
-              "id": "sec-51",
-              "title": "2. Detailed Tables Structure",
+              "id": "sec-16",
+              "title": "1. Core Entity-Relationship Diagram (ERD) 2. Detailed Tables Structure",
               "type": "coding-problem",
-              "badge": "Q2",
+              "badge": "Q1",
               "sourcePages": [
                 24,
                 25,
@@ -1421,10 +916,10 @@
               ]
             },
             {
-              "id": "sec-52",
-              "title": "4. Key Business Rules",
+              "id": "sec-17",
+              "title": "3. Analytical Schema (Star Schema for Reporting) 4. Key Business Rules Inventory Management: Stock decreases when order is confirmed Review Validation: Only verified purchasers can leave reviews Loyalty Points: 1 point per $1 spent, 100 points = $1 discount",
               "type": "coding-problem",
-              "badge": "Q4",
+              "badge": "Q3",
               "sourcePages": [
                 29
               ],
@@ -1433,12 +928,12 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Inventory Management: Stock decreases when order is confirmed Review Validation: Only verified purchasers can leave reviews Loyalty Points: 1 point per $1 spent, 100 points = $1 discount Promotion Stacking: Only one promotion applicable per product Vendor Payouts: Processed weekly for delivered orders"
+                  "text": "Promotion Stacking: Only one promotion applicable per product Vendor Payouts: Processed weekly for delivered orders"
                 }
               ]
             },
             {
-              "id": "sec-53",
+              "id": "sec-18",
               "title": "5. Indexing Strategy",
               "type": "coding-problem",
               "badge": "Q5",
@@ -1490,7 +985,7 @@
               ]
             },
             {
-              "id": "sec-54",
+              "id": "sec-19",
               "title": "1. Users (Central identity management)",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1540,7 +1035,7 @@
               ]
             },
             {
-              "id": "sec-55",
+              "id": "sec-20",
               "title": "1. Categories",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1613,7 +1108,7 @@
               ]
             },
             {
-              "id": "sec-56",
+              "id": "sec-21",
               "title": "1. Orders (Master record)",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1655,7 +1150,7 @@
               ]
             },
             {
-              "id": "sec-57",
+              "id": "sec-22",
               "title": "1. User_Reviews (Product-centric)",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1752,7 +1247,7 @@
               ]
             },
             {
-              "id": "sec-58",
+              "id": "sec-23",
               "title": "1. Product_Dim: Slowly changing dimensions",
               "type": "coding-problem",
               "badge": "Q1",
@@ -1819,7 +1314,7 @@
               ]
             },
             {
-              "id": "sec-59",
+              "id": "sec-24",
               "title": "FOR EACH ROW",
               "type": "concept",
               "badge": "Topic",
@@ -1831,28 +1326,14 @@
               "blocks": [
                 {
                   "kind": "code",
-                  "language": "Text",
-                  "code": "BEGIN",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "UPDATE Products"
-                },
-                {
-                  "kind": "code",
                   "language": "SQL",
-                  "code": "SET stock_quantity = stock_quantity - NEW.quantity\nWHERE product_id = NEW.product_id;",
+                  "code": "BEGIN\nUPDATE Products\nSET stock_quantity = stock_quantity - NEW.quantity\nWHERE product_id = NEW.product_id;\nEND;",
                   "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "END;"
                 }
               ]
             },
             {
-              "id": "sec-60",
+              "id": "sec-25",
               "title": "2. Review Validation",
               "type": "coding-problem",
               "badge": "Q2",
@@ -1865,46 +1346,13 @@
                 {
                   "kind": "code",
                   "language": "SQL",
-                  "code": "CREATE FUNCTION is_verified_purchase(user_id INT, product_id INT)",
+                  "code": "CREATE FUNCTION is_verified_purchase(user_id INT, product_id INT)\nRETURNS BOOLEAN\nBEGIN\nRETURN EXISTS (\n  SELECT 1 FROM Order_Items oi\n  JOIN Orders o ON oi.order_id = o.order_id\n  WHERE o.user_id = user_id\n  AND oi.product_id = product_id\n  AND o.status = 'delivered'\n);\nEND;",
                   "origin": "text"
                 }
               ]
             },
             {
-              "id": "sec-61",
-              "title": "RETURNS BOOLEAN",
-              "type": "concept",
-              "badge": "Topic",
-              "sourcePages": [
-                35
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "code",
-                  "language": "Text",
-                  "code": "BEGIN",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "RETURN EXISTS ("
-                },
-                {
-                  "kind": "code",
-                  "language": "SQL",
-                  "code": "SELECT 1 FROM Order_Items oi\nJOIN Orders o ON oi.order_id = o.order_id\nWHERE o.user_id = user_id\nAND oi.product_id = product_id\nAND o.status = 'delivered'\n);",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "END;"
-                }
-              ]
-            },
-            {
-              "id": "sec-62",
+              "id": "sec-26",
               "title": "3. Loyalty Points Accrual",
               "type": "coding-problem",
               "badge": "Q3",
@@ -1931,29 +1379,19 @@
                   "origin": "text"
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "UPDATE Loyalty_Program lp"
-                },
-                {
-                  "kind": "code",
-                  "language": "Text",
-                  "code": "JOIN Loyalty_Transactions lt ON lp.loyalty_id = lt.loyalty_id",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "SET lp.points_balance = lp.points_balance + lt.points_earned"
-                },
-                {
                   "kind": "code",
                   "language": "SQL",
-                  "code": "WHERE lt.order_id = order_id;\nEND;",
+                  "code": "UPDATE Loyalty_Program lp\nJOIN Loyalty_Transactions lt ON lp.loyalty_id = lt.loyalty_id\nSET lp.points_balance = lp.points_balance + lt.points_earned\nWHERE lt.order_id = order_id;",
                   "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "END;"
                 }
               ]
             },
             {
-              "id": "sec-63",
+              "id": "sec-27",
               "title": "6. Scalability Considerations",
               "type": "coding-problem",
               "badge": "Q6",
@@ -2036,7 +1474,7 @@
               ]
             },
             {
-              "id": "sec-64",
+              "id": "sec-28",
               "title": "1. Recommendation Engine",
               "type": "coding-problem",
               "badge": "Q1",

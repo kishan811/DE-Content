@@ -337,12 +337,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "rdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5])\nmapped_rdd = rdd.map(lambda x: x * x)",
+                  "code": "rdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5])\nmapped_rdd = rdd.map(lambda x: x * x)\nmapped_rdd.collect() #Output: [1, 4, 9, 16, 25]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "mapped_rdd.collect() #Output: [1, 4, 9, 16, 25]"
                 },
                 {
                   "kind": "list",
@@ -354,12 +350,8 @@
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "rdd = spark.sparkContext.parallelize([2,3, 4])\nflat_mapped_rdd = rdd. flatMap(lambda x: range(x, 6))",
+                  "code": "rdd = spark.sparkContext.parallelize([2,3, 4])\nflat_mapped_rdd = rdd. flatMap(lambda x: range(x, 6))\nflat_mapped_rdd.collect() #Output: [2, 3, 4, 5, 3, 4, 5, 4, 5]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "flat_mapped_rdd.collect() #Output: [2, 3, 4, 5, 3, 4, 5, 4, 5]"
                 },
                 {
                   "kind": "list",
@@ -371,12 +363,8 @@
                 {
                   "kind": "code",
                   "language": "SQL",
-                  "code": "rdd1 = spark.sparkContext.parallelize([1, 2, 3])\nrdd2 = spark.sparkContext.parallelize([4, 5, 6])\nunion_rdd = rdd1.union(rdd2)",
+                  "code": "rdd1 = spark.sparkContext.parallelize([1, 2, 3])\nrdd2 = spark.sparkContext.parallelize([4, 5, 6])\nunion_rdd = rdd1.union(rdd2)\nunion_rdd.collect() #Output: [1, 2, 3, 4, 5, 6]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "union_rdd.collect() #Output: [1, 2, 3, 4, 5, 6]"
                 },
                 {
                   "kind": "list",
@@ -401,12 +389,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "rdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5])\nfiltered_rdd = rdd.filter(lambda x: x % 2 == 0)",
+                  "code": "rdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5])\nfiltered_rdd = rdd.filter(lambda x: x % 2 == 0)\nfiltered_rdd.collect() #Output: [2, 4]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "filtered_rdd.collect() #Output: [2, 4]"
                 },
                 {
                   "kind": "list",
@@ -418,12 +402,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "rdd = spark.sparkContext.parallelize([1, 1, 2, 2, 3, 3])\ndistinct_rdd = rdd.distinct()",
+                  "code": "rdd = spark.sparkContext.parallelize([1, 1, 2, 2, 3, 3])\ndistinct_rdd = rdd.distinct()\ndistinct_rdd.collect() #Output: [1, 2, 3]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "distinct_rdd.collect() #Output: [1, 2, 3]"
                 },
                 {
                   "kind": "list",
@@ -435,12 +415,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "def process_partition(iterator):\n    yield sum(iterator)\nrdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5], 2)\nresult_rdd = rdd.mapPartitions(process_partition)",
+                  "code": "def process_partition(iterator):\n    yield sum(iterator)\nrdd = spark.sparkContext.parallelize([1, 2, 3, 4, 5], 2)\nresult_rdd = rdd.mapPartitions(process_partition)\nresult_rdd.collect() #Output: [3, 12]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "result_rdd.collect() #Output: [3, 12]"
                 },
                 {
                   "kind": "list",
@@ -478,13 +454,9 @@
                 },
                 {
                   "kind": "code",
-                  "language": "PySpark",
-                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 1)])\ngrouped_rdd = rdd.groupByKey()",
+                  "language": "Scala",
+                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 1)])\ngrouped_rdd = rdd.groupByKey()\ngrouped_rdd.collect() #Output:[('a', <pyspark.resultiterable.ResultIterable object at\n0x10a6d0410>), ('b', <pyspark. resultiterable.ResultIterable objectat 0x10a6d0510>)]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "grouped_rdd.collect() #Output:[('a', <pyspark.resultiterable.ResultIterable object at 0x10a6d0410>), ('b', <pyspark. resultiterable.ResultIterable objectat 0x10a6d0510>)]"
                 },
                 {
                   "kind": "list",
@@ -496,12 +468,8 @@
                 {
                   "kind": "code",
                   "language": "Scala",
-                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 1)])\nreduced_rdd = rdd. reduceByKey(lambda a, b: a + b)",
+                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 1)])\nreduced_rdd = rdd. reduceByKey(lambda a, b: a + b)\nreduced_rdd.collect() #Output: [('a', 2), ('b', 1)]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "reduced_rdd.collect() #Output: [('a', 2), ('b', 1)]"
                 },
                 {
                   "kind": "list",
@@ -513,12 +481,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "seqop = (lambda x, y: (x[0] + y, x[1] +1))\ncombop = (lambda x, y: (x[0] + y[0], x[1] + y[1]))\nrdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 2)], 2)\nagg_rdd = rdd.aggregateByKey((0, 0)) (seqOp, comb0p)",
+                  "code": "seqop = (lambda x, y: (x[0] + y, x[1] +1))\ncombop = (lambda x, y: (x[0] + y[0], x[1] + y[1]))\nrdd = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 1), (\"a\", 2)], 2)\nagg_rdd = rdd.aggregateByKey((0, 0)) (seqOp, comb0p)\nagg_rdd.collect() #Output: [('a', (3, 2)), ('b', (1, 1))]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "agg_rdd.collect() #Output: [('a', (3, 2)), ('b', (1, 1))]"
                 },
                 {
                   "kind": "list",
@@ -530,12 +494,8 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 3), (\"b\", 1), (\"a\", 2)])\nsorted_rdd = rdd.sortBy(lambda x: x[1])",
+                  "code": "rdd = spark.sparkContext.parallelize([(\"a\", 3), (\"b\", 1), (\"a\", 2)])\nsorted_rdd = rdd.sortBy(lambda x: x[1])\nsorted_rdd.collect() #Output: [('b', 1), ('a', 2), ('a', 3)]",
                   "origin": "ocr"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "sorted_rdd.collect() #Output: [('b', 1), ('a', 2), ('a', 3)]"
                 },
                 {
                   "kind": "list",
@@ -547,12 +507,12 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "rdd1 = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 4)])\nrdd2 = spark.sparkContext.parallelize([(\"a\", 2), (\"a\", 3)])\njoin_rdd = rdd1.join(rdd2)",
+                  "code": "rdd1 = spark.sparkContext.parallelize([(\"a\", 1), (\"b\", 4)])\nrdd2 = spark.sparkContext.parallelize([(\"a\", 2), (\"a\", 3)])\njoin_rdd = rdd1.join(rdd2)\njoin_rdd.collect() #Output: [('a', (1, 2)), ('a', (1, 3))]",
                   "origin": "ocr"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "join_rdd.collect() #Output: [('a', (1, 2)), ('a', (1, 3))] DataFrame API"
+                  "text": "DataFrame API"
                 }
               ]
             },
@@ -1355,12 +1315,12 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "#Print the first ten elements of each RDD generated in this DStream to the console wordCounts.pprint()"
+                  "text": "#Print the first ten elements of each RDD generated in this DStream to the console"
                 },
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "ssc.start() #Start the computation\nssc.awaitTermination() #Wait for the computation to terminate",
+                  "code": "wordCounts.pprint()\nssc.start() #Start the computation\nssc.awaitTermination() #Wait for the computation to terminate",
                   "origin": "ocr"
                 }
               ]
@@ -1491,8 +1451,36 @@
                   "kind": "list",
                   "ordered": false,
                   "items": [
-                    "pprint() dstream.pprint()",
-                    "saveAsTextFiles() dstream.saveAsTextFiles(prefix, [suffix]) PySpark Commands when Interacting with Hive",
+                    "pprint()"
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "dstream.pprint()",
+                  "origin": "ocr"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "saveAsTextFiles()"
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "dstream.saveAsTextFiles(prefix, [suffix])",
+                  "origin": "ocr"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "PySpark Commands when Interacting with Hive"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
                     "INITIALIZING A SPARKSESSION WITH HIVE SUPPORT"
                   ]
                 },
@@ -1732,7 +1720,13 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "You are given a large text file. Your task is to count how frequently each word appears and return the top N most common words."
+                  "text": "You are given a large text file. Your task is to count how frequently each word appears and"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "return the top N most common words.",
+                  "origin": "text"
                 },
                 {
                   "kind": "subheading",
@@ -2061,17 +2055,7 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "from pyspark.sql.window import Window\nfrom pyspark.sql.functions import sum as _sum",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "window_spec = Window.partitionBy(\"stock_symbol\").orderBy(\"date\").rowsBetween(Window.unboundedPrece ding, 0)"
-                },
-                {
-                  "kind": "code",
-                  "language": "PySpark",
-                  "code": "df_running_total = df.withColumn(\"running_total\", _sum(\"price\").over(window_spec))\ndf_running_total.show()",
+                  "code": "from pyspark.sql.window import Window\nfrom pyspark.sql.functions import sum as _sum\nwindow_spec =\nWindow.partitionBy(\"stock_symbol\").orderBy(\"date\").rowsBetween(Window.unboundedPrece\nding, 0)\ndf_running_total = df.withColumn(\"running_total\", _sum(\"price\").over(window_spec))\ndf_running_total.show()",
                   "origin": "text"
                 },
                 {
@@ -2400,7 +2384,7 @@
             },
             {
               "id": "sec-18",
-              "title": "19. Different Ways to Read Data into PySpark",
+              "title": "19. Different Ways to Read Data into PySpark Problem Explanation:",
               "type": "coding-problem",
               "badge": "Q19",
               "sourcePages": [
@@ -2409,10 +2393,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Problem Explanation"
-                },
                 {
                   "kind": "paragraph",
                   "text": "You want to read data from various sources like CSV, JSON, Parquet, ORC, and relational databases using PySpark."
@@ -2505,7 +2485,7 @@
             },
             {
               "id": "sec-21",
-              "title": "22. Calculate Each Employee's Salary Percentage Contribution to Their",
+              "title": "22. Calculate Each Employee's Salary Percentage Contribution to Their Department",
               "type": "coding-problem",
               "badge": "Q22",
               "sourcePages": [
@@ -2514,10 +2494,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Department"
-                },
                 {
                   "kind": "subheading",
                   "text": "Problem Explanation"
@@ -2925,7 +2901,7 @@
             },
             {
               "id": "sec-33",
-              "title": "1. 2. 3. 4. Focus on core areas: I/O (CSV, Parquet), transformation (withColumn, drop),",
+              "title": "1. 2. 3. 4. Focus on core areas: I/O (CSV, Parquet), transformation (withColumn, drop), aggregation (groupBy + agg()), joins, window functions, UDFs, and performance tuning.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -2934,10 +2910,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "aggregation (groupBy + agg()), joins, window functions, UDFs, and performance tuning."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Learn to read/write data efficiently."
@@ -2954,7 +2926,7 @@
             },
             {
               "id": "sec-34",
-              "title": "31. Filter rows where the email domain is gmail.com and the last_login is within",
+              "title": "31. Filter rows where the email domain is gmail.com and the last_login is within the past 30 days",
               "type": "coding-problem",
               "badge": "Q31",
               "sourcePages": [
@@ -2970,10 +2942,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "the past 30 days"
-                },
                 {
                   "kind": "subheading",
                   "text": "Problem Explanation"
@@ -3933,17 +3901,7 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "from pyspark.sql.functions import avg",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "windowSpec = Window.partitionBy(\"customer_id\").orderBy(\"txn_date\").rowsBetween(Window.unboundedPre ceding, 0)"
-                },
-                {
-                  "kind": "code",
-                  "language": "PySpark",
-                  "code": "df_avg = df.withColumn(\"running_avg\", avg(\"amount\").over(windowSpec))",
+                  "code": "from pyspark.sql.functions import avg\nwindowSpec =\nWindow.partitionBy(\"customer_id\").orderBy(\"txn_date\").rowsBetween(Window.unboundedPre\nceding, 0)\ndf_avg = df.withColumn(\"running_avg\", avg(\"amount\").over(windowSpec))",
                   "origin": "text"
                 },
                 {
@@ -4199,17 +4157,7 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "from pyspark.sql.functions import sum",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "windowSpec = Window.partitionBy(\"region\").orderBy(\"month\").rowsBetween(Window.unboundedPreceding, 0)"
-                },
-                {
-                  "kind": "code",
-                  "language": "PySpark",
-                  "code": "df_cum = df.withColumn(\"cumulative_revenue\", sum(\"revenue\").over(windowSpec))",
+                  "code": "from pyspark.sql.functions import sum\nwindowSpec =\nWindow.partitionBy(\"region\").orderBy(\"month\").rowsBetween(Window.unboundedPreceding,\n0)\ndf_cum = df.withColumn(\"cumulative_revenue\", sum(\"revenue\").over(windowSpec))",
                   "origin": "text"
                 },
                 {
@@ -5475,18 +5423,8 @@
                 },
                 {
                   "kind": "code",
-                  "language": "PySpark",
-                  "code": "stage1 = df.filter(\"status = 'active'\").cache()",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "stage1.count() # Materialize cache"
-                },
-                {
-                  "kind": "code",
                   "language": "SQL",
-                  "code": "# Use in multiple downstream operations\nresult1 = stage1.groupBy(\"region\").count()\nresult2 = stage1.select(\"id\", \"timestamp\")",
+                  "code": "stage1 = df.filter(\"status = 'active'\").cache()\nstage1.count() # Materialize cache\n# Use in multiple downstream operations\nresult1 = stage1.groupBy(\"region\").count()\nresult2 = stage1.select(\"id\", \"timestamp\")",
                   "origin": "text"
                 },
                 {
@@ -5863,7 +5801,7 @@
           "category": "PySpark & Spark",
           "kind": "pdf-text",
           "pageCount": 30,
-          "sectionCount": 109,
+          "sectionCount": 68,
           "source": {
             "document": "CORE TOPICS/PYSPARK/NOTES/100 PYSPARK FUNCTIONS.pdf",
             "pageCount": 30,
@@ -5874,9 +5812,9 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "1. Create an empty DataFrame",
-              "type": "coding-problem",
-              "badge": "Q1",
+              "title": "100 PYSPARK FUNCTIONS 1. Create an empty DataFrame",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 2
               ],
@@ -5897,7 +5835,7 @@
             },
             {
               "id": "sec-2",
-              "title": "2. Convert RDD to DataFrame",
+              "title": "2. Convert RDD to DataFrame To convert an RDD to DataFrame, you need to define the schema.",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -5906,10 +5844,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "To convert an RDD to DataFrame, you need to define the schema."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -5920,7 +5854,7 @@
             },
             {
               "id": "sec-3",
-              "title": "3. Convert DataFrame to Pandas",
+              "title": "3. Convert DataFrame to Pandas You can convert a PySpark DataFrame to a Pandas DataFrame using toPandas().",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
@@ -5929,10 +5863,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "You can convert a PySpark DataFrame to a Pandas DataFrame using toPandas()."
-                },
                 {
                   "kind": "code",
                   "language": "Python",
@@ -5943,7 +5873,7 @@
             },
             {
               "id": "sec-4",
-              "title": "4. show()",
+              "title": "4. show() The show() method displays the first n rows of a DataFrame.",
               "type": "coding-problem",
               "badge": "Q4",
               "sourcePages": [
@@ -5953,14 +5883,16 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "The show() method displays the first n rows of a DataFrame. df_from_rdd.show(5) # Display first 5 rows"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "df_from_rdd.show(5) # Display first 5 rows",
+                  "origin": "text"
                 }
               ]
             },
             {
               "id": "sec-5",
-              "title": "5. StructType & StructField",
+              "title": "5. StructType & StructField These classes are used to define the schema for DataFrames.",
               "type": "coding-problem",
               "badge": "Q5",
               "sourcePages": [
@@ -5969,10 +5901,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "These classes are used to define the schema for DataFrames."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -5983,7 +5911,7 @@
             },
             {
               "id": "sec-6",
-              "title": "6. Column Class",
+              "title": "6. Column Class The Column class represents a column in a DataFrame and is used for performing operations.",
               "type": "coding-problem",
               "badge": "Q6",
               "sourcePages": [
@@ -5992,10 +5920,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "The Column class represents a column in a DataFrame and is used for performing operations."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6006,7 +5930,7 @@
             },
             {
               "id": "sec-7",
-              "title": "7. select()",
+              "title": "7. select() The select() method is used to select specific columns.",
               "type": "coding-problem",
               "badge": "Q7",
               "sourcePages": [
@@ -6017,13 +5941,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "The select() method is used to select specific columns. df_from_rdd.select(\"id\").show() # Select only the 'id' column"
+                  "text": "df_from_rdd.select(\"id\").show() # Select only the 'id' column"
                 }
               ]
             },
             {
               "id": "sec-8",
-              "title": "8. collect()",
+              "title": "8. collect() collect() returns all the rows as a list of Row objects.",
               "type": "coding-problem",
               "badge": "Q8",
               "sourcePages": [
@@ -6032,10 +5956,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "collect() returns all the rows as a list of Row objects."
-                },
                 {
                   "kind": "code",
                   "language": "Python",
@@ -6046,7 +5966,7 @@
             },
             {
               "id": "sec-9",
-              "title": "9. withColumn()",
+              "title": "9. withColumn() This method is used to add or modify a column.",
               "type": "coding-problem",
               "badge": "Q9",
               "sourcePages": [
@@ -6055,10 +5975,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "This method is used to add or modify a column."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6069,7 +5985,7 @@
             },
             {
               "id": "sec-10",
-              "title": "10. withColumnRenamed()",
+              "title": "10. withColumnRenamed() Renames an existing column in the DataFrame.",
               "type": "coding-problem",
               "badge": "Q10",
               "sourcePages": [
@@ -6078,10 +5994,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Renames an existing column in the DataFrame."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6092,7 +6004,7 @@
             },
             {
               "id": "sec-11",
-              "title": "11. where() & filter()",
+              "title": "11. where() & filter() Both methods are used to filter rows based on conditions.",
               "type": "coding-problem",
               "badge": "Q11",
               "sourcePages": [
@@ -6101,10 +6013,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Both methods are used to filter rows based on conditions."
-                },
                 {
                   "kind": "code",
                   "language": "SQL",
@@ -6115,7 +6023,7 @@
             },
             {
               "id": "sec-12",
-              "title": "12. drop() & dropDuplicates()",
+              "title": "12. drop() & dropDuplicates() Used to drop a column or remove duplicate rows.",
               "type": "coding-problem",
               "badge": "Q12",
               "sourcePages": [
@@ -6125,20 +6033,16 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Used to drop a column or remove duplicate rows. # Dropping a column"
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df_dropped = df_from_rdd.drop(\"name\")\ndf_dropped.show()\n# Removing duplicates\ndf_no_duplicates = df_from_rdd.dropDuplicates()\ndf_no_duplicates.show()",
+                  "code": "# Dropping a column\ndf_dropped = df_from_rdd.drop(\"name\")\ndf_dropped.show()\n# Removing duplicates\ndf_no_duplicates = df_from_rdd.dropDuplicates()\ndf_no_duplicates.show()",
                   "origin": "text"
                 }
               ]
             },
             {
               "id": "sec-13",
-              "title": "13. orderBy() and sort()",
+              "title": "13. orderBy() and sort() These methods are used for sorting data in DataFrame.",
               "type": "coding-problem",
               "badge": "Q13",
               "sourcePages": [
@@ -6147,10 +6051,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "These methods are used for sorting data in DataFrame."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6161,7 +6061,7 @@
             },
             {
               "id": "sec-14",
-              "title": "14. groupBy()",
+              "title": "14. groupBy() Used for group-by operations.",
               "type": "coding-problem",
               "badge": "Q14",
               "sourcePages": [
@@ -6170,10 +6070,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Used for group-by operations."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6184,7 +6080,7 @@
             },
             {
               "id": "sec-15",
-              "title": "15. join()",
+              "title": "15. join() Used for joining DataFrames.",
               "type": "coding-problem",
               "badge": "Q15",
               "sourcePages": [
@@ -6193,10 +6089,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Used for joining DataFrames."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6207,7 +6099,7 @@
             },
             {
               "id": "sec-16",
-              "title": "16. union() & unionAll()",
+              "title": "16. union() & unionAll() Both methods combine DataFrames, but unionAll is deprecated in favor of union().",
               "type": "coding-problem",
               "badge": "Q16",
               "sourcePages": [
@@ -6216,10 +6108,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Both methods combine DataFrames, but unionAll is deprecated in favor of union()."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6230,7 +6118,7 @@
             },
             {
               "id": "sec-17",
-              "title": "17. unionByName()",
+              "title": "17. unionByName() Union DataFrames by column name.",
               "type": "coding-problem",
               "badge": "Q17",
               "sourcePages": [
@@ -6239,10 +6127,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Union DataFrames by column name."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6253,7 +6137,7 @@
             },
             {
               "id": "sec-18",
-              "title": "18. UDF (User Defined Function)",
+              "title": "18. UDF (User Defined Function) UDFs are used to extend the functionality of Spark DataFrame with custom logic.",
               "type": "coding-problem",
               "badge": "Q18",
               "sourcePages": [
@@ -6262,10 +6146,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "UDFs are used to extend the functionality of Spark DataFrame with custom logic."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6276,7 +6156,7 @@
             },
             {
               "id": "sec-19",
-              "title": "19. transform()",
+              "title": "19. transform() transform() is used to apply transformations to a DataFrame.",
               "type": "coding-problem",
               "badge": "Q19",
               "sourcePages": [
@@ -6285,10 +6165,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "transform() is used to apply transformations to a DataFrame."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6299,7 +6175,7 @@
             },
             {
               "id": "sec-20",
-              "title": "20. apply()",
+              "title": "20. apply() Similar to transform(), apply() can be used for element-wise operations.",
               "type": "coding-problem",
               "badge": "Q20",
               "sourcePages": [
@@ -6309,20 +6185,16 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Similar to transform(), apply() can be used for element-wise operations. # Applying to every row"
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df_applied = df_from_rdd.rdd.map(lambda row: (row.id * 2, row.name)).toDF([\"id\", \"name\"])\ndf_applied.show()",
+                  "code": "# Applying to every row\ndf_applied = df_from_rdd.rdd.map(lambda row: (row.id * 2, row.name)).toDF([\"id\", \"name\"])\ndf_applied.show()",
                   "origin": "text"
                 }
               ]
             },
             {
               "id": "sec-21",
-              "title": "21. map()",
+              "title": "21. map() map() is used on an RDD to apply a function on each element.",
               "type": "coding-problem",
               "badge": "Q21",
               "sourcePages": [
@@ -6331,10 +6203,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "map() is used on an RDD to apply a function on each element."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6345,7 +6213,7 @@
             },
             {
               "id": "sec-22",
-              "title": "22. flatMap()",
+              "title": "22. flatMap() Used to flatten a collection of items.",
               "type": "coding-problem",
               "badge": "Q22",
               "sourcePages": [
@@ -6354,10 +6222,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Used to flatten a collection of items."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6368,7 +6232,7 @@
             },
             {
               "id": "sec-23",
-              "title": "23. foreach()",
+              "title": "23. foreach() foreach() is used for applying a function to each row in the DataFrame.",
               "type": "coding-problem",
               "badge": "Q23",
               "sourcePages": [
@@ -6377,10 +6241,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "foreach() is used for applying a function to each row in the DataFrame."
-                },
                 {
                   "kind": "code",
                   "language": "Python",
@@ -6391,7 +6251,7 @@
             },
             {
               "id": "sec-24",
-              "title": "24. sample() vs sampleBy()",
+              "title": "24. sample() vs sampleBy() sample() is used for random sampling, while sampleBy() allows sampling with stratification.",
               "type": "coding-problem",
               "badge": "Q24",
               "sourcePages": [
@@ -6401,20 +6261,16 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "sample() is used for random sampling, while sampleBy() allows sampling with stratification. # sample()"
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df_sample = df_from_rdd.sample(fraction=0.5)\ndf_sample.show()\n# sampleBy()\ndf_sample_by = df_from_rdd.sampleBy(\"id\", fractions={1: 0.5, 2: 0.5})\ndf_sample_by.show()",
+                  "code": "# sample()\ndf_sample = df_from_rdd.sample(fraction=0.5)\ndf_sample.show()\n# sampleBy()\ndf_sample_by = df_from_rdd.sampleBy(\"id\", fractions={1: 0.5, 2: 0.5})\ndf_sample_by.show()",
                   "origin": "text"
                 }
               ]
             },
             {
               "id": "sec-25",
-              "title": "25. fillna() & fill()",
+              "title": "25. fillna() & fill() Used for handling missing values.",
               "type": "coding-problem",
               "badge": "Q25",
               "sourcePages": [
@@ -6424,20 +6280,16 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Used for handling missing values. # fillna()"
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df_filled = df_from_rdd.fillna({'id': 0, 'name': 'Unknown'})\ndf_filled.show()\n# fill()\ndf_filled2 = df_from_rdd.fill({'id': 0, 'name': 'Unknown'})\ndf_filled2.show()",
+                  "code": "# fillna()\ndf_filled = df_from_rdd.fillna({'id': 0, 'name': 'Unknown'})\ndf_filled.show()\n# fill()\ndf_filled2 = df_from_rdd.fill({'id': 0, 'name': 'Unknown'})\ndf_filled2.show()",
                   "origin": "text"
                 }
               ]
             },
             {
               "id": "sec-26",
-              "title": "26. pivot() (Row to Column)",
+              "title": "26. pivot() (Row to Column) Used to pivot data (convert rows to columns).",
               "type": "coding-problem",
               "badge": "Q26",
               "sourcePages": [
@@ -6446,10 +6298,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Used to pivot data (convert rows to columns)."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6460,7 +6308,7 @@
             },
             {
               "id": "sec-27",
-              "title": "27. partitionBy()",
+              "title": "27. partitionBy() Partitioning the data by one or more columns for distributed processing.",
               "type": "coding-problem",
               "badge": "Q27",
               "sourcePages": [
@@ -6469,10 +6317,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Partitioning the data by one or more columns for distributed processing."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6483,7 +6327,7 @@
             },
             {
               "id": "sec-28",
-              "title": "28. MapType (Map/Dict)",
+              "title": "28. MapType (Map/Dict) MapType is used for columns that represent key-value pairs.",
               "type": "coding-problem",
               "badge": "Q28",
               "sourcePages": [
@@ -6492,10 +6336,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "MapType is used for columns that represent key-value pairs."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -6506,7 +6346,7 @@
             },
             {
               "id": "sec-29",
-              "title": "Inbuilt - Functions",
+              "title": "Inbuilt - Functions 1.col():",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -6515,10 +6355,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "1.col()"
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7169,20 +7005,14 @@
                       "[4]"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-35",
-              "title": "26. corr(): Calculates the correlation between two columns.",
-              "type": "coding-problem",
-              "badge": "Q26",
-              "sourcePages": [
-                11
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "corr(): Calculates the correlation between two columns."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7212,7 +7042,7 @@
               ]
             },
             {
-              "id": "sec-36",
+              "id": "sec-35",
               "title": "27. covar_pop(): Calculates the population covariance between two columns.",
               "type": "coding-problem",
               "badge": "Q27",
@@ -7251,12 +7081,13 @@
               ]
             },
             {
-              "id": "sec-37",
+              "id": "sec-36",
               "title": "28. covar_samp(): Calculates the sample covariance between two columns.",
               "type": "coding-problem",
               "badge": "Q28",
               "sourcePages": [
-                12
+                12,
+                13
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -7285,21 +7116,8 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "(Similar to the previous functions, this too would return null for numeric and string columns.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-38",
-              "title": "29. kurtosis(): Calculates the kurtosis of a column.",
-              "type": "coding-problem",
-              "badge": "Q29",
-              "sourcePages": [
-                12
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "text": "(Similar to the previous functions, this too would return null for numeric and string columns.) 29. kurtosis(): Calculates the kurtosis of a column."
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7324,21 +7142,8 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "(The result indicates the kurtosis of the id values in the DataFrame.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-39",
-              "title": "30. skewness(): Calculates the skewness of a column.",
-              "type": "coding-problem",
-              "badge": "Q30",
-              "sourcePages": [
-                12
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "text": "(The result indicates the kurtosis of the id values in the DataFrame.) 30. skewness(): Calculates the skewness of a column."
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7363,21 +7168,8 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "(Skewness is 0, indicating a symmetric distribution of the id values.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-40",
-              "title": "31. approxQuantile() : Calculates approximate quantiles of a column.",
-              "type": "coding-problem",
-              "badge": "Q31",
-              "sourcePages": [
-                12
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "text": "(Skewness is 0, indicating a symmetric distribution of the id values.) 31. approxQuantile() : Calculates approximate quantiles of a column."
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7391,21 +7183,8 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "(This returns the 25th, 50th, and 75th percentiles (or quantiles) of the id column.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-41",
-              "title": "32. rank(): Assigns a rank to each row based on the window specification.",
-              "type": "coding-problem",
-              "badge": "Q32",
-              "sourcePages": [
-                13
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "text": "(This returns the 25th, 50th, and 75th percentiles (or quantiles) of the id column.) 32. rank(): Assigns a rank to each row based on the window specification."
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7446,7 +7225,7 @@
               ]
             },
             {
-              "id": "sec-42",
+              "id": "sec-37",
               "title": "33. dense_rank(): Assigns a dense rank (without gaps) to each row based on the window specification.",
               "type": "coding-problem",
               "badge": "Q33",
@@ -7492,20 +7271,14 @@
                       "4"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-43",
-              "title": "34. ntile(): Divides the data into n buckets and assigns a bucket number to each row.",
-              "type": "coding-problem",
-              "badge": "Q34",
-              "sourcePages": [
-                13
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "ntile(): Divides the data into n buckets and assigns a bucket number to each row."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7546,12 +7319,13 @@
               ]
             },
             {
-              "id": "sec-44",
+              "id": "sec-38",
               "title": "35. row_number() : Assigns a unique row number to each row.",
               "type": "coding-problem",
               "badge": "Q35",
               "sourcePages": [
-                13
+                13,
+                14
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -7592,20 +7366,14 @@
                       "4"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-45",
-              "title": "36. lead(): Accesses the value of a column in the next row.",
-              "type": "coding-problem",
-              "badge": "Q36",
-              "sourcePages": [
-                14
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "lead(): Accesses the value of a column in the next row."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7642,20 +7410,14 @@
                       "null"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-46",
-              "title": "37. lag(): Accesses the value of a column in the previous row.",
-              "type": "coding-problem",
-              "badge": "Q37",
-              "sourcePages": [
-                14
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "lag(): Accesses the value of a column in the previous row."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7696,7 +7458,7 @@
               ]
             },
             {
-              "id": "sec-47",
+              "id": "sec-39",
               "title": "38. percent_rank(): Calculates the percentile rank of each row based on the window specification.",
               "type": "coding-problem",
               "badge": "Q38",
@@ -7746,33 +7508,23 @@
               ]
             },
             {
-              "id": "sec-48",
-              "title": "39. window()",
-              "type": "coding-problem",
-              "badge": "Q39",
-              "sourcePages": [
-                14
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "This function is used to define a window specification, which is typically used in conjunction with window functions such as rank(), dense_rank(), row_number(), etc. This has already been shown in some examples above (e.g., Window.orderBy('id'))."
-                }
-              ]
-            },
-            {
-              "id": "sec-49",
-              "title": "40. concat(): Concatenates multiple columns into a single column.",
-              "type": "coding-problem",
-              "badge": "Q40",
+              "id": "sec-40",
+              "title": "String Functions",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 15
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "concat(): Concatenates multiple columns into a single column."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7813,12 +7565,14 @@
               ]
             },
             {
-              "id": "sec-50",
+              "id": "sec-41",
               "title": "41. concat_ws() :Concatenates multiple columns with a separator.",
               "type": "coding-problem",
               "badge": "Q41",
               "sourcePages": [
-                15
+                15,
+                16,
+                17
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -7859,20 +7613,14 @@
                       "Charlie Doe"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-51",
-              "title": "42. length(): Returns the length of a string.",
-              "type": "coding-problem",
-              "badge": "Q42",
-              "sourcePages": [
-                15
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "length(): Returns the length of a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7909,20 +7657,14 @@
                       "7"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-52",
-              "title": "43. lower(): Converts a string to lowercase.",
-              "type": "coding-problem",
-              "badge": "Q43",
-              "sourcePages": [
-                15
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "lower(): Converts a string to lowercase."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -7959,20 +7701,14 @@
                       "charlie"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-53",
-              "title": "44. upper(): Converts a string to uppercase.",
-              "type": "coding-problem",
-              "badge": "Q44",
-              "sourcePages": [
-                16
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "upper(): Converts a string to uppercase."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8009,20 +7745,14 @@
                       "CHARLIE"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-54",
-              "title": "45. trim(): Removes leading and trailing spaces from a string.",
-              "type": "coding-problem",
-              "badge": "Q45",
-              "sourcePages": [
-                16
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "trim(): Removes leading and trailing spaces from a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8059,20 +7789,14 @@
                       "Charlie"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-55",
-              "title": "46. ltrim(): Removes leading spaces from a string.",
-              "type": "coding-problem",
-              "badge": "Q46",
-              "sourcePages": [
-                16
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "ltrim(): Removes leading spaces from a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8109,20 +7833,14 @@
                       "Charlie"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-56",
-              "title": "47. rtrim(): Removes trailing spaces from a string.",
-              "type": "coding-problem",
-              "badge": "Q47",
-              "sourcePages": [
-                16
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "rtrim(): Removes trailing spaces from a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8159,20 +7877,14 @@
                       "Charlie"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-57",
-              "title": "48. reverse(): Reverses the characters in a string.",
-              "type": "coding-problem",
-              "badge": "Q48",
-              "sourcePages": [
-                17
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "reverse(): Reverses the characters in a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8209,20 +7921,14 @@
                       "eilrahC"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-58",
-              "title": "49. substring(): Extracts a substring from a string.",
-              "type": "coding-problem",
-              "badge": "Q49",
-              "sourcePages": [
-                17
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "substring(): Extracts a substring from a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8259,20 +7965,14 @@
                       "Cha"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-59",
-              "title": "50. substr(): Similar to substring(). Extracts a substring from a string.",
-              "type": "coding-problem",
-              "badge": "Q50",
-              "sourcePages": [
-                17
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "substr(): Similar to substring(). Extracts a substring from a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8309,20 +8009,14 @@
                       "Cha"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-60",
-              "title": "51. split(): Splits a string into an array based on a delimiter.",
-              "type": "coding-problem",
-              "badge": "Q51",
-              "sourcePages": [
-                17
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "split(): Splits a string into an array based on a delimiter."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8363,7 +8057,7 @@
               ]
             },
             {
-              "id": "sec-61",
+              "id": "sec-42",
               "title": "52. regexp_extract(): Extracts a substring matching a regular expression.",
               "type": "coding-problem",
               "badge": "Q52",
@@ -8413,12 +8107,13 @@
               ]
             },
             {
-              "id": "sec-62",
+              "id": "sec-43",
               "title": "53. regexp_replace(): Replaces occurrences of a regular expression with a string.",
               "type": "coding-problem",
               "badge": "Q53",
               "sourcePages": [
-                18
+                18,
+                19
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -8459,20 +8154,14 @@
                       "CharXle"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-63",
-              "title": "54. instr(): Finds the position of the first occurrence of a substring.",
-              "type": "coding-problem",
-              "badge": "Q54",
-              "sourcePages": [
-                18
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "instr(): Finds the position of the first occurrence of a substring."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8509,20 +8198,14 @@
                       "2"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-64",
-              "title": "55. translate(): Translates characters in a string to new characters.",
-              "type": "coding-problem",
-              "badge": "Q55",
-              "sourcePages": [
-                18
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "translate(): Translates characters in a string to new characters."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8559,20 +8242,14 @@
                       "ChXrlX"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-65",
-              "title": "56. encode(): Encodes a string into a binary format.",
-              "type": "coding-problem",
-              "badge": "Q56",
-              "sourcePages": [
-                19
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "encode(): Encodes a string into a binary format."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8609,20 +8286,14 @@
                       "[67, 104, 97, 114, 108, 105, 101]"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-66",
-              "title": "57. decode() : Decodes a binary-encoded string back into the original string.",
-              "type": "coding-problem",
-              "badge": "Q57",
-              "sourcePages": [
-                19
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "decode() : Decodes a binary-encoded string back into the original string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8659,20 +8330,14 @@
                       "Charlie"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-67",
-              "title": "58. overlay(): Replaces a substring within a string with another string.",
-              "type": "coding-problem",
-              "badge": "Q58",
-              "sourcePages": [
-                19
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "overlay(): Replaces a substring within a string with another string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8713,12 +8378,13 @@
               ]
             },
             {
-              "id": "sec-68",
+              "id": "sec-44",
               "title": "59. format_number() : Formats a number as a string with a specific number of decimal places.",
               "type": "coding-problem",
               "badge": "Q59",
               "sourcePages": [
-                19
+                19,
+                20
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -8759,20 +8425,14 @@
                       "4.00"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-69",
-              "title": "60. initcap() : Capitalizes the first letter of each word in a string.",
-              "type": "coding-problem",
-              "badge": "Q60",
-              "sourcePages": [
-                20
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "initcap() : Capitalizes the first letter of each word in a string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8813,8 +8473,8 @@
               ]
             },
             {
-              "id": "sec-70",
-              "title": "61. translate()",
+              "id": "sec-45",
+              "title": "61. translate() (Repetition of previous function at 54.)",
               "type": "coding-problem",
               "badge": "Q61",
               "sourcePages": [
@@ -8824,22 +8484,12 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "(Repetition of previous function at 54.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-71",
-              "title": "62. pad() : Pads a string with a given character.",
-              "type": "coding-problem",
-              "badge": "Q62",
-              "sourcePages": [
-                20
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "pad() : Pads a string with a given character."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8876,20 +8526,14 @@
                       "CharlieXX"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-72",
-              "title": "63. repeat(): Repeats a string a given number of times.",
-              "type": "coding-problem",
-              "badge": "Q63",
-              "sourcePages": [
-                20
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "repeat(): Repeats a string a given number of times."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -8930,7 +8574,7 @@
               ]
             },
             {
-              "id": "sec-73",
+              "id": "sec-46",
               "title": "64. rpad() : Pads the string to the right.",
               "type": "coding-problem",
               "badge": "Q64",
@@ -8976,20 +8620,14 @@
                       "CharlieXXXX"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-74",
-              "title": "65. lpad(): Pads the string to the left.",
-              "type": "coding-problem",
-              "badge": "Q65",
-              "sourcePages": [
-                21
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "lpad(): Pads the string to the left."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9030,8 +8668,8 @@
               ]
             },
             {
-              "id": "sec-75",
-              "title": "66. trim()",
+              "id": "sec-47",
+              "title": "66. trim() (Repetition of previous function at 45.)",
               "type": "coding-problem",
               "badge": "Q66",
               "sourcePages": [
@@ -9041,22 +8679,12 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "(Repetition of previous function at 45.)"
-                }
-              ]
-            },
-            {
-              "id": "sec-76",
-              "title": "67. soundex(): Returns the soundex of a string, which is a phonetic representation of the string.",
-              "type": "coding-problem",
-              "badge": "Q67",
-              "sourcePages": [
-                21
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "soundex(): Returns the soundex of a string, which is a phonetic representation of the string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9097,7 +8725,7 @@
               ]
             },
             {
-              "id": "sec-77",
+              "id": "sec-48",
               "title": "68. sounds_like() : Compares two strings to see if they sound alike (using Soundex).",
               "type": "coding-problem",
               "badge": "Q68",
@@ -9147,10 +8775,10 @@
               ]
             },
             {
-              "id": "sec-78",
-              "title": "69. current_date():Returns the current date.",
-              "type": "coding-problem",
-              "badge": "Q69",
+              "id": "sec-49",
+              "title": "Date and Time Functions 69. current_date():Returns the current date.",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 22
               ],
@@ -9197,7 +8825,7 @@
               ]
             },
             {
-              "id": "sec-79",
+              "id": "sec-50",
               "title": "70. current_timestamp(): Returns the current timestamp.",
               "type": "coding-problem",
               "badge": "Q70",
@@ -9247,7 +8875,7 @@
               ]
             },
             {
-              "id": "sec-80",
+              "id": "sec-51",
               "title": "71. date_add(): Adds a number of days to a date.",
               "type": "coding-problem",
               "badge": "Q71",
@@ -9297,7 +8925,7 @@
               ]
             },
             {
-              "id": "sec-81",
+              "id": "sec-52",
               "title": "72. date_sub():Subtracts a number of days from a date.",
               "type": "coding-problem",
               "badge": "Q72",
@@ -9343,20 +8971,14 @@
                       "2025-01-21"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-82",
-              "title": "73. date(): Returns the erence between two dates.",
-              "type": "coding-problem",
-              "badge": "Q73",
-              "sourcePages": [
-                23
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "date(): Returns the erence between two dates."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9397,7 +9019,7 @@
               ]
             },
             {
-              "id": "sec-83",
+              "id": "sec-53",
               "title": "74. to_date():Converts a string to a date.",
               "type": "coding-problem",
               "badge": "Q74",
@@ -9447,7 +9069,7 @@
               ]
             },
             {
-              "id": "sec-84",
+              "id": "sec-54",
               "title": "75. to_timestamp(): Converts a string to a timestamp.",
               "type": "coding-problem",
               "badge": "Q75",
@@ -9497,7 +9119,7 @@
               ]
             },
             {
-              "id": "sec-85",
+              "id": "sec-55",
               "title": "76. from_unixtime(): Converts a Unix timestamp to a timestamp.",
               "type": "coding-problem",
               "badge": "Q76",
@@ -9547,12 +9169,14 @@
               ]
             },
             {
-              "id": "sec-86",
+              "id": "sec-56",
               "title": "77. unix_timestamp(): Converts a timestamp to a Unix timestamp.",
               "type": "coding-problem",
               "badge": "Q77",
               "sourcePages": [
-                24
+                24,
+                25,
+                26
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -9593,20 +9217,14 @@
                       "1674790520"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-87",
-              "title": "78. year() : Extracts the year from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q78",
-              "sourcePages": [
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "year() : Extracts the year from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9643,20 +9261,14 @@
                       "2025"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-88",
-              "title": "79. month() : Extracts the month from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q79",
-              "sourcePages": [
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "month() : Extracts the month from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9693,20 +9305,14 @@
                       "1"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-89",
-              "title": "80. dayofmonth(): Extracts the day of the month from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q80",
-              "sourcePages": [
-                25
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "dayofmonth(): Extracts the day of the month from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9743,20 +9349,14 @@
                       "26"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-90",
-              "title": "81. dayofweek() : Extracts the day of the week from a timestamp (1 = Sunday, 7 = Saturday).",
-              "type": "coding-problem",
-              "badge": "Q81",
-              "sourcePages": [
-                25
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "dayofweek() : Extracts the day of the week from a timestamp (1 = Sunday, 7 = Saturday)."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9793,20 +9393,14 @@
                       "7"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-91",
-              "title": "82. dayofyear(): Extracts the day of the year from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q82",
-              "sourcePages": [
-                25
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "dayofyear(): Extracts the day of the year from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9843,20 +9437,14 @@
                       "26"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-92",
-              "title": "83. hour(): Extracts the hour from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q83",
-              "sourcePages": [
-                25
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "hour(): Extracts the hour from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9893,20 +9481,14 @@
                       "10"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-93",
-              "title": "84. minute(): Extracts the minute from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q84",
-              "sourcePages": [
-                26
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "minute(): Extracts the minute from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9943,20 +9525,14 @@
                       "30"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-94",
-              "title": "85. second(): Extracts the second from a timestamp.",
-              "type": "coding-problem",
-              "badge": "Q85",
-              "sourcePages": [
-                26
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "second(): Extracts the second from a timestamp."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -9997,7 +9573,7 @@
               ]
             },
             {
-              "id": "sec-95",
+              "id": "sec-57",
               "title": "86. date_format(): Formats a timestamp according to a given format.",
               "type": "coding-problem",
               "badge": "Q86",
@@ -10047,7 +9623,7 @@
               ]
             },
             {
-              "id": "sec-96",
+              "id": "sec-58",
               "title": "87. last_day(): Returns the last day of the month for a given date.",
               "type": "coding-problem",
               "badge": "Q87",
@@ -10097,8 +9673,8 @@
               ]
             },
             {
-              "id": "sec-97",
-              "title": "88. next_day(): Returns the first day of the week after a given date. You can specify the week day (e.g.,",
+              "id": "sec-59",
+              "title": "88. next_day(): Returns the first day of the week after a given date. You can specify the week day (e.g., 'Sunday', 'Monday').",
               "type": "coding-problem",
               "badge": "Q88",
               "sourcePages": [
@@ -10107,10 +9683,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "'Sunday', 'Monday')."
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -10147,20 +9719,14 @@
                       "2025-01-27"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-98",
-              "title": "89. trunc(): Truncates a date to a specific format, such as the start of the month or year.",
-              "type": "coding-problem",
-              "badge": "Q89",
-              "sourcePages": [
-                27
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "trunc(): Truncates a date to a specific format, such as the start of the month or year."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -10201,7 +9767,7 @@
               ]
             },
             {
-              "id": "sec-99",
+              "id": "sec-60",
               "title": "90. add_months(): Adds or subtracts months to a date.",
               "type": "coding-problem",
               "badge": "Q90",
@@ -10251,12 +9817,13 @@
               ]
             },
             {
-              "id": "sec-100",
+              "id": "sec-61",
               "title": "91. months_between(): Returns the number of months between two dates.",
               "type": "coding-problem",
               "badge": "Q91",
               "sourcePages": [
-                27
+                27,
+                28
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -10297,20 +9864,14 @@
                       "0.85"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-101",
-              "title": "92. weekofyear(): Returns the week of the year from a given date.",
-              "type": "coding-problem",
-              "badge": "Q92",
-              "sourcePages": [
-                28
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "weekofyear(): Returns the week of the year from a given date."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -10347,20 +9908,14 @@
                       "4"
                     ]
                   ]
-                }
-              ]
-            },
-            {
-              "id": "sec-102",
-              "title": "93. timestamp(): Creates a timestamp from a date or string.",
-              "type": "coding-problem",
-              "badge": "Q93",
-              "sourcePages": [
-                28
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "timestamp(): Creates a timestamp from a date or string."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -10401,7 +9956,7 @@
               ]
             },
             {
-              "id": "sec-103",
+              "id": "sec-62",
               "title": "94. weekofyear()",
               "type": "coding-problem",
               "badge": "Q94",
@@ -10418,7 +9973,7 @@
               ]
             },
             {
-              "id": "sec-104",
+              "id": "sec-63",
               "title": "95. date_trunc(): Truncates a date or timestamp to the specified precision.",
               "type": "coding-problem",
               "badge": "Q95",
@@ -10468,16 +10023,23 @@
               ]
             },
             {
-              "id": "sec-105",
-              "title": "96. array() : Creates an array from the given values.",
-              "type": "coding-problem",
-              "badge": "Q96",
+              "id": "sec-64",
+              "title": "Array Functions",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 29
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "array() : Creates an array from the given values."
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -10518,7 +10080,7 @@
               ]
             },
             {
-              "id": "sec-106",
+              "id": "sec-65",
               "title": "97. array_contains(): Checks if a specified value is in the array.",
               "type": "coding-problem",
               "badge": "Q97",
@@ -10573,7 +10135,7 @@
               ]
             },
             {
-              "id": "sec-107",
+              "id": "sec-66",
               "title": "98. array_distinct() : Removes duplicate values from the array.",
               "type": "coding-problem",
               "badge": "Q98",
@@ -10623,7 +10185,7 @@
               ]
             },
             {
-              "id": "sec-108",
+              "id": "sec-67",
               "title": "99. array_intersect(): Returns the intersection of two arrays.",
               "type": "coding-problem",
               "badge": "Q99",
@@ -10673,7 +10235,7 @@
               ]
             },
             {
-              "id": "sec-109",
+              "id": "sec-68",
               "title": "100. array_union(): Returns the union of two arrays (combines them and removes duplicates).",
               "type": "coding-problem",
               "badge": "Q100",
@@ -10767,7 +10329,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "Data Cleaning with Apache Spark",
+              "title": "DATA CLEANING IN PYSPARK Data Cleaning with Apache Spark Spark Schema",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -10791,10 +10353,6 @@
                 "OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (EOL while scanning string literal)."
               ],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Spark Schema"
-                },
                 {
                   "kind": "list",
                   "ordered": false,
@@ -11589,7 +11147,7 @@
           "category": "PySpark & Spark",
           "kind": "pdf-text",
           "pageCount": 6,
-          "sectionCount": 11,
+          "sectionCount": 3,
           "source": {
             "document": "CORE TOPICS/PYSPARK/NOTES/HANDLING CORRUPTED RECORDS.pdf",
             "pageCount": 6,
@@ -11626,7 +11184,8 @@
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
-                2
+                2,
+                3
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -11638,109 +11197,18 @@
                 {
                   "kind": "subheading",
                   "text": "following types of corrupted records"
-                }
-              ]
-            },
-            {
-              "id": "sec-3",
-              "title": "1. Field Count Mismatch: When the number of fields (columns) in a row doesn't match",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "the expected number of columns. This might happen due to missing values or extra delimiters in the data."
-                }
-              ]
-            },
-            {
-              "id": "sec-4",
-              "title": "2. Malformed Data: Data that doesn't conform to the expected data type for a column.",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "For example, a numeric column containing alphabetic characters."
-                }
-              ]
-            },
-            {
-              "id": "sec-5",
-              "title": "3. Invalid Encoding: Records may be corrupted if the encoding of the data doesn't",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "match the specified encoding, resulting in unreadable or unexpected characters."
-                }
-              ]
-            },
-            {
-              "id": "sec-6",
-              "title": "4. Quoted Fields Issues: If the CSV file contains fields enclosed in quotes, there might be",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "issues with missing or unbalanced quotes, which can cause problems in parsing the data."
-                }
-              ]
-            },
-            {
-              "id": "sec-7",
-              "title": "5. Delimiter Issues: If the delimiter used in the CSV file doesn't match the one specified,",
-              "type": "coding-problem",
-              "badge": "Q5",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "or if it is inconsistent across records, it can cause corrupted records."
-                }
-              ]
-            },
-            {
-              "id": "sec-8",
-              "title": "6. Null or Empty Records: Records that are entirely empty or contain only null values",
-              "type": "coding-problem",
-              "badge": "Q6",
-              "sourcePages": [
-                2,
-                3
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "might also be considered corrupted."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Field Count Mismatch: When the number of fields (columns) in a row doesn't match the expected number of columns. This might happen due to missing values or extra delimiters in the data.",
+                    "Malformed Data: Data that doesn't conform to the expected data type for a column. For example, a numeric column containing alphabetic characters.",
+                    "Invalid Encoding: Records may be corrupted if the encoding of the data doesn't match the specified encoding, resulting in unreadable or unexpected characters.",
+                    "Quoted Fields Issues: If the CSV file contains fields enclosed in quotes, there might be issues with missing or unbalanced quotes, which can cause problems in parsing the data.",
+                    "Delimiter Issues: If the delimiter used in the CSV file doesn't match the one specified, or if it is inconsistent across records, it can cause corrupted records.",
+                    "Null or Empty Records: Records that are entirely empty or contain only null values might also be considered corrupted."
+                  ]
                 },
                 {
                   "kind": "paragraph",
@@ -11759,47 +11227,13 @@
                   "text": "To handle corrupted records in PySpark when reading a CSV file, you can specify the mode"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "parameter in the spark.read.csv() function"
-                }
-              ]
-            },
-            {
-              "id": "sec-9",
-              "title": "1. PERMISSIVE: Default mode. It allows records to be partially parsed even if they contain",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                3
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
                   "kind": "paragraph",
-                  "text": "corrupted data. The corrupted records are processed and the data is returned, filling in with nulls if necessary."
+                  "text": "parameter in the spark.read.csv() function: 1. PERMISSIVE: Default mode. It allows records to be partially parsed even if they contain corrupted data. The corrupted records are processed and the data is returned, filling in with nulls if necessary."
                 }
               ]
             },
             {
-              "id": "sec-10",
-              "title": "2. DROPMALFORMED: In this mode, any records that are malformed (not conforming to",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                3
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "the schema) are dropped."
-                }
-              ]
-            },
-            {
-              "id": "sec-11",
+              "id": "sec-3",
               "title": "3. FAILFAST: If any record is malformed, the entire read operation will fail immediately.",
               "type": "coding-problem",
               "badge": "Q3",
@@ -11871,7 +11305,7 @@
           "category": "PySpark & Spark",
           "kind": "pdf-text",
           "pageCount": 40,
-          "sectionCount": 53,
+          "sectionCount": 51,
           "source": {
             "document": "CORE TOPICS/PYSPARK/NOTES/PYSPARK CONCEPTS - OVERALL.pdf",
             "pageCount": 40,
@@ -11882,7 +11316,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "Union and UnionByName transformation",
+              "title": "PYSPARK CONCEPTS Union and UnionByName transformation Concept :- union works when the columns of both DataFrames being joined are in the same order. It can give surprisingly wrong results when the schemas aren’t the same.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -11895,10 +11329,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Concept :union works when the columns of both DataFrames being joined are in the same order. It can give surprisingly wrong results when the schemas aren’t the same."
-                },
                 {
                   "kind": "paragraph",
                   "text": "unionByName works when both DataFrames have the same columns, but in a different order."
@@ -12017,7 +11447,7 @@
             },
             {
               "id": "sec-2",
-              "title": "pySpark Window Ranking Functions",
+              "title": "pySpark Window Ranking Functions Definitions:",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12026,10 +11456,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Definitions"
-                },
                 {
                   "kind": "subheading",
                   "text": "Window function"
@@ -12082,11 +11508,10 @@
             },
             {
               "id": "sec-4",
-              "title": "Employee_Name • Age • Department • Salary •",
+              "title": "Employee_Name • Age • Department • Salary • 1 Nitya 28 Sales 3000 2 Abhishek 33 Sales 4600 Sandeep 40 Sales 4100 4 Rakesh 25 Finance 3000 5 Ram 28 Sales 3000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
-                7,
                 8
               ],
               "origin": "text",
@@ -12094,15 +11519,17 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Nitya 28 Sales 3000 2 Abhishek 33 Sales 4600 Sandeep 40 Sales 4100 4 Rakesh 25 Finance 3000 5 Ram 28 Sales 3000 6 Srishti 46 Management 3300 7 Arbind 26 Finance 3900 8 Hitesh 30 Marketing 3000 9 Kailash 29 Marketing 2000 10 Sushma 39 Sales 4100"
+                  "text": "6 Srishti 46 Management 3300 7 Arbind 26 Finance 3900 8 Hitesh 30 Marketing 3000 9 Kailash 29 Marketing 2000 10 Sushma 39 Sales 4100"
                 },
                 {
                   "kind": "paragraph",
                   "text": "10 rows"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Using cume_dist()"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using cume_dist():",
+                  "origin": "text"
                 },
                 {
                   "kind": "paragraph",
@@ -12132,8 +11559,14 @@
                   "text": "1 Rakesh 25 Finance 3000 0.5 2 Arbind 26 Finance 3900 1 3 Srishti 46 Management 3300 1 4 Kailash 29 Marketing 2000 0.5 5 Hitesh 30 Marketing 3000 1 6 Nitya 28 Sales 3000 0.4 7 Ram 28 Sales 3000 0.4 10 rows"
                 },
                 {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using lag()",
+                  "origin": "text"
+                },
+                {
                   "kind": "paragraph",
-                  "text": "Using lag() A lag() function is used to access previous rows’ data as per the defined offset value in the function."
+                  "text": "A lag() function is used to access previous rows’ data as per the defined offset value in the function."
                 },
                 {
                   "kind": "code",
@@ -12157,7 +11590,17 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Rakesh 25 Finance 3000 null 2 Arbind 26 Finance 3900 null 3 Srishti 46 Management 3300 null 4 Kailash 29 Marketing 2000 null 5 Hitesh 30 Marketing 3000 null Nitya 28 Sales 3000 null 6 Nitya 28 Sales 3000 null 7 Ram 28 Sales 3000 null 10 rows Using lead() A lead() function is used to access next rows data as per the defined offset value in the function."
+                  "text": "1 Rakesh 25 Finance 3000 null 2 Arbind 26 Finance 3900 null 3 Srishti 46 Management 3300 null 4 Kailash 29 Marketing 2000 null 5 Hitesh 30 Marketing 3000 null Nitya 28 Sales 3000 null 6 Nitya 28 Sales 3000 null 7 Ram 28 Sales 3000 null 10 rows"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using lead()",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "A lead() function is used to access next rows data as per the defined offset value in the function."
                 },
                 {
                   "kind": "code",
@@ -12186,7 +11629,7 @@
             },
             {
               "id": "sec-8",
-              "title": "Ranking function",
+              "title": "Ranking function Ranking Function",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12198,7 +11641,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Ranking Function The function returns the statistical rank of a given value for each row in a partition or group. The goal of this function is to provide consecutive numbering of the rows in the resultant column, set by the order selected in the Window.partition for each partition specified in the OVER clause. E.g. row_number(), rank(), dense_rank(), etc."
+                  "text": "The function returns the statistical rank of a given value for each row in a partition or group. The goal of this function is to provide consecutive numbering of the rows in the resultant column, set by the order selected in the Window.partition for each partition specified in the OVER clause. E.g. row_number(), rank(), dense_rank(), etc."
                 },
                 {
                   "kind": "paragraph",
@@ -12242,7 +11685,7 @@
             },
             {
               "id": "sec-9",
-              "title": "Roll_No • Student_Name • Subject • Marks •",
+              "title": "Roll_No • Student_Name • Subject • Marks • 1 101 Ram Biology 80",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12253,7 +11696,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 101 Ram Biology 80 2 103 Sita Social Science 78 3 104 Lakshman Sanskrit 58 4 102 Kunal Phisycs 89 5 101 Ram Biology 80 6 106 Srishti Maths 70 7 108 Sandeep Physics 75 8 107 Hitesh Maths 88 9 109 Kailash Maths 90 10 105 Abhishek Social Science 84 10 rows Using row_number(). row_number() function is used to gives a sequential number to each row present in the table."
+                  "text": "2 103 Sita Social Science 78 3 104 Lakshman Sanskrit 58 4 102 Kunal Phisycs 89 5 101 Ram Biology 80 6 106 Srishti Maths 70 7 108 Sandeep Physics 75 8 107 Hitesh Maths 88 9 109 Kailash Maths 90 10 105 Abhishek Social Science 84 10 rows Using row_number(). row_number() function is used to gives a sequential number to each row present in the table."
                 },
                 {
                   "kind": "code",
@@ -12281,7 +11724,17 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "10 rows Using rank() The rank function is used to give ranks to rows specified in the window partition. This function leaves gaps in rank if there are ties."
+                  "text": "10 rows"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using rank()",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "The rank function is used to give ranks to rows specified in the window partition. This function leaves gaps in rank if there are ties."
                 },
                 {
                   "kind": "code",
@@ -12307,8 +11760,14 @@
                   "text": "1 101 Ram Biology 80 1 2 101 Ram Biology 80 1 3 106 Srishti Maths 70 1 4 107 Hitesh Maths 88 2 5 109 Kailash Maths 90 3 6 102 Kunal Phisycs 89 1 7 108 Sandeep Physics 75 1 10 rows"
                 },
                 {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using percent_rank()",
+                  "origin": "text"
+                },
+                {
                   "kind": "paragraph",
-                  "text": "Using percent_rank() This function is similar to rank() function. It also provides rank to rows but in a percentile format."
+                  "text": "This function is similar to rank() function. It also provides rank to rows but in a percentile format."
                 },
                 {
                   "kind": "code",
@@ -12335,8 +11794,14 @@
                   "text": "1 101 Ram Biology 80 0 2 101 Ram Biology 80 0 3 106 Srishti Maths 70 0 4 107 Hitesh Maths 88 0.5 5 109 Kailash Maths 90 1 6 102 Kunal Phisycs 89 0 7 108 Sandeep Physics 75 0 10 rows"
                 },
                 {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "Using dense_rank()",
+                  "origin": "text"
+                },
+                {
                   "kind": "paragraph",
-                  "text": "Using dense_rank() This function is used to get the rank of each row in the form of row numbers. This is similar to rank() function, there is only one difference the rank function leaves gaps in rank when there are ties."
+                  "text": "This function is used to get the rank of each row in the form of row numbers. This is similar to rank() function, there is only one difference the rank function leaves gaps in rank when there are ties."
                 },
                 {
                   "kind": "code",
@@ -12365,7 +11830,7 @@
             },
             {
               "id": "sec-14",
-              "title": "Aggregate functions",
+              "title": "Aggregate functions Aggregate function",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12377,7 +11842,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Aggregate function An aggregate function or aggregation function is a function where the values of multiple rows are grouped to form a single summary value. The definition of the groups of rows on which they operate is done by using the SQL GROUP BY clause. E.g. AVERAGE, SUM, MIN, MAX, etc."
+                  "text": "An aggregate function or aggregation function is a function where the values of multiple rows are grouped to form a single summary value. The definition of the groups of rows on which they operate is done by using the SQL GROUP BY clause. E.g. AVERAGE, SUM, MIN, MAX, etc."
                 },
                 {
                   "kind": "code",
@@ -12393,7 +11858,7 @@
             },
             {
               "id": "sec-15",
-              "title": "Employee_Name • Department • Salary •",
+              "title": "Employee_Name • Department • Salary • 1 Ram Sales 3000 2 Meena Sales 4600 3 Abhishek Sales 4100 4 Kunal Finance 3000 5 Ram Sales 3000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12404,7 +11869,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Ram Sales 3000 2 Meena Sales 4600 3 Abhishek Sales 4100 4 Kunal Finance 3000 5 Ram Sales 3000 6 Srishti Management 3300 7 Sandeep Finance 3900 8 Hitesh Marketing 3000 9 Kailash Marketing 2000 10 Shyam Sales 4100"
+                  "text": "6 Srishti Management 3300 7 Sandeep Finance 3900 8 Hitesh Marketing 3000 9 Kailash Marketing 2000 10 Shyam Sales 4100"
                 },
                 {
                   "kind": "paragraph",
@@ -12447,7 +11912,7 @@
             },
             {
               "id": "sec-17",
-              "title": "id • input_timestamp •",
+              "title": "id • input_timestamp • 1 1 2019-07-01 12:01:19.000 2 2 2019-06-24 12:01:19.000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12456,10 +11921,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 1 2019-07-01 12:01:19.000 2 2 2019-06-24 12:01:19.000"
-                },
                 {
                   "kind": "paragraph",
                   "text": "2 rows # Converting string datatype to timestamp"
@@ -12474,7 +11935,7 @@
             },
             {
               "id": "sec-18",
-              "title": "id • input_timestamp • timestamptype •",
+              "title": "id • input_timestamp • timestamptype • 1 1 2019-07-01 12:01:19.000 2019-07-01T12:01:19.000+0000 2 2 2019-06-24 12:01:19.000 2019-06-24T12:01:19.000+0000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12483,10 +11944,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 1 2019-07-01 12:01:19.000 2019-07-01T12:01:19.000+0000 2 2 2019-06-24 12:01:19.000 2019-06-24T12:01:19.000+0000"
-                },
                 {
                   "kind": "paragraph",
                   "text": "2 rows"
@@ -12501,23 +11958,6 @@
             },
             {
               "id": "sec-19",
-              "title": "id • input_timestamp •",
-              "type": "concept",
-              "badge": "Topic",
-              "sourcePages": [
-                15
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 1 2019-07-01T12:01:19.000+0000"
-                }
-              ]
-            },
-            {
-              "id": "sec-20",
               "title": "2 2019 06 24T12 01 19 000 0000",
               "type": "concept",
               "badge": "Topic",
@@ -12545,8 +11985,8 @@
               ]
             },
             {
-              "id": "sec-21",
-              "title": "2 2 2019-06-24 12:01:19",
+              "id": "sec-20",
+              "title": "id • input_timestamp • 1 1 2019-07-01 12:01:19 2 2 2019-06-24 12:01:19",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12568,8 +12008,8 @@
               ]
             },
             {
-              "id": "sec-22",
-              "title": "2 2 2019-06-24",
+              "id": "sec-21",
+              "title": "id • to_date(input_timestamp) • 1 1 2019-07-01 2 2 2019-06-24",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12592,8 +12032,8 @@
               ]
             },
             {
-              "id": "sec-23",
-              "title": "employee_name • department • Salary •",
+              "id": "sec-22",
+              "title": "employee_name • department • Salary • 1 Nitya Sales 3000 2 Abhi Sales 4600 3 Rakesh Sales 4100 4 Sandeep finance 3000 5 Abhishek Sales 3000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12604,7 +12044,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Nitya Sales 3000 2 Abhi Sales 4600 3 Rakesh Sales 4100 4 Sandeep finance 3000 5 Abhishek Sales 3000 6 Shyan finance 3300 7 Madan finance 3900 8 Jarin marketing 3000 9 kumar marketing 2000"
+                  "text": "6 Shyan finance 3300 7 Madan finance 3900 8 Jarin marketing 3000 9 kumar marketing 2000"
                 },
                 {
                   "kind": "paragraph",
@@ -12619,12 +12059,11 @@
               ]
             },
             {
-              "id": "sec-24",
-              "title": "employee_name • department • Salary • row •",
+              "id": "sec-23",
+              "title": "employee_name • department • Salary • row • 1 Nitya Sales 3000 1 2 Abhishek Sales 3000 2 3 Rakesh Sales 4100 3 Abhi Sales 4600 4 5 Sandeep finance 3000 1",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
-                17,
                 18
               ],
               "origin": "text",
@@ -12632,7 +12071,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Nitya Sales 3000 1 2 Abhishek Sales 3000 2 3 Rakesh Sales 4100 3 Abhi Sales 4600 4 5 Sandeep finance 3000 1 6 Shyan finance 3300 2 7 Madan finance 3900 3 8 kumar marketing 2000 1 9 Jarin marketing 3000 2 9 rows"
+                  "text": "6 Shyan finance 3300 2 7 Madan finance 3900 3 8 kumar marketing 2000 1 9 Jarin marketing 3000 2 9 rows"
                 },
                 {
                   "kind": "code",
@@ -12643,8 +12082,8 @@
               ]
             },
             {
-              "id": "sec-25",
-              "title": "employee_name • department • Salary • row •",
+              "id": "sec-24",
+              "title": "employee_name • department • Salary • row • 1 Nitya Sales 3000 1 2 Abhishek Sales 3000 2 3 Sandeep finance 3000 1 4 Shyan finance 3300 2 5 kumar marketing 2000 1",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12655,7 +12094,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Nitya Sales 3000 1 2 Abhishek Sales 3000 2 3 Sandeep finance 3000 1 4 Shyan finance 3300 2 5 kumar marketing 2000 1 6 Jarin marketing 3000 2"
+                  "text": "6 Jarin marketing 3000 2"
                 },
                 {
                   "kind": "paragraph",
@@ -12664,7 +12103,7 @@
               ]
             },
             {
-              "id": "sec-26",
+              "id": "sec-25",
               "title": "Drop dublicate record",
               "type": "concept",
               "badge": "Topic",
@@ -12683,12 +12122,11 @@
               ]
             },
             {
-              "id": "sec-27",
-              "title": "id • name • salary •",
+              "id": "sec-26",
+              "title": "id • name • salary • 1 1 ramesh 1000 2 2 Krishna 2000 3 3 Shri 3000 4 4 Pradip 4000 5 1 ramesh 1000",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
-                18,
                 19
               ],
               "origin": "text",
@@ -12696,7 +12134,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 1 ramesh 1000 2 2 Krishna 2000 3 3 Shri 3000 4 4 Pradip 4000 5 1 ramesh 1000 6 2 Krishna 2000 7 3 Shri 3000 8 4 Pradip 4000"
+                  "text": "6 2 Krishna 2000 7 3 Shri 3000 8 4 Pradip 4000"
                 },
                 {
                   "kind": "paragraph",
@@ -12735,7 +12173,7 @@
               ]
             },
             {
-              "id": "sec-28",
+              "id": "sec-27",
               "title": "Explode nested array in pyspark",
               "type": "concept",
               "badge": "Topic",
@@ -12779,7 +12217,7 @@
               ]
             },
             {
-              "id": "sec-29",
+              "id": "sec-28",
               "title": "Splitting multi delimiter row",
               "type": "concept",
               "badge": "Topic",
@@ -12808,7 +12246,7 @@
               ]
             },
             {
-              "id": "sec-30",
+              "id": "sec-29",
               "title": "id • name • marks • mark_details • maths • physics chemistry",
               "type": "concept",
               "badge": "Topic",
@@ -12839,7 +12277,7 @@
               ]
             },
             {
-              "id": "sec-31",
+              "id": "sec-30",
               "title": "id • name • maths • physics • chemistry •",
               "type": "concept",
               "badge": "Topic",
@@ -12860,7 +12298,7 @@
               ]
             },
             {
-              "id": "sec-32",
+              "id": "sec-31",
               "title": "How to check required column is exists or not",
               "type": "interview_question",
               "badge": "Q&A",
@@ -12893,7 +12331,7 @@
               ]
             },
             {
-              "id": "sec-33",
+              "id": "sec-32",
               "title": "pySpark Join",
               "type": "concept",
               "badge": "Topic",
@@ -12920,8 +12358,8 @@
               ]
             },
             {
-              "id": "sec-34",
-              "title": "ID • NAME • Company •",
+              "id": "sec-33",
+              "title": "ID • NAME • Company • 1 1 Saroj company 1 2 2 Nitya company 1 3 3 Abhishek company 2 4 4 Sandeep company 1 5 5 Rakesh company 1",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12930,10 +12368,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 1 Saroj company 1 2 2 Nitya company 1 3 3 Abhishek company 2 4 4 Sandeep company 1 5 5 Rakesh company 1"
-                },
                 {
                   "kind": "paragraph",
                   "text": "5 rows"
@@ -12947,26 +12381,8 @@
               ]
             },
             {
-              "id": "sec-35",
-              "title": "1 1 45000 IT",
-              "type": "concept",
-              "badge": "Topic",
-              "sourcePages": [
-                23,
-                24
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "2 2 145000 Manager"
-                }
-              ]
-            },
-            {
-              "id": "sec-36",
-              "title": "3 6 45000 HR",
+              "id": "sec-34",
+              "title": "ID • salary • department • 1 1 45000 IT 2 2 145000 Manager 3 6 45000 HR 4 5 34000 Sales",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12975,10 +12391,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "4 5 34000 Sales"
-                },
                 {
                   "kind": "paragraph",
                   "text": "4 rows"
@@ -12986,8 +12398,8 @@
               ]
             },
             {
-              "id": "sec-37",
-              "title": "Inner Join",
+              "id": "sec-35",
+              "title": "Inner Join Inner join",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -12998,7 +12410,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Inner join This will join the two PySpark dataframes on key columns, which are common in both dataframes."
+                  "text": "This will join the two PySpark dataframes on key columns, which are common in both dataframes."
                 },
                 {
                   "kind": "paragraph",
@@ -13017,7 +12429,7 @@
               ]
             },
             {
-              "id": "sec-38",
+              "id": "sec-36",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13038,8 +12450,8 @@
               ]
             },
             {
-              "id": "sec-39",
-              "title": "Outer join",
+              "id": "sec-37",
+              "title": "Outer join Full Outer Join",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -13050,7 +12462,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Full Outer Join This join joins the two dataframes with all matching and non-matching rows, we can perform this join in three ways"
+                  "text": "This join joins the two dataframes with all matching and non-matching rows, we can perform this join in three ways"
                 },
                 {
                   "kind": "subheading",
@@ -13077,7 +12489,7 @@
               ]
             },
             {
-              "id": "sec-40",
+              "id": "sec-38",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13109,7 +12521,7 @@
               ]
             },
             {
-              "id": "sec-41",
+              "id": "sec-39",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13153,7 +12565,7 @@
               ]
             },
             {
-              "id": "sec-42",
+              "id": "sec-40",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13197,7 +12609,7 @@
               ]
             },
             {
-              "id": "sec-43",
+              "id": "sec-41",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13237,8 +12649,8 @@
               ]
             },
             {
-              "id": "sec-44",
-              "title": "ID • NAME • Company •",
+              "id": "sec-42",
+              "title": "ID • NAME • Company • 1 1 Mitchell company 1 2 2 Rachin company 1 3 5 Thomas company 1",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -13248,10 +12660,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 1 Mitchell company 1 2 2 Rachin company 1 3 5 Thomas company 1"
-                },
                 {
                   "kind": "paragraph",
                   "text": "3 rows"
@@ -13277,8 +12685,8 @@
               ]
             },
             {
-              "id": "sec-45",
-              "title": "ID • NAME • Company •",
+              "id": "sec-43",
+              "title": "ID • NAME • Company • 1 3 Rohit company 2 2 4 Srini company 1",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -13288,10 +12696,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "1 3 Rohit company 2 2 4 Srini company 1"
-                },
                 {
                   "kind": "paragraph",
                   "text": "2 rows"
@@ -13321,19 +12725,21 @@
                   "origin": "text"
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "# create a view for dataframe named student dataframe.createOrReplaceTempView(\"student\")"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "# create a view for dataframe named student\ndataframe.createOrReplaceTempView(\"student\")",
+                  "origin": "text"
                 },
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "spark.sql(\"select * from student, department where student.ID == department.ID\").display()",
+                  "code": "# create a view for dataframe1 named department\ndataframe1.createOrReplaceTempView(\"department\")\n#use sql expression to select ID column\nspark.sql(\"select * from student, department where student.ID == department.ID\").display()",
                   "origin": "text"
                 }
               ]
             },
             {
-              "id": "sec-46",
+              "id": "sec-44",
               "title": "ID • NAME • Company • ID • salary • department •",
               "type": "concept",
               "badge": "Topic",
@@ -13364,13 +12770,21 @@
                   "origin": "text"
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "# create a view for dataframe named student dataframe.createOrReplaceTempView(\"student\")"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "# create a view for dataframe named student\ndataframe.createOrReplaceTempView(\"student\")",
+                  "origin": "text"
                 },
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "spark.sql(\"select * from student INNER JOIN department on student.ID ==\ndepartment.ID\").show()",
+                  "code": "# create a view for dataframe1 named department\ndataframe1.createOrReplaceTempView(\"department\")",
+                  "origin": "text"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "# inner join on id column using sql expression\nspark.sql(\"select * from student INNER JOIN department on student.ID ==\ndepartment.ID\").show()",
                   "origin": "text"
                 },
                 {
@@ -13378,8 +12792,14 @@
                   "text": "+---+--------+---------+---+------+----------+ | ID| NAME| Company| ID|salary|department|"
                 },
                 {
+                  "kind": "code",
+                  "language": "Text",
+                  "code": "Using functools",
+                  "origin": "text"
+                },
+                {
                   "kind": "paragraph",
-                  "text": "Using functools Functools module provides functions for working with other functions and callable objects to use or extend them without completely rewriting them."
+                  "text": "Functools module provides functions for working with other functions and callable objects to use or extend them without completely rewriting them."
                 },
                 {
                   "kind": "subheading",
@@ -13418,12 +12838,11 @@
               ]
             },
             {
-              "id": "sec-47",
-              "title": "Name • DOB • Gender • salary •",
+              "id": "sec-45",
+              "title": "Name • DOB • Gender • salary • 1 Ram 1991-04-01 M 3000 2 Mike 2000-05-19 M 4000 3 Rohini 1978-09-05 M 4000 4 Maria 1967-12-01 F 4000 5 Jenis 1980-02-17 F 1200",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
-                33,
                 34
               ],
               "origin": "text",
@@ -13431,7 +12850,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "1 Ram 1991-04-01 M 3000 2 Mike 2000-05-19 M 4000 3 Rohini 1978-09-05 M 4000 4 Maria 1967-12-01 F 4000 5 Jenis 1980-02-17 F 1200 6 Ram 1991-04-01 M 3000 7 Mike 2000-05-19 M 4000 8 Rohini 1978-09-05 M 4000 9 Maria 1967-12-01 F 4000 10 Jenis 1980-02-17 F 1200"
+                  "text": "6 Ram 1991-04-01 M 3000 7 Mike 2000-05-19 M 4000 8 Rohini 1978-09-05 M 4000 9 Maria 1967-12-01 F 4000 10 Jenis 1980-02-17 F 1200"
                 },
                 {
                   "kind": "paragraph",
@@ -13440,8 +12859,8 @@
               ]
             },
             {
-              "id": "sec-48",
-              "title": "Filter Columns with None or Null Values",
+              "id": "sec-46",
+              "title": "Filter Columns with None or Null Values the dataframes contains many NULL/None values in columns, in many of the cases before performing any of the operations of the dataframe firstly we have to handle the NULL/None",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -13452,7 +12871,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "the dataframes contains many NULL/None values in columns, in many of the cases before performing any of the operations of the dataframe firstly we have to handle the NULL/None values in order to get the desired result or output, we have to filter those NULL values from the dataframe."
+                  "text": "values in order to get the desired result or output, we have to filter those NULL values from the dataframe."
                 },
                 {
                   "kind": "code",
@@ -13477,8 +12896,8 @@
               ]
             },
             {
-              "id": "sec-49",
-              "title": "drop all columns with null values",
+              "id": "sec-47",
+              "title": "drop all columns with null values PySpark drop() Syntax",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -13490,7 +12909,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "PySpark drop() Syntax The drop() method in PySpark has three optional arguments that may be used to eliminate NULL values from single, any, all, or numerous DataFrame columns. Because drop() is a transformation method, it produces a new DataFrame after removing rows/records from the current Dataframe."
+                  "text": "The drop() method in PySpark has three optional arguments that may be used to eliminate NULL values from single, any, all, or numerous DataFrame columns. Because drop() is a transformation method, it produces a new DataFrame after removing rows/records from the current Dataframe."
                 },
                 {
                   "kind": "paragraph",
@@ -13508,7 +12927,17 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Python interpreter will be restarted. Collecting findspark Using cached findspark-2.0.1-py2.py3-none-any.whl (4.4 kB) Installing collected packages: findspark Successfully installed findspark-2.0.1"
+                  "text": "Python interpreter will be restarted. Collecting findspark"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using cached findspark-2.0.1-py2.py3-none-any.whl (4.4 kB)",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Installing collected packages: findspark Successfully installed findspark-2.0.1 Python interpreter will be restarted."
                 },
                 {
                   "kind": "code",
@@ -13523,7 +12952,7 @@
               ]
             },
             {
-              "id": "sec-50",
+              "id": "sec-48",
               "title": "Remove all columns where the entire column is null",
               "type": "concept",
               "badge": "Topic",
@@ -13536,8 +12965,10 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "pyspark.sql.SparkSession.createDataFrame()"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "pyspark.sql.SparkSession.createDataFrame()",
+                  "origin": "text"
                 },
                 {
                   "kind": "subheading",
@@ -13570,7 +13001,7 @@
               ]
             },
             {
-              "id": "sec-51",
+              "id": "sec-49",
               "title": "Filtering rows based on column values",
               "type": "concept",
               "badge": "Topic",
@@ -13592,8 +13023,10 @@
                   "text": "+---+-------+---------+ | ID| NAME| Company|"
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "Using where() function"
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "Using where() function",
+                  "origin": "text"
                 },
                 {
                   "kind": "paragraph",
@@ -13614,7 +13047,7 @@
               ]
             },
             {
-              "id": "sec-52",
+              "id": "sec-50",
               "title": "Count rows based on condition in Pyspark",
               "type": "concept",
               "badge": "Topic",
@@ -13626,13 +13059,9 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Using where() function. Using filter() function."
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName('sparkdf').getOrCreate()\ndata =[[\"1\",\"Nitya\",\"vignan\"],\n        [\"2\",\"Nitesh\",\"vvit\"],\n        [\"3\",\"Neha\",\"vvit\"],\n        [\"4\",\"Neerak\",\"vignan\"],\n        [\"1\",\"Neekung\",\"vignan\"],\n        [\"5\",\"Neelam\",\"iit\"]]\ncolumns = ['ID','NAME','college']\ndataframe = spark.createDataFrame(data,columns)\ndataframe.show()",
+                  "code": "Using where() function.\nUsing filter() function.\nfrom pyspark.sql import SparkSession\nspark = SparkSession.builder.appName('sparkdf').getOrCreate()\ndata =[[\"1\",\"Nitya\",\"vignan\"],\n        [\"2\",\"Nitesh\",\"vvit\"],\n        [\"3\",\"Neha\",\"vvit\"],\n        [\"4\",\"Neerak\",\"vignan\"],\n        [\"1\",\"Neekung\",\"vignan\"],\n        [\"5\",\"Neelam\",\"iit\"]]\ncolumns = ['ID','NAME','college']\ndataframe = spark.createDataFrame(data,columns)\ndataframe.show()",
                   "origin": "text"
                 },
                 {
@@ -13640,8 +13069,10 @@
                   "text": "+---+-------+-------+ | ID| NAME|college|"
                 },
                 {
-                  "kind": "paragraph",
-                  "text": "dataframe.count()"
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "dataframe.count()",
+                  "origin": "text"
                 },
                 {
                   "kind": "output",
@@ -13671,7 +13102,7 @@
               ]
             },
             {
-              "id": "sec-53",
+              "id": "sec-51",
               "title": "Scenario based question",
               "type": "concept",
               "badge": "Topic",
@@ -15163,7 +14594,7 @@
           "category": "PySpark & Spark",
           "kind": "pdf-text",
           "pageCount": 27,
-          "sectionCount": 28,
+          "sectionCount": 26,
           "source": {
             "document": "CORE TOPICS/PYSPARK/THEROTICAL Q&A/PYSAPRK THEORY - 56 Q&A.pdf",
             "pageCount": 27,
@@ -15174,7 +14605,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "How to Remove Duplicate Rows ?",
+              "title": "56. How to Remove Duplicate Rows ?",
               "type": "interview_question",
               "badge": "Q56",
               "sourcePages": [
@@ -15199,7 +14630,7 @@
             },
             {
               "id": "sec-2",
-              "title": "Why Spark processing is faster than MapReduce jobs?",
+              "title": "1. Why Spark processing is faster than MapReduce jobs?",
               "type": "interview_question",
               "badge": "Q1",
               "sourcePages": [
@@ -15398,7 +14829,7 @@
             },
             {
               "id": "sec-4",
-              "title": "Difference between Cache and Persist ?",
+              "title": "16. Difference between Cache and Persist ?",
               "type": "interview_question",
               "badge": "Q16",
               "sourcePages": [
@@ -15422,23 +14853,10 @@
                 {
                   "kind": "paragraph",
                   "text": "cache() : Dataset.this.type 1) persist() : Dataset.this.type"
-                }
-              ]
-            },
-            {
-              "id": "sec-5",
-              "title": "2. persist(newLevel : org.apache.spark.storage.StorageLevel) :",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                9
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
                   "kind": "paragraph",
-                  "text": "Dataset.this.type"
+                  "text": "2) persist(newLevel : org.apache.spark.storage.StorageLevel) : Dataset.this.type"
                 },
                 {
                   "kind": "subheading",
@@ -15451,8 +14869,8 @@
               ]
             },
             {
-              "id": "sec-6",
-              "title": "What is Unpersist ?",
+              "id": "sec-5",
+              "title": "17. What is Unpersist ?",
               "type": "interview_question",
               "badge": "Q17",
               "sourcePages": [
@@ -15491,16 +14909,15 @@
               ]
             },
             {
-              "id": "sec-7",
-              "title": "What is shuffling in spark ?",
+              "id": "sec-6",
+              "title": "19. What is shuffling in spark ?",
               "type": "interview_question",
               "badge": "Q19",
               "sourcePages": [
                 10,
                 11,
                 12,
-                13,
-                14
+                13
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -15523,7 +14940,37 @@
                     "Using wholeTextFiles() : rdd3 =spark.sparkContext.wholeTextFiles(\"/path/textFile.txt\") 23. Types of RDD ? PairRDDFunctions or PairRDD – Pair RDD is a key-value pair ,ShuffledRDD,DoubleRDD – SequenceFileRDD ,HadoopRDD ,ParallelCollectionRDD 24.When to use RDDs?",
                     "When we want to do low-level transformations on the dataset.",
                     "It does not automatically infer the schema of the ingested data, we need to specify the schema of each and every dataset when we create an RDD. 1. Transformations : Transformations are lazy operations. [It is a function that produces new RDD from the existingSpark will not start the execution of the process until an ACTION ] such as flatMap(), map(), reduceByKey(), filter() 2. Actions – operations that trigger computation and return RDD values. such as collect() , count() , first() , max() etc.",
-                    "Their are two type : Narrow and Wider Transformation 1.Narrow Transformation :is compute data that live on a single partition. like map() , flatMap() ,filter() 2.Wider Transformation : is compute data that live on many partitions. like groupByKey() ,aggregateByKey() ,repartition() etc. Narrow transformations: Wide transformations: compute data that live on a single compute data that live on many partitions. partition.[like map() and filter()] Narrow transformations transform data it involve a shuffle of the data between the without any shuffle involved. partitions. Narrow transformations convert each input Wide transformations convert input partition to only one output partition. partition to only many output partition. Functions such as map(), mapPartition(), groupByKey(), aggregateByKey(), flatMap(), filter(), union() aggregate(), join(), repartition(). 26. map vs flatmap vs filter ? map() flatMap() filter() Spark map function expresses a Spark flatMap function expresses transformation is used to filter one-to-one transformation a one-to-many transformation. the records in an RDD. used to apply lambda function it is similar to map() on every element of it returns a new RDD. RDD/DataFrame. it returns a new RDD . 27.collect vs collectlAslist vs select() collect() collectAsList() select () collect() is an action that collectAsList() action select() is a transformation returns the entire data set function is similar to that returns a new in an Array to the driver. collect() but it returns Java DataFrame and holds the util list. columns that are selected. it is used to retrieve the it is used to retrieve all the It used to select the single, action output when you have elements of the multiple, column by the index, all RDD/DataFrame/Dataset (from columns from the list and also very small result set and all nodes) to the driver node the nested columns from the calling . DataFrame. 28.Why DF is faster than RDD? RDD – RDD API is slower to perform simple grouping and aggregation operations. DataFrame – DataFrame API is very easy to use. It is faster for exploratory analysis, creating aggregated statistics on large data sets. DataSet – In Dataset it is faster to perform aggregation operation on plenty of data sets. 29. RDDs vs. Dataframes vs. Datasets ? RDD DataFrame DataSet RDD is a distributed collection of It is also the distributed It is an extension of Dataframes data elements without any collection organized into the with more features like type- schema. named columns safety and object-oriented interface. No in-built optimization engine It uses a catalyst optimizer for It also uses a catalyst optimizer for RDDs. optimization. for optimization purposes. Here, we need to define the It will automatically find out the It will also automatically find out schema manually. schema of the dataset. the schema of the dataset by using the SQL Engine. RDD is slower than both It provides an easy API to Dataset is faster than RDDs but a Dataframes and Datasets to perform aggregation operations. bit slower than Dataframes. perform simple operations like It performs aggregation faster grouping the data. than both RDDs and Datasets 30. Pivot and Unpivot a Spark Data Frame ?",
+                    "Their are two type : Narrow and Wider Transformation 1.Narrow Transformation :is compute data that live on a single partition. like map() , flatMap() ,filter() 2.Wider Transformation : is compute data that live on many partitions. like groupByKey() ,aggregateByKey() ,repartition() etc. Narrow transformations: Wide transformations: compute data that live on a single compute data that live on many partitions. partition.[like map() and filter()] Narrow transformations transform data it involve a shuffle of the data between the without any shuffle involved. partitions. Narrow transformations convert each input Wide transformations convert input partition to only one output partition. partition to only many output partition. Functions such as map(), mapPartition(), groupByKey(), aggregateByKey(), flatMap(), filter(), union() aggregate(), join(), repartition(). 26. map vs flatmap vs filter ? map() flatMap() filter() Spark map function expresses a Spark flatMap function expresses transformation is used to filter one-to-one transformation a one-to-many transformation. the records in an RDD. used to apply lambda function it is similar to map() on every element of it returns a new RDD. RDD/DataFrame. it returns a new RDD . 27.collect vs collectlAslist vs select() collect() collectAsList() select () collect() is an action that collectAsList() action select() is a transformation returns the entire data set function is similar to that returns a new in an Array to the driver. collect() but it returns Java DataFrame and holds the util list. columns that are selected. it is used to retrieve the it is used to retrieve all the It used to select the single, action output when you have elements of the multiple, column by the index, all RDD/DataFrame/Dataset (from columns from the list and also very small result set and all nodes) to the driver node the nested columns from the calling . DataFrame. 28.Why DF is faster than RDD? RDD – RDD API is slower to perform simple grouping and aggregation operations. DataFrame – DataFrame API is very easy to use. It is faster for exploratory analysis, creating aggregated statistics on large data sets. DataSet – In Dataset it is faster to perform aggregation operation on plenty of data sets. 29. RDDs vs. Dataframes vs. Datasets ? RDD DataFrame DataSet RDD is a distributed collection of It is also the distributed It is an extension of Dataframes data elements without any collection organized into the with more features like type- schema. named columns safety and object-oriented interface. No in-built optimization engine It uses a catalyst optimizer for It also uses a catalyst optimizer for RDDs. optimization. for optimization purposes. Here, we need to define the It will automatically find out the It will also automatically find out schema manually. schema of the dataset. the schema of the dataset by"
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "using the SQL Engine.",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "RDD is slower than both It provides an easy API to Dataset is faster than RDDs but a Dataframes and Datasets to perform aggregation operations. bit slower than Dataframes. perform simple operations like It performs aggregation faster grouping the data. than both RDDs and Datasets"
+                }
+              ]
+            },
+            {
+              "id": "sec-7",
+              "title": "30. Pivot and Unpivot a Spark Data Frame ?",
+              "type": "interview_question",
+              "badge": "Q30",
+              "sourcePages": [
+                13,
+                14
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
                     "Spark pivot() function is used to pivot/rotate the data from one DataFrame/Dataset column into multiple columns (transform row to column)",
                     "Unpivot is used to transform it back (transform columns to rows).",
                     "Pivot() is an aggregation where one of the grouping columns values transposed into individual columns with distinct data. 31. What is Spark Schema ?",
@@ -15589,7 +15036,7 @@
             },
             {
               "id": "sec-9",
-              "title": "What is Star Schema & snowflake Schema Differentiate Star & Snowflake?",
+              "title": "42. What is Star Schema & snowflake Schema Differentiate Star & Snowflake?",
               "type": "interview_question",
               "badge": "Q42",
               "sourcePages": [
@@ -15626,7 +15073,7 @@
             },
             {
               "id": "sec-10",
-              "title": "What is Data Skewness?",
+              "title": "43. What is Data Skewness?",
               "type": "interview_question",
               "badge": "Q43",
               "sourcePages": [
@@ -15644,7 +15091,7 @@
             },
             {
               "id": "sec-11",
-              "title": "What is catalyst optimizer?",
+              "title": "44. What is catalyst optimizer?",
               "type": "interview_question",
               "badge": "Q44",
               "sourcePages": [
@@ -15661,7 +15108,7 @@
             },
             {
               "id": "sec-12",
-              "title": "Explain Serialization and Deserialization?",
+              "title": "45. Explain Serialization and Deserialization?",
               "type": "interview_question",
               "badge": "Q45",
               "sourcePages": [
@@ -15675,18 +15122,14 @@
                   "text": "Serialization refers to converting objects into a stream of bytes and vice-versa (de-serialization) in an optimal way to transfer it over nodes of network or store it in a file/memory buffer. In distributed systems, data transfer over the network is the most common task. If this is not handled efficiently, you may end up facing numerous problems, like high memory usage, network bottlenecks, and performance issues."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "There are 2 types of serialization supported in spark"
-                },
-                {
                   "kind": "paragraph",
-                  "text": "1.Java serialization: default serialization, easy but slow. 2.Kryo Serialization - 10 times faster than default serialization."
+                  "text": "There are 2 types of serialization supported in spark: 1.Java serialization: default serialization, easy but slow. 2.Kryo Serialization - 10 times faster than default serialization."
                 }
               ]
             },
             {
               "id": "sec-13",
-              "title": "What are PySpark serializers?",
+              "title": "46. What are PySpark serializers?",
               "type": "interview_question",
               "badge": "Q46",
               "sourcePages": [
@@ -15726,7 +15169,7 @@
             },
             {
               "id": "sec-14",
-              "title": "Spark Submit Command?",
+              "title": "52. Spark Submit Command?",
               "type": "interview_question",
               "badge": "Q52",
               "sourcePages": [
@@ -15743,19 +15186,20 @@
             },
             {
               "id": "sec-15",
-              "title": "53. Orc vs Parquet vs Csv vs Json",
+              "title": "53. Orc vs Parquet vs Csv vs Json CSV JSON Parquet Avro comma-separated key-value pairs, It is a columnar format It is a row-based values in a partially structured Only the required format that has a high format. columns will be degree of splitting.",
               "type": "coding-problem",
               "badge": "Q53",
               "sourcePages": [
                 17,
-                18
+                18,
+                19
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "CSV JSON Parquet Avro comma-separated key-value pairs, It is a columnar format It is a row-based values in a partially structured Only the required format that has a high format. columns will be degree of splitting. retrieved/read, CSV is a row-column JSON consumes more data are stored in data is stored in binary based. memory due to columns, they can be format, which CSV provides a simple repeatable column highly compressed. minimizes file size and"
+                  "text": "retrieved/read, CSV is a row-column JSON consumes more data are stored in data is stored in binary based. memory due to columns, they can be format, which CSV provides a simple repeatable column highly compressed. minimizes file size and"
                 },
                 {
                   "kind": "paragraph",
@@ -15771,24 +15215,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "splittable;"
-                }
-              ]
-            },
-            {
-              "id": "sec-16",
-              "title": "54. Deal with bad data : when df reading or creating with specified schema, if posible that data in",
-              "type": "coding-problem",
-              "badge": "Q54",
-              "sourcePages": [
-                19
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "file does not match with schema. 1.PREMISSIVE : it allow bad records. and store in specific column . 2.DROPMALFORMD : it dont allow bad records 3.FAILFAST : stop when it meet corrupt records"
+                  "text": "splittable; 54. Deal with bad data : when df reading or creating with specified schema, if posible that data in file does not match with schema. 1.PREMISSIVE : it allow bad records. and store in specific column . 2.DROPMALFORMD : it dont allow bad records 3.FAILFAST : stop when it meet corrupt records"
                 },
                 {
                   "kind": "code",
@@ -15799,8 +15226,8 @@
               ]
             },
             {
-              "id": "sec-17",
-              "title": "Why out of memory issue occure ?",
+              "id": "sec-16",
+              "title": "55. Why out of memory issue occure ?",
               "type": "interview_question",
               "badge": "Q55",
               "sourcePages": [
@@ -15825,8 +15252,8 @@
               ]
             },
             {
-              "id": "sec-18",
-              "title": "1. it can occur across cluster driver and excuter memoery",
+              "id": "sec-17",
+              "title": "1. it can occur across cluster driver and excuter memoery handling tech. driver memory --driver-memory <XX>G #or --conf spark.driver.memory = <XX>G",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -15837,13 +15264,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "handling tech. driver memory --driver-memory <XX>G #or --conf spark.driver.memory = <XX>G handling tech. executer memory --executer -memory <XX>G #or --conf spark.executer.memory = <XX>G #or spark.driver.maxResultSize"
+                  "text": "handling tech. executer memory --executer -memory <XX>G #or --conf spark.executer.memory = <XX>G #or spark.driver.maxResultSize"
                 }
               ]
             },
             {
-              "id": "sec-19",
-              "title": "How to Remove Duplicate Rows ?",
+              "id": "sec-18",
+              "title": "56. How to Remove Duplicate Rows ?",
               "type": "interview_question",
               "badge": "Q56",
               "sourcePages": [
@@ -15867,13 +15294,13 @@
                   "text": "dropDuplicates() can be used to remove rows that have the same values on multiple selected columns."
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Use distinct() – Remove Duplicate Rows on "
+                  "kind": "paragraph",
+                  "text": "Use distinct() – Remove Duplicate Rows on : # Distinct all columns + count deleted record"
                 },
                 {
                   "kind": "code",
                   "language": "Python",
-                  "code": "# Distinct all columns + count deleted record\nDF = dataframe.distinct()\nprint(\"Distinct count: \",DF.count())\nDF.show()",
+                  "code": "DF = dataframe.distinct()\nprint(\"Distinct count: \",DF.count())\nDF.show()",
                   "origin": "text"
                 },
                 {
@@ -15887,8 +15314,8 @@
                   "origin": "text"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Create SparkContext : Create SparkSession from builder "
+                  "kind": "paragraph",
+                  "text": "Create SparkContext : Create SparkSession from builder :"
                 },
                 {
                   "kind": "code",
@@ -15969,7 +15396,13 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "system Create empty rdd = spark.sparkContext.emptyRDD RDD :with partition : rdd2 = spark.sparkContext.parallelize( ,10) Using rdd3 =spark.sparkContext.wholeTextFiles(\"/path/textFile.txt\")"
+                  "text": "system Create empty rdd = spark.sparkContext.emptyRDD RDD :with partition : rdd2 = spark.sparkContext.parallelize( ,10)"
+                },
+                {
+                  "kind": "code",
+                  "language": "PySpark",
+                  "code": "Using rdd3 =spark.sparkContext.wholeTextFiles(\"/path/textFile.txt\")",
+                  "origin": "text"
                 },
                 {
                   "kind": "subheading",
@@ -16011,17 +15444,7 @@
                 {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df = rdd.toDF()",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Using Spark createDataFrame() : from SparkSession"
-                },
-                {
-                  "kind": "code",
-                  "language": "PySpark",
-                  "code": "df= spark.createDataFrame(rdd).toDF(columns:_*)",
+                  "code": "df = rdd.toDF()\nUsing Spark createDataFrame() : from SparkSession\ndf= spark.createDataFrame(rdd).toDF(columns:_*)",
                   "origin": "text"
                 },
                 {
@@ -16061,12 +15484,13 @@
               ]
             },
             {
-              "id": "sec-20",
+              "id": "sec-19",
               "title": "2. Update The Value of an Existing Column",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
-                22
+                22,
+                23
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -16076,21 +15500,14 @@
                   "language": "PySpark",
                   "code": "df2=df.withColumn(\"salary\", df.salary*3)\ndf2.show()",
                   "origin": "text"
-                }
-              ]
-            },
-            {
-              "id": "sec-21",
-              "title": "3. Update Column Based on Condition : updates gender column with value Male for M, Female for F",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                22,
-                23
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Update Column Based on Condition : updates gender column with value Male for M, Female for F"
+                  ]
+                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -16114,20 +15531,16 @@
               ]
             },
             {
-              "id": "sec-22",
-              "title": "1. withColumnRenamed() to rename a DataFrame column, we often need to rename one column or multiple (or",
+              "id": "sec-20",
+              "title": "5. withColumnRenamed to Rename Column on DataFrame 1. withColumnRenamed() to rename a DataFrame column, we often need to rename one column or multiple (or all) columns on PySpark DataFrame",
               "type": "coding-problem",
-              "badge": "Q1",
+              "badge": "Q5",
               "sourcePages": [
                 23
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "all) columns on PySpark DataFrame"
-                },
                 {
                   "kind": "list",
                   "ordered": false,
@@ -16147,8 +15560,8 @@
               ]
             },
             {
-              "id": "sec-23",
-              "title": "2. PySpark withColumnRenamed – To rename multiple columns",
+              "id": "sec-21",
+              "title": "2. PySpark withColumnRenamed – To rename multiple columns ex:",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -16157,10 +15570,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "ex"
-                },
                 {
                   "kind": "code",
                   "language": "PySpark",
@@ -16198,7 +15607,7 @@
               ]
             },
             {
-              "id": "sec-24",
+              "id": "sec-22",
               "title": "2. Filter Rows with NULL on Multiple Columns",
               "type": "coding-problem",
               "badge": "Q2",
@@ -16217,8 +15626,8 @@
               ]
             },
             {
-              "id": "sec-25",
-              "title": "3. Filter Rows with IS NOT NULL or isNotNull",
+              "id": "sec-23",
+              "title": "3. Filter Rows with IS NOT NULL or isNotNull isNotNull() is used to filter rows that are NOT NULL in DataFrame columns.",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
@@ -16228,10 +15637,6 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "isNotNull() is used to filter rows that are NOT NULL in DataFrame columns."
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
                   "code": "from pyspark.sql.functions import col\ndf.filter(\"state IS NOT NULL\").show()\ndf.filter(\"NOT state IS NULL\").show()\ndf.filter(df.state.isNotNull()).show()\ndf.filter(col(\"state\").isNotNull()).show()",
@@ -16240,7 +15645,7 @@
               ]
             },
             {
-              "id": "sec-26",
+              "id": "sec-24",
               "title": "4. PySpark SQL Filter Rows with NULL Values :",
               "type": "coding-problem",
               "badge": "Q4",
@@ -16269,7 +15674,7 @@
               ]
             },
             {
-              "id": "sec-27",
+              "id": "sec-25",
               "title": "6. Count of Not null in DataFrame muiltiple columns",
               "type": "coding-problem",
               "badge": "Q6",
@@ -16288,8 +15693,8 @@
                   "origin": "text"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "4.Filter startsWith(), endsWith() "
+                  "kind": "paragraph",
+                  "text": "4.Filter startsWith(), endsWith() :"
                 },
                 {
                   "kind": "list",
@@ -16348,13 +15753,9 @@
                   "text": "+---+---------------+ | id| name|"
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Using Spark SQL Expression "
-                },
-                {
                   "kind": "code",
                   "language": "PySpark",
-                  "code": "df.createOrReplaceTempView(\"DATA\")\n//Starts with a String\nspark.sql(\"select * from DATA where name like 'James%'\").show()\n//NOT starts with a String\nspark.sql(\"select * from DATA where name not like 'James%'\").show()",
+                  "code": "Using Spark SQL Expression :\ndf.createOrReplaceTempView(\"DATA\")\n//Starts with a String\nspark.sql(\"select * from DATA where name like 'James%'\").show()\n//NOT starts with a String\nspark.sql(\"select * from DATA where name not like 'James%'\").show()",
                   "origin": "text"
                 },
                 {
@@ -16410,8 +15811,8 @@
               ]
             },
             {
-              "id": "sec-28",
-              "title": "1. 2. 3. df.count(): This function is used to extract number of rows from the Dataframe.",
+              "id": "sec-26",
+              "title": "1. Get number of rows and columns of PySpark dataframe 1. 2. 3. df.count(): This function is used to extract number of rows from the Dataframe.",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
@@ -16495,7 +15896,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "What is Apache Spark?",
+              "title": "1. What is Apache Spark?",
               "type": "interview_question",
               "badge": "Q1",
               "sourcePages": [
@@ -16512,7 +15913,7 @@
             },
             {
               "id": "sec-2",
-              "title": "Why Apache Spark?",
+              "title": "2. Why Apache Spark?",
               "type": "interview_question",
               "badge": "Q2",
               "sourcePages": [
@@ -16529,7 +15930,7 @@
             },
             {
               "id": "sec-3",
-              "title": "What are the components of the Apache Spark Ecosystem?",
+              "title": "3. What are the components of the Apache Spark Ecosystem?",
               "type": "interview_question",
               "badge": "Q3",
               "sourcePages": [
@@ -16575,8 +15976,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Spark can run on Hadoop in the following modes"
+                  "kind": "paragraph",
+                  "text": "Spark can run on Hadoop in the following modes:"
                 },
                 {
                   "kind": "list",
@@ -16768,7 +16169,7 @@
             },
             {
               "id": "sec-4",
-              "title": "How is fault tolerance achieved in Apache Spark?",
+              "title": "50. How is fault tolerance achieved in Apache Spark?",
               "type": "interview_question",
               "badge": "Q50",
               "sourcePages": [
@@ -16791,7 +16192,7 @@
             },
             {
               "id": "sec-5",
-              "title": "What is the role of the Spark Driver in Spark applications?",
+              "title": "51. What is the role of the Spark Driver in Spark applications?",
               "type": "interview_question",
               "badge": "Q51",
               "sourcePages": [
@@ -16808,7 +16209,7 @@
             },
             {
               "id": "sec-6",
-              "title": "What is a worker node in an Apache Spark cluster?",
+              "title": "52. What is a worker node in an Apache Spark cluster?",
               "type": "interview_question",
               "badge": "Q52",
               "sourcePages": [
@@ -16825,7 +16226,7 @@
             },
             {
               "id": "sec-7",
-              "title": "Why is Transformation lazy in Spark?",
+              "title": "53. Why is Transformation lazy in Spark?",
               "type": "interview_question",
               "badge": "Q53",
               "sourcePages": [
@@ -16842,7 +16243,7 @@
             },
             {
               "id": "sec-8",
-              "title": "Can I run Apache Spark without Hadoop?",
+              "title": "54. Can I run Apache Spark without Hadoop?",
               "type": "interview_question",
               "badge": "Q54",
               "sourcePages": [
@@ -16876,7 +16277,7 @@
             },
             {
               "id": "sec-10",
-              "title": "What is the role of the Driver program in a Spark Application?",
+              "title": "56. What is the role of the Driver program in a Spark Application?",
               "type": "interview_question",
               "badge": "Q56",
               "sourcePages": [
@@ -16893,8 +16294,8 @@
             },
             {
               "id": "sec-11",
-              "title": "57. How to identify that a given operation is a Transformation or Action in",
-              "type": "coding-problem",
+              "title": "57. How to identify that a given operation is a Transformation or Action in your program?",
+              "type": "interview_question",
               "badge": "Q57",
               "sourcePages": [
                 9
@@ -16902,10 +16303,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "your program?"
-                },
                 {
                   "kind": "paragraph",
                   "text": "Transformations return RDDs (e.g., map, filter), while actions return non-RDD values (e.g., collect, count)."
@@ -16973,7 +16370,7 @@
             },
             {
               "id": "sec-13",
-              "title": "65. Explain distinct(), union(), intersection(), and subtract()",
+              "title": "65. Explain distinct(), union(), intersection(), and subtract() transformations in Spark.",
               "type": "coding-problem",
               "badge": "Q65",
               "sourcePages": [
@@ -16982,10 +16379,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "transformations in Spark."
-                },
                 {
                   "kind": "list",
                   "ordered": false,
@@ -17503,7 +16896,7 @@
             },
             {
               "id": "sec-36",
-              "title": "What are the limitations of Apache Spark?",
+              "title": "95. What are the limitations of Apache Spark?",
               "type": "interview_question",
               "badge": "Q95",
               "sourcePages": [
@@ -17520,7 +16913,7 @@
             },
             {
               "id": "sec-37",
-              "title": "What is Spark SQL?",
+              "title": "96. What is Spark SQL?",
               "type": "interview_question",
               "badge": "Q96",
               "sourcePages": [

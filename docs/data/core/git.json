@@ -595,7 +595,7 @@
             },
             {
               "id": "sec-3",
-              "title": "SETUP & INIT",
+              "title": "SETUP & INIT Configuring user information, initializing and cloning repositories.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -604,10 +604,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Configuring user information, initializing and cloning repositories."
-                },
                 {
                   "kind": "paragraph",
                   "text": "$ git init Initialize an existing directory as a"
@@ -648,7 +644,7 @@
             },
             {
               "id": "sec-4",
-              "title": "Working with snapshots and the",
+              "title": "STAGE & SNAPSHOT Working with snapshots and the Git staging area.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -658,10 +654,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Git staging area."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -803,7 +795,7 @@
             },
             {
               "id": "sec-6",
-              "title": "Isolating work in branches, changing",
+              "title": "Isolating work in branches, changing context, and integrating changes.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -813,10 +805,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "context, and integrating changes."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -900,12 +888,12 @@
                 {
                   "kind": "code",
                   "language": "Bash",
-                  "code": "$ git merge [branch]",
+                  "code": "$ git merge [branch]\nMerge the specified branchʼs history",
                   "origin": "text"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Merge the specified branchʼs history into the current one."
+                  "text": "into the current one."
                 },
                 {
                   "kind": "paragraph",
@@ -957,7 +945,7 @@
             },
             {
               "id": "sec-7",
-              "title": "INSPECT & COMPARE",
+              "title": "INSPECT & COMPARE Configuring user information, initializing and cloning repositories.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -966,10 +954,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "Configuring user information, initializing and cloning repositories."
-                },
                 {
                   "kind": "paragraph",
                   "text": "$ git log branchB..branchA Show the commits on branchA that $ git diff branchB...branchA"
@@ -1040,7 +1024,7 @@
             },
             {
               "id": "sec-8",
-              "title": "Versioning file removes and",
+              "title": "TRACKING PATH CHANGES Versioning file removes and path changes.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -1049,10 +1033,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "path changes."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -1113,7 +1093,7 @@
             },
             {
               "id": "sec-9",
-              "title": "Preventing unintentional staging",
+              "title": "IGNORING PATTERNS Preventing unintentional staging or commiting of files.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -1122,10 +1102,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "or commiting of files."
-                },
                 {
                   "kind": "paragraph",
                   "text": "logs/"
@@ -1156,7 +1132,7 @@
             },
             {
               "id": "sec-10",
-              "title": "Retrieving updates from another",
+              "title": "SHARE & UPDATE Retrieving updates from another repository and updating local repos.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -1166,10 +1142,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "repository and updating local repos."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -1229,12 +1201,8 @@
                 {
                   "kind": "code",
                   "language": "Bash",
-                  "code": "$ git merge [alias]/[branch]",
+                  "code": "$ git merge [alias]/[branch]\nMerge a remote branch into your current\nbranch to bring it up to date.",
                   "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Merge a remote branch into your current branch to bring it up to date."
                 },
                 {
                   "kind": "paragraph",
@@ -1342,7 +1310,7 @@
             },
             {
               "id": "sec-11",
-              "title": "Rewriting branches, updating",
+              "title": "REWRITE HISTORY Rewriting branches, updating commits and clearing history.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -1351,10 +1319,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "commits and clearing history."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -1401,7 +1365,7 @@
             },
             {
               "id": "sec-12",
-              "title": "Temporarily store modified, tracked",
+              "title": "TEMPORARY COMMITS Temporarily store modified, tracked files in order to change branches.",
               "type": "concept",
               "badge": "Topic",
               "sourcePages": [
@@ -1411,10 +1375,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "files in order to change branches."
-                },
                 {
                   "kind": "code",
                   "language": "Bash",
@@ -1526,7 +1486,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "What is GIT?",
+              "title": "1. What is GIT?",
               "type": "interview_question",
               "badge": "Q1",
               "sourcePages": [
@@ -1543,7 +1503,7 @@
             },
             {
               "id": "sec-2",
-              "title": "What is Distributed Control System?",
+              "title": "2. What is Distributed Control System?",
               "type": "interview_question",
               "badge": "Q2",
               "sourcePages": [

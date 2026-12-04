@@ -25,8 +25,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. Your pipeline requires only PySpark jobs on small datasets - would you use a single-",
-          "type": "coding-problem",
+          "title": "1. Your pipeline requires only PySpark jobs on small datasets - would you use a single- node or standard cluster? Why?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2
@@ -34,10 +34,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "node or standard cluster? Why?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d pick a single-node (primary-only) cluster for this use case because it’s simpler and much cheaper. For small datasets the overhead of provisioning multiple nodes, shuffle traffic and YARN/container scheduling dominates runtime; a single-node Dataproc/Spark setup starts faster, has less operational surface, and usually finishes jobs quicker for lightweight workloads."
@@ -62,8 +58,8 @@
         },
         {
           "id": "sec-2",
-          "title": "2. A team wants to process large production jobs with fault tolerance. How would you",
-          "type": "coding-problem",
+          "title": "2. A team wants to process large production jobs with fault tolerance. How would you design the cluster type?",
+          "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
             2
@@ -71,10 +67,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design the cluster type?"
-            },
             {
               "kind": "paragraph",
               "text": "For large, production-grade jobs I’d use a standard multi-node cluster (Dataproc/YARN with Spark executors spread across workers) configured for fault tolerance and autoscaling. Multiple worker nodes give the horizontal parallelism you need for big datasets and let the cluster absorb node failures without aborting the entire job if you design for resilience."
@@ -99,8 +91,8 @@
         },
         {
           "id": "sec-3",
-          "title": "3. You want jobs to run only when needed, with no idle cost. How would you use",
-          "type": "coding-problem",
+          "title": "3. You want jobs to run only when needed, with no idle cost. How would you use ephemeral clusters?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             3
@@ -108,10 +100,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "ephemeral clusters?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat clusters as cattle, not pets -spin them up per job and tear them down immediately when the job finishes. Practically that means automating cluster lifecycle in the job submission flow: the orchestration (Cloud Composer / Cloud Build / a CI job / Cloud Run) creates a small Dataproc cluster with the right machine types, submits the job, waits for completion, then deletes the cluster. That way you pay only for the run-time of the job and have zero idle worker cost between runs."
@@ -136,8 +124,8 @@
         },
         {
           "id": "sec-4",
-          "title": "4. A client prefers submitting jobs via REST API, but developers are used to CLI. How would",
-          "type": "coding-problem",
+          "title": "4. A client prefers submitting jobs via REST API, but developers are used to CLI. How would you support both?",
+          "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
             3,
@@ -146,10 +134,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you support both?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d provide a single server-side submission layer (a small API service) that implements the canonical job-launch logic and exposes a clean REST contract the client can call. That service validates parameters, fills in environment defaults, enforces IAM/policy checks, kicks off the ephemeral cluster or Dataflow/Dataproc job, and returns job ids and a monitoring URL. Centralizing submission ensures security, consistent templates, and auditability."
@@ -180,8 +164,8 @@
         },
         {
           "id": "sec-5",
-          "title": "5. You’re migrating Spark jobs from on-prem Hadoop. What would you change in job",
-          "type": "coding-problem",
+          "title": "5. You’re migrating Spark jobs from on-prem Hadoop. What would you change in job configuration for Dataproc?",
+          "type": "interview_question",
           "badge": "Q5",
           "sourcePages": [
             4
@@ -189,10 +173,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "configuration for Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "Move from machine-centric tuning to cloud-friendly, elastic settings. On-prem you probably tuned for fixed node counts and local HDFS; on Dataproc you should parameterize executor counts/sizes and prefer autoscaling or ephemeral clusters. Replace hardcoded --numexecutors fixed values with either dynamic allocation (spark.dynamicAllocation.enabled=true) or make executor counts a runtime parameter so you can right-size per job without rebuilding the job JAR. Use template parameters for cluster size and job options so CI/CD can change them per environment or data volume."
@@ -217,7 +197,7 @@
         },
         {
           "id": "sec-6",
-          "title": "A Spark job is failing because of YARN resource contention. How would you fix it?",
+          "title": "6. A Spark job is failing because of YARN resource contention. How would you fix it?",
           "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
@@ -250,8 +230,8 @@
         },
         {
           "id": "sec-7",
-          "title": "7. A Hive query must run on Dataproc using SparkSQL and share schema definitions. How",
-          "type": "coding-problem",
+          "title": "7. A Hive query must run on Dataproc using SparkSQL and share schema definitions. How would you set this up?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             5,
@@ -260,10 +240,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you set this up?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by centralizing the Hive Metastore so every Dataproc cluster can reuse the same table/catalog metadata. The cleanest way on GCP is to run a managed metastore (Dataproc Metastore / Cloud SQL-backed Hive metastore) or a single, highly-available HMS (Cloud SQL + MySQL/Postgres) that you point every cluster at. This gives you one canonical place for table definitions, partitions, SerDe configs and ACLs so SparkSQL on any cluster sees the same schema."
@@ -290,8 +266,8 @@
         },
         {
           "id": "sec-8",
-          "title": "8. A project requires specific Spark version compatibility. How would you configure",
-          "type": "coding-problem",
+          "title": "8. A project requires specific Spark version compatibility. How would you configure Dataproc?",
+          "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             6
@@ -299,10 +275,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "Pin a Dataproc image version that includes the Spark release you need. Dataproc image families are versioned (for example Dataproc 2.x/1.x lines) and each image packages a particular Spark/Hadoop stack. Choose the image at cluster-creation time (via --image-version) so every cluster runs the exact Spark binary the job expects -this is the simplest, supported, and reproducible approach."
@@ -337,7 +309,7 @@
         },
         {
           "id": "sec-9",
-          "title": "You need a daily ETL pipeline (GCS → Dataproc → BigQuery). How would you design it?",
+          "title": "9. You need a daily ETL pipeline (GCS → Dataproc → BigQuery). How would you design it?",
           "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
@@ -370,7 +342,7 @@
         },
         {
           "id": "sec-10",
-          "title": "Incremental loads are required -how would you process only new partitions each run?",
+          "title": "10. Incremental loads are required -how would you process only new partitions each run?",
           "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
@@ -413,8 +385,8 @@
         },
         {
           "id": "sec-11",
-          "title": "11. You need SQL-based transformations instead of writing PySpark. Would you use Hive",
-          "type": "coding-problem",
+          "title": "11. You need SQL-based transformations instead of writing PySpark. Would you use Hive or Presto? Why?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             9
@@ -422,10 +394,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "or Presto? Why?"
-            },
             {
               "kind": "paragraph",
               "text": "If your workload is primarily long-running ETL jobs that need strong integration with the Hive metastore, transactional write semantics, or heavy batch joins over very large datasets, I’d favour a Hive/Spark-SQL style solution (Hive on Tez or Spark SQL on Dataproc). Hive/SparkSQL is a natural fit for ETL because it supports table DDL, partitioned/writable tables, ACID-ish patterns (when using compatible storage/formats), bulk inserts/merges, and mature optimizations for large, disk-heavy joins. It plays nicely with existing Hive metadata and with large-scale job orchestration (Airflow/Composer → Dataproc), and it’s easier to run deterministic, repeatable scheduled jobs that produce production tables or partitioned exports to BigQuery/GCS."
@@ -450,8 +418,8 @@
         },
         {
           "id": "sec-12",
-          "title": "12. A workflow must combine Dataflow streaming with Dataproc batch. How would you",
-          "type": "coding-problem",
+          "title": "12. A workflow must combine Dataflow streaming with Dataproc batch. How would you architect this hybrid pipeline?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             10
@@ -459,10 +427,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "architect this hybrid pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Design the system so streaming and batch are separate, composable layers that share the same canonical data model and storage. In practice I start with Pub/Sub → Dataflow for realtime ingestion/transform: Dataflow validates, enriches, and writes two outputs -(a) low-latency results to BigQuery (or a low-latency sink) for dashboards/alerts, and (b) an immutable, partitioned raw/archive in GCS (or a changelog table in BigQuery) that acts as the single source of truth for batch reprocessing. That archive is critical: it lets Dataproc batch jobs re-run deterministic transforms for full correctness, backfills, or reprocessing after logic changes."
@@ -487,9 +451,9 @@
         },
         {
           "id": "sec-13",
-          "title": "Dataproc and why?",
+          "title": "13. Your team is debating between HDFS and GCS for storage. Which would you choose for Dataproc and why?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q13",
           "sourcePages": [
             11
           ],
@@ -526,9 +490,9 @@
         },
         {
           "id": "sec-14",
-          "title": "Hive Metastore?",
+          "title": "14. You need persistent metadata across clusters. How would you configure an external Hive Metastore?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q14",
           "sourcePages": [
             12
           ],
@@ -559,8 +523,8 @@
         },
         {
           "id": "sec-15",
-          "title": "15. Your job performance is slow because of too many small files in GCS. How would you",
-          "type": "coding-problem",
+          "title": "15. Your job performance is slow because of too many small files in GCS. How would you optimize this?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             13
@@ -568,10 +532,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "optimize this?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by fixing the producer: buffer records and write larger files (flush after a size or time threshold) instead of emitting per-record objects. If you control the upstream writers, change them to write into a staging path and then atomically rename/move a single larger file into the ingest folder when complete -that prevents consumers from seeing lots of tiny, incomplete files and reduces list/read overhead."
@@ -606,8 +566,8 @@
         },
         {
           "id": "sec-16",
-          "title": "16. A Spark query is too slow on large tables. How would you use partitioning and",
-          "type": "coding-problem",
+          "title": "16. A Spark query is too slow on large tables. How would you use partitioning and bucketing to improve it?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             14
@@ -615,10 +575,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "bucketing to improve it?"
-            },
             {
               "kind": "paragraph",
               "text": "Partition your tables on a high-cardinality column that’s commonly used in filters (date, country, customer_id prefix). Partitioning enables partition pruning so Spark reads only the relevant directories instead of the whole dataset -that typically cuts scanned data dramatically for selective queries. Keep partition granularity sensible (daily/hourly for time-series; avoid millions of tiny partitions)."
@@ -629,7 +585,17 @@
             },
             {
               "kind": "paragraph",
-              "text": "Combine partitioning + bucketing: partition by a coarse filter (e.g., date) and bucket within each partition by the join key. That gives fast pruning plus shuffle-reduced joins. When writing the data, use df.write.partitionBy(...).bucketBy(...).sortBy(...) (or the equivalent Hive/Spark table DDL) so downstream queries can leverage both optimizations. Be mindful that Hive-style bucketing creates files per bucket per partition -you must compact if they’re tiny."
+              "text": "Combine partitioning + bucketing: partition by a coarse filter (e.g., date) and bucket within each"
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "partition by the join key. That gives fast pruning plus shuffle-reduced joins. When writing the",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "data, use df.write.partitionBy(...).bucketBy(...).sortBy(...) (or the equivalent Hive/Spark table DDL) so downstream queries can leverage both optimizations. Be mindful that Hive-style bucketing creates files per bucket per partition -you must compact if they’re tiny."
             },
             {
               "kind": "paragraph",
@@ -643,8 +609,8 @@
         },
         {
           "id": "sec-17",
-          "title": "17. A downstream BigQuery system needs efficient analytics. Which file format would you",
-          "type": "coding-problem",
+          "title": "17. A downstream BigQuery system needs efficient analytics. Which file format would you choose in Dataproc?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             15
@@ -652,10 +618,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "choose in Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use Parquet as the primary file format when preparing data in Dataproc for BigQuery analytics. Parquet is a columnar storage format that compresses very well and allows efficient predicate pushdown. That means if BigQuery queries filter on a subset of columns or need aggregates, it only reads the relevant column chunks instead of scanning the whole row. This drastically reduces scan costs and improves query performance."
@@ -680,7 +642,7 @@
         },
         {
           "id": "sec-18",
-          "title": "You must support schema evolution in your dataset. Would you use Avro or Parquet?",
+          "title": "18. You must support schema evolution in your dataset. Would you use Avro or Parquet?",
           "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
@@ -717,7 +679,7 @@
         },
         {
           "id": "sec-19",
-          "title": "A pipeline is too slow due to large JSON files. How would you improve performance?",
+          "title": "19. A pipeline is too slow due to large JSON files. How would you improve performance?",
           "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
@@ -750,7 +712,7 @@
         },
         {
           "id": "sec-20",
-          "title": "You’re asked to compress intermediate data -which codec would you choose and why?",
+          "title": "20. You’re asked to compress intermediate data -which codec would you choose and why?",
           "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
@@ -780,7 +742,7 @@
         },
         {
           "id": "sec-21",
-          "title": "A job is failing due to driver out-of-memory errors. How would you tune Spark configs?",
+          "title": "21. A job is failing due to driver out-of-memory errors. How would you tune Spark configs?",
           "type": "interview_question",
           "badge": "Q21",
           "sourcePages": [
@@ -813,8 +775,8 @@
         },
         {
           "id": "sec-22",
-          "title": "22. A Spark job is slow because of too many shuffle operations. How would you optimize",
-          "type": "coding-problem",
+          "title": "22. A Spark job is slow because of too many shuffle operations. How would you optimize it?",
+          "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
             18
@@ -822,10 +784,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by profiling where shuffles happen: use the Spark UI to identify stages with huge shuffle read/write bytes and long shuffle times. Once you know the painful stages, try to reduce the amount of data shuffled -the most effective levers are pushdowns, early projections, and mapside aggregation. Remove unnecessary columns early (select only needed columns) and use reduceByKey/aggregateByKey/CombinePerKey instead of groupByKey so combiners reduce data before the expensive network shuffle."
@@ -850,7 +808,7 @@
         },
         {
           "id": "sec-23",
-          "title": "You see data skew on a key join. What steps would you take to resolve it?",
+          "title": "23. You see data skew on a key join. What steps would you take to resolve it?",
           "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
@@ -883,8 +841,8 @@
         },
         {
           "id": "sec-24",
-          "title": "24. A pipeline requires repeated access to intermediate data. Would you cache,",
-          "type": "coding-problem",
+          "title": "24. A pipeline requires repeated access to intermediate data. Would you cache, checkpoint, or both? Why?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             20
@@ -892,10 +850,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "checkpoint, or both? Why?"
-            },
             {
               "kind": "paragraph",
               "text": "Short answer: use caching when you need fast, repeated reads and the intermediate dataset fits (or mostly fits) in memory; use checkpointing when you need to truncate long lineage for fault tolerance or to avoid expensive recomputation overhead -and in many production cases you’ll use both together for best effect."
@@ -920,8 +874,8 @@
         },
         {
           "id": "sec-25",
-          "title": "25. You need to run a PySpark job followed by a Hive query automatically. How would you",
-          "type": "coding-problem",
+          "title": "25. You need to run a PySpark job followed by a Hive query automatically. How would you orchestrate this?",
+          "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
             20,
@@ -930,10 +884,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "orchestrate this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a workflow orchestrator (Cloud Composer / Airflow is my default on GCP) and model the two steps as sequential tasks in a single DAG: first a Dataproc spark job (PySpark) and then a Dataproc/Hive job (HiveQL or beeline) that runs only after the spark task succeeds. Using Dataproc operators (DataprocSubmitJobOperator) keeps things simple and auditable -the operator will submit the job to a short-lived cluster or a shared cluster and return the job id for monitoring and logs. I prefer ephemeral clusters for batch ETLs (spin up → run → tear down) to avoid idle costs, but if many jobs run frequently, point the operator at a pre-warmed cluster and use a sensor to ensure the cluster is healthy first."
@@ -960,8 +910,8 @@
         },
         {
           "id": "sec-26",
-          "title": "26. Your workflow must run daily with different input paths. How would you parameterize",
-          "type": "coding-problem",
+          "title": "26. Your workflow must run daily with different input paths. How would you parameterize it?",
+          "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
             21
@@ -969,10 +919,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d parameterize the DAG so the input GCS path (or BigQuery partition, or date window) is a runtime argument rather than baked into code. In Airflow/Cloud Composer that means using DAG run configuration or macros: use {{ ds }} or {{ logical_date }} to derive gs://bucket/source/date={{ ds }} automatically for daily runs, and expose optional DAG params (start_date, end_date, force=true) for backfills or manual replays. That keeps a single DAG template reusable and avoids hard-coded paths across environments."
@@ -997,7 +943,7 @@
         },
         {
           "id": "sec-27",
-          "title": "A job fails midway. How would you configure retries in workflow templates?",
+          "title": "27. A job fails midway. How would you configure retries in workflow templates?",
           "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
@@ -1030,8 +976,8 @@
         },
         {
           "id": "sec-28",
-          "title": "28. Your client wants workflows managed in multiple environments. How would you",
-          "type": "coding-problem",
+          "title": "28. Your client wants workflows managed in multiple environments. How would you migrate them?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             22,
@@ -1040,10 +986,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "migrate them?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat environments as immutable, parameterized deployments. Store workflow definitions, templates, and configs in Git; keep environment-specific values (project IDs, buckets, service accounts, secrets) out of code and in environment-specific config files or secret stores. That way the same workflow artifact is promoted across dev → staging → prod with predictable differences only in parameters."
@@ -1064,8 +1006,8 @@
         },
         {
           "id": "sec-29",
-          "title": "29. You want to push Spark DataFrames directly into BigQuery. How would you configure",
-          "type": "coding-problem",
+          "title": "29. You want to push Spark DataFrames directly into BigQuery. How would you configure it?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             23
@@ -1073,10 +1015,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "Use Google’s Spark-BigQuery connector -it’s the standard, well-supported bridge. Add the connector jar to your Dataproc cluster (or include it in your job’s --jars / image). In Spark code you then write with df.write.format(\"bigquery\").option(\"table\",\"project:dataset.table\").save() (or save() with the table option). That hides the heavy lifting and gives you options for load vs streaming semantics."
@@ -1101,8 +1039,8 @@
         },
         {
           "id": "sec-30",
-          "title": "30. A pipeline requires querying BigQuery tables inside Spark. Which connector would you",
-          "type": "coding-problem",
+          "title": "30. A pipeline requires querying BigQuery tables inside Spark. Which connector would you use?",
+          "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
             24
@@ -1110,10 +1048,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "use?"
-            },
             {
               "kind": "paragraph",
               "text": "Use the Google spark-bigquery-connector (the Spark BigQuery connector) -it supports highthroughput reads by leveraging the BigQuery Storage API under the hood and integrates cleanly with Spark DataFrame APIs. Add the connector jar to the cluster and then read with"
@@ -1134,7 +1068,17 @@
             },
             {
               "kind": "paragraph",
-              "text": "Tune read performance: push predicates/column lists to Spark so BigQuery can prune partitions and reduce bytes scanned; set parallelism or tune DataFrame partitioning after read if you need specific executor parallelism. If the table is partitioned or clustered, include a WHERE on the partition column to massively cut scanned bytes. Also choose readDataFormat/arrow options if your connector version exposes them to optimize serialization."
+              "text": "Tune read performance: push predicates/column lists to Spark so BigQuery can prune partitions and reduce bytes scanned; set parallelism or tune DataFrame partitioning after read if you need specific executor parallelism. If the table is partitioned or clustered, include a"
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "WHERE on the partition column to massively cut scanned bytes. Also choose",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "readDataFormat/arrow options if your connector version exposes them to optimize serialization."
             },
             {
               "kind": "paragraph",
@@ -1148,7 +1092,7 @@
         },
         {
           "id": "sec-31",
-          "title": "Your job is expensive when writing to BigQuery. How would you reduce cost?",
+          "title": "31. Your job is expensive when writing to BigQuery. How would you reduce cost?",
           "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
@@ -1181,8 +1125,8 @@
         },
         {
           "id": "sec-32",
-          "title": "32. A schema mismatch occurs when writing Spark data to BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "32. A schema mismatch occurs when writing Spark data to BigQuery. How would you handle it?",
+          "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
             25,
@@ -1191,10 +1135,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "handle it?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by validating and normalizing the Spark DataFrame schema before the write. Compare DataFrame column names, types, and nullability against the BigQuery table schema and explicitly cast or transform columns that don’t match (e.g., df.withColumn(\"ts\", col(\"ts\").cast(\"timestamp\")), rename columns to expected names, and add missing columns with lit(None).cast(expectedType) so the write schema matches exactly)."
@@ -1215,8 +1155,8 @@
         },
         {
           "id": "sec-33",
-          "title": "33. You need to store raw data in GCS and process it in Dataproc. How would you design",
-          "type": "coding-problem",
+          "title": "33. You need to store raw data in GCS and process it in Dataproc. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
             26,
@@ -1225,10 +1165,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a clear landing (raw) zone in GCS with a strict naming & partitioning convention (for example gs://project-raw/{source}/{yyyy}/{MM}/{dd}/file_<ingest_ts>.json). Keep raw files immutable -never overwrite -and include a manifest/metadata file or write object metadata (producer, schema version, checksum, ingest timestamp). Use separate buckets or prefixes for different environments (dev/stage/prod) and apply bucket-level IAM, CMEK encryption and requestor-pays if appropriate."
@@ -1246,8 +1182,8 @@
               "text": "Dataproc processing: run ephemeral, autoscaled Dataproc clusters (or Dataproc Serverless) to"
             },
             {
-              "kind": "subheading",
-              "text": "run Spark/Hive jobs that read raw objects from GCS. Best practices"
+              "kind": "paragraph",
+              "text": "run Spark/Hive jobs that read raw objects from GCS. Best practices:"
             },
             {
               "kind": "list",
@@ -1373,8 +1309,8 @@
         },
         {
           "id": "sec-35",
-          "title": "39. You need to push processed streaming results back to Pub/Sub. How would you design",
-          "type": "coding-problem",
+          "title": "39. You need to push processed streaming results back to Pub/Sub. How would you design it?",
+          "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
             32
@@ -1382,10 +1318,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d treat the Pub/Sub write as a first-class sink in the streaming pipeline and design for correct semantics. That means the pipeline (whether Spark Structured Streaming, Dataflow/Beam, or Flink) must reliably produce message payloads and include a stable message ID or key in the attributes so downstream consumers can detect duplicates. For atleast-once sources like Pub/Sub, I’d add idempotency on the consumer side or use deduplication logic downstream -or write a unique message ID (UUID or deterministic key) with each message so subscribers can ignore repeats."
@@ -1410,8 +1342,8 @@
         },
         {
           "id": "sec-36",
-          "title": "40. Your client is comparing Spark Streaming with Dataflow. How would you explain which",
-          "type": "coding-problem",
+          "title": "40. Your client is comparing Spark Streaming with Dataflow. How would you explain which to choose?",
+          "type": "interview_question",
           "badge": "Q40",
           "sourcePages": [
             33
@@ -1419,10 +1351,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "to choose?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by clarifying the core difference: Spark Structured Streaming is part of the Spark ecosystem and typically runs as micro-batches (though continuous processing exists), while Dataflow implements the Apache Beam model with a cloud-managed, true streaming runtime built for event-time semantics and autoscaling. That shapes trade-offs: Spark is powerful when you have heavy batch+stream convergence and want the Spark libraries; Dataflow is strong when you want a managed, low-ops streaming engine with excellent event-time handling."
@@ -1447,8 +1375,8 @@
         },
         {
           "id": "sec-37",
-          "title": "41. A cluster runs fine during the day but is underutilized at night. How would you optimize",
-          "type": "coding-problem",
+          "title": "41. A cluster runs fine during the day but is underutilized at night. How would you optimize it?",
+          "type": "interview_question",
           "badge": "Q41",
           "sourcePages": [
             34
@@ -1456,10 +1384,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by measuring and understanding the nightly workload pattern -how much CPU, memory, and I/O are idle, which jobs run (if any), and whether any jobs could be shifted to off-peak. With that visibility you can choose the simplest fix: schedule cluster scale-down at night and scaleup before the morning ramp. If you’re on a cloud-managed service (Dataproc, EMR, EKS, etc.) use the provider autoscaler or scheduled instance groups to reduce node count overnight and restore it in the morning."
@@ -1484,7 +1408,7 @@
         },
         {
           "id": "sec-38",
-          "title": "A job backlog is growing in YARN queues. How would you handle scaling?",
+          "title": "42. A job backlog is growing in YARN queues. How would you handle scaling?",
           "type": "interview_question",
           "badge": "Q42",
           "sourcePages": [
@@ -1517,7 +1441,7 @@
         },
         {
           "id": "sec-39",
-          "title": "You want to cut costs using preemptible VMs. How would you configure them safely?",
+          "title": "43. You want to cut costs using preemptible VMs. How would you configure them safely?",
           "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
@@ -1551,7 +1475,7 @@
         },
         {
           "id": "sec-40",
-          "title": "A workload is one-off. How would you design ephemeral clusters for it?",
+          "title": "44. A workload is one-off. How would you design ephemeral clusters for it?",
           "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
@@ -1584,8 +1508,8 @@
         },
         {
           "id": "sec-41",
-          "title": "45. You need to build a raw + curated + analytics data lake on GCS. How would Dataproc fit",
-          "type": "coding-problem",
+          "title": "45. You need to build a raw + curated + analytics data lake on GCS. How would Dataproc fit in?",
+          "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
             37
@@ -1593,10 +1517,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "in?"
-            },
             {
               "kind": "paragraph",
               "text": "Dataproc’s role is primarily as the processing engine that moves data from the raw landing zone into curated, analytics-ready formats. I’d land immutable, time-stamped raw files in GCS (opinionated: a date-partitioned prefix like gs://bucket/raw/<source>/<yyyy>/<mm>/<dd>/) and treat that as the single source of truth. Dataproc (Spark/Hadoop jobs) then reads raw objects"
@@ -1631,8 +1551,8 @@
         },
         {
           "id": "sec-42",
-          "title": "46. A client wants to query curated data in BigQuery but store raw in GCS. How would you",
-          "type": "coding-problem",
+          "title": "46. A client wants to query curated data in BigQuery but store raw in GCS. How would you design the flow?",
+          "type": "interview_question",
           "badge": "Q46",
           "sourcePages": [
             38
@@ -1640,10 +1560,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design the flow?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a clear separation of concerns: raw immutable storage in GCS as the ingestion layer, and curated, schema-stable data exposed to analysts inside BigQuery. Ingestion writes raw payloads (JSON/Avro/files) to gs://bucket/raw/... using the source-native producers (streaming via Pub/Sub, direct writes, or batch uploads). Keep the raw layout timestamped and immutable so you can always reprocess deterministically; do not apply normalization or destructive edits in raw."
@@ -1668,7 +1584,7 @@
         },
         {
           "id": "sec-43",
-          "title": "How would you use Hive Metastore in Dataproc to manage schema in your data lake?",
+          "title": "47. How would you use Hive Metastore in Dataproc to manage schema in your data lake?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -1701,8 +1617,8 @@
         },
         {
           "id": "sec-44",
-          "title": "48. What best practices would you apply when combining GCS as a lake with BigQuery as a",
-          "type": "coding-problem",
+          "title": "48. What best practices would you apply when combining GCS as a lake with BigQuery as a warehouse?",
+          "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
             40
@@ -1710,10 +1626,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "warehouse?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d enforce a clear separation of layers: immutable raw in GCS, curated/optimized data in GCS (columnar, partitioned) and analytic-ready tables in BigQuery. Raw should be stored as original payloads (JSON/Avro) and never mutated; curated should be Parquet/ORC with sensible partitioning and compaction so both external readers and BigQuery load jobs can operate efficiently. This separation makes reprocessing safe and gives you predictable cost and performance characteristics."
@@ -1738,7 +1650,7 @@
         },
         {
           "id": "sec-45",
-          "title": "You’re migrating Hadoop MapReduce jobs to Dataproc. What would you change?",
+          "title": "49. You’re migrating Hadoop MapReduce jobs to Dataproc. What would you change?",
           "type": "interview_question",
           "badge": "Q49",
           "sourcePages": [
@@ -1771,7 +1683,7 @@
         },
         {
           "id": "sec-46",
-          "title": "A Spark job in Scala must move to GCP. How would you migrate it to Dataproc?",
+          "title": "50. A Spark job in Scala must move to GCP. How would you migrate it to Dataproc?",
           "type": "interview_question",
           "badge": "Q50",
           "sourcePages": [
@@ -1804,7 +1716,7 @@
         },
         {
           "id": "sec-47",
-          "title": "A Hive query runs on on-prem Presto. How would you migrate it to Dataproc?",
+          "title": "51. A Hive query runs on on-prem Presto. How would you migrate it to Dataproc?",
           "type": "interview_question",
           "badge": "Q51",
           "sourcePages": [
@@ -1837,7 +1749,7 @@
         },
         {
           "id": "sec-48",
-          "title": "Your company uses Informatica ETL. How would you modernize with Dataproc?",
+          "title": "52. Your company uses Informatica ETL. How would you modernize with Dataproc?",
           "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
@@ -1870,7 +1782,7 @@
         },
         {
           "id": "sec-49",
-          "title": "Your client wants to cut Dataproc costs. How would you leverage ephemeral clusters?",
+          "title": "53. Your client wants to cut Dataproc costs. How would you leverage ephemeral clusters?",
           "type": "interview_question",
           "badge": "Q53",
           "sourcePages": [
@@ -1904,8 +1816,8 @@
         },
         {
           "id": "sec-50",
-          "title": "54. You need to design a Dataproc pipeline that runs daily at scale. What would you",
-          "type": "coding-problem",
+          "title": "54. You need to design a Dataproc pipeline that runs daily at scale. What would you consider?",
+          "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
             45,
@@ -1914,10 +1826,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "consider?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d design for reliable orchestration and idempotency: schedule the pipeline with Airflow/Cloud Composer or Workflows so dependencies, retries and alerts are explicit. Each DAG task should be idempotent -writing outputs to partitioned paths or using atomic rename patterns to avoid partial commits -so reruns (manual or automatic) don’t create duplicates or corrupt data. Include pre- and post-run checks (schema, row counts) to validate success before downstream consumers read the data."
@@ -1948,7 +1856,13 @@
             },
             {
               "kind": "paragraph",
-              "text": "If you need exactly-once semantics for end-to-end workflows, combine engine-level checkpointing with idempotent writes or transactional sinks. Examples: use BigQuery streaming with dedup keys, use Storage Write API with idempotency keys, or write to Hudi/Iceberg tables on GCS and expose a single committed snapshot. Where exactly-once isn’t feasible, document at-least-once behavior and build downstream consumers to deduplicate using event IDs or vector clocks."
+              "text": "If you need exactly-once semantics for end-to-end workflows, combine engine-level checkpointing with idempotent writes or transactional sinks. Examples: use BigQuery streaming with dedup keys, use Storage Write API with idempotency keys, or write to Hudi/Iceberg tables on GCS and expose a single committed snapshot. Where exactly-once isn’t feasible, document at-least-once behavior and build downstream consumers to deduplicate"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using event IDs or vector clocks.",
+              "origin": "text"
             },
             {
               "kind": "paragraph",
@@ -1958,7 +1872,7 @@
         },
         {
           "id": "sec-51",
-          "title": "56. Why is it recommended to separate compute (Dataproc) from storage (GCS) in real-",
+          "title": "56. Why is it recommended to separate compute (Dataproc) from storage (GCS) in real- world projects The primary reason is durability and lifecycle independence: GCS is durable, highly available,",
           "type": "coding-problem",
           "badge": "Q56",
           "sourcePages": [
@@ -1969,7 +1883,7 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "world projects The primary reason is durability and lifecycle independence: GCS is durable, highly available, and cheap for long-term storage, while Dataproc clusters are ephemeral compute that you spin up and tear down. By keeping raw and curated data in GCS you can destroy and recreate compute clusters without risking data loss or long recovery times, which simplifies operations and reduces cost because you don’t pay for always-on nodes just to hold data."
+              "text": "and cheap for long-term storage, while Dataproc clusters are ephemeral compute that you spin up and tear down. By keeping raw and curated data in GCS you can destroy and recreate compute clusters without risking data loss or long recovery times, which simplifies operations and reduces cost because you don’t pay for always-on nodes just to hold data."
             },
             {
               "kind": "paragraph",
@@ -1997,7 +1911,7 @@
       "category": "Cloud Dataproc",
       "kind": "",
       "pageCount": 42,
-      "sectionCount": 38,
+      "sectionCount": 27,
       "source": {
         "document": "GCP/GCP SERVICES/DATAPROC/THEORY Q&A.pdf",
         "pageCount": 42,
@@ -2008,8 +1922,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. What is the difference between Standard, Single-node, and High-availability clusters in",
-          "type": "coding-problem",
+          "title": "1. What is the difference between Standard, Single-node, and High-availability clusters in Dataproc?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2,
@@ -2019,10 +1933,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "In Dataproc, the cluster type decides how many nodes are used and how fault tolerant it is:"
@@ -2037,8 +1947,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "There are several ways to submit jobs to a Dataproc cluster"
+              "kind": "paragraph",
+              "text": "There are several ways to submit jobs to a Dataproc cluster:"
             },
             {
               "kind": "list",
@@ -2072,8 +1982,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "The cluster type I choose depends on several factors"
+              "kind": "paragraph",
+              "text": "The cluster type I choose depends on several factors:"
             },
             {
               "kind": "list",
@@ -2087,8 +1997,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Running Spark applications on Dataproc can be done in a few ways"
+              "kind": "paragraph",
+              "text": "Running Spark applications on Dataproc can be done in a few ways:"
             }
           ]
         },
@@ -2111,7 +2021,7 @@
         },
         {
           "id": "sec-3",
-          "title": "2. Submit via PySpark: If it’s Python, I use gcloud dataproc jobs submit pyspark and",
+          "title": "2. Submit via PySpark: If it’s Python, I use gcloud dataproc jobs submit pyspark and provide my .py script.",
           "type": "coding-problem",
           "badge": "Q2",
           "sourcePages": [
@@ -2121,73 +2031,15 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": "provide my .py script."
-            }
-          ]
-        },
-        {
-          "id": "sec-4",
-          "title": "3. Interactive shell: Connect to the cluster via SSH and run spark-shell or pyspark for ad-",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "hoc exploration."
-            }
-          ]
-        },
-        {
-          "id": "sec-5",
-          "title": "4. Workflow templates: Package Spark jobs as part of reusable workflows, helpful for",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "repeated ETL jobs."
-            }
-          ]
-        },
-        {
-          "id": "sec-6",
-          "title": "5. Notebooks: Use Dataproc Hub or Jupyter/Zeppelin notebooks connected to the cluster",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "for interactive Spark."
-            }
-          ]
-        },
-        {
-          "id": "sec-7",
-          "title": "6. REST API or client libraries: For programmatic submissions in production systems.",
-          "type": "coding-problem",
-          "badge": "Q6",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Interactive shell: Connect to the cluster via SSH and run spark-shell or pyspark for ad- hoc exploration.",
+                "Workflow templates: Package Spark jobs as part of reusable workflows, helpful for repeated ETL jobs.",
+                "Notebooks: Use Dataproc Hub or Jupyter/Zeppelin notebooks connected to the cluster for interactive Spark.",
+                "REST API or client libraries: For programmatic submissions in production systems."
+              ]
+            },
             {
               "kind": "paragraph",
               "text": "Dataproc makes running Spark much simpler compared to managing Spark on-premise, because it handles cluster provisioning, scaling, and monitoring automatically."
@@ -2195,8 +2047,8 @@
           ]
         },
         {
-          "id": "sec-8",
-          "title": "What role does Hadoop YARN play in resource management on Dataproc clusters?",
+          "id": "sec-4",
+          "title": "7. What role does Hadoop YARN play in resource management on Dataproc clusters?",
           "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
@@ -2211,8 +2063,8 @@
               "text": "Hadoop YARN is the resource manager in a Dataproc cluster. Even though Dataproc is fully managed by Google, under the hood, it still uses YARN to allocate and manage CPU, memory, and scheduling of jobs across worker nodes."
             },
             {
-              "kind": "subheading",
-              "text": "When I submit a Spark, Hive, or MapReduce job to Dataproc"
+              "kind": "paragraph",
+              "text": "When I submit a Spark, Hive, or MapReduce job to Dataproc:"
             },
             {
               "kind": "list",
@@ -2233,7 +2085,7 @@
           ]
         },
         {
-          "id": "sec-9",
+          "id": "sec-5",
           "title": "1. 2. directly. Configure the Dataproc cluster to point Spark to the Hive Metastore service.",
           "type": "coding-problem",
           "badge": "Q1",
@@ -2245,12 +2097,18 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "Once connected, SparkSQL queries like SELECT * FROM my_table can use Hive tables"
+              "text": "Once connected, SparkSQL queries like"
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "SELECT * FROM my_table can use Hive tables",
+              "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-10",
+          "id": "sec-6",
           "title": "3. seamless integration. Tables defined in Hive are visible to both Hive queries and SparkSQL, which allows",
           "type": "coding-problem",
           "badge": "Q3",
@@ -2267,9 +2125,9 @@
           ]
         },
         {
-          "id": "sec-11",
-          "title": "10. How does Dataproc maintain compatibility with open-source Spark and Hadoop",
-          "type": "coding-problem",
+          "id": "sec-7",
+          "title": "10. How does Dataproc maintain compatibility with open-source Spark and Hadoop versions?",
+          "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
             6,
@@ -2278,10 +2136,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "versions?"
-            },
             {
               "kind": "paragraph",
               "text": "Dataproc is designed to be open-source–compatible. When I create a cluster, I can pick specific versions of Spark, Hadoop, Hive, and other components. Google regularly updates Dataproc images to track major open-source releases."
@@ -2303,7 +2157,7 @@
           ]
         },
         {
-          "id": "sec-12",
+          "id": "sec-8",
           "title": "Dataproc, and loads it into BigQuery?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -2332,7 +2186,7 @@
           ]
         },
         {
-          "id": "sec-13",
+          "id": "sec-9",
           "title": "1. Source / landing:",
           "type": "coding-problem",
           "badge": "Q1",
@@ -2400,7 +2254,7 @@
           ]
         },
         {
-          "id": "sec-14",
+          "id": "sec-10",
           "title": "4. Combining Dataproc with orchestration:",
           "type": "coding-problem",
           "badge": "Q4",
@@ -2429,13 +2283,37 @@
                 "Monitoring and checkpointing: track processed offsets/commits and alert on gaps. Use Dataproc job logs + Cloud Monitoring. When to use Dataproc specifically",
                 "Use Dataproc when your transformations are Spark-based, require heavy compute, or you need ACID-like operations using Hudi/Delta.",
                 "Dataproc allows installing Hudi/Delta and running incremental read APIs; it’s a good fit for complex transformations before loading into BigQuery or another serving layer. Example short flow (watermark approach) Orchestrator reads last_watermark from metadata store. Trigger Dataproc Spark job with last_watermark as an argument. Spark lists files/partitions > last_watermark, reads and transforms them, writes Parquet to staging and loads into BigQuery staging table. Run BigQuery MERGE from staging to target and set new watermark. 13. How can Hive or Presto be used for ELT workloads in Dataproc? In an interview I’d explain the ELT pattern first, then how Hive and Presto fit on Dataproc, plus when to use each and operational tips. ELT vs ETL quick note",
-                "ELT means Extract and Load first (raw data loaded into a data lake or data warehouse) and then Transform later in-place using SQL engines. This is common when you want to store raw data and let analytics teams run SQL transformations. Using Hive on Dataproc for ELT",
+                "ELT means Extract and Load first (raw data loaded into a data lake or data warehouse) and then Transform later in-place using SQL engines. This is common when you want to store raw data and let analytics teams run SQL transformations."
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "Using Hive on Dataproc for ELT",
+              "origin": "text"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Hive is a mature SQL-on-Hadoop engine that integrates with the Hive Metastore. On Dataproc, you get a managed Hive installation and can:",
                 "Create external tables that point to Parquet/ORC files in GCS.",
                 "Run large batch SQL transformations (INSERT INTO ... SELECT ...) to transform raw tables into curated tables.",
                 "Use partitioning and bucketing in Hive to optimize query scans.",
                 "Use Tez or Spark as the execution engine (Dataproc lets you configure Hive execution engine).",
-                "Common ELT pattern with Hive: 1. 2. GCS (Parquet/ORC). Load raw files to GCS and create external Hive tables over those paths. Run Hive SQL transformations to produce cleaned/aggregated tables stored back in 3. analytics, or create external BigQuery federated tables referencing GCS. Optionally, use a BigQuery load job to move the final curated table into BigQuery for Using Presto (Trino) on Dataproc for ELT",
+                "Common ELT pattern with Hive: 1. 2. GCS (Parquet/ORC). Load raw files to GCS and create external Hive tables over those paths. Run Hive SQL transformations to produce cleaned/aggregated tables stored back in 3. analytics, or create external BigQuery federated tables referencing GCS. Optionally, use a BigQuery load job to move the final curated table into BigQuery for"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "Using Presto (Trino) on Dataproc for ELT",
+              "origin": "text"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Presto (now Trino) is a fast distributed SQL query engine optimized for interactive queries. On Dataproc you can run a Presto cluster to:",
                 "Query data in GCS via connectors (Hive connector that uses Hive metastore and reads Parquet/ORC on GCS).",
                 "Run transformations with CREATE TABLE AS SELECT (CTAS) for ELT-style workloads, particularly for interactive or ad-hoc transformations.",
@@ -2546,76 +2424,8 @@
           ]
         },
         {
-          "id": "sec-15",
-          "title": "1. Create a Cloud SQL instance (MySQL or PostgreSQL) to host the Hive Metastore",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            16
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "database."
-            }
-          ]
-        },
-        {
-          "id": "sec-16",
-          "title": "2. Initialize it with the Hive schema. Dataproc provides initialization scripts for setting up",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            16
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "the schema in Cloud SQL."
-            }
-          ]
-        },
-        {
-          "id": "sec-17",
-          "title": "3. When creating the Dataproc cluster, pass configurations that point the Hive service to",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            16
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "use the external Cloud SQL instance instead of the default local Derby DB. This is usually done with initialization actions or specifying --properties like:"
-            }
-          ]
-        },
-        {
-          "id": "sec-18",
-          "title": "4. hive:hive.metastore.uris=thrift://<metastore-host>:9083",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            16
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "and JDBC properties that connect to Cloud SQL."
-            }
-          ]
-        },
-        {
-          "id": "sec-19",
-          "title": "6. Once configured, all Hive and Spark jobs running on Dataproc can use the same",
+          "id": "sec-11",
+          "title": "6. Once configured, all Hive and Spark jobs running on Dataproc can use the same external metastore.",
           "type": "coding-problem",
           "badge": "Q6",
           "sourcePages": [
@@ -2626,17 +2436,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "external metastore."
-            },
-            {
-              "kind": "paragraph",
               "text": "This way, table definitions and metadata live in Cloud SQL and persist across multiple Dataproc clusters. It also allows sharing the same metastore between Hive, Spark, and even Presto clusters."
             }
           ]
         },
         {
-          "id": "sec-20",
-          "title": "What is the role of partitioning and bucketing in Hive or Spark jobs on Dataproc?",
+          "id": "sec-12",
+          "title": "19. What is the role of partitioning and bucketing in Hive or Spark jobs on Dataproc?",
           "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
@@ -2682,8 +2488,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "If you have too many small files"
+              "kind": "paragraph",
+              "text": "If you have too many small files:"
             },
             {
               "kind": "list",
@@ -2696,8 +2502,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Best practice is to have moderately sized files"
+              "kind": "paragraph",
+              "text": "Best practice is to have moderately sized files:"
             },
             {
               "kind": "list",
@@ -2751,7 +2557,7 @@
           ]
         },
         {
-          "id": "sec-21",
+          "id": "sec-13",
           "title": "ML models, or streaming jobs?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -2792,8 +2598,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Some of the key ones I would highlight in an interview are"
+              "kind": "paragraph",
+              "text": "Some of the key ones I would highlight in an interview are:"
             },
             {
               "kind": "list",
@@ -2925,25 +2731,8 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "1. Use the gcloud dataproc workflow-templates export command to export a template to a",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            26
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "JSON or YAML file."
-            }
-          ]
-        },
-        {
-          "id": "sec-23",
-          "title": "3. Use the gcloud dataproc workflow-templates import command in the target project to",
+          "id": "sec-14",
+          "title": "3. Use the gcloud dataproc workflow-templates import command in the target project to create the template there.",
           "type": "coding-problem",
           "badge": "Q3",
           "sourcePages": [
@@ -2952,10 +2741,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "create the template there."
-            },
             {
               "kind": "paragraph",
               "text": "This approach is useful when promoting pipelines from dev → test → prod. It ensures the same logic runs in all environments, while you only change environment-specific details like buckets or service accounts."
@@ -2967,8 +2752,8 @@
           ]
         },
         {
-          "id": "sec-24",
-          "title": "What is the Spark-BigQuery connector, and how is it used in Dataproc?",
+          "id": "sec-15",
+          "title": "36. What is the Spark-BigQuery connector, and how is it used in Dataproc?",
           "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
@@ -2992,14 +2777,13 @@
           ]
         },
         {
-          "id": "sec-25",
-          "title": "How can you write Spark DataFrames directly into BigQuery from Dataproc?",
+          "id": "sec-16",
+          "title": "37. How can you write Spark DataFrames directly into BigQuery from Dataproc?",
           "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             26,
-            27,
-            28
+            27
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -3026,9 +2810,37 @@
               "items": [
                 "Writing mode (append, overwrite, ignore)",
                 "Temporary GCS bucket to stage data",
-                "Schema handling (auto-detect or predefined) So from a Dataproc job’s perspective, writing to BigQuery is as simple as writing to any other sink, and the connector does the heavy ifting. 38. What does query federation between Dataproc and BigQuery mean? Query federation means being able to query data stored in one system while using another system as the execution engine. In this case, it means Spark jobs running on Dataproc can read BigQuery tables as if they were normal Spark tables without having to export the data first. For example, you can load a BigQuery table directly into a Spark DataFrame, join it with data from GCS, and run transformations. You don’t need to dump the BigQuery data into GCS before Spark can use it. This reduces data duplication and allows combining BigQuery datasets with other data sources directly in Spark pipelines. It also helps when you need Spark’s processing flexibility (like custom transformations or machine learning) on top of BigQuery data. 39. What cost considerations should you keep in mind when writing from Spark to BigQuery?"
+                "Schema handling (auto-detect or predefined) So from a Dataproc job’s perspective, writing to BigQuery is as simple as writing to any other sink, and the connector does the heavy ifting. 38. What does query federation between Dataproc and BigQuery mean? Query federation means being able to query data stored in one system while using another system as the execution engine. In this case, it means Spark jobs running on Dataproc can read BigQuery tables as if they were normal Spark tables without having to export the data first. For example, you can load a BigQuery table directly into a Spark DataFrame, join it with data"
               ]
             },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "from GCS, and run transformations. You don't need to dump the BigQuery data into GCS before",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Spark can use it."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This reduces data duplication and allows combining BigQuery datasets with other data sources directly in Spark pipelines. It also helps when you need Spark’s processing flexibility (like custom transformations or machine learning) on top of BigQuery data."
+            }
+          ]
+        },
+        {
+          "id": "sec-17",
+          "title": "39. What cost considerations should you keep in mind when writing from Spark to BigQuery?",
+          "type": "interview_question",
+          "badge": "Q39",
+          "sourcePages": [
+            27,
+            28
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
             {
               "kind": "subheading",
               "text": "There are a few important cost aspects"
@@ -3076,8 +2888,8 @@
           ]
         },
         {
-          "id": "sec-26",
-          "title": "Why is GCS often used as a data lake together with Dataproc?",
+          "id": "sec-18",
+          "title": "42. Why is GCS often used as a data lake together with Dataproc?",
           "type": "interview_question",
           "badge": "Q42",
           "sourcePages": [
@@ -3101,9 +2913,9 @@
           ]
         },
         {
-          "id": "sec-27",
-          "title": "43. How can file format optimization improve storage efficiency when using GCS with",
-          "type": "coding-problem",
+          "id": "sec-19",
+          "title": "43. How can file format optimization improve storage efficiency when using GCS with Dataproc?",
+          "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
             29
@@ -3111,10 +2923,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "The file format I choose has a big impact on both cost and performance. If I store everything in raw CSV or JSON in GCS, the storage cost is high because the files aren’t compressed, and queries on Dataproc are slower because the engine has to scan through the entire file, even if I need only a few columns."
@@ -3130,8 +2938,8 @@
           ]
         },
         {
-          "id": "sec-28",
-          "title": "What is the “small file problem,” and why does it matter when writing data to GCS?",
+          "id": "sec-20",
+          "title": "44. What is the “small file problem,” and why does it matter when writing data to GCS?",
           "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
@@ -3156,8 +2964,8 @@
           ]
         },
         {
-          "id": "sec-29",
-          "title": "How can Dataproc jobs be triggered automatically when new files land in GCS?",
+          "id": "sec-21",
+          "title": "45. How can Dataproc jobs be triggered automatically when new files land in GCS?",
           "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
@@ -3185,8 +2993,8 @@
           ]
         },
         {
-          "id": "sec-30",
-          "title": "How can Spark Streaming be implemented on Dataproc for real-time pipelines?",
+          "id": "sec-22",
+          "title": "46. How can Spark Streaming be implemented on Dataproc for real-time pipelines?",
           "type": "interview_question",
           "badge": "Q46",
           "sourcePages": [
@@ -3210,8 +3018,8 @@
           ]
         },
         {
-          "id": "sec-31",
-          "title": "How can Dataproc consume messages from Pub/Sub for processing?",
+          "id": "sec-23",
+          "title": "47. How can Dataproc consume messages from Pub/Sub for processing?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -3235,8 +3043,8 @@
           ]
         },
         {
-          "id": "sec-32",
-          "title": "How can Dataproc publish processed data back to Pub/Sub or BigQuery?",
+          "id": "sec-24",
+          "title": "48. How can Dataproc publish processed data back to Pub/Sub or BigQuery?",
           "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
@@ -3248,8 +3056,8 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "subheading",
-              "text": "After Dataproc finishes processing, there are two common sinks"
+              "kind": "paragraph",
+              "text": "After Dataproc finishes processing, there are two common sinks:"
             },
             {
               "kind": "list",
@@ -3277,8 +3085,8 @@
           ]
         },
         {
-          "id": "sec-33",
-          "title": "Why are ephemeral clusters more cost-effective for one-off workloads?",
+          "id": "sec-25",
+          "title": "54. Why are ephemeral clusters more cost-effective for one-off workloads?",
           "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
@@ -3302,8 +3110,8 @@
           ]
         },
         {
-          "id": "sec-34",
-          "title": "How can cluster utilization be monitored and tuned in Dataproc?",
+          "id": "sec-26",
+          "title": "55. How can cluster utilization be monitored and tuned in Dataproc?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -3314,8 +3122,8 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "subheading",
-              "text": "Cluster utilization can be monitored using a few tools"
+              "kind": "paragraph",
+              "text": "Cluster utilization can be monitored using a few tools:"
             },
             {
               "kind": "list",
@@ -3333,62 +3141,24 @@
             {
               "kind": "subheading",
               "text": "There are a few reliable patterns"
-            }
-          ]
-        },
-        {
-          "id": "sec-35",
-          "title": "1. Direct write via the BigQuery connector: after Dataproc (Spark) transforms data into a",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            35
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Direct write via the BigQuery connector: after Dataproc (Spark) transforms data into a DataFrame, use the spark-bigquery-connector to write directly to BigQuery (.write.format(\"bigquery\")...). This supports both batch loads (best for large files) and streaming inserts.",
+                "Staged files in GCS: write optimized Parquet/Avro files to a GCS curated zone, then load or load-incrementally into BigQuery using a load job. This is efficient and cost-effective for large batches BigQuery loads Parquet/Avro very fast and preserves schema.",
+                "Pub/Sub for near-real-time: if results must be published in near-real-time, Dataproc can publish messages to Pub/Sub and a separate service or Cloud Function can ingest into BigQuery (or use the streaming insert API). In practice, I prefer writing parquet to GCS and triggering an atomic BigQuery load for scheduled ETL, and use the connector for simpler pipelines or near real-time small- message workloads. Always manage schema and use partitioned/clustering tables in BigQuery to optimize cost and query performance."
+              ]
+            },
             {
               "kind": "paragraph",
-              "text": "DataFrame, use the spark-bigquery-connector to write directly to BigQuery (.write.format(\"bigquery\")...). This supports both batch loads (best for large files) and streaming inserts."
+              "text": "58. What is the layered data architecture (raw → curated → analytics), and how does"
             }
           ]
         },
         {
-          "id": "sec-36",
-          "title": "2. Staged files in GCS: write optimized Parquet/Avro files to a GCS curated zone, then load",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            35
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "or load-incrementally into BigQuery using a load job. This is efficient and cost-effective for large batches BigQuery loads Parquet/Avro very fast and preserves schema."
-            }
-          ]
-        },
-        {
-          "id": "sec-37",
-          "title": "3. Pub/Sub for near-real-time: if results must be published in near-real-time, Dataproc can",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            35
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "publish messages to Pub/Sub and a separate service or Cloud Function can ingest into BigQuery (or use the streaming insert API). In practice, I prefer writing parquet to GCS and triggering an atomic BigQuery load for scheduled ETL, and use the connector for simpler pipelines or near real-time smallmessage workloads. Always manage schema and use partitioned/clustering tables in BigQuery to optimize cost and query performance."
-            }
-          ]
-        },
-        {
-          "id": "sec-38",
+          "id": "sec-27",
           "title": "Dataproc fit in?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -3487,8 +3257,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Retries and checkpoints provide reliability and correctness"
+              "kind": "paragraph",
+              "text": "Retries and checkpoints provide reliability and correctness:"
             },
             {
               "kind": "list",

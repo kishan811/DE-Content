@@ -47,24 +47,24 @@
               "text": "Quantifiable Impact (not just % - can include data volume, time saved, frequency,"
             },
             {
-              "kind": "subheading",
-              "text": "automation count, etc.)"
+              "kind": "paragraph",
+              "text": "automation count, etc.):"
             },
             {
               "kind": "paragraph",
               "text": "Impact Made (what value it created - e.g., improved performance, reduced latency,"
             },
             {
-              "kind": "subheading",
-              "text": "enabled real-time analytics, etc.)"
+              "kind": "paragraph",
+              "text": "enabled real-time analytics, etc.):"
             },
             {
               "kind": "paragraph",
               "text": "Please use this structure to generate action-oriented bullet points for my experience"
             },
             {
-              "kind": "subheading",
-              "text": "section, just like the example below"
+              "kind": "paragraph",
+              "text": "section, just like the example below:"
             },
             {
               "kind": "subheading",
@@ -159,8 +159,8 @@
               "text": "Regardless of previous titles, make your expertise in data engineering evident. Prioritize tasks that align with this role and integrate industry-specific terms. It’s essential to quantify achievements. Statements like “Optimized data pipeline efficiency by 25% using Apache Spark” hold weight. List out tools, platforms, and methodologies pertinent to data engineering, such as Airflow, Spark, or Kafka. Structuring Your Resume A well-structured resume not only communicates the breadth and depth of your experience but also facilitates the reader’s comprehension of your professional journey. Each section of the resume should be meticulously curated to underscore the facets of your expertise. When"
             },
             {
-              "kind": "subheading",
-              "text": "crafting the structure, consider the following key sections"
+              "kind": "paragraph",
+              "text": "crafting the structure, consider the following key sections:"
             },
             {
               "kind": "list",
@@ -204,7 +204,7 @@
       "category": "Resumes & Guides",
       "kind": "resume-guide",
       "pageCount": 5,
-      "sectionCount": 10,
+      "sectionCount": 4,
       "source": {
         "document": "ADDITIONAL/RESUMEs/RESUME EXPLAINATION.pdf",
         "pageCount": 5,
@@ -232,8 +232,8 @@
               "text": "This is the only resume I would recommend you to follow, I have also created my resume from this one - https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"
             },
             {
-              "kind": "subheading",
-              "text": "Here are some strategies I followed while creating this"
+              "kind": "paragraph",
+              "text": "Here are some strategies I followed while creating this:"
             },
             {
               "kind": "list",
@@ -291,58 +291,7 @@
         },
         {
           "id": "sec-2",
-          "title": "1. Stick to One Page (Unless You Have 5+ Years of Experience)",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Less is more. Hiring managers spend just a few seconds on each resume — so keep it focused and relevant."
-            }
-          ]
-        },
-        {
-          "id": "sec-3",
-          "title": "2. Make It Easy to Read",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Use clean formatting, consistent bullet points, proper spacing, and a modern font (like Calibri or Helvetica). Avoid clutter."
-            }
-          ]
-        },
-        {
-          "id": "sec-4",
-          "title": "3. Aim for a Resume Score Above 80",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Use tools like Resume Worded to check your resume. It helps you identify missing keywords and improve structure."
-            }
-          ]
-        },
-        {
-          "id": "sec-5",
-          "title": "4. Show the Impact with Numbers",
+          "title": "4. Show the Impact with Numbers Don’t just say what you did — show how well you did it. Use metrics like:",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -353,17 +302,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "Don’t just say what you did — show how well you did it. Use metrics like:"
-            },
-            {
-              "kind": "paragraph",
               "text": "“Improved Kafka ingestion speed by 40%, reducing overall processing time by 25%.”"
             }
           ]
         },
         {
-          "id": "sec-6",
-          "title": "5. Use Different Action Verbs",
+          "id": "sec-3",
+          "title": "5. Use Different Action Verbs Avoid repeating words like “Designed” or “Built.” Use variety:",
           "type": "coding-problem",
           "badge": "Q5",
           "sourcePages": [
@@ -372,10 +317,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "subheading",
-              "text": "Avoid repeating words like “Designed” or “Built.” Use variety"
-            },
             {
               "kind": "paragraph",
               "text": "Optimized, Engineered, Automated, Streamlined, Spearheaded..."
@@ -387,59 +328,8 @@
           ]
         },
         {
-          "id": "sec-7",
-          "title": "6. Watch Out for Grammar Errors",
-          "type": "coding-problem",
-          "badge": "Q6",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Sounds basic, but it's a big deal. Use tools like Grammarly to catch those small but costly mistakes."
-            }
-          ]
-        },
-        {
-          "id": "sec-8",
-          "title": "7. Use Bullet Points (Not Paragraphs)",
-          "type": "coding-problem",
-          "badge": "Q7",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Bullets make it easier to scan. Keep each point crisp and focused — ideally 1–2 lines long."
-            }
-          ]
-        },
-        {
-          "id": "sec-9",
-          "title": "8. Skip the Fluff",
-          "type": "coding-problem",
-          "badge": "Q8",
-          "sourcePages": [
-            4
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "No photo. No declaration. No personal details like DOB, gender, or father’s name. It’s outdated and irrelevant."
-            }
-          ]
-        },
-        {
-          "id": "sec-10",
-          "title": "9. Include Only the Key Sections",
+          "id": "sec-4",
+          "title": "9. Include Only the Key Sections Your resume should include:",
           "type": "coding-problem",
           "badge": "Q9",
           "sourcePages": [
@@ -448,10 +338,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "subheading",
-              "text": "Your resume should include"
-            },
             {
               "kind": "list",
               "ordered": false,
@@ -944,7 +830,7 @@
       "category": "Resume Templates",
       "kind": "resume-template",
       "pageCount": 2,
-      "sectionCount": 6,
+      "sectionCount": 5,
       "source": {
         "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 6.pdf",
         "pageCount": 2,
@@ -955,24 +841,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "Ashish Pratap Singh",
-          "type": "concept",
-          "badge": "Topic",
-          "sourcePages": [
-            1
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "xxx@gmail.com | XXX-XXX-XXX github.com/ashishps1 | linkedin.com/in/ashishps1"
-            }
-          ]
-        },
-        {
-          "id": "sec-2",
-          "title": "Skills",
+          "title": "Ashish Pratap Singh xxx@gmail.com | XXX-XXX-XXX github.com/ashishps1 | linkedin.com/in/ashishps1 Skills",
           "type": "concept",
           "badge": "Topic",
           "sourcePages": [
@@ -988,7 +857,7 @@
           ]
         },
         {
-          "id": "sec-3",
+          "id": "sec-2",
           "title": "Work Experience",
           "type": "concept",
           "badge": "Topic",
@@ -1021,7 +890,7 @@
           ]
         },
         {
-          "id": "sec-4",
+          "id": "sec-3",
           "title": "Education",
           "type": "concept",
           "badge": "Topic",
@@ -1038,7 +907,7 @@
           ]
         },
         {
-          "id": "sec-5",
+          "id": "sec-4",
           "title": "Project Work",
           "type": "concept",
           "badge": "Topic",
@@ -1060,7 +929,7 @@
           ]
         },
         {
-          "id": "sec-6",
+          "id": "sec-5",
           "title": "Awards and Certificates",
           "type": "concept",
           "badge": "Topic",

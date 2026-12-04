@@ -25,8 +25,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. Your company is evaluating ETL tools - how would you justify using Cloud Data Fusion",
-          "type": "coding-problem",
+          "title": "1. Your company is evaluating ETL tools - how would you justify using Cloud Data Fusion over building custom Spark jobs on Dataproc?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2
@@ -34,10 +34,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "over building custom Spark jobs on Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "I would start by saying both approaches are valid, but the choice depends on team skills, business priorities, and operational trade-offs. With Dataproc and Spark, you get full flexibility and control - you can code custom transformations, optimize performance, and design pipelines your way. But that comes with overhead: engineers must write and maintain Spark code, manage schema evolution, handle orchestration, and troubleshoot failures. For most day-to-day ingestion and transformation needs, that becomes heavy and costly over time."
@@ -95,8 +91,8 @@
         },
         {
           "id": "sec-3",
-          "title": "3. You’re asked to design a pipeline that shows lineage for auditing. How would you",
-          "type": "coding-problem",
+          "title": "3. You’re asked to design a pipeline that shows lineage for auditing. How would you implement this in Data Fusion?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             3,
@@ -105,10 +101,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this in Data Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by treating lineage as first-class metadata - instrument every pipeline to emit provenance at each logical step. In Data Fusion enable the built-in lineage features (the Metadata and Lineage integration) so every pipeline run automatically captures source/destination dataset identifiers, transformation nodes, and dataset-level lineage. Use canonical dataset URIs (gs://…, bq://project.dataset.table) as the stable keys so auditors can find assets unambiguously. Version every pipeline and capture the pipeline_id + pipeline_version in the run metadata."
@@ -129,9 +121,9 @@
         },
         {
           "id": "sec-4",
-          "title": "Dataproc runtime?",
+          "title": "4. A pipeline is running slowly - how would you decide whether to use Direct, Spark, or Dataproc runtime?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q4",
           "sourcePages": [
             4
           ],
@@ -162,8 +154,8 @@
         },
         {
           "id": "sec-5",
-          "title": "5. Your project already uses BigQuery and Pub/Sub heavily. How would you integrate them",
-          "type": "coding-problem",
+          "title": "5. Your project already uses BigQuery and Pub/Sub heavily. How would you integrate them efficiently with Data Fusion?",
+          "type": "interview_question",
           "badge": "Q5",
           "sourcePages": [
             5
@@ -171,10 +163,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "efficiently with Data Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat BigQuery and Pub/Sub as first-class sources/sinks and use Data Fusion’s native plugins so integration is configuration, not glue code. For Pub/Sub ingest, use the Pub/Sub source plugin (or a lightweight Cloud Function that forwards messages to a topic Data Fusion reads from) so streaming events enter the pipeline reliably. For BigQuery output use the BigQuery sink plugin and choose the sink mode (staging+load or streaming) based on latency and volume needs. Using native connectors keeps authentication, retries, and schema mapping consistent and reduces custom maintenance."
@@ -199,7 +187,7 @@
         },
         {
           "id": "sec-6",
-          "title": "You’re ingesting daily sales files from GCS - would you choose batch or streaming?",
+          "title": "6. You’re ingesting daily sales files from GCS - would you choose batch or streaming?",
           "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
@@ -236,8 +224,8 @@
         },
         {
           "id": "sec-7",
-          "title": "7. Your company wants near-real-time analytics for IoT sensor data. How would you build",
-          "type": "coding-problem",
+          "title": "7. Your company wants near-real-time analytics for IoT sensor data. How would you build this in Data Fusion?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             6,
@@ -246,10 +234,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this in Data Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with the ingestion layer: push sensor events into Pub/Sub as the universal, scalable ingress. Use Data Fusion’s Pub/Sub source (streaming runtime) to consume messages, or use a tiny Cloud Function/Cloud Run forwarder if you need protocol translation. Keep the message schema compact (timestamp, device_id, metric, quality flags) and include an event_time so downstream can do event-time processing."
@@ -270,9 +254,9 @@
         },
         {
           "id": "sec-8",
-          "title": "Fusion streaming pipeline?",
+          "title": "8. Events arrive late and out of order in Pub/Sub - how would you handle this in a Data Fusion streaming pipeline?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q8",
           "sourcePages": [
             7
           ],
@@ -303,8 +287,8 @@
         },
         {
           "id": "sec-9",
-          "title": "9. A client asks why you wouldn’t always use streaming instead of batch. How would you",
-          "type": "coding-problem",
+          "title": "9. A client asks why you wouldn’t always use streaming instead of batch. How would you answer?",
+          "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
             8
@@ -312,10 +296,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "answer?"
-            },
             {
               "kind": "paragraph",
               "text": "Streaming is great for low-latency needs, but it’s not a one-size-fits-all solution. The first point I’d make is cost and efficiency: streaming systems typically pay per-operation or per-message and keep resources warm for long periods. For very large volumes where you only need hourly/daily views, batch (bulk loads) is much cheaper and often faster overall because you can amortize startup and I/O costs and use efficient bulk load paths (GCS → BigQuery load jobs) rather than millions of small writes."
@@ -340,8 +320,8 @@
         },
         {
           "id": "sec-10",
-          "title": "10. Your team wants micro-batch processing for a clickstream dataset. How would you",
-          "type": "coding-problem",
+          "title": "10. Your team wants micro-batch processing for a clickstream dataset. How would you design this?",
+          "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
             9
@@ -349,10 +329,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d design a micro-batch pipeline that balances latency, cost, and correctness by using a reliable ingestion layer, short fixed windows for batching, and idempotent sinks. Start with Pub/Sub as the ingestion bus for click events from clients (web/mobile). Each event should carry an event_time, device/session id, and a small sequence or event id for dedupe. Pub/Sub gives scale and buffering while keeping producers simple."
@@ -377,7 +353,7 @@
         },
         {
           "id": "sec-11",
-          "title": "You built a pipeline in Studio - how would you promote it to production?",
+          "title": "11. You built a pipeline in Studio - how would you promote it to production?",
           "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
@@ -410,7 +386,7 @@
         },
         {
           "id": "sec-12",
-          "title": "A pipeline needs to run daily at midnight. How would you schedule it?",
+          "title": "12. A pipeline needs to run daily at midnight. How would you schedule it?",
           "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
@@ -440,7 +416,7 @@
         },
         {
           "id": "sec-13",
-          "title": "A pipeline fails in production. How would you debug and monitor logs?",
+          "title": "13. A pipeline fails in production. How would you debug and monitor logs?",
           "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
@@ -473,8 +449,8 @@
         },
         {
           "id": "sec-14",
-          "title": "14. A pipeline must run only after another pipeline finishes successfully. How would you",
-          "type": "coding-problem",
+          "title": "14. A pipeline must run only after another pipeline finishes successfully. How would you orchestrate this?",
+          "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
             12
@@ -482,10 +458,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "orchestrate this?"
-            },
             {
               "kind": "paragraph",
               "text": "Make the dependency explicit and durable rather than relying on timing. The simplest robust approach is manifest-driven orchestration: when pipeline A completes, it writes a manifest row (or updates a status) with pipeline_a_run_id, status=SUCCESS, and ingest_id. Pipeline B’s starter checks that manifest for SUCCESS for the required ingest_id before starting. This avoids race conditions and accidental double-runs."
@@ -510,8 +482,8 @@
         },
         {
           "id": "sec-15",
-          "title": "15. Your team uses Airflow. How would you integrate Cloud Composer with Data Fusion",
-          "type": "coding-problem",
+          "title": "15. Your team uses Airflow. How would you integrate Cloud Composer with Data Fusion pipelines?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             13
@@ -519,10 +491,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipelines?"
-            },
             {
               "kind": "paragraph",
               "text": "Think of Composer as the orchestration brain and Data Fusion as the ETL worker. The most direct integration is to have Airflow tasks call Data Fusion’s REST API (or use gcloud/client libraries) to create/run a pipeline template with conf parameters. In Airflow you’d implement an operator (or use SimpleHttpOperator/custom operator) that triggers the Data Fusion pipeline, captures the returned run_id, and then polls or listens for completion to decide success/failure. Record run_id in XCom so subsequent tasks can reference it."
@@ -547,8 +515,8 @@
         },
         {
           "id": "sec-16",
-          "title": "16. You need to load data from Salesforce into BigQuery using Data Fusion. Which plugin",
-          "type": "coding-problem",
+          "title": "16. You need to load data from Salesforce into BigQuery using Data Fusion. Which plugin would you use and how?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             14
@@ -556,10 +524,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you use and how?"
-            },
             {
               "kind": "paragraph",
               "text": "In this case I’d use the Salesforce Source plugin in Data Fusion. This plugin is built for connecting to Salesforce via its APIs and can extract objects like Accounts, Contacts, Opportunities, or even custom objects. In Studio I’d configure the plugin by providing Salesforce credentials - usually a username, password, and security token, or better, an OAuth connection set up through GCP Secret Manager for security. The plugin also lets me choose whether I want to pull the entire object, specific fields, or run SOQL queries for filtered extracts."
@@ -584,8 +548,8 @@
         },
         {
           "id": "sec-17",
-          "title": "17. You’re asked to join two datasets in-flight before writing to BigQuery. Which plugin",
-          "type": "coding-problem",
+          "title": "17. You’re asked to join two datasets in-flight before writing to BigQuery. Which plugin would you use?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             15
@@ -593,10 +557,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you use?"
-            },
             {
               "kind": "paragraph",
               "text": "For joining datasets inside Data Fusion, I’d use the Joiner plugin. The Joiner lets you take two inputs (say, a Salesforce extract and a reference table from GCS or BigQuery) and perform joins much like SQL - inner, outer, left, right joins. You can specify join keys and select which fields to include from each side."
@@ -621,8 +581,8 @@
         },
         {
           "id": "sec-18",
-          "title": "18. Your pipeline must output data to both BigQuery and Pub/Sub. How would you design",
-          "type": "coding-problem",
+          "title": "18. Your pipeline must output data to both BigQuery and Pub/Sub. How would you design this?",
+          "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
             16
@@ -630,10 +590,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat the two sinks as independent, single-responsibility consumers of the same validated stream rather than trying to do one atomic multi-sink write. In practice the pipeline first validates and normalizes incoming records, attaches provenance (ingest_id, event_id, correlation_id, ingest_time), and writes the canonical cleaned row to a staging area (staging table in BigQuery or a staging GCS path) or to an internal in-memory stream inside Data Fusion. That canonical record is the source of truth you can replay from."
@@ -658,7 +614,7 @@
         },
         {
           "id": "sec-19",
-          "title": "A team needs a custom connector for an internal API. How would you implement it?",
+          "title": "19. A team needs a custom connector for an internal API. How would you implement it?",
           "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
@@ -691,8 +647,8 @@
         },
         {
           "id": "sec-20",
-          "title": "20. A plugin version upgrade breaks your pipeline. How would you manage plugin lifecycle",
-          "type": "coding-problem",
+          "title": "20. A plugin version upgrade breaks your pipeline. How would you manage plugin lifecycle safely?",
+          "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
             17,
@@ -701,10 +657,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "safely?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat plugin upgrades like code releases: version pinning, staged rollout, automated testing, and a quick rollback path. First, pin plugin versions in pipeline artifacts and CI - don’t allow autopmatic in-place upgrades in production. When a new plugin version arrives, run a battery of automated smoke and regression tests (unit and integration) against a staging Data Fusion environment using representative sample data. The CI should surface breaking changes early."
@@ -725,8 +677,8 @@
         },
         {
           "id": "sec-21",
-          "title": "21. You receive a CSV file with inconsistent formatting. How would you clean it before",
-          "type": "coding-problem",
+          "title": "21. You receive a CSV file with inconsistent formatting. How would you clean it before loading into BigQuery?",
+          "type": "interview_question",
           "badge": "Q21",
           "sourcePages": [
             18
@@ -734,10 +686,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "loading into BigQuery?"
-            },
             {
               "kind": "paragraph",
               "text": "The first thing I’d do is validate the file as soon as it lands. In Data Fusion I’d use the GCS File Source plugin to pull the CSV into a pipeline, but since the formatting is inconsistent, I wouldn’t push it straight to BigQuery. Instead, I’d add a Wrangler transform stage - Wrangler is designed for exactly this kind of cleansing. It lets me visually inspect a sample of rows and apply transformations like trimming spaces, fixing delimiters, normalizing quotes, or handling missing headers."
@@ -762,8 +710,8 @@
         },
         {
           "id": "sec-22",
-          "title": "22. You need to remove nulls and split fields in input data. Which Data Fusion feature",
-          "type": "coding-problem",
+          "title": "22. You need to remove nulls and split fields in input data. Which Data Fusion feature would you use?",
+          "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
             19
@@ -771,10 +719,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you use?"
-            },
             {
               "kind": "paragraph",
               "text": "For this scenario, I’d use the Wrangler transform in Data Fusion. Wrangler is specifically built for data preparation and light transformations before loading into a warehouse. It has built-in directives for both tasks - removing nulls and splitting fields."
@@ -799,8 +743,8 @@
         },
         {
           "id": "sec-23",
-          "title": "23. You need to join two large datasets on multiple keys. How would you handle it in Data",
-          "type": "coding-problem",
+          "title": "23. You need to join two large datasets on multiple keys. How would you handle it in Data Fusion?",
+          "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
             19
@@ -808,10 +752,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d look at the data sizes, key cardinality, and whether the join keys are evenly distributed. In an interview I’d say I start by profiling both datasets - checking row counts, key uniqueness, and skew. That tells me whether a straight inner/left join will work or if I’ll need to repartition or sample first."
@@ -836,7 +776,7 @@
         },
         {
           "id": "sec-24",
-          "title": "Duplicate records are appearing in your output table. How would you fix this?",
+          "title": "24. Duplicate records are appearing in your output table. How would you fix this?",
           "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
@@ -902,9 +842,9 @@
         },
         {
           "id": "sec-26",
-          "title": "Data Fusion?",
+          "title": "26. You must load data into a partitioned BigQuery table daily. How would you configure Data Fusion?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q26",
           "sourcePages": [
             21
           ],
@@ -931,8 +871,8 @@
         },
         {
           "id": "sec-27",
-          "title": "27. The team wants real-time data in BigQuery. Would you use streaming or batch",
-          "type": "coding-problem",
+          "title": "27. The team wants real-time data in BigQuery. Would you use streaming or batch ingestion? Why?",
+          "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
             21
@@ -940,10 +880,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "ingestion? Why?"
-            },
             {
               "kind": "paragraph",
               "text": "If the requirement truly needs low-latency reads in seconds (real-time dashboards, fraud alerts), I’d choose streaming ingestion - typically Pub/Sub → Dataflow (or Data Fusion streaming) → BigQuery streaming inserts - because it delivers data quickly and supports subsecond to second latency use cases. Streaming fits when users need near-immediate visibility and can tolerate eventual consistency quirks of streaming inserts."
@@ -964,8 +900,8 @@
         },
         {
           "id": "sec-28",
-          "title": "28. Your pipeline schema doesn’t match the target BigQuery table. How would you handle",
-          "type": "coding-problem",
+          "title": "28. Your pipeline schema doesn’t match the target BigQuery table. How would you handle mapping?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             22
@@ -973,10 +909,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "mapping?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d profile and document the difference: which fields are extra/missing, type mismatches, nullable vs required, and any semantic changes. In the pipeline I’d add an explicit mapping/transformation stage that renames fields, casts types, drops unused fields, and derives missing columns (with sensible default values), so the output conforms exactly to the BigQuery schema."
@@ -997,8 +929,8 @@
         },
         {
           "id": "sec-29",
-          "title": "29. You want aggregations performed inside BigQuery rather than Data Fusion. How would",
-          "type": "coding-problem",
+          "title": "29. You want aggregations performed inside BigQuery rather than Data Fusion. How would you design this?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             22
@@ -1006,10 +938,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by keeping the pipeline in Data Fusion lightweight: extract, clean, normalize keys and types, and write the raw or minimally-transformed data into a staging table in BigQuery. This keeps the heavy compute where it belongs and avoids moving large volumes of data back and forth; Data Fusion’s job is framing and delivery, not doing the analytic work."
@@ -1034,8 +962,8 @@
         },
         {
           "id": "sec-30",
-          "title": "30. New columns appear in source data. How would you handle schema evolution when",
-          "type": "coding-problem",
+          "title": "30. New columns appear in source data. How would you handle schema evolution when writing into BigQuery?",
+          "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
             23
@@ -1043,10 +971,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "writing into BigQuery?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d accept the reality that producers will change and treat incoming data as semistructured at the ingest boundary. I’d land the raw inputs into a permissive staging area in BigQuery - either a table with a wide nullable schema or a single JSON/STRING column storing the raw row - so new fields don’t immediately break the pipeline."
@@ -1071,8 +995,8 @@
         },
         {
           "id": "sec-31",
-          "title": "31. You must process Pub/Sub events and store results in BigQuery. How would you build",
-          "type": "coding-problem",
+          "title": "31. You must process Pub/Sub events and store results in BigQuery. How would you build this?",
+          "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
             23
@@ -1080,10 +1004,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d design an event-driven pipeline using Pub/Sub → Dataflow (or Data Fusion streaming) → BigQuery. Pub/Sub is the ingestion backbone; Dataflow gives me windowing, exactly-once semantics with proper buffering, and built-in connectors to BigQuery so I can handle transformations, enrichment, and deduplication before writes. I’d pick Dataflow when I need low latency and strong streaming semantics, and Data Fusion streaming if the team prefers the UI and ready connectors."
@@ -1133,7 +1053,7 @@
         },
         {
           "id": "sec-33",
-          "title": "Pub/Sub messages change schema over time. How would you adapt the pipeline?",
+          "title": "33. Pub/Sub messages change schema over time. How would you adapt the pipeline?",
           "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
@@ -1166,7 +1086,7 @@
         },
         {
           "id": "sec-34",
-          "title": "Some messages fail to process. How would you use dead-letter topics to handle them?",
+          "title": "34. Some messages fail to process. How would you use dead-letter topics to handle them?",
           "type": "interview_question",
           "badge": "Q34",
           "sourcePages": [
@@ -1199,8 +1119,8 @@
         },
         {
           "id": "sec-35",
-          "title": "35. You’re asked to design a real-time Pub/Sub → Data Fusion → BigQuery pipeline. What",
-          "type": "coding-problem",
+          "title": "35. You’re asked to design a real-time Pub/Sub → Data Fusion → BigQuery pipeline. What would be your approach?",
+          "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
             25,
@@ -1209,10 +1129,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would be your approach?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by clarifying latency and correctness SLAs: do we need sub-second visibility or is a fewseconds/minutes acceptable? That drives choices like pure streaming inserts versus microbatching. With strict real-time needs I’d design a streaming Data Fusion (or Dataflow if lowlatency semantics are required) job that subscribes to Pub/Sub, parses and validates messages, enriches or joins as needed, then writes to BigQuery using streaming inserts with insertId for dedupe. If slightly relaxed latency is fine, I’d buffer short micro-batches to use load jobs for cost-efficiency and stronger consistency."
@@ -1233,8 +1149,8 @@
         },
         {
           "id": "sec-36",
-          "title": "36. You get daily JSON files in GCS. How would you ingest them into BigQuery using Data",
-          "type": "coding-problem",
+          "title": "36. You get daily JSON files in GCS. How would you ingest them into BigQuery using Data Fusion?",
+          "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
             26
@@ -1242,10 +1158,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d build a simple, reliable Data Fusion pipeline that treats the GCS location as the canonical landing zone. Use the GCS source plugin to read the JSON files (newline-delimited JSON if possible), and add an early parsing/validation transform to catch malformed rows and route them to a dead-letter GCS path. Keeping raw input intact is important - I’d also copy incoming files to a raw-archive folder with a timestamped path for provenance."
@@ -1270,8 +1182,8 @@
         },
         {
           "id": "sec-37",
-          "title": "37. Only new files should be processed - how would you implement incremental file",
-          "type": "coding-problem",
+          "title": "37. Only new files should be processed - how would you implement incremental file ingestion?",
+          "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             27
@@ -1279,10 +1191,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "ingestion?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d avoid full directory scans on every run and instead rely on deterministic file discovery. The simplest is to use GCS notifications (Pub/Sub) that trigger the Data Fusion pipeline (via Cloud Function or orchestrator) whenever a new file is created. That way each pipeline run receives the exact object name and only processes that file - zero extra scanning and near-real-time behavior if needed."
@@ -1307,8 +1215,8 @@
         },
         {
           "id": "sec-38",
-          "title": "38. You need to load data into a partitioned BigQuery table from GCS. How would you",
-          "type": "coding-problem",
+          "title": "38. You need to load data into a partitioned BigQuery table from GCS. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q38",
           "sourcePages": [
             27,
@@ -1317,10 +1225,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat GCS as the canonical landing zone and start with a small, deterministic ingestion step that reads only the new files (GCS notifications or a manifest) and copies them to a raw-archive path for provenance. Keeping the raw copy untouched gives us an audit trail and an easy reprocess source if anything goes wrong."
@@ -1341,7 +1245,7 @@
         },
         {
           "id": "sec-39",
-          "title": "A file schema doesn’t match the target schema. How would you handle this?",
+          "title": "39. A file schema doesn’t match the target schema. How would you handle this?",
           "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
@@ -1374,8 +1278,8 @@
         },
         {
           "id": "sec-40",
-          "title": "40. You need to write processed data back into GCS in Parquet format. How would you do",
-          "type": "coding-problem",
+          "title": "40. You need to write processed data back into GCS in Parquet format. How would you do it?",
+          "type": "interview_question",
           "badge": "Q40",
           "sourcePages": [
             28,
@@ -1384,10 +1288,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use the transform engine (Data Fusion’s Spark runner or a Dataflow job) to write Parquet because these engines handle schema, partitioning, and compression efficiently. After transformations and validation, configure the sink to write Parquet files to a designated GCS path, using a consistent directory layout (for example, gs://bucket/data/year=YYYY/month=MM/day=DD/) so downstream jobs and tools can discover partitions easily."
@@ -1404,9 +1304,9 @@
         },
         {
           "id": "sec-41",
-          "title": "Dataproc with Data Fusion?",
+          "title": "41. Your pipeline requires heavy transformations on 5TB of data. How would you leverage Dataproc with Data Fusion?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q41",
           "sourcePages": [
             29
           ],
@@ -1437,7 +1337,7 @@
         },
         {
           "id": "sec-42",
-          "title": "The pipeline is small-scale. Would you choose Direct runtime or Spark runtime? Why?",
+          "title": "42. The pipeline is small-scale. Would you choose Direct runtime or Spark runtime? Why?",
           "type": "interview_question",
           "badge": "Q42",
           "sourcePages": [
@@ -1466,7 +1366,7 @@
         },
         {
           "id": "sec-43",
-          "title": "A transformation step is too compute-intensive. How would you offload it to Dataproc?",
+          "title": "43. A transformation step is too compute-intensive. How would you offload it to Dataproc?",
           "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
@@ -1499,8 +1399,8 @@
         },
         {
           "id": "sec-44",
-          "title": "44. Your Dataproc-backed pipeline is too expensive. How would you tune",
-          "type": "coding-problem",
+          "title": "44. Your Dataproc-backed pipeline is too expensive. How would you tune cost/performance?",
+          "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
             31
@@ -1508,10 +1408,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "cost/performance?"
-            },
             {
               "kind": "paragraph",
               "text": "First, I’d identify the cost drivers - long-running clusters, oversized executors, excessive shuffle, small file overhead, or inefficient algorithms - by looking at job timelines, cluster uptime, and Spark metrics so I know where to optimize rather than guessing."
@@ -1536,8 +1432,8 @@
         },
         {
           "id": "sec-45",
-          "title": "45. You must migrate Hive jobs from on-prem to GCP. How would you use Data Fusion with",
-          "type": "coding-problem",
+          "title": "45. You must migrate Hive jobs from on-prem to GCP. How would you use Data Fusion with Dataproc?",
+          "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
             31
@@ -1545,10 +1441,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataproc?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by inventorying the Hive jobs: capture queries, UDFs, dependencies, input/output locations, and SLAs. That inventory guides migration strategy - which jobs map directly to Spark SQL, which need UDF porting, and which require refactoring due to external integrations."
@@ -1573,8 +1465,8 @@
         },
         {
           "id": "sec-46",
-          "title": "46. You need to replicate data from Cloud SQL into BigQuery in near real time. How would",
-          "type": "coding-problem",
+          "title": "46. You need to replicate data from Cloud SQL into BigQuery in near real time. How would you design this?",
+          "type": "interview_question",
           "badge": "Q46",
           "sourcePages": [
             32
@@ -1582,10 +1474,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a CDC-first approach: capture changes from Cloud SQL and apply them to BigQuery rather than doing full-table polls. The practical pattern is to enable a CDC streamer (Datastream is Google’s managed CDC service) that connects to Cloud SQL, captures the initial snapshot plus ongoing change events, and publishes those changes to Pub/Sub or a staging GCS location. This gives a reliable, low-latency change feed without putting heavy load on the source DB."
@@ -1610,8 +1498,8 @@
         },
         {
           "id": "sec-47",
-          "title": "47. A client wants to capture CDC from Spanner and load into BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "47. A client wants to capture CDC from Spanner and load into BigQuery. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
             33
@@ -1619,10 +1507,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by picking the CDC mechanism: for Cloud Spanner there are two common methods use Datastream as a managed CDC connector (if supported for Spanner in your environment) or use Spanner Change Streams (native Spanner feature) to read change records. I’d prefer Spanner Change Streams when available because they’re native, low-latency, and efficient; Datastream can be used when you want a uniform CDC product across multiple sources or need its managed features."
@@ -1647,8 +1531,8 @@
         },
         {
           "id": "sec-48",
-          "title": "48. You must ingest IoT time-series data from Bigtable into BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "48. You must ingest IoT time-series data from Bigtable into BigQuery. How would you approach it?",
+          "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
             34
@@ -1656,10 +1540,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "approach it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat Bigtable as the low-latency, high-ingest store for raw IoT telemetry and BigQuery as the analytics / reporting store. The pipeline’s job is to extract relevant time-series windows from Bigtable, transform/aggregate into analytics-friendly rows, and load into partitioned/clustered BigQuery tables optimized for the kinds of queries dashboards and ML will run. That separation keeps operational load where it belongs and avoids making Bigtable serve heavy analytical scans."
@@ -1684,9 +1564,9 @@
         },
         {
           "id": "sec-49",
-          "title": "Data Fusion?",
+          "title": "49. PII fields must be masked before storage. How would you integrate Cloud DLP with Data Fusion?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q49",
           "sourcePages": [
             34,
             35
@@ -1714,9 +1594,9 @@
         },
         {
           "id": "sec-50",
-          "title": "Studio with Data Fusion?",
+          "title": "50. A dashboard must refresh using pipeline outputs. How would you integrate Looker Studio with Data Fusion?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q50",
           "sourcePages": [
             35
           ],
@@ -1747,7 +1627,7 @@
         },
         {
           "id": "sec-51",
-          "title": "A batch pipeline fails due to bad records. How would you capture and reprocess them?",
+          "title": "51. A batch pipeline fails due to bad records. How would you capture and reprocess them?",
           "type": "interview_question",
           "badge": "Q51",
           "sourcePages": [
@@ -1790,8 +1670,8 @@
         },
         {
           "id": "sec-52",
-          "title": "52. A streaming pipeline drops failed messages. How would you design a dead-letter",
-          "type": "coding-problem",
+          "title": "52. A streaming pipeline drops failed messages. How would you design a dead-letter queue?",
+          "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
             36
@@ -1799,10 +1679,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "queue?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat the DLQ as a first-class, observable stream. Emit failed messages to a dedicated Pub/Sub dead-letter topic (or a durable GCS/BigQuery archive for long-term storage) and include the full envelope: original message, subscription details, error type, pipeline version, timestamp, and attempt count. This metadata is crucial for triage and for safe replays."
@@ -1827,7 +1703,7 @@
         },
         {
           "id": "sec-53",
-          "title": "A job fails midway - how would you configure retries in Data Fusion?",
+          "title": "53. A job fails midway - how would you configure retries in Data Fusion?",
           "type": "interview_question",
           "badge": "Q53",
           "sourcePages": [
@@ -1866,8 +1742,8 @@
         },
         {
           "id": "sec-54",
-          "title": "54. You need to debug transformations that fail only on certain records. What would you",
-          "type": "coding-problem",
+          "title": "54. You need to debug transformations that fail only on certain records. What would you do?",
+          "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
             37,
@@ -1876,10 +1752,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "do?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by reproducing the failure with the smallest possible dataset - isolate a handful of failing records and the exact pipeline version that processed them. In an interview I’d say I always try to get a reproducible example quickly because debugging at scale is painful; spin up a local/dev run or a small ephemeral job that reads only the suspect records so I can iterate fast without waiting for full cluster runs."
@@ -1900,7 +1772,7 @@
         },
         {
           "id": "sec-55",
-          "title": "How would you design a fault-tolerant pipeline for critical financial transactions?",
+          "title": "55. How would you design a fault-tolerant pipeline for critical financial transactions?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -1933,8 +1805,8 @@
         },
         {
           "id": "sec-56",
-          "title": "56. A junior developer needs access only to build pipelines but not deploy. How would you",
-          "type": "coding-problem",
+          "title": "56. A junior developer needs access only to build pipelines but not deploy. How would you assign IAM roles?",
+          "type": "interview_question",
           "badge": "Q56",
           "sourcePages": [
             39
@@ -1942,10 +1814,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "assign IAM roles?"
-            },
             {
               "kind": "paragraph",
               "text": "Give them the minimal things they need to author and test without giving deploy or production rights. Concretely, I’d create a scoped “pipeline-author” role that includes permissions to create, edit, and validate pipeline artifacts in the dev Data Fusion instance (or the repo where pipeline templates live), plus read access to related resources (schemas in BigQuery, sample data in GCS) so they can design and test locally. Don’t grant any permissions that can change runtime infrastructure, such as creating clusters, modifying instance configs, or editing production instance settings."
@@ -1966,7 +1834,7 @@
         },
         {
           "id": "sec-57",
-          "title": "Pipelines fail due to missing service account permissions. How would you fix this?",
+          "title": "57. Pipelines fail due to missing service account permissions. How would you fix this?",
           "type": "interview_question",
           "badge": "Q57",
           "sourcePages": [
@@ -1989,13 +1857,23 @@
             },
             {
               "kind": "paragraph",
-              "text": "Fourth, harden for the future: add automated tests in CI that run representative pipeline steps using the service account (smoke tests) to catch missing permissions before deployment. Also maintain a permissions manifest for each pipeline (which service account needs which dataset/topic/bucket permissions) and use it during onboarding and audits. If permissions errors are recurring, create a small “permission playbook” for common fixes so responders act quickly and consistently."
+              "text": "Fourth, harden for the future: add automated tests in CI that run representative pipeline steps"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using the service account (smoke tests) to catch missing permissions before deployment. Also",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "maintain a permissions manifest for each pipeline (which service account needs which dataset/topic/bucket permissions) and use it during onboarding and audits. If permissions errors are recurring, create a small “permission playbook” for common fixes so responders act quickly and consistently."
             }
           ]
         },
         {
           "id": "sec-58",
-          "title": "Auditors ask for data lineage. How would you provide this in Data Fusion?",
+          "title": "58. Auditors ask for data lineage. How would you provide this in Data Fusion?",
           "type": "interview_question",
           "badge": "Q58",
           "sourcePages": [
@@ -2028,8 +1906,8 @@
         },
         {
           "id": "sec-59",
-          "title": "59. Compliance requires metadata capture for all ingested data. How would you handle",
-          "type": "coding-problem",
+          "title": "59. Compliance requires metadata capture for all ingested data. How would you handle this?",
+          "type": "interview_question",
           "badge": "Q59",
           "sourcePages": [
             40,
@@ -2038,10 +1916,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d design the pipeline so metadata capture is part of the ingestion process, not an afterthought. For every dataset/file/topic we ingest, I’d log metadata such as source system, file name, GCS bucket path, row count, checksum/CRC, schema version, ingestion timestamp, and the pipeline/job id that processed it. This metadata would be written into a dedicated “ingestion metadata” BigQuery table or a metadata store that auditors and engineers can query later."
@@ -2062,9 +1936,9 @@
         },
         {
           "id": "sec-60",
-          "title": "Data Fusion?",
+          "title": "60. You need CMEK-based encryption for sensitive data. How would you configure this in Data Fusion?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q60",
           "sourcePages": [
             41
           ],
@@ -2095,7 +1969,7 @@
         },
         {
           "id": "sec-61",
-          "title": "A pipeline runs slowly due to sequential execution. How would you add parallelism?",
+          "title": "61. A pipeline runs slowly due to sequential execution. How would you add parallelism?",
           "type": "interview_question",
           "badge": "Q61",
           "sourcePages": [
@@ -2128,7 +2002,7 @@
         },
         {
           "id": "sec-62",
-          "title": "A Dataproc-backed pipeline is underperforming. How would you resize clusters?",
+          "title": "62. A Dataproc-backed pipeline is underperforming. How would you resize clusters?",
           "type": "interview_question",
           "badge": "Q62",
           "sourcePages": [
@@ -2161,8 +2035,8 @@
         },
         {
           "id": "sec-63",
-          "title": "63. Your ingestion pipeline creates too many small files in GCS. How would you optimize",
-          "type": "coding-problem",
+          "title": "63. Your ingestion pipeline creates too many small files in GCS. How would you optimize this?",
+          "type": "interview_question",
           "badge": "Q63",
           "sourcePages": [
             43
@@ -2170,10 +2044,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "First, stop the root cause: identify why many small files are produced - per-record writes, high parallelism with tiny partitions, or many micro-batches. Change the producer to write larger bundles (buffer and flush after N records or size threshold) or write temporary files and atomically move/rename completed files so consumers see only finalized larger files."
@@ -2198,7 +2068,7 @@
         },
         {
           "id": "sec-64",
-          "title": "A poorly designed schema is slowing down throughput. How would you fix it?",
+          "title": "64. A poorly designed schema is slowing down throughput. How would you fix it?",
           "type": "interview_question",
           "badge": "Q64",
           "sourcePages": [
@@ -2231,8 +2101,8 @@
         },
         {
           "id": "sec-65",
-          "title": "65. A stakeholder asks why batch is cheaper than streaming in some cases. How would",
-          "type": "coding-problem",
+          "title": "65. A stakeholder asks why batch is cheaper than streaming in some cases. How would you explain this?",
+          "type": "interview_question",
           "badge": "Q65",
           "sourcePages": [
             44
@@ -2240,10 +2110,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you explain this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by saying the core reason is amortization: batch groups many records into fewer, larger operations, so fixed costs (RPCs, job startup, metadata overhead) are paid once per batch rather than per record. Streaming usually pays per-message or for continuous resources, so small, frequent events add up to higher per-record cost."
@@ -2268,8 +2134,8 @@
         },
         {
           "id": "sec-66",
-          "title": "66. You must design a CDC pipeline from Cloud SQL to BigQuery. How would you build",
-          "type": "coding-problem",
+          "title": "66. You must design a CDC pipeline from Cloud SQL to BigQuery. How would you build this?",
+          "type": "interview_question",
           "badge": "Q66",
           "sourcePages": [
             44,
@@ -2278,10 +2144,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start with a CDC capture service - use Datastream (or a managed CDC tool) to capture the initial snapshot and the ongoing change events from Cloud SQL and publish them into Pub/Sub (or write to GCS as a durable change log). That gives a reliable, ordered changelog without hammering the source DB and provides a consistent starting point for replays and audits."
@@ -2302,8 +2164,8 @@
         },
         {
           "id": "sec-67",
-          "title": "67. Your company wants to stream website clickstream data into BigQuery in near real",
-          "type": "coding-problem",
+          "title": "67. Your company wants to stream website clickstream data into BigQuery in near real time. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q67",
           "sourcePages": [
             45
@@ -2311,10 +2173,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "time. How would you design the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "My default pattern is Pub/Sub → Dataflow → BigQuery. Producers (web clients or edge collectors) push events into Pub/Sub; Dataflow consumes the topic, does lightweight validation, sessionization/enrichment (IP→geo, user-agent parsing) and windowing if needed, and writes to BigQuery using streaming inserts or the Storage Write API for low-latency ingestion. This gives sub-second to second visibility while keeping the pipeline scalable and manageable."
@@ -2339,8 +2197,8 @@
         },
         {
           "id": "sec-68",
-          "title": "68. You need to ingest large historical files from GCS into BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "68. You need to ingest large historical files from GCS into BigQuery. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q68",
           "sourcePages": [
             46
@@ -2348,10 +2206,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this?"
-            },
             {
               "kind": "paragraph",
               "text": "For large historical loads, prefer bulk load jobs over streaming. Stage files in an organized GCS layout (prefer columnar formats like Parquet/Avro or newline-delimited JSON/CSV if necessary), validate a few sample files, and then use BigQuery load jobs (or the bq load API) to efficiently import whole files into partitioned staging tables. Load jobs are cheaper and faster for large volumes and handle schema inference/casting robustly."
@@ -2376,8 +2230,8 @@
         },
         {
           "id": "sec-69",
-          "title": "69. A pipeline must validate, cleanse, and enrich data before loading. How would you",
-          "type": "coding-problem",
+          "title": "69. A pipeline must validate, cleanse, and enrich data before loading. How would you design it?",
+          "type": "interview_question",
           "badge": "Q69",
           "sourcePages": [
             47
@@ -2385,10 +2239,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by treating validation as the first, non-negotiable step: validate schema, required fields, types, and basic business rules as soon as data enters the pipeline. In practice I build a small “ingest validation” stage that checks message/file-level integrity (checksums, completeness) and row-level assertions (non-null keys, timestamp sanity). Failures go to a dead-letter store with rich context so good data can keep flowing while bad records are quarantined for review."
@@ -2413,8 +2263,8 @@
         },
         {
           "id": "sec-70",
-          "title": "70. Your company wants to migrate Informatica ETL jobs to GCP. How would you use Data",
-          "type": "coding-problem",
+          "title": "70. Your company wants to migrate Informatica ETL jobs to GCP. How would you use Data Fusion?",
+          "type": "interview_question",
           "badge": "Q70",
           "sourcePages": [
             48
@@ -2422,10 +2272,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d begin with an inventory and classification of Informatica jobs: categorize by complexity (simple mappings, parameterized flows, heavy transformations, custom Java), data sources/sinks, SLAs, and dependencies. That inventory tells us which jobs map cleanly to Data Fusion pipelines versus which require a Dataproc/Spark or Dataflow reimplementation for performance or custom-code reasons."
@@ -2456,7 +2302,7 @@
       "category": "Cloud Data Fusion",
       "kind": "",
       "pageCount": 31,
-      "sectionCount": 22,
+      "sectionCount": 28,
       "source": {
         "document": "GCP/GCP SERVICES/DATA FUSION/THEORY Q&A.pdf",
         "pageCount": 31,
@@ -2467,7 +2313,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "What is the role of CDAP in Cloud Data Fusion?",
+          "title": "1. What is the role of CDAP in Cloud Data Fusion?",
           "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
@@ -2488,7 +2334,7 @@
         },
         {
           "id": "sec-2",
-          "title": "How is Cloud Data Fusion different from open-source CDAP?",
+          "title": "2. How is Cloud Data Fusion different from open-source CDAP?",
           "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
@@ -2517,7 +2363,7 @@
         },
         {
           "id": "sec-3",
-          "title": "What are the main components of Data Fusion (Studio, Wrangler, Metadata, Lineage)?",
+          "title": "3. What are the main components of Data Fusion (Studio, Wrangler, Metadata, Lineage)?",
           "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
@@ -2606,8 +2452,12 @@
             {
               "kind": "code",
               "language": "SQL",
-              "code": "where schema can be more flexible, and then run a merge query in BigQuery to adjust the data\ninto the final schema.",
+              "code": "where schema can be more flexible, and then run a merge query in BigQuery to adjust the data",
               "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "into the final schema."
             },
             {
               "kind": "paragraph",
@@ -2621,7 +2471,7 @@
         },
         {
           "id": "sec-4",
-          "title": "How can Data Fusion read events from a Pub/Sub topic?",
+          "title": "31. How can Data Fusion read events from a Pub/Sub topic?",
           "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
@@ -2650,7 +2500,7 @@
         },
         {
           "id": "sec-5",
-          "title": "How can Data Fusion write data back into Pub/Sub?",
+          "title": "32. How can Data Fusion write data back into Pub/Sub?",
           "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
@@ -2675,7 +2525,7 @@
         },
         {
           "id": "sec-6",
-          "title": "How is schema evolution managed when Pub/Sub messages change?",
+          "title": "33. How is schema evolution managed when Pub/Sub messages change?",
           "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
@@ -2690,8 +2540,8 @@
               "text": "Schema evolution with Pub/Sub is a bit different from databases because Pub/Sub itself doesn’t enforce schema it just sends messages, often JSON. That means the pipeline needs to handle changes gracefully."
             },
             {
-              "kind": "subheading",
-              "text": "In Data Fusion, I usually manage this by"
+              "kind": "paragraph",
+              "text": "In Data Fusion, I usually manage this by:"
             },
             {
               "kind": "list",
@@ -2713,41 +2563,7 @@
         },
         {
           "id": "sec-7",
-          "title": "1. Pub/Sub source: In Data Fusion, I configure a streaming pipeline with the Pub/Sub",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            14
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "source plugin pointing to that topic."
-            }
-          ]
-        },
-        {
-          "id": "sec-8",
-          "title": "2. Transformations: In the pipeline, I add transformations like Wrangler to parse JSON,",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            14
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "filters to remove unwanted events, and maybe a join with a reference dataset if enrichment is needed."
-            }
-          ]
-        },
-        {
-          "id": "sec-9",
-          "title": "3. Schema mapping: I make sure the message fields are mapped properly to the target",
+          "title": "3. Schema mapping: I make sure the message fields are mapped properly to the target schema. If needed, I handle missing or malformed fields with defaults.",
           "type": "coding-problem",
           "badge": "Q3",
           "sourcePages": [
@@ -2757,59 +2573,13 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": "schema. If needed, I handle missing or malformed fields with defaults."
-            }
-          ]
-        },
-        {
-          "id": "sec-10",
-          "title": "4. BigQuery sink: Finally, I configure the BigQuery sink plugin. Since this is real-time, I use",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            14
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "streaming inserts into a BigQuery table. If the use case needs partitioning, I make sure the table is partitioned on a date/timestamp field."
-            }
-          ]
-        },
-        {
-          "id": "sec-11",
-          "title": "5. Error handling: For invalid messages, I send them to a Pub/Sub dead-letter topic or write",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            14
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "them into a GCS error bucket."
-            }
-          ]
-        },
-        {
-          "id": "sec-12",
-          "title": "6. Monitoring: I use Data Fusion’s monitoring and Cloud Logging to keep track of pipeline",
-          "type": "coding-problem",
-          "badge": "Q6",
-          "sourcePages": [
-            14
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "health, latency, and errors."
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "BigQuery sink: Finally, I configure the BigQuery sink plugin. Since this is real-time, I use streaming inserts into a BigQuery table. If the use case needs partitioning, I make sure the table is partitioned on a date/timestamp field.",
+                "Error handling: For invalid messages, I send them to a Pub/Sub dead-letter topic or write them into a GCS error bucket.",
+                "Monitoring: I use Data Fusion’s monitoring and Cloud Logging to keep track of pipeline health, latency, and errors."
+              ]
             },
             {
               "kind": "paragraph",
@@ -2818,8 +2588,8 @@
           ]
         },
         {
-          "id": "sec-13",
-          "title": "What file formats from GCS are supported by Data Fusion ingestion?",
+          "id": "sec-8",
+          "title": "36. What file formats from GCS are supported by Data Fusion ingestion?",
           "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
@@ -2827,11 +2597,7 @@
             15,
             16,
             17,
-            18,
-            19,
-            20,
-            21,
-            22
+            18
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -2849,20 +2615,236 @@
                 "Avro – a popular binary format, especially for big data pipelines.",
                 "Parquet – another efficient columnar format often used in analytics.",
                 "ORC – supported for some Hadoop-based use cases.",
-                "Text – plain text files, which I can parse with additional transformations. In practice, CSV and JSON are the most common formats I’ve seen in day-to-day pipelines, while Avro and Parquet are more common when working with big datasets that need efficient storage and query performance. 37. How do you design a pipeline that ingests only new files from GCS? If I want to make sure my pipeline only ingests new files, I usually design it in a way that tracks what has already been processed. The simplest method is to use GCS notifications to Pub/Sub whenever a new file is finalized in a bucket, it triggers the pipeline. That way, only new files are picked up. Another approach I often use is the “processed folder” pattern. New files arrive in an incoming/ folder, and once a pipeline successfully processes them, I move them to processed/. This ensures that only unprocessed files are left in incoming/. In more advanced cases, I’ve also used a metadata table every time a file is processed, I record its name and checksum in BigQuery. Before processing, the pipeline checks against this table to confirm it hasn’t seen the file before. That gives a strong safeguard against duplicates. 38. How can you ingest data into partitioned BigQuery tables from GCS via Data Fusion? For this, I usually first create the target table in BigQuery with partitioning enabled either ingestion-time partitioning or based on a column like transaction_date. Then in Data Fusion, I set up a pipeline with GCS as the source and BigQuery as the sink. If I’m using ingestion-time partitioning, the data will automatically land in the right partition as it’s loaded. If I’m using column-based partitioning, I make sure my source data has that partition column, so rows go into the right partitions. This way, queries downstream can take advantage of partition pruning, which keeps costs lower and performance faster. I’ve found this pattern very effective for time-series data like logs or transactions. 39. What happens if the schema of incoming GCS files does not match the target table schema? If the schema doesn’t match, the pipeline will usually fail at the load step, because BigQuery expects the columns and types to align. In practice, I handle this in two ways. First, I try to validate and clean the schema inside the pipeline itself. For example, I might cast a string date into a proper timestamp or drop extra fields that don’t exist in the target table. Second, if the change is unexpected like a new column appears I send the file to an error bucket or a dead-letter path, so it doesn’t break the production pipeline. From there, I can investigate, adjust the schema, and replay the file. In some projects, I’ve also used staging tables. The raw file loads into a staging table with a flexible schema, and then I use SQL in BigQuery to map it into the final schema. That gives more control when schema evolution is frequent. 40. How do you configure Data Fusion to write processed data back into GCS? To write data back into GCS, I just add a Cloud Storage sink at the end of my pipeline. In the configuration, I set the bucket name, the folder path, and the format I want like CSV, JSON, Avro, or Parquet. For example, if I’m preparing files for analytics, I often choose Parquet or Avro because they’re compressed and efficient. If I’m exchanging files with a partner, I might use CSV since it’s simple. I can also configure details like whether to include headers, how to compress the files, and how big each file should be. Once the pipeline runs, Data Fusion automatically writes the processed data into that GCS location. In one of my projects, we used this setup to create daily partitioned folders in GCS for downstream reporting. 41. Why would you use Dataproc clusters for Data Fusion pipelines? In Data Fusion, I would use Dataproc clusters mainly when my pipeline involves large-scale data processing or heavy transformations. The default Data Fusion engine can handle normal data movements and lightweight transformations, but for big data use cases it’s not efficient. Dataproc gives me the power of Spark and Hadoop, which can distribute the workload across multiple nodes. That way, I can process terabytes of data much faster. Another reason is cost and flexibility – with Dataproc I can create ephemeral clusters on demand, so I only pay when I run the job, and the cluster shuts down afterward. This helps when I need scalable compute power for big jobs but don’t want to keep resources running all the time. 42. What’s the difference between Spark runtime and Direct engine in Data Fusion? The Direct engine in Data Fusion is used mainly for development and testing. It runs pipelines locally inside Data Fusion itself, without needing external resources like Spark. It is fast to test small amounts of data because I don’t have to spin up a cluster. But it’s not meant for production or heavy workloads, because it doesn’t scale well. The Spark runtime is used when the pipeline needs to handle big volumes of data or complex transformations. In this case, Data Fusion submits the job to a Dataproc cluster running Spark. Spark breaks the work into distributed tasks, which makes it scalable and much more efficient for production pipelines. So in short, Direct engine is good for quick testing and debugging, while Spark runtime is for scalable, production-grade processing. 43. When should you offload heavy transformations to Dataproc instead of running in Data Fusion? I would offload heavy transformations to Dataproc whenever the operations involve large datasets, complex joins, aggregations, or machine learning tasks. Data Fusion itself is more about building and orchestrating the pipeline – it’s great for ingestion, integration, and basic transformations. But if I try to run something like joining multiple huge tables or running iterative computations inside Data Fusion, it can become slow and costly. By pushing these transformations to Dataproc, I can take advantage of Spark’s distributed computing. For example, if I have to clean and aggregate logs that are hundreds of GBs, Spark will parallelize the work across many nodes, which reduces runtime significantly. Also, for transformations that need advanced libraries or custom Spark code, Dataproc is better suited. In short, whenever performance, scalability, or advanced computation is needed, I would offload the transformations to Dataproc instead of keeping them inside Data Fusion. 44. How do you tune performance when running Data Fusion pipelines on Dataproc? When I run Data Fusion pipelines on Dataproc, tuning performance is about balancing cluster resources and optimizing how Spark jobs execute. First, I look at the cluster size. If the data is very large, I increase the number of worker nodes and adjust memory/CPU per node so Spark executors have enough resources. I also configure auto-scaling, so the cluster can scale up during heavy workloads and scale down when idle. Second, I tune Spark configurations. For example, I adjust parameters like executor memory, number of cores, and parallelism so tasks don’t fail because of lack of memory or get stuck due to too few partitions. I also make sure my input data is partitioned well in storage (like GCS or BigQuery) so Spark can process it in parallel without skew. Third, I optimize pipeline design. Instead of chaining too many heavy transformations in Data Fusion, I try to push them efficiently into Spark transformations. For joins, I use broadcast joins if one dataset is small, which reduces shuffle overhead. Finally, I monitor Spark UI from Dataproc to identify bottlenecks, like skewed tasks or long-running stages, and then adjust partitioning or resources accordingly. 45. How can Data Fusion help migrate legacy Spark/Hive workloads to GCP? Data Fusion is very useful when modernizing old Spark or Hive workloads because it provides a no-code/low-code interface to rebuild those pipelines on GCP. Many organizations already have Hive queries and Spark jobs running on on-prem Hadoop clusters, but moving them directly to the cloud can be complex. With Data Fusion, I can connect to the same sources, replicate the transformations visually, and then run them on a Dataproc cluster. This way, I don’t have to rewrite everything from scratch. For Hive queries, I can use the Wrangler or SQL transform plugins to replicate the logic. For Spark jobs, Data Fusion lets me offload heavy transformations to Dataproc, so it works very similar to on-prem Spark but with cloud benefits like auto-scaling and ephemeral clusters. Also, Data Fusion helps standardize workflows. Instead of managing scripts manually, I can centralize the logic inside pipelines that are easy to monitor, version, and schedule. So the migration becomes not only a lift-and-shift but also an opportunity to simplify and modernize. 46. How can you use Cloud SQL as a source in Data Fusion? To use Cloud SQL as a source in Data Fusion, I set up a connection through the Cloud SQL connector. Data Fusion provides ready-made plugins for relational databases, including Cloud SQL for MySQL, PostgreSQL, and SQL Server. The first step is to make sure the Cloud SQL instance is accessible from Data Fusion. If my Data Fusion environment is private, I enable private IP for Cloud SQL. If not, I configure authorized networks or use the Cloud SQL Proxy. Then, inside Data Fusion, I create a connection by providing the JDBC URL, database name, username, and password (which I can store securely in Secret Manager). Once the connection is set, I can use the Database Source plugin in my pipeline to read tables or run custom SQL queries from Cloud SQL. The data then flows into the pipeline and can be transformed or moved to targets like BigQuery, GCS, or even another database. This makes Cloud SQL act just like any other source system, fully integrated into my ETL/ELT pipelines. 47. How can you configure Cloud Spanner as a sink in Data Fusion? To configure Cloud Spanner as a sink, I first create a connection in Data Fusion using the Cloud Spanner plugin. I provide details like the Spanner instance ID, database name, project ID, and service account with the right IAM permissions. Once the connection is set, I can choose Cloud Spanner Sink in the pipeline. In the sink configuration, I specify the target table, schema mapping, and write disposition (append, update, or overwrite depending on use case). If the pipeline’s schema doesn’t perfectly match Spanner’s table schema, I make sure to map columns correctly or use transformations in Data Fusion to align them. I also take care with primary keys, since Spanner requires them. After setting up, the pipeline can load processed data into Spanner tables at scale, and I can use it for transactional or analytical workloads. 48. How is Bigtable integrated with Data Fusion pipelines? Bigtable integration in Data Fusion is through Bigtable source and sink connectors. If I want to read from Bigtable, I configure a source connection by giving project ID, instance ID, table name, and optional row key ranges or filters. This allows Data Fusion to pull data from Bigtable into the pipeline. As a sink, Data Fusion can write the processed data into Bigtable tables. I configure the sink with similar details and specify how row keys should be created, since Bigtable performance depends heavily on row key design. This makes it possible to use Data Fusion to feed cleaned, structured, or aggregated data into Bigtable for serving low-latency queries. 49. How can Data Fusion use Cloud DLP to mask sensitive fields in data? Data Fusion integrates with Cloud DLP using the Cloud DLP plugin. In a pipeline, I can add the DLP transform stage where I configure which fields need masking or tokenization. For example, if I have columns like credit card number, email, or phone number, I can select those and apply DLP transformation. Cloud DLP then uses its built-in de-identification techniques, like redaction, tokenization, or hashing, and returns the safe version of the data. This way, my pipeline continues with masked data while ensuring compliance with privacy rules. This is especially useful if I’m moving data into environments like analytics or reporting, where sensitive details don’t need to be exposed. 50. How can Looker Studio consume data prepared by Data Fusion pipelines? Looker Studio doesn’t directly connect to Data Fusion, but it connects very well to the targets where Data Fusion writes data. Normally, Data Fusion pipelines output processed data into BigQuery, Cloud SQL, or even Cloud Spanner. Looker Studio has native connectors for these sources. So once the pipeline loads the cleaned and transformed data into BigQuery, I can create a Looker Studio report by simply linking it to that BigQuery dataset. The pipeline ensures the data is refreshed and reliable, while Looker Studio provides the visualization layer. In this way, Data Fusion acts as the ETL backbone, and Looker Studio is the front-end for dashboards and insights. 51. How are failed records captured in Data Fusion pipelines? In Data Fusion, failed records are captured through the error handling mechanism. Most source, transform, and sink plugins provide an “error port.” If a record cannot be processed, maybe due to schema mismatch, type conversion error, or invalid data format, that record is sent to the error port instead of breaking the whole pipeline. I can connect this error port to another sink, like Cloud Storage, BigQuery, or Pub/Sub, to capture and store failed records. This way, the pipeline continues to run without stopping, and I can review the failed records later for debugging or reprocessing. For example, if I’m loading customer data into BigQuery and some rows have invalid dates, those rows get sent to an error bucket in GCS while the rest of the data still lands in BigQuery successfully. 52. What is a dead-letter queue and how is it used in streaming pipelines? A dead-letter queue (DLQ) is a storage location, usually a Pub/Sub topic, where messages that could not be processed successfully are sent. In streaming pipelines, data is continuous, and a single bad record can’t be allowed to block the stream. So instead of dropping the record or failing the whole job, the pipeline routes those problematic events to the DLQ. This allows me to keep the streaming pipeline running smoothly while also not losing any data. Later, I can investigate the DLQ to understand why records failed and either fix them manually or reprocess them with a correction pipeline. For example, if I’m streaming IoT sensor data into BigQuery and some messages arrive in the wrong format, those invalid messages go into the DLQ Pub/Sub topic for review, while the rest of the stream keeps flowing. 53. How does Data Fusion retry failed jobs automatically? Data Fusion has a built-in retry mechanism for jobs. If a pipeline run fails because of transient issues, like network glitches or temporary unavailability of a service, Data Fusion can be configured to retry the job automatically. In the pipeline configuration, I can set the number of retries and the delay between retries. For batch pipelines, this means if the first run fails, Data Fusion waits for the configured delay and then restarts the run up to the retry limit. For streaming pipelines, Data Fusion restarts the pipeline automatically when it fails. This ensures high availability and reduces manual intervention. For example, if I’m running a pipeline that writes to BigQuery and it fails due to a temporary quota issue, retries allow it to succeed on the next attempt without me restarting it manually. 54. How can you debug failed transformations using error logs? When a transformation fails in Data Fusion, the first step I take is to check the pipeline run logs. Each pipeline stage has detailed logs that show why a record or transformation failed. For example, the log might point out a schema mismatch, a null value in a non-null column, or a parsing error. If I enable error ports, I can also capture the failed records separately in a BigQuery table or Cloud Storage bucket. By reviewing both the logs and the failed records, I can understand whether the issue is due to bad input data, incorrect transformation logic, or configuration mistakes. For more complex debugging, I sometimes use the Dataproc Spark UI if the pipeline was running on Spark, because it gives deeper insights into task failures and execution bottlenecks. Overall, logs and error records together give me a clear picture to fix the transformation logic and rerun successfully. 55. What are some strategies for building fault-tolerant pipelines in Data Fusion? To build fault-tolerant pipelines, I focus on designing them so that failures don’t stop the entire process. Some strategies I use are: 1. Enabling error ports on transforms and sinks, so bad records are captured without breaking the pipeline. 2. Using dead-letter queues in streaming pipelines to handle problematic messages while letting the rest flow. 3. Configuring retries and backoff policies, so temporary failures like network issues get resolved automatically. 4. be isolated. Breaking pipelines into smaller, modular stages instead of one big flow, so failures can 5. the data. Designing idempotent pipelines, meaning if a job is retried, it won’t duplicate or corrupt 6. something fails. Adding monitoring and alerts through Cloud Monitoring, so I know quickly when This way, the pipeline keeps running even if some data fails, and I can recover gracefully without major downtime. 56. What are the main IAM roles available in Data Fusion? In Data Fusion, IAM roles control what level of access a user has. The main predefined roles are: 1. Viewer – Can only view Data Fusion instances and pipelines but cannot edit or run them. Useful for read-only access. 2. Editor – Can create, modify, and run pipelines. This is the role most data engineers use for building and managing pipelines. 3. Admin – Full control over Data Fusion instances and configurations, including managing permissions and connections. 4. Developer (specific to Data Fusion) – Can create and manage pipelines inside the environment but does not have admin-level permissions over the instance itself. In practice, I assign roles based on least privilege. For example, analysts might get Viewer, engineers get Developer or Editor, and only a few team members get Admin for governance. 57. Why are service accounts important in Data Fusion pipelines? Service accounts are very important in Data Fusion pipelines because they define what resources the pipeline can access. Each pipeline stage, like reading from GCS or writing to BigQuery, requires specific permissions. Instead of using personal credentials, I attach a service account with the right IAM roles to the pipeline. This makes access secure, controlled, and auditable. For example, if my pipeline needs to read from Cloud SQL and write to BigQuery, I would create a service account with cloudsql.client and bigquery.dataEditor roles, and then configure my pipeline to run under that service account. This way, the pipeline only has the exact permissions it needs, nothing more, following the principle of least privilege. 58. How does Data Fusion provide data lineage visualization? Data Fusion automatically builds data lineage as I design and run pipelines. The lineage view shows how data flows from source to sink, including all transformations in between. This helps me understand where each field comes from, what changes were applied, and where it finally lands. For example, if I’m pulling sales data from Cloud SQL, applying transformations, and writing to BigQuery, the lineage graph will show the source table, the transform steps, and the target dataset. This is very useful for debugging, auditing, and explaining the pipeline to business teams. It also helps meet compliance needs, because I can trace exactly how sensitive fields were handled. 59. How does Data Fusion support metadata management for compliance? Data Fusion integrates with the Data Catalog service in GCP, which allows me to manage metadata about datasets. When a pipeline writes to BigQuery or other sinks, Data Fusion can push metadata like schema, column names, and lineage into Data Catalog. This means I can centrally search and discover datasets, track schema versions, and apply tags like PII classification. For compliance, this metadata is very important. It lets organizations demonstrate where sensitive data is stored, how it flows across systems, and who has access. For example, if I need to comply with GDPR or HIPAA, I can use Data Catalog tags to label sensitive columns and make sure policies are enforced. 60. What encryption options are supported in Data Fusion (CMEK vs Google-managed keys)?"
+                "Text – plain text files, which I can parse with additional transformations. In practice, CSV and JSON are the most common formats I’ve seen in day-to-day pipelines, while Avro and Parquet are more common when working with big datasets that need efficient storage and query performance. 37. How do you design a pipeline that ingests only new files from GCS? If I want to make sure my pipeline only ingests new files, I usually design it in a way that tracks what has already been processed. The simplest method is to use GCS notifications to Pub/Sub whenever a new file is finalized in a bucket, it triggers the pipeline. That way, only new files are picked up. Another approach I often use is the “processed folder” pattern. New files arrive in an incoming/ folder, and once a pipeline successfully processes them, I move them to processed/. This ensures that only unprocessed files are left in incoming/. In more advanced cases, I’ve also used a metadata table every time a file is processed, I record its name and checksum in BigQuery. Before processing, the pipeline checks against this table to confirm it hasn’t seen the file before. That gives a strong safeguard against duplicates. 38. How can you ingest data into partitioned BigQuery tables from GCS via Data Fusion? For this, I usually first create the target table in BigQuery with partitioning enabled either ingestion-time partitioning or based on a column like transaction_date. Then in Data Fusion, I set up a pipeline with GCS as the source and BigQuery as the sink. If I’m using ingestion-time partitioning, the data will automatically land in the right partition as it’s loaded. If I’m using column-based partitioning, I make sure my source data has that partition column, so rows go into the right partitions. This way, queries downstream can take advantage of partition pruning, which keeps costs lower and performance faster. I’ve found this pattern very effective for time-series data like logs or transactions. 39. What happens if the schema of incoming GCS files does not match the target table schema? If the schema doesn’t match, the pipeline will usually fail at the load step, because BigQuery expects the columns and types to align. In practice, I handle this in two ways. First, I try to validate and clean the schema inside the pipeline itself. For example, I might cast a string date into a proper timestamp or drop extra fields that don’t exist in the target table. Second, if the change is unexpected like a new column appears I send the file to an error bucket or a dead-letter path, so it doesn’t break the production pipeline. From there, I can investigate, adjust the schema, and replay the file. In some projects, I’ve also used staging tables. The raw file loads into a staging table with a flexible schema, and then I use SQL in BigQuery to map it into the final schema. That gives more control when schema evolution is frequent. 40. How do you configure Data Fusion to write processed data back into GCS? To write data back into GCS, I just add a Cloud Storage sink at the end of my pipeline. In the configuration, I set the bucket name, the folder path, and the format I want like CSV, JSON, Avro, or Parquet. For example, if I’m preparing files for analytics, I often choose Parquet or Avro because they’re compressed and efficient. If I’m exchanging files with a partner, I might use CSV since it’s simple. I can also configure details like whether to include headers, how to compress the files, and how big each file should be. Once the pipeline runs, Data Fusion automatically writes the processed data into that GCS location. In one of my projects, we used this setup to create daily partitioned folders in GCS for downstream reporting. 41. Why would you use Dataproc clusters for Data Fusion pipelines? In Data Fusion, I would use Dataproc clusters mainly when my pipeline involves large-scale data processing or heavy transformations. The default Data Fusion engine can handle normal data movements and lightweight transformations, but for big data use cases it’s not efficient. Dataproc gives me the power of Spark and Hadoop, which can distribute the workload across multiple nodes. That way, I can process terabytes of data much faster. Another reason is cost and flexibility – with Dataproc I can create ephemeral clusters on demand, so I only pay when I run the job, and the cluster shuts down afterward. This helps when I need scalable compute power for big jobs but don’t want to keep resources running all the time. 42. What’s the difference between Spark runtime and Direct engine in Data Fusion? The Direct engine in Data Fusion is used mainly for development and testing. It runs pipelines locally inside Data Fusion itself, without needing external resources like Spark. It is fast to test small amounts of data because I don’t have to spin up a cluster. But it’s not meant for production or heavy workloads, because it doesn’t scale well. The Spark runtime is used when the pipeline needs to handle big volumes of data or complex transformations. In this case, Data Fusion submits the job to a Dataproc cluster running Spark. Spark breaks the work into distributed tasks, which makes it scalable and much more efficient for production pipelines. So in short, Direct engine is good for quick testing and debugging, while Spark runtime is for scalable, production-grade processing. 43. When should you offload heavy transformations to Dataproc instead of running in Data Fusion? I would offload heavy transformations to Dataproc whenever the operations involve large datasets, complex joins, aggregations, or machine learning tasks. Data Fusion itself is more about building and orchestrating the pipeline – it’s great for ingestion, integration, and basic transformations. But if I try to run something like joining multiple huge tables or running iterative computations inside Data Fusion, it can become slow and costly. By pushing these transformations to Dataproc, I can take advantage of Spark’s distributed computing. For example, if I have to clean and aggregate logs that are hundreds of GBs, Spark will parallelize the work across many nodes, which reduces runtime significantly. Also, for transformations that need advanced libraries or custom Spark code, Dataproc is better suited. In short, whenever performance, scalability, or advanced computation is needed, I would offload the transformations to Dataproc instead of keeping them inside Data Fusion. 44. How do you tune performance when running Data Fusion pipelines on Dataproc? When I run Data Fusion pipelines on Dataproc, tuning performance is about balancing cluster resources and optimizing how Spark jobs execute. First, I look at the cluster size. If the data is very large, I increase the number of worker nodes and adjust memory/CPU per node so Spark executors have enough resources. I also configure auto-scaling, so the cluster can scale up during heavy workloads and scale down when idle. Second, I tune Spark configurations. For example, I adjust parameters like executor memory, number of cores, and parallelism so tasks don’t fail because of lack of memory or get stuck due to too few partitions. I also make sure my input data is partitioned well in storage (like GCS or BigQuery) so Spark can process it in parallel without skew. Third, I optimize pipeline design. Instead of chaining too many heavy transformations in Data Fusion, I try to push them efficiently into Spark transformations. For joins, I use broadcast joins if one dataset is small, which reduces shuffle overhead. Finally, I monitor Spark UI from Dataproc to identify bottlenecks, like skewed tasks or long-running stages, and then adjust partitioning or resources accordingly. 45. How can Data Fusion help migrate legacy Spark/Hive workloads to GCP? Data Fusion is very useful when modernizing old Spark or Hive workloads because it provides a no-code/low-code interface to rebuild those pipelines on GCP. Many organizations already have Hive queries and Spark jobs running on on-prem Hadoop clusters, but moving them directly to the cloud can be complex. With Data Fusion, I can connect to the same sources, replicate the transformations visually, and then run them on a Dataproc cluster. This way, I don’t have to rewrite everything from scratch. For Hive queries, I can use the Wrangler or SQL transform plugins to replicate the logic. For Spark jobs, Data Fusion lets me offload heavy transformations to Dataproc, so it works very similar to on-prem Spark but with cloud benefits like auto-scaling and ephemeral clusters. Also, Data Fusion helps standardize workflows. Instead of managing scripts manually, I can centralize the logic inside pipelines that are easy to monitor, version, and schedule. So the migration becomes not only a lift-and-shift but also an opportunity to simplify and modernize. 46. How can you use Cloud SQL as a source in Data Fusion? To use Cloud SQL as a source in Data Fusion, I set up a connection through the Cloud SQL connector. Data Fusion provides ready-made plugins for relational databases, including Cloud SQL for MySQL, PostgreSQL, and SQL Server. The first step is to make sure the Cloud SQL instance is accessible from Data Fusion. If my Data Fusion environment is private, I enable private IP for Cloud SQL. If not, I configure authorized networks or use the Cloud SQL Proxy. Then, inside Data Fusion, I create a connection by providing the JDBC URL, database name, username, and password (which I can store securely in Secret Manager). Once the connection is set, I can use the Database Source plugin in my pipeline to read tables or run custom SQL queries from Cloud SQL. The data then flows into the pipeline and can be transformed or moved to targets like BigQuery, GCS, or even another database. This makes Cloud SQL act just like any other source system, fully integrated into my ETL/ELT pipelines. 47. How can you configure Cloud Spanner as a sink in Data Fusion? To configure Cloud Spanner as a sink, I first create a connection in Data Fusion using the Cloud Spanner plugin. I provide details like the Spanner instance ID, database name, project ID, and service account with the right IAM permissions. Once the connection is set, I can choose Cloud Spanner Sink in the pipeline. In the sink configuration, I specify the target table, schema mapping, and write disposition (append, update, or overwrite depending on use case). If the pipeline’s schema doesn’t perfectly match Spanner’s table schema, I make sure to map columns correctly or use transformations in Data Fusion to align them. I also take care with primary keys, since Spanner requires them. After setting up, the pipeline can load processed data into Spanner tables at scale, and I can use it for transactional or analytical workloads. 48. How is Bigtable integrated with Data Fusion pipelines? Bigtable integration in Data Fusion is through Bigtable source and sink connectors. If I want to read from Bigtable, I configure a source connection by giving project ID, instance ID, table name, and optional row key ranges or filters. This allows Data Fusion to pull data from Bigtable into the pipeline. As a sink, Data Fusion can write the processed data into Bigtable tables. I configure the sink with similar details and specify how row keys should be created, since Bigtable performance depends heavily on row key design. This makes it possible to use Data Fusion to feed cleaned, structured, or aggregated data into Bigtable for serving low-latency queries. 49. How can Data Fusion use Cloud DLP to mask sensitive fields in data? Data Fusion integrates with Cloud DLP using the Cloud DLP plugin. In a pipeline, I can add the DLP transform stage where I configure which fields need masking or tokenization. For example, if I have columns like credit card number, email, or phone number, I can select those and apply DLP transformation. Cloud DLP then uses its built-in de-identification techniques, like redaction, tokenization, or hashing, and returns the safe version of the data. This way, my pipeline continues with masked data while ensuring compliance with privacy rules. This is especially useful if I’m moving data into environments like analytics or reporting, where sensitive details don’t need to be exposed. 50. How can Looker Studio consume data prepared by Data Fusion pipelines? Looker Studio doesn’t directly connect to Data Fusion, but it connects very well to the targets"
               ]
             },
             {
+              "kind": "code",
+              "language": "SQL",
+              "code": "where Data Fusion writes data. Normally, Data Fusion pipelines output processed data into",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "BigQuery, Cloud SQL, or even Cloud Spanner. Looker Studio has native connectors for these sources."
+            },
+            {
+              "kind": "paragraph",
+              "text": "So once the pipeline loads the cleaned and transformed data into BigQuery, I can create a Looker Studio report by simply linking it to that BigQuery dataset. The pipeline ensures the data is refreshed and reliable, while Looker Studio provides the visualization layer. In this way, Data Fusion acts as the ETL backbone, and Looker Studio is the front-end for dashboards and insights."
+            }
+          ]
+        },
+        {
+          "id": "sec-9",
+          "title": "51. How are failed records captured in Data Fusion pipelines?",
+          "type": "interview_question",
+          "badge": "Q51",
+          "sourcePages": [
+            19
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "In Data Fusion, failed records are captured through the error handling mechanism. Most source, transform, and sink plugins provide an “error port.” If a record cannot be processed, maybe due to schema mismatch, type conversion error, or invalid data format, that record is sent to the error port instead of breaking the whole pipeline. I can connect this error port to another sink, like Cloud Storage, BigQuery, or Pub/Sub, to capture and store failed records."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This way, the pipeline continues to run without stopping, and I can review the failed records later for debugging or reprocessing. For example, if I’m loading customer data into BigQuery and some rows have invalid dates, those rows get sent to an error bucket in GCS while the rest of the data still lands in BigQuery successfully."
+            }
+          ]
+        },
+        {
+          "id": "sec-10",
+          "title": "52. What is a dead-letter queue and how is it used in streaming pipelines?",
+          "type": "interview_question",
+          "badge": "Q52",
+          "sourcePages": [
+            19
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "A dead-letter queue (DLQ) is a storage location, usually a Pub/Sub topic, where messages that could not be processed successfully are sent. In streaming pipelines, data is continuous, and a single bad record can’t be allowed to block the stream. So instead of dropping the record or failing the whole job, the pipeline routes those problematic events to the DLQ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This allows me to keep the streaming pipeline running smoothly while also not losing any data. Later, I can investigate the DLQ to understand why records failed and either fix them manually or reprocess them with a correction pipeline. For example, if I’m streaming IoT sensor data into BigQuery and some messages arrive in the wrong format, those invalid messages go into the DLQ Pub/Sub topic for review, while the rest of the stream keeps flowing."
+            }
+          ]
+        },
+        {
+          "id": "sec-11",
+          "title": "53. How does Data Fusion retry failed jobs automatically?",
+          "type": "interview_question",
+          "badge": "Q53",
+          "sourcePages": [
+            19
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Data Fusion has a built-in retry mechanism for jobs. If a pipeline run fails because of transient issues, like network glitches or temporary unavailability of a service, Data Fusion can be configured to retry the job automatically. In the pipeline configuration, I can set the number of retries and the delay between retries."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For batch pipelines, this means if the first run fails, Data Fusion waits for the configured delay and then restarts the run up to the retry limit. For streaming pipelines, Data Fusion restarts the pipeline automatically when it fails. This ensures high availability and reduces manual intervention. For example, if I’m running a pipeline that writes to BigQuery and it fails due to a temporary quota issue, retries allow it to succeed on the next attempt without me restarting it manually."
+            }
+          ]
+        },
+        {
+          "id": "sec-12",
+          "title": "54. How can you debug failed transformations using error logs?",
+          "type": "interview_question",
+          "badge": "Q54",
+          "sourcePages": [
+            20
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "When a transformation fails in Data Fusion, the first step I take is to check the pipeline run logs. Each pipeline stage has detailed logs that show why a record or transformation failed. For example, the log might point out a schema mismatch, a null value in a non-null column, or a parsing error."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If I enable error ports, I can also capture the failed records separately in a BigQuery table or Cloud Storage bucket. By reviewing both the logs and the failed records, I can understand whether the issue is due to bad input data, incorrect transformation logic, or configuration mistakes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For more complex debugging, I sometimes use the Dataproc Spark UI if the pipeline was running on Spark, because it gives deeper insights into task failures and execution bottlenecks. Overall, logs and error records together give me a clear picture to fix the transformation logic and rerun successfully."
+            }
+          ]
+        },
+        {
+          "id": "sec-13",
+          "title": "55. What are some strategies for building fault-tolerant pipelines in Data Fusion?",
+          "type": "interview_question",
+          "badge": "Q55",
+          "sourcePages": [
+            20
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "To build fault-tolerant pipelines, I focus on designing them so that failures don’t stop the entire"
+            },
+            {
               "kind": "subheading",
-              "text": "Data Fusion supports two main types of encryption"
+              "text": "process. Some strategies I use are"
             }
           ]
         },
         {
           "id": "sec-14",
-          "title": "1. Google-managed keys – This is the default option, where Google manages the",
+          "title": "6. something fails. Adding monitoring and alerts through Cloud Monitoring, so I know quickly when",
           "type": "coding-problem",
-          "badge": "Q1",
+          "badge": "Q6",
+          "sourcePages": [
+            20
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "This way, the pipeline keeps running even if some data fails, and I can recover gracefully without major downtime."
+            }
+          ]
+        },
+        {
+          "id": "sec-15",
+          "title": "56. What are the main IAM roles available in Data Fusion?",
+          "type": "interview_question",
+          "badge": "Q56",
+          "sourcePages": [
+            21
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "In Data Fusion, IAM roles control what level of access a user has. The main predefined roles"
+            },
+            {
+              "kind": "subheading",
+              "text": "are"
+            }
+          ]
+        },
+        {
+          "id": "sec-16",
+          "title": "4. Developer (specific to Data Fusion) – Can create and manage pipelines inside the environment but does not have admin-level permissions over the instance itself.",
+          "type": "coding-problem",
+          "badge": "Q4",
+          "sourcePages": [
+            21
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "In practice, I assign roles based on least privilege. For example, analysts might get Viewer, engineers get Developer or Editor, and only a few team members get Admin for governance."
+            }
+          ]
+        },
+        {
+          "id": "sec-17",
+          "title": "57. Why are service accounts important in Data Fusion pipelines?",
+          "type": "interview_question",
+          "badge": "Q57",
+          "sourcePages": [
+            21
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Service accounts are very important in Data Fusion pipelines because they define what resources the pipeline can access. Each pipeline stage, like reading from GCS or writing to BigQuery, requires specific permissions. Instead of using personal credentials, I attach a service account with the right IAM roles to the pipeline. This makes access secure, controlled, and auditable."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For example, if my pipeline needs to read from Cloud SQL and write to BigQuery, I would create a service account with cloudsql.client and bigquery.dataEditor roles, and then configure my pipeline to run under that service account. This way, the pipeline only has the exact permissions it needs, nothing more, following the principle of least privilege."
+            }
+          ]
+        },
+        {
+          "id": "sec-18",
+          "title": "58. How does Data Fusion provide data lineage visualization?",
+          "type": "interview_question",
+          "badge": "Q58",
+          "sourcePages": [
+            21
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Data Fusion automatically builds data lineage as I design and run pipelines. The lineage view shows how data flows from source to sink, including all transformations in between. This helps me understand where each field comes from, what changes were applied, and where it finally lands."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For example, if I’m pulling sales data from Cloud SQL, applying transformations, and writing to BigQuery, the lineage graph will show the source table, the transform steps, and the target dataset. This is very useful for debugging, auditing, and explaining the pipeline to business teams. It also helps meet compliance needs, because I can trace exactly how sensitive fields were handled."
+            }
+          ]
+        },
+        {
+          "id": "sec-19",
+          "title": "59. How does Data Fusion support metadata management for compliance?",
+          "type": "interview_question",
+          "badge": "Q59",
           "sourcePages": [
             22
           ],
@@ -2871,13 +2853,34 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "encryption keys for you. All data at rest and in transit is automatically encrypted without me doing any extra configuration."
+              "text": "Data Fusion integrates with the Data Catalog service in GCP, which allows me to manage metadata about datasets. When a pipeline writes to BigQuery or other sinks, Data Fusion can push metadata like schema, column names, and lineage into Data Catalog. This means I can centrally search and discover datasets, track schema versions, and apply tags like PII classification."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For compliance, this metadata is very important. It lets organizations demonstrate where sensitive data is stored, how it flows across systems, and who has access. For example, if I need to comply with GDPR or HIPAA, I can use Data Catalog tags to label sensitive columns and make sure policies are enforced."
             }
           ]
         },
         {
-          "id": "sec-15",
-          "title": "2. Customer-managed encryption keys (CMEK) – Here, I create and manage my own keys",
+          "id": "sec-20",
+          "title": "60. What encryption options are supported in Data Fusion (CMEK vs Google-managed keys)?",
+          "type": "interview_question",
+          "badge": "Q60",
+          "sourcePages": [
+            22
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Data Fusion supports two main types of encryption:"
+            }
+          ]
+        },
+        {
+          "id": "sec-21",
+          "title": "2. Customer-managed encryption keys (CMEK) – Here, I create and manage my own keys in Cloud KMS. I can assign these keys to my Data Fusion instance, pipelines, and target storage. This gives me more control, especially if my organization has strict compliance",
           "type": "coding-problem",
           "badge": "Q2",
           "sourcePages": [
@@ -2888,7 +2891,7 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "in Cloud KMS. I can assign these keys to my Data Fusion instance, pipelines, and target storage. This gives me more control, especially if my organization has strict compliance requirements. For example, I can rotate keys regularly, revoke access if needed, and prove full control over data encryption."
+              "text": "requirements. For example, I can rotate keys regularly, revoke access if needed, and prove full control over data encryption."
             },
             {
               "kind": "paragraph",
@@ -2897,8 +2900,8 @@
           ]
         },
         {
-          "id": "sec-16",
-          "title": "How can you improve pipeline performance using parallelism in Data Fusion?",
+          "id": "sec-22",
+          "title": "61. How can you improve pipeline performance using parallelism in Data Fusion?",
           "type": "interview_question",
           "badge": "Q61",
           "sourcePages": [
@@ -2922,8 +2925,8 @@
           ]
         },
         {
-          "id": "sec-17",
-          "title": "What role does cluster sizing play when using Dataproc runtime?",
+          "id": "sec-23",
+          "title": "62. What role does cluster sizing play when using Dataproc runtime?",
           "type": "interview_question",
           "badge": "Q62",
           "sourcePages": [
@@ -2947,8 +2950,8 @@
           ]
         },
         {
-          "id": "sec-18",
-          "title": "Why should you avoid small files in GCS when designing Data Fusion pipelines?",
+          "id": "sec-24",
+          "title": "63. Why should you avoid small files in GCS when designing Data Fusion pipelines?",
           "type": "interview_question",
           "badge": "Q63",
           "sourcePages": [
@@ -2972,8 +2975,8 @@
           ]
         },
         {
-          "id": "sec-19",
-          "title": "How can schema design impact pipeline performance?",
+          "id": "sec-25",
+          "title": "64. How can schema design impact pipeline performance?",
           "type": "interview_question",
           "badge": "Q64",
           "sourcePages": [
@@ -2997,9 +3000,9 @@
           ]
         },
         {
-          "id": "sec-20",
-          "title": "65. When would you choose a batch pipeline instead of streaming for performance",
-          "type": "coding-problem",
+          "id": "sec-26",
+          "title": "65. When would you choose a batch pipeline instead of streaming for performance reasons?",
+          "type": "interview_question",
           "badge": "Q65",
           "sourcePages": [
             24
@@ -3007,10 +3010,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "reasons?"
-            },
             {
               "kind": "paragraph",
               "text": "I would choose batch pipelines when the data does not need to be processed in real time and can be grouped together to reduce overhead. In streaming, each record or small micro-batch is processed continuously, which puts more load on the system. If I’m dealing with huge volumes of data that arrive at regular intervals, processing them as a batch can be much faster and more cost-efficient."
@@ -3026,9 +3025,9 @@
           ]
         },
         {
-          "id": "sec-21",
-          "title": "66. How would you design a CDC pipeline from Cloud SQL into BigQuery using Data",
-          "type": "coding-problem",
+          "id": "sec-27",
+          "title": "66. How would you design a CDC pipeline from Cloud SQL into BigQuery using Data Fusion?",
+          "type": "interview_question",
           "badge": "Q66",
           "sourcePages": [
             24
@@ -3036,10 +3035,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Fusion?"
-            },
             {
               "kind": "paragraph",
               "text": "To design a CDC (Change Data Capture) pipeline from Cloud SQL to BigQuery, I would first enable the Datastream service to capture changes from Cloud SQL in real time. Datastream streams inserts, updates, and deletes into GCS in the form of change logs."
@@ -3059,9 +3054,9 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "67. How would you build a streaming ETL pipeline from Pub/Sub to BigQuery with",
-          "type": "coding-problem",
+          "id": "sec-28",
+          "title": "67. How would you build a streaming ETL pipeline from Pub/Sub to BigQuery with transformations?",
+          "type": "interview_question",
           "badge": "Q67",
           "sourcePages": [
             25,
@@ -3075,10 +3070,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "transformations?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d explain my approach in three parts: design, implementation, and operational concerns."

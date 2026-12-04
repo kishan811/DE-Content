@@ -64,7 +64,7 @@ const uiState = {
   docPageStart: 0,
   docTurnDir: 'none',
   bookFocusMode: false,
-  bookIndexOpen: true
+  bookIndexOpen: false
 };
 
 let lastRoute = null;
@@ -160,6 +160,7 @@ async function renderApp({ withPageTransition = false, preserveFocusId = null } 
     uiState.docInnerSearch = '';
     uiState.docPageStart = 0;
     uiState.docTurnDir = 'none';
+    uiState.bookIndexOpen = false;
     if (!route.startsWith('/core-topics/')) {
       uiState.coreSubfolderId = null;
       uiState.coreDocId = null;
@@ -349,6 +350,7 @@ function attachDynamicListeners() {
       uiState.coreDocId = null;
       uiState.docInnerSearch = '';
       uiState.docPageStart = 0;
+      uiState.bookIndexOpen = false;
       renderApp({ withPageTransition: false });
     });
   });
@@ -358,6 +360,7 @@ function attachDynamicListeners() {
       uiState.coreDocId = btn.getAttribute('data-core-doc');
       uiState.docInnerSearch = '';
       uiState.docPageStart = 0;
+      uiState.bookIndexOpen = false;
       renderApp({ withPageTransition: false });
     });
   });
@@ -380,6 +383,7 @@ function attachDynamicListeners() {
       uiState.gcpDocId = btn.getAttribute('data-gcp-doc');
       uiState.docInnerSearch = '';
       uiState.docPageStart = 0;
+      uiState.bookIndexOpen = false;
       renderApp({ withPageTransition: false });
     });
   });
@@ -400,6 +404,7 @@ function attachDynamicListeners() {
       uiState.addDocId = btn.getAttribute('data-add-doc');
       uiState.docInnerSearch = '';
       uiState.docPageStart = 0;
+      uiState.bookIndexOpen = false;
       renderApp({ withPageTransition: false });
     });
   });

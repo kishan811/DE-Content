@@ -42,9 +42,9 @@
         },
         {
           "id": "sec-2",
-          "title": "Pub/Sub subscriptions?",
+          "title": "1. Your system requires guaranteed delivery of every message. How would you design the Pub/Sub subscriptions?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q1",
           "sourcePages": [
             2
           ],
@@ -75,9 +75,9 @@
         },
         {
           "id": "sec-3",
-          "title": "Pub/Sub for this?",
+          "title": "2. A downstream system requires messages in strict order. How would you configure Pub/Sub for this?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q2",
           "sourcePages": [
             3
           ],
@@ -108,8 +108,8 @@
         },
         {
           "id": "sec-4",
-          "title": "3. A consumer is missing messages due to late acknowledgments. How would you",
-          "type": "coding-problem",
+          "title": "3. A consumer is missing messages due to late acknowledgments. How would you troubleshoot?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             4
@@ -117,10 +117,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "troubleshoot?"
-            },
             {
               "kind": "paragraph",
               "text": "First, confirm what “missing” means - redelivered later, dead-lettered, or never processed. Start by checking Pub/Sub and consumer logs and metrics: look at subscription backlog, oldest-unacked-message age, redelivery counts, DLQ entries, and any consumer error traces. That tells you whether messages are being redelivered (late acks) or simply dropped downstream."
@@ -145,8 +141,8 @@
         },
         {
           "id": "sec-5",
-          "title": "4. IoT devices send thousands of events per second. How would you ingest and buffer",
-          "type": "coding-problem",
+          "title": "4. IoT devices send thousands of events per second. How would you ingest and buffer these using Pub/Sub?",
+          "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
             5
@@ -154,10 +150,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "these using Pub/Sub?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by putting Pub/Sub as the front-line ingestion point - each device (or an edge gateway) publishes its events to a dedicated Pub/Sub topic. Use multiple topics if you need logical separation (telemetry vs alerts). Pub/Sub scales horizontally, so it handles thousands (and much more) of events/s without you managing brokers."
@@ -215,7 +207,7 @@
         },
         {
           "id": "sec-7",
-          "title": "Your application needs to ingest API events into Pub/Sub. How would you integrate it?",
+          "title": "6. Your application needs to ingest API events into Pub/Sub. How would you integrate it?",
           "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
@@ -248,8 +240,8 @@
         },
         {
           "id": "sec-8",
-          "title": "7. You must process streaming Pub/Sub data in real-time with aggregations every 5",
-          "type": "coding-problem",
+          "title": "7. You must process streaming Pub/Sub data in real-time with aggregations every 5 minutes. How would you design the Dataflow job?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             7
@@ -257,10 +249,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "minutes. How would you design the Dataflow job?"
-            },
             {
               "kind": "paragraph",
               "text": "Use an event-time, fixed 5-minute window as the core: read from Pub/Sub, extract the event timestamp from the payload (not the receive time), then apply Window.into(FixedWindows.of(Duration.standardMinutes(5))). Event-time windows ensure the aggregation reflects when events happened, not when they were delivered. Keep your pipeline’s watermark propagation correct so windows close on real-world time instead of delivery time."
@@ -283,14 +271,20 @@
             },
             {
               "kind": "paragraph",
-              "text": "Test and validate with real patterns: run with synthetic time-skewed traffic to exercise late events and out-of-order delivery, verify accumulation behavior, and check end-to-end latency from publish → aggregate → sink. That gives confidence in watermark heuristics, trigger settings and scale behavior before production traffic arrives."
+              "text": "Test and validate with real patterns: run with synthetic time-skewed traffic to exercise late events and out-of-order delivery, verify accumulation behavior, and check end-to-end latency"
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "from publish → aggregate → sink. That gives confidence in watermark heuristics, trigger settings\nand scale behavior before production traffic arrives.",
+              "origin": "text"
             }
           ]
         },
         {
           "id": "sec-9",
-          "title": "8. Your Dataflow job is producing duplicate results when consuming from Pub/Sub. How",
-          "type": "coding-problem",
+          "title": "8. Your Dataflow job is producing duplicate results when consuming from Pub/Sub. How would you fix this?",
+          "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             8
@@ -298,10 +292,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you fix this?"
-            },
             {
               "kind": "paragraph",
               "text": "First, design for at-least-once delivery and make deduplication explicit. Ensure producers include a stable, unique event id (producer-generated UUID or deterministic key + sequence). Don’t rely on Pub/Sub message IDs for dedupe because they are not ideal for cross-retry idempotency - supply your own IDs in message attributes or payload."
@@ -326,8 +316,8 @@
         },
         {
           "id": "sec-10",
-          "title": "9. Messages are arriving late. How would you configure windowing and triggers in Dataflow",
-          "type": "coding-problem",
+          "title": "9. Messages are arriving late. How would you configure windowing and triggers in Dataflow to handle this?",
+          "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
             8,
@@ -336,10 +326,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "to handle this?"
-            },
             {
               "kind": "paragraph",
               "text": "Use event-time windowing with an appropriate allowedLateness so late arrivals are still accepted into their original window. Choose the allowed-lateness based on how late events typically arrive (e.g., 5–60 minutes). This tells the runner how long to keep window state open to accept late elements before finally garbage-collecting the window state."
@@ -360,9 +346,9 @@
         },
         {
           "id": "sec-11",
-          "title": "Pub/Sub → Dataflow → BigQuery?",
+          "title": "10. You need to build a near real-time reporting dashboard. How would you design Pub/Sub → Dataflow → BigQuery?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q10",
           "sourcePages": [
             9
           ],
@@ -399,8 +385,8 @@
         },
         {
           "id": "sec-12",
-          "title": "11. Your Pub/Sub → BigQuery load is failing due to schema mismatch. How would you",
-          "type": "coding-problem",
+          "title": "11. Your Pub/Sub → BigQuery load is failing due to schema mismatch. How would you handle schema evolution?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             10
@@ -408,10 +394,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "handle schema evolution?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat schema evolution as a planned process and automate checks before production loads. Maintain a canonical schema (Data Catalog / schema registry / versioned JSON) and have Dataflow validate incoming messages against it. If the incoming schema is compatible (additive nullable fields), let the transform coerce and pass records; if not, block and route to a DLQ for manual review."
@@ -436,8 +418,8 @@
         },
         {
           "id": "sec-13",
-          "title": "12. Business requires <10 seconds latency from ingestion to BigQuery. How would you",
-          "type": "coding-problem",
+          "title": "12. Business requires <10 seconds latency from ingestion to BigQuery. How would you achieve this?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             10,
@@ -446,10 +428,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "achieve this?"
-            },
             {
               "kind": "paragraph",
               "text": "Use a true streaming path: producers → Pub/Sub → long-running Dataflow streaming pipeline → BigQuery streaming (Storage Write API). Keep the pipeline continuous (don’t start jobs per file) so there’s no cluster startup delay. Keep transforms minimal and CPU-light to avoid permessage processing jitter."
@@ -470,8 +448,8 @@
         },
         {
           "id": "sec-14",
-          "title": "13. You must archive Pub/Sub messages as hourly Parquet files in GCS. How would you",
-          "type": "coding-problem",
+          "title": "13. You must archive Pub/Sub messages as hourly Parquet files in GCS. How would you design this?",
+          "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
             11
@@ -479,10 +457,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a long-running Dataflow streaming job as the main mover: subscribe to the Pub/Sub topic, parse messages and extract an event timestamp, then window by event-time into 1-hour fixed windows so files reflect the actual hour the events belong to. That preserves semantics when events are late or out of order. Inside each window I’d key by whatever logical partition (e.g., topic/tenant) and use GroupIntoBatches / Combine.perKey or Beam’s file sink to accumulate records and produce a small number of larger Parquet files per window rather than many tiny objects. For output I’d write to a staging prefix first (gs://bucket/_tmp/.../hour=YYYY-MM-DD-HH/) and only finalize by atomically moving or renaming (or writing a _SUCCESS/manifest) into the final hourly folder (gs://bucket/archive/hour=YYYY-MM-DD-HH/). This prevents downstream readers"
@@ -501,8 +475,8 @@
         },
         {
           "id": "sec-15",
-          "title": "14. A Pub/Sub → GCS pipeline is creating thousands of tiny files. How would you optimize",
-          "type": "coding-problem",
+          "title": "14. A Pub/Sub → GCS pipeline is creating thousands of tiny files. How would you optimize file writing?",
+          "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
             11
@@ -512,18 +486,14 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "file writing?"
-            },
-            {
-              "kind": "paragraph",
               "text": "First, stop the immediate cause: increase the aggregation granularity - use larger windows (or batch multiple windows together) and write per-window files rather than per-message files. That single change often cuts file count dramatically. Second, control sharding and batching in the sink: use withNumShards() or withMaxBytesPerFile() where supported, or GroupIntoBatches to build bigger bundles before writing. Aim for file sizes in the tens-to-hundreds of MB (not kilobytes). Third, tune publisher and runner batching: enable client-side publish batching (max messages / max latency) and let Dataflow buffer slightly (small early firings for low latency but larger final writes) so you get both timeliness and big files. Fourth, use a compaction step when you can’t avoid tiny writes: run a periodic compactor (Dataflow batch or Dataproc Spark) that reads recent tiny files, merges them into compact Parquet files, writes to a compacted prefix, and publishes a manifest; then retire the tiny originals. Consider Hudi/Iceberg if you need continuous merges/upserts. Finally, monitor and automate: track file count, avg file size, and compaction backlog; alert on tiny-file spikes; and make file-size targets part of your pipeline tests so the problem doesn’t regress."
             }
           ]
         },
         {
           "id": "sec-16",
-          "title": "15. Data in GCS must trigger downstream ETL after arriving from Pub/Sub. How would you",
-          "type": "coding-problem",
+          "title": "15. Data in GCS must trigger downstream ETL after arriving from Pub/Sub. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             12
@@ -533,18 +503,14 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "implement this?"
-            },
-            {
-              "kind": "paragraph",
               "text": "Have the ingestion path write final outputs atomically and then emit a reliable trigger: Dataflow (or the publisher) should finalize files into a .../ready/ prefix and then publish a small “ready” message to a Pub/Sub topic containing the partition/path and manifest (checksums, rowcount). That message is the canonical trigger for downstream ETL. Downstream, run a Cloud Function / Cloud Run service or an Airflow (Composer) sensor that subscribes to the ready-topic, validates the manifest (checksums, _SUCCESS), and then starts the ETL DAG (via Airflow REST API or by publishing to a DAG trigger topic). This keeps the trigger event-driven and low-latency. Ensure atomicity and idempotency: only publish the ready message after files are fully finalized and validated; include a unique run id in the message and record processed run ids in a control table so replays or duplicate triggers are ignored. Use a staging → promote pattern (write to _staging/ then move to /ready/) to guarantee consistency. Handle errors and retries: if validation fails, route the ready event to a DLQ/quarantine with diagnostics and alert owners; ETL tasks should be idempotent so reprocessing is safe. If orchestrating from Airflow, have the DAG perform an extra validation step before heavy work and mark the run as skipped/failed cleanly when validation fails. Monitor end-to-end: instrument publish → ready → ETL start latencies, manifest mismatches, and DLQ counts; keep runbooks for manual recovery (replay manifest, restore originals) so operators can quickly resolve problems without guessing."
             }
           ]
         },
         {
           "id": "sec-17",
-          "title": "16. You want to enrich Pub/Sub events with historical data in Spark. How would you build",
-          "type": "coding-problem",
+          "title": "16. You want to enrich Pub/Sub events with historical data in Spark. How would you build this pipeline?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             12,
@@ -553,10 +519,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by choosing where your historical data lives - BigQuery, GCS parquet, Bigtable/Redis for fast key-value lookups - because that determines join strategy. For small-to-medium reference tables (tens or low hundreds of MB), load them as broadcast (side) data into Spark executors so each streaming task can enrich events with an in-memory lookup. For large, frequently-updated reference sets, use a fast external key-value store (Bigtable/Redis) and do async/parallel lookups from the executors to avoid pulling huge state into memory."
@@ -577,8 +539,8 @@
         },
         {
           "id": "sec-18",
-          "title": "17. A team wants to run Spark Streaming jobs on Dataproc to process Pub/Sub data. How",
-          "type": "coding-problem",
+          "title": "17. A team wants to run Spark Streaming jobs on Dataproc to process Pub/Sub data. How would you configure this?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             13
@@ -586,10 +548,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you configure this?"
-            },
             {
               "kind": "paragraph",
               "text": "Prefer Spark Structured Streaming on Dataproc because it gives nicer APIs and integrates with Dataproc autoscaling. Use a managed connector or a small bridge to feed Pub/Sub into Spark (for example a lightweight subscriber that writes rolling files to GCS which Spark reads, or a direct Pub/Sub connector if available in your image). Configure the job as long-running on an autoscaled ephemeral cluster sized for peak shuffle and state needs, and enable checkpointing to GCS so offsets and state survive restarts."
@@ -610,8 +568,8 @@
         },
         {
           "id": "sec-19",
-          "title": "18. Latency in Spark Streaming is too high compared to Dataflow. How would you decide",
-          "type": "coding-problem",
+          "title": "18. Latency in Spark Streaming is too high compared to Dataflow. How would you decide which tool to use?",
+          "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
             14
@@ -619,10 +577,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "which tool to use?"
-            },
             {
               "kind": "paragraph",
               "text": "Compare requirements first: if you need low end-to-end, sub-second to a few-second latency, mature event-time/windowing semantics, and a fully managed autoscaling streaming runtime, Dataflow is usually the faster path out-of-the-box. If your workloads are batch-like, you already depend heavily on Spark libraries (MLlib, complex Spark SQL), or your team is Spark-expert and can tune micro-batches aggressively, Spark on Dataproc may be fine even if latency is higher."
@@ -647,8 +601,8 @@
         },
         {
           "id": "sec-20",
-          "title": "19. A Pub/Sub message should trigger a Composer DAG to start ETL. How would you",
-          "type": "coding-problem",
+          "title": "19. A Pub/Sub message should trigger a Composer DAG to start ETL. How would you implement it?",
+          "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
             14,
@@ -657,10 +611,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d make the Pub/Sub → trigger path lightweight and reliable: have Pub/Sub deliver to a Cloud Function (or Cloud Run) that validates the event (bucket/prefix/manifest present, eventTime, run-id) and then triggers Composer. Triggering Composer is best done by calling the Airflow REST API to create a DAG run (authenticated with a short-lived service account token) or by publishing a well-formed “dag-trigger” message to a Pub/Sub topic that Composer’s sensor DAG listens to. Using a small validation layer keeps Composer free of noisy, unauthenticated events and gives you a place to enforce contracts."
@@ -677,8 +627,8 @@
         },
         {
           "id": "sec-21",
-          "title": "20. A Pub/Sub pipeline needs retries for failed events. How would you orchestrate this with",
-          "type": "coding-problem",
+          "title": "20. A Pub/Sub pipeline needs retries for failed events. How would you orchestrate this with Composer?",
+          "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
             15
@@ -686,10 +636,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Composer?"
-            },
             {
               "kind": "paragraph",
               "text": "Assume Pub/Sub handles initial delivery retries; treat Composer as the orchestrator for business-level retries and backoff. Route transient failures in the consumer pipeline to a retry topic or a DLQ (configured on the Pub/Sub subscription or pushed by the Cloud Function). Then run a Composer DAG that periodically pulls messages from that retry/DLQ topic and performs controlled reprocessing attempts with exponential backoff logic implemented in the DAG (e.g., increasing delay tasks or Cloud Tasks with scheduled retry timestamps)."
@@ -710,9 +656,9 @@
         },
         {
           "id": "sec-22",
-          "title": "BigQuery. How would you design it?",
+          "title": "21. You need a DAG to coordinate Pub/Sub ingestion, transformation, and loading into BigQuery. How would you design it?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q21",
           "sourcePages": [
             16
           ],
@@ -739,8 +685,8 @@
         },
         {
           "id": "sec-23",
-          "title": "22. A financial system requires strictly ordered transaction messages. How would you",
-          "type": "coding-problem",
+          "title": "22. A financial system requires strictly ordered transaction messages. How would you design this in Pub/Sub?",
+          "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
             16,
@@ -749,10 +695,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design this in Pub/Sub?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by using Pub/Sub ordering keys: have the producer set an orderingKey for every message that must be ordered together (for example accountId or ledgerPartition). Enable message ordering on the topic and subscription. Pub/Sub will guarantee delivery in publish order per ordering key and hold back later messages for that key until earlier messages are acked, so perkey FIFO is preserved without building your own sequencer."
@@ -773,8 +715,8 @@
         },
         {
           "id": "sec-24",
-          "title": "23. You see duplicates in downstream BigQuery tables. How would you enforce",
-          "type": "coding-problem",
+          "title": "23. You see duplicates in downstream BigQuery tables. How would you enforce idempotent processing?",
+          "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
             17
@@ -782,10 +724,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "idempotent processing?"
-            },
             {
               "kind": "paragraph",
               "text": "Design for idempotency at the output: ensure each logical event carries a stable unique id (producer-generated event_id or deterministic composite key). When writing to BigQuery, surface that id as the dedupe key - either use insertId for streaming inserts (helps BigQuery deduplicate short-term retries) or write to a staging table and perform a MERGE into the target table on the unique key so duplicate attempts do not create duplicate rows."
@@ -810,8 +748,8 @@
         },
         {
           "id": "sec-25",
-          "title": "24. Your consumer must process each message exactly once. How would you guarantee",
-          "type": "coding-problem",
+          "title": "24. Your consumer must process each message exactly once. How would you guarantee this?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             18
@@ -819,10 +757,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "paragraph",
               "text": "Be explicit: true exactly-once end-to-end is hard; the practical approach is make processing observable and idempotent and use transactional writes/atomic checks so duplicate effects are prevented. The pattern is: (1) include a stable event_id in each message, (2) before applying side-effects, atomically check-and-set that id in a durable store, and (3) only if the check succeeds perform the side-effect - then ack the message. This gives logical exactly-once for the side-effect, even if Pub/Sub redelivers."
@@ -847,8 +781,8 @@
         },
         {
           "id": "sec-26",
-          "title": "25. Your Pub/Sub → Dataflow job is failing on certain malformed messages. How would you",
-          "type": "coding-problem",
+          "title": "25. Your Pub/Sub → Dataflow job is failing on certain malformed messages. How would you handle them?",
+          "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
             19
@@ -856,10 +790,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "handle them?"
-            },
             {
               "kind": "paragraph",
               "text": "First, never let malformed messages crash the pipeline - validate early. Add a parsing/validation ParDo as the first transform that attempts to parse each Pub/Sub message into your typed schema, and immediately routes successes to the normal pipeline and failures to a side output. Keep validation rules simple and deterministic (required fields, type checks, timestamp parse, JSON schema) so you catch obvious malformed payloads quickly."
@@ -884,8 +814,8 @@
         },
         {
           "id": "sec-27",
-          "title": "26. A pipeline must route bad events into a DLQ for later reprocessing. How would you",
-          "type": "coding-problem",
+          "title": "26. A pipeline must route bad events into a DLQ for later reprocessing. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
             19,
@@ -894,10 +824,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this?"
-            },
             {
               "kind": "paragraph",
               "text": "Design a two-path pipeline: the normal path for valid events and a DLQ path for invalid/poison events. Implement validation as an explicit pipeline step (early ParDo) that returns either Ok(event) or Bad(event, reason). For Bad results, write the raw payload plus metadata (message_id, topic, producer id, error reason, timestamps) to a DLQ storage - use a Pub/Sub DLQ topic for message-driven reprocessing or GCS/BigQuery if you want durable searchable archives."
@@ -918,7 +844,7 @@
         },
         {
           "id": "sec-28",
-          "title": "A backlog of DLQ messages must be replayed. How would you re-ingest them safely?",
+          "title": "27. A backlog of DLQ messages must be replayed. How would you re-ingest them safely?",
           "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
@@ -951,8 +877,8 @@
         },
         {
           "id": "sec-29",
-          "title": "28. IoT devices sometimes send events 30 minutes late. How would you configure your",
-          "type": "coding-problem",
+          "title": "28. IoT devices sometimes send events 30 minutes late. How would you configure your pipeline to handle them?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             21
@@ -960,10 +886,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipeline to handle them?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat timestamps as event time everywhere - extract the event timestamp from the device payload (don’t rely on arrival time). Build your streaming job (Dataflow/Beam or Spark Structured Streaming) to window and aggregate by event time, not processing time, so late arrivals map into the correct windows when possible."
@@ -988,8 +910,8 @@
         },
         {
           "id": "sec-30",
-          "title": "29. Your aggregation queries in BigQuery are showing inconsistent results due to out-of-",
-          "type": "coding-problem",
+          "title": "29. Your aggregation queries in BigQuery are showing inconsistent results due to out-of- order events. How would you fix this?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             21
@@ -997,10 +919,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "order events. How would you fix this?"
-            },
             {
               "kind": "paragraph",
               "text": "Stop treating ingestion order as truth - re-aggregate on event time, not ingest time. Ensure your stream-to-BigQuery pipeline (Dataflow or other) tags each row with the event timestamp and writes that into the table; use that timestamp as the partition key or as the basis for downstream aggregation queries."
@@ -1025,8 +943,8 @@
         },
         {
           "id": "sec-31",
-          "title": "30. Watermarks are advancing too quickly, causing late events to drop. How would you",
-          "type": "coding-problem",
+          "title": "30. Watermarks are advancing too quickly, causing late events to drop. How would you redesign?",
+          "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
             22
@@ -1034,10 +952,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "redesign?"
-            },
             {
               "kind": "paragraph",
               "text": "First, identify why the watermark is too fast - often it’s because the source uses processingtime heuristics or the watermark estimator assumes low skew. Fix the root: emit correct event timestamps from producers and ensure the source connector passes those timestamps to the runner so watermark estimation is meaningful."
@@ -1062,7 +976,7 @@
         },
         {
           "id": "sec-32",
-          "title": "Your consumer is lagging due to high Pub/Sub throughput. How would you scale it?",
+          "title": "31. Your consumer is lagging due to high Pub/Sub throughput. How would you scale it?",
           "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
@@ -1095,8 +1009,8 @@
         },
         {
           "id": "sec-33",
-          "title": "32. A backlog of millions of Pub/Sub messages has built up. How would you catch up",
-          "type": "coding-problem",
+          "title": "32. A backlog of millions of Pub/Sub messages has built up. How would you catch up processing?",
+          "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
             23,
@@ -1105,10 +1019,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "processing?"
-            },
             {
               "kind": "paragraph",
               "text": "First, diagnose the bottleneck: is the backlog due to slow consumers, insufficient workers, downstream write limits, or poison messages? Look at oldest-unacked age, redelivery counts and downstream error rates - that tells you whether to add consumers, speed up processing, or fix data issues before simply throwing resources at it."
@@ -1205,8 +1115,8 @@
         },
         {
           "id": "sec-36",
-          "title": "35. Your compliance team requires messages retained for 7 days. How would you",
-          "type": "coding-problem",
+          "title": "35. Your compliance team requires messages retained for 7 days. How would you configure Pub/Sub?",
+          "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
             25,
@@ -1215,10 +1125,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "configure Pub/Sub?"
-            },
             {
               "kind": "paragraph",
               "text": "Enable and set message retention on the topic/subscription so Pub/Sub keeps messages (even after ack) for 7 days. In Pub/Sub this is done by configuring the topic’s message retention duration (max 7 days is commonly used); with that set, acknowledged messages remain available for seek and compliance needs. Also consider using snapshots to capture an immutable point-in-time view when you need stricter auditability."
@@ -1235,8 +1141,8 @@
         },
         {
           "id": "sec-37",
-          "title": "36. A bug in transformation logic corrupted data. How would you use replay to reprocess",
-          "type": "coding-problem",
+          "title": "36. A bug in transformation logic corrupted data. How would you use replay to reprocess messages?",
+          "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
             26
@@ -1244,10 +1150,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "messages?"
-            },
             {
               "kind": "paragraph",
               "text": "First, stop the bleeding: halt the pipeline that applies the bad transformation (or switch it to a safe mode) so new data isn’t further corrupted. Identify the exact time window(s) and job runs affected by the bug and record the original raw inputs for those periods (from Pub/Sub retention or your raw GCS archive)."
@@ -1272,8 +1174,8 @@
         },
         {
           "id": "sec-38",
-          "title": "37. Invalid JSON messages are breaking downstream jobs. How would you validate and",
-          "type": "coding-problem",
+          "title": "37. Invalid JSON messages are breaking downstream jobs. How would you validate and filter them?",
+          "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             27
@@ -1281,10 +1183,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "filter them?"
-            },
             {
               "kind": "paragraph",
               "text": "Start at ingestion with a lightweight validation gate: parse each incoming Pub/Sub message as the very first step in your pipeline (Cloud Function, Dataflow ParDo, or a small pre-processor). If the parser fails, immediately route the raw payload to a side path instead of letting it flow into main transforms - this prevents a single bad message from crashing downstream logic."
@@ -1309,8 +1207,8 @@
         },
         {
           "id": "sec-39",
-          "title": "38. Schema changes in Pub/Sub events are causing failures. How would you design",
-          "type": "coding-problem",
+          "title": "38. Schema changes in Pub/Sub events are causing failures. How would you design schema evolution handling?",
+          "type": "interview_question",
           "badge": "Q38",
           "sourcePages": [
             27,
@@ -1319,10 +1217,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "schema evolution handling?"
-            },
             {
               "kind": "paragraph",
               "text": "Adopt a schema registry and versioning policy up front (JSON Schema / Avro / Protobuf + central registry). Every change must have a declared compatibility level (backward, forward, or none). Producers should register new schema versions; consumers should check compatibility before accepting changes so surprises are avoided."
@@ -1343,7 +1237,7 @@
         },
         {
           "id": "sec-40",
-          "title": "You need to log all malformed messages for audits. How would you build this pipeline?",
+          "title": "39. You need to log all malformed messages for audits. How would you build this pipeline?",
           "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
@@ -1372,8 +1266,8 @@
         },
         {
           "id": "sec-41",
-          "title": "40. You need to build a fraud detection system with sub-second latency. How would you",
-          "type": "coding-problem",
+          "title": "40. You need to build a fraud detection system with sub-second latency. How would you design it using Pub/Sub?",
+          "type": "interview_question",
           "badge": "Q40",
           "sourcePages": [
             29
@@ -1381,10 +1275,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "design it using Pub/Sub?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with Pub/Sub as the ingestion front door: devices/apps publish every event (transaction, auth attempt) into a dedicated topic. Require a small, strict schema and a producer-generated id so every event is traceable and dedupable. Use short-lived credentials or an edge gateway for constrained clients so security and throttling are enforced close to the source."
@@ -1409,8 +1299,8 @@
         },
         {
           "id": "sec-42",
-          "title": "41. Marketing wants a clickstream dashboard refreshed every few seconds. How would",
-          "type": "coding-problem",
+          "title": "41. Marketing wants a clickstream dashboard refreshed every few seconds. How would you build Pub/Sub → Dataflow → BigQuery → Looker?",
+          "type": "interview_question",
           "badge": "Q41",
           "sourcePages": [
             29,
@@ -1419,10 +1309,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you build Pub/Sub → Dataflow → BigQuery → Looker?"
-            },
             {
               "kind": "paragraph",
               "text": "Ingest click events into Pub/Sub with small messages and consistent attributes (user_id, session_id, page, event_time). Enforce a schema and include a producer event id to help dedupe. Partition topics logically by event type if different consumers will scale differently."
@@ -1443,8 +1329,8 @@
         },
         {
           "id": "sec-43",
-          "title": "42. An IoT use case requires anomaly detection on millions of sensor readings. How would",
-          "type": "coding-problem",
+          "title": "42. An IoT use case requires anomaly detection on millions of sensor readings. How would you implement this pipeline?",
+          "type": "interview_question",
           "badge": "Q42",
           "sourcePages": [
             30
@@ -1452,10 +1338,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement this pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Ingest sensor telemetry into Pub/Sub (or Pub/Sub Lite for very high throughput) and include event_time, device_id, and schema-version. Use edge filtering/gateway aggregation for ultrahigh-volume sensors so you reduce noisy chatter and add device metadata close to the source."
@@ -1480,8 +1362,8 @@
         },
         {
           "id": "sec-44",
-          "title": "43. Your company is moving from Kafka to Pub/Sub. How would you design a migration",
-          "type": "coding-problem",
+          "title": "43. Your company is moving from Kafka to Pub/Sub. How would you design a migration strategy?",
+          "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
             31
@@ -1489,10 +1371,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "strategy?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a careful inventory and risk map: list topics, throughput, retention, consumers, producer libraries, ordering needs, schema usage (Avro/Proto), ACLs and any features you rely on (compaction, log retention, exactly-once semantics). That tells you which Kafka features you must replicate in Pub/Sub (ordering keys, DLQs, retention) and which consumers or producers need code changes. Also measure traffic patterns and storage so you can size Pub/Sub quotas and downstream systems during the cutover."
@@ -1517,8 +1395,8 @@
         },
         {
           "id": "sec-45",
-          "title": "44. A hybrid system requires both Kafka and Pub/Sub during transition. How would you",
-          "type": "coding-problem",
+          "title": "44. A hybrid system requires both Kafka and Pub/Sub during transition. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
             31,
@@ -1527,10 +1405,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat the hybrid period as a well-controlled bridge: deploy a bi-directional or one-way mirroring layer that reliably copies messages between Kafka and Pub/Sub. Use a connector or lightweight service that reads from Kafka and publishes to Pub/Sub (preserving keys, timestamps, and a producer event_id attribute), and vice-versa if some consumers still read from Kafka. Make the bridge idempotent and observable - log mapping decisions and failures to a control stream for operators."
@@ -1551,8 +1425,8 @@
         },
         {
           "id": "sec-46",
-          "title": "45. You are tasked with modernizing a batch ETL to an event-driven Pub/Sub pipeline. How",
-          "type": "coding-problem",
+          "title": "45. You are tasked with modernizing a batch ETL to an event-driven Pub/Sub pipeline. How would you approach it?",
+          "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
             32
@@ -1560,10 +1434,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you approach it?"
-            },
             {
               "kind": "paragraph",
               "text": "Begin by mapping the batch ETL’s inputs, transformations, and outputs to events and streaming semantics. Identify the events that matter (ingest, update, delete), the idempotency keys, and which parts of the batch logic are naturally incremental versus those that require full-window context (joins, heavy aggregations). That tells you what you can do in-stream and what still needs micro-batches or periodic batch jobs."
@@ -1594,7 +1464,7 @@
       "category": "Cloud Pub/Sub",
       "kind": "",
       "pageCount": 26,
-      "sectionCount": 40,
+      "sectionCount": 37,
       "source": {
         "document": "GCP/GCP SERVICES/PUBSUB/THEORY Q&A.pdf",
         "pageCount": 26,
@@ -1605,7 +1475,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "What are the roles of publishers, topics, and subscribers in Pub/Sub?",
+          "title": "1. What are the roles of publishers, topics, and subscribers in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
@@ -1649,7 +1519,7 @@
         },
         {
           "id": "sec-2",
-          "title": "How can Pub/Sub be used as a source for Dataflow pipelines?",
+          "title": "11. How can Pub/Sub be used as a source for Dataflow pipelines?",
           "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
@@ -1674,7 +1544,7 @@
         },
         {
           "id": "sec-3",
-          "title": "How can Dataflow write transformed messages back into Pub/Sub topics?",
+          "title": "12. How can Dataflow write transformed messages back into Pub/Sub topics?",
           "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
@@ -1699,7 +1569,7 @@
         },
         {
           "id": "sec-4",
-          "title": "What windowing strategies are available in Dataflow for Pub/Sub messages?",
+          "title": "13. What windowing strategies are available in Dataflow for Pub/Sub messages?",
           "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
@@ -1745,58 +1615,7 @@
         },
         {
           "id": "sec-5",
-          "title": "1. Pub/Sub topic collects messages from producers (e.g., IoT sensors or application",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            10
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "events)."
-            }
-          ]
-        },
-        {
-          "id": "sec-6",
-          "title": "2. A Dataflow pipeline subscribes to that topic and processes the events in real time",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            10
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "(transformations, filtering, windowing)."
-            }
-          ]
-        },
-        {
-          "id": "sec-7",
-          "title": "3. Dataflow writes the processed output into sinks like GCS (for archiving) or BigQuery (for",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            10
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "analytics)."
-            }
-          ]
-        },
-        {
-          "id": "sec-8",
-          "title": "4. Composer orchestrates the pipeline — for example, it can trigger the Dataflow job,",
+          "title": "4. Composer orchestrates the pipeline — for example, it can trigger the Dataflow job, monitor its execution, and perform post-processing tasks like validation or archiving.",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -1807,17 +1626,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "monitor its execution, and perform post-processing tasks like validation or archiving."
-            },
-            {
-              "kind": "paragraph",
               "text": "Composer doesn’t replace Pub/Sub or Dataflow, but it acts as the “controller” that ensures the pipeline starts correctly, runs in the right order, and integrates with other workflows like downstream reporting jobs."
             }
           ]
         },
         {
-          "id": "sec-9",
-          "title": "How can Composer monitor and retry Pub/Sub pipelines?",
+          "id": "sec-6",
+          "title": "33. How can Composer monitor and retry Pub/Sub pipelines?",
           "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
@@ -1862,8 +1677,8 @@
           ]
         },
         {
-          "id": "sec-10",
-          "title": "How can DLQ messages be reprocessed in Pub/Sub?",
+          "id": "sec-7",
+          "title": "43. How can DLQ messages be reprocessed in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
@@ -1899,9 +1714,9 @@
           ]
         },
         {
-          "id": "sec-11",
-          "title": "44. How do you differentiate between transient and permanent errors in message",
-          "type": "coding-problem",
+          "id": "sec-8",
+          "title": "44. How do you differentiate between transient and permanent errors in message handling?",
+          "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
             14
@@ -1909,10 +1724,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "handling?"
-            },
             {
               "kind": "paragraph",
               "text": "Transient errors are temporary issues that usually succeed if retried. Examples include network timeouts, database connection issues, or temporary API throttling. These can be solved with retries and backoff."
@@ -1928,8 +1739,8 @@
           ]
         },
         {
-          "id": "sec-12",
-          "title": "How can DLQs help monitor data quality issues in a pipeline?",
+          "id": "sec-9",
+          "title": "45. How can DLQs help monitor data quality issues in a pipeline?",
           "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
@@ -1953,8 +1764,8 @@
           ]
         },
         {
-          "id": "sec-13",
-          "title": "How does Pub/Sub handle late-arriving messages?",
+          "id": "sec-10",
+          "title": "46. How does Pub/Sub handle late-arriving messages?",
           "type": "interview_question",
           "badge": "Q46",
           "sourcePages": [
@@ -1978,8 +1789,8 @@
           ]
         },
         {
-          "id": "sec-14",
-          "title": "What role do watermarks play when consuming Pub/Sub messages in Dataflow?",
+          "id": "sec-11",
+          "title": "47. What role do watermarks play when consuming Pub/Sub messages in Dataflow?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -2003,8 +1814,8 @@
           ]
         },
         {
-          "id": "sec-15",
-          "title": "How can allowed lateness be configured in Dataflow with Pub/Sub messages?",
+          "id": "sec-12",
+          "title": "48. How can allowed lateness be configured in Dataflow with Pub/Sub messages?",
           "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
@@ -2028,8 +1839,8 @@
           ]
         },
         {
-          "id": "sec-16",
-          "title": "How do out-of-order events impact streaming aggregations?",
+          "id": "sec-13",
+          "title": "49. How do out-of-order events impact streaming aggregations?",
           "type": "interview_question",
           "badge": "Q49",
           "sourcePages": [
@@ -2053,8 +1864,8 @@
           ]
         },
         {
-          "id": "sec-17",
-          "title": "How can resilient pipelines be designed for event-time correctness with Pub/Sub?",
+          "id": "sec-14",
+          "title": "50. How can resilient pipelines be designed for event-time correctness with Pub/Sub?",
           "type": "interview_question",
           "badge": "Q50",
           "sourcePages": [
@@ -2098,8 +1909,8 @@
           ]
         },
         {
-          "id": "sec-18",
-          "title": "How does Pub/Sub scale horizontally for subscribers?",
+          "id": "sec-15",
+          "title": "51. How does Pub/Sub scale horizontally for subscribers?",
           "type": "interview_question",
           "badge": "Q51",
           "sourcePages": [
@@ -2123,8 +1934,8 @@
           ]
         },
         {
-          "id": "sec-19",
-          "title": "How can message flow be controlled using ack deadlines?",
+          "id": "sec-16",
+          "title": "52. How can message flow be controlled using ack deadlines?",
           "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
@@ -2148,8 +1959,8 @@
           ]
         },
         {
-          "id": "sec-20",
-          "title": "What happens if there is a large backlog of Pub/Sub messages?",
+          "id": "sec-17",
+          "title": "53. What happens if there is a large backlog of Pub/Sub messages?",
           "type": "interview_question",
           "badge": "Q53",
           "sourcePages": [
@@ -2173,8 +1984,8 @@
           ]
         },
         {
-          "id": "sec-21",
-          "title": "How can parallelism be tuned in Dataflow pipelines consuming Pub/Sub?",
+          "id": "sec-18",
+          "title": "54. How can parallelism be tuned in Dataflow pipelines consuming Pub/Sub?",
           "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
@@ -2198,8 +2009,8 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "How do partitioned topics help increase throughput in Pub/Sub?",
+          "id": "sec-19",
+          "title": "55. How do partitioned topics help increase throughput in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -2223,8 +2034,8 @@
           ]
         },
         {
-          "id": "sec-23",
-          "title": "What is the default message retention period in Pub/Sub?",
+          "id": "sec-20",
+          "title": "56. What is the default message retention period in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q56",
           "sourcePages": [
@@ -2244,8 +2055,8 @@
           ]
         },
         {
-          "id": "sec-24",
-          "title": "When would you extend message retention to 7–31 days?",
+          "id": "sec-21",
+          "title": "57. When would you extend message retention to 7–31 days?",
           "type": "interview_question",
           "badge": "Q57",
           "sourcePages": [
@@ -2269,8 +2080,8 @@
           ]
         },
         {
-          "id": "sec-25",
-          "title": "How can messages be replayed in Pub/Sub for reprocessing?",
+          "id": "sec-22",
+          "title": "58. How can messages be replayed in Pub/Sub for reprocessing?",
           "type": "interview_question",
           "badge": "Q58",
           "sourcePages": [
@@ -2294,8 +2105,8 @@
           ]
         },
         {
-          "id": "sec-26",
-          "title": "What are the cost trade-offs of extending message retention in Pub/Sub?",
+          "id": "sec-23",
+          "title": "59. What are the cost trade-offs of extending message retention in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q59",
           "sourcePages": [
@@ -2319,8 +2130,8 @@
           ]
         },
         {
-          "id": "sec-27",
-          "title": "How is retention different from using DLQs in Pub/Sub pipelines?",
+          "id": "sec-24",
+          "title": "60. How is retention different from using DLQs in Pub/Sub pipelines?",
           "type": "interview_question",
           "badge": "Q60",
           "sourcePages": [
@@ -2344,8 +2155,8 @@
           ]
         },
         {
-          "id": "sec-28",
-          "title": "How can schema enforcement be applied to Pub/Sub messages?",
+          "id": "sec-25",
+          "title": "61. How can schema enforcement be applied to Pub/Sub messages?",
           "type": "interview_question",
           "badge": "Q61",
           "sourcePages": [
@@ -2369,8 +2180,8 @@
           ]
         },
         {
-          "id": "sec-29",
-          "title": "What happens if a malformed JSON message is published into Pub/Sub?",
+          "id": "sec-26",
+          "title": "62. What happens if a malformed JSON message is published into Pub/Sub?",
           "type": "interview_question",
           "badge": "Q62",
           "sourcePages": [
@@ -2394,8 +2205,8 @@
           ]
         },
         {
-          "id": "sec-30",
-          "title": "How do producers and consumers handle schema evolution in Pub/Sub?",
+          "id": "sec-27",
+          "title": "63. How do producers and consumers handle schema evolution in Pub/Sub?",
           "type": "interview_question",
           "badge": "Q63",
           "sourcePages": [
@@ -2423,8 +2234,8 @@
           ]
         },
         {
-          "id": "sec-31",
-          "title": "What is the Pub/Sub schema registry, and how is it used?",
+          "id": "sec-28",
+          "title": "64. What is the Pub/Sub schema registry, and how is it used?",
           "type": "interview_question",
           "badge": "Q64",
           "sourcePages": [
@@ -2448,8 +2259,8 @@
           ]
         },
         {
-          "id": "sec-32",
-          "title": "Why is logging invalid messages important in streaming pipelines?",
+          "id": "sec-29",
+          "title": "65. Why is logging invalid messages important in streaming pipelines?",
           "type": "interview_question",
           "badge": "Q65",
           "sourcePages": [
@@ -2473,8 +2284,8 @@
           ]
         },
         {
-          "id": "sec-33",
-          "title": "How would you design a fraud detection pipeline using Pub/Sub?",
+          "id": "sec-30",
+          "title": "66. How would you design a fraud detection pipeline using Pub/Sub?",
           "type": "interview_question",
           "badge": "Q66",
           "sourcePages": [
@@ -2514,8 +2325,8 @@
           ]
         },
         {
-          "id": "sec-34",
-          "title": "How can Pub/Sub be used for clickstream analytics?",
+          "id": "sec-31",
+          "title": "67. How can Pub/Sub be used for clickstream analytics?",
           "type": "interview_question",
           "badge": "Q67",
           "sourcePages": [
@@ -2545,8 +2356,8 @@
           ]
         },
         {
-          "id": "sec-35",
-          "title": "What role does Pub/Sub play in IoT monitoring pipelines?",
+          "id": "sec-32",
+          "title": "68. What role does Pub/Sub play in IoT monitoring pipelines?",
           "type": "interview_question",
           "badge": "Q68",
           "sourcePages": [
@@ -2564,8 +2375,8 @@
               "text": "Each device or gateway publishes messages to a Pub/Sub topic. Pub/Sub then buffers and"
             },
             {
-              "kind": "subheading",
-              "text": "distributes those messages to multiple consumers"
+              "kind": "paragraph",
+              "text": "distributes those messages to multiple consumers:"
             },
             {
               "kind": "list",
@@ -2583,7 +2394,7 @@
           ]
         },
         {
-          "id": "sec-36",
+          "id": "sec-33",
           "title": "2. A Dataflow pipeline consumes those messages and writes them directly into BigQuery",
           "type": "coding-problem",
           "badge": "Q2",
@@ -2594,14 +2405,16 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": "using the Storage Write API."
+              "kind": "code",
+              "language": "Text",
+              "code": "using the Storage Write API.",
+              "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-37",
-          "title": "3. Since BigQuery tables update in near real time, Looker Studio dashboards connected to",
+          "id": "sec-34",
+          "title": "3. Since BigQuery tables update in near real time, Looker Studio dashboards connected to BigQuery can reflect the latest data within seconds.",
           "type": "coding-problem",
           "badge": "Q3",
           "sourcePages": [
@@ -2612,17 +2425,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "BigQuery can reflect the latest data within seconds."
-            },
-            {
-              "kind": "paragraph",
               "text": "This setup is powerful for operational dashboards — for example, monitoring live orders in an ecommerce site or live sensor readings in a factory. Pub/Sub ensures real-time ingestion, BigQuery handles scalable storage and queries, and Looker Studio gives visualization."
             }
           ]
         },
         {
-          "id": "sec-38",
-          "title": "Why are hybrid batch + streaming pipelines important for business analytics?",
+          "id": "sec-35",
+          "title": "70. Why are hybrid batch + streaming pipelines important for business analytics?",
           "type": "interview_question",
           "badge": "Q70",
           "sourcePages": [
@@ -2646,8 +2455,8 @@
           ]
         },
         {
-          "id": "sec-39",
-          "title": "What are the key steps in migrating Kafka workloads into Pub/Sub?",
+          "id": "sec-36",
+          "title": "71. What are the key steps in migrating Kafka workloads into Pub/Sub?",
           "type": "interview_question",
           "badge": "Q71",
           "sourcePages": [
@@ -2661,13 +2470,13 @@
               "text": "First, treat migration as a project with discovery, compatibility checks, pilot, and cutover"
             },
             {
-              "kind": "subheading",
-              "text": "phases — not a single command. I usually follow these steps"
+              "kind": "paragraph",
+              "text": "phases — not a single command. I usually follow these steps:"
             }
           ]
         },
         {
-          "id": "sec-40",
+          "id": "sec-37",
           "title": "1. Inventory and assess",
           "type": "coding-problem",
           "badge": "Q1",

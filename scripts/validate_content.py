@@ -188,6 +188,30 @@ def validate_all():
                 errors.append({"file": rel, "doc": doc["id"], "issue": f"Empty section '{sec.get('title')}'"})
                 continue
 
+            # Detect wrapped question title tails left in block 0 (e.g. "pipelines?")
+            if blocks[0]["kind"] == "paragraph":
+                b0 = blocks[0]["text"].strip()
+                if re.match(r"^[a-z0-9_ ,\-\(\)]{1,45}\?$", b0) and not sec.get("title", "").endswith("?"):
+                    errors.append({
+                        "file": rel,
+                        "doc": doc["id"],
+                        "issue": f"Wrapped question tail '{b0}' spilled into body of '{sec['title'][:45]}'",
+                    })
+
+            # Detect SQL / Python clauses sandwiched between two code blocks
+            for b_i in range(1, len(blocks) - 1):
+                if blocks[b_i - 1]["kind"] == "code" and blocks[b_i + 1]["kind"] == "code" and blocks[b_i]["kind"] == "paragraph":
+                    st = blocks[b_i]["text"].strip()
+                    if (
+                        re.match(r"^(?:CLUSTER\s+BY|PARTITION\s+BY|FROM\s+[`a-zA-Z_]|JOIN\s+|WHERE\s+|with\s+DAG\(|UPDATE\s+[`a-zA-Z_]|MERGE\s+INTO\b|SET\s+[\w.]+\s*=)", st, re.I)
+                        or re.match(r"^(?:USING\s+(?:\(|[`a-zA-Z_][\w.`]*\s+(?:AS\b|ON\b|\())|MERGE\s+[`A-Z_{])", st)
+                    ):
+                        errors.append({
+                            "file": rel,
+                            "doc": doc["id"],
+                            "issue": f"Split code clause '{st[:55]}' left outside code block in '{sec['title'][:40]}'",
+                        })
+
             sec_sig = (sec.get("title", "").lower(), json.dumps(blocks, sort_keys=True)[:160])
             if sec_sig == prev_sec_sig:
                 warnings.append({

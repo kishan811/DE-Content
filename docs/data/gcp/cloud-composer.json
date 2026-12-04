@@ -14,7 +14,7 @@
       "category": "Cloud Composer",
       "kind": "",
       "pageCount": 95,
-      "sectionCount": 42,
+      "sectionCount": 46,
       "source": {
         "document": "GCP/GCP SERVICES/CLOUD COMPOSER/SCENARIO BASED Q&A.pdf",
         "pageCount": 95,
@@ -25,8 +25,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. A DAG has 100+ tasks, and developers struggle to maintain it. How would you redesign",
-          "type": "coding-problem",
+          "title": "1. A DAG has 100+ tasks, and developers struggle to maintain it. How would you redesign it?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2,
@@ -35,10 +35,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -75,22 +71,12 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.utils.task_group import TaskGroup\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef do_work(item):\n  print(f\"processing {item}\")",
+              "code": "from airflow import DAG\nfrom airflow.utils.task_group import TaskGroup\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef do_work(item):\n  print(f\"processing {item}\")\nwith DAG(\"example_dynamic_taskgroups\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  stages = {\n    \"extract\": [\"src1\", \"src2\"],\n    \"transform\": [\"tx1\", \"tx2\", \"tx3\"],\n    \"load\": [\"sink1\"]\n  }\n  for stage_name, items in stages.items():\n    with TaskGroup(group_id=stage_name) as tg:\n      for item in items:\n        PythonOperator(\n          task_id=f\"{stage_name}__{item}\",\n          python_callable=do_work,\n          op_args=[item]\n        )",
               "origin": "text"
             },
             {
               "kind": "paragraph",
-              "text": "with DAG(\"example_dynamic_taskgroups\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  stages = {\n    \"extract\": [\"src1\", \"src2\"],\n    \"transform\": [\"tx1\", \"tx2\", \"tx3\"],\n    \"load\": [\"sink1\"]\n  }\n  for stage_name, items in stages.items():\n    with TaskGroup(group_id=stage_name) as tg:\n      for item in items:\n        PythonOperator(\n          task_id=f\"{stage_name}__{item}\",\n          python_callable=do_work,\n          op_args=[item]\n        )",
-              "origin": "text"
-            },
-            {
-              "kind": "subheading",
-              "text": "Factory pattern (generate similar tasks from config)"
+              "text": "Factory pattern (generate similar tasks from config):"
             },
             {
               "kind": "paragraph",
@@ -106,8 +92,8 @@
         },
         {
           "id": "sec-2",
-          "title": "2. A pipeline has dependencies between multiple DAGs. How would you manage cross-DAG",
-          "type": "coding-problem",
+          "title": "2. A pipeline has dependencies between multiple DAGs. How would you manage cross-DAG dependencies?",
+          "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
             4,
@@ -116,10 +102,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "dependencies?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -156,17 +138,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.trigger_dagrun import TriggerDagRunOperator\nfrom datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"upstream_triggerer\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  trigger = TriggerDagRunOperator(\n    task_id=\"trigger_downstream\",\n    trigger_dag_id=\"downstream_receiver\",\n    conf={\"origin_run_id\": \"{{ run_id }}\"} # pass context if needed\n  )",
+              "code": "from airflow import DAG\nfrom airflow.operators.trigger_dagrun import TriggerDagRunOperator\nfrom datetime import datetime\nwith DAG(\"upstream_triggerer\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  trigger = TriggerDagRunOperator(\n    task_id=\"trigger_downstream\",\n    trigger_dag_id=\"downstream_receiver\",\n    conf={\"origin_run_id\": \"{{ run_id }}\"} # pass context if needed\n  )",
               "origin": "text"
             },
             {
@@ -174,33 +146,13 @@
               "text": "Downstream DAG signals completion (example uses a final task id \"downstream_done\")"
             },
             {
-              "kind": "subheading",
-              "text": "and upstream can wait using ExternalTaskSensor"
+              "kind": "paragraph",
+              "text": "and upstream can wait using ExternalTaskSensor:"
             },
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.sensors.external_task import ExternalTaskSensor\nfrom datetime import datetime, timedelta",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"upstream_waiter\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "catchup=False) as dag:\n  wait = ExternalTaskSensor(\n    task_id=\"wait_for_downstream\",\n    external_dag_id=\"downstream_receiver\",\n    external_task_id=\"downstream_done\",\n    timeout=3600, # seconds\n    poke_interval=30, # seconds\n    mode=\"reschedule\" # use deferrable/reschedule to avoid worker slot blocking\n  )\n# downstream_receiver final task (example)\nfrom airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"downstream_receiver\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  # ... work ...\n  done = EmptyOperator(task_id=\"downstream_done\")",
+              "code": "from airflow import DAG\nfrom airflow.sensors.external_task import ExternalTaskSensor\nfrom datetime import datetime, timedelta\nwith DAG(\"upstream_waiter\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  wait = ExternalTaskSensor(\n    task_id=\"wait_for_downstream\",\n    external_dag_id=\"downstream_receiver\",\n    external_task_id=\"downstream_done\",\n    timeout=3600, # seconds\n    poke_interval=30, # seconds\n    mode=\"reschedule\" # use deferrable/reschedule to avoid worker slot blocking\n  )\n# downstream_receiver final task (example)\nfrom airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nwith DAG(\"downstream_receiver\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  # ... work ...\n  done = EmptyOperator(task_id=\"downstream_done\")",
               "origin": "text"
             },
             {
@@ -211,8 +163,8 @@
         },
         {
           "id": "sec-3",
-          "title": "3. A business-critical DAG must retry failed tasks without delaying other",
-          "type": "coding-problem",
+          "title": "3. A business-critical DAG must retry failed tasks without delaying other independent tasks. How would you design it?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             6
@@ -220,10 +172,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "independent tasks. How would you design it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -284,23 +232,13 @@
           "reviewFlags": [],
           "blocks": [
             {
-              "kind": "subheading",
-              "text": "Simple per-task retry and trigger_rule usage"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime, timedelta\ndef critical_work(**kwargs):\n  # idempotent work; use run_id or dag_run.conf to dedupe\n  print(\"doing critical work\")\n  raise Exception(\"force fail for demo\")",
-              "origin": "text"
-            },
-            {
               "kind": "paragraph",
-              "text": "with DAG( \"critical_retry_isolated\","
+              "text": "Simple per-task retry and trigger_rule usage:"
             },
             {
               "kind": "code",
               "language": "Python",
-              "code": "start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  critical = PythonOperator(\n    task_id=\"critical_task\",\n    python_callable=critical_work,\n    retries=3, # retry 3 times\n    retry_delay=timedelta(minutes=5),\n    retry_exponential_backoff=True,\n    max_retry_delay=timedelta(minutes=60),\n    depends_on_past=False\n  )\n  independent = PythonOperator(\n    task_id=\"independent_task\",\n    python_callable=lambda: print(\"independent work runs regardless\"),\n    retries=0\n  )",
+              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime, timedelta\ndef critical_work(**kwargs):\n  # idempotent work; use run_id or dag_run.conf to dedupe\n  print(\"doing critical work\")\n  raise Exception(\"force fail for demo\")\nwith DAG(\n  \"critical_retry_isolated\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  critical = PythonOperator(\n    task_id=\"critical_task\",\n    python_callable=critical_work,\n    retries=3, # retry 3 times\n    retry_delay=timedelta(minutes=5),\n    retry_exponential_backoff=True,\n    max_retry_delay=timedelta(minutes=60),\n    depends_on_past=False\n  )\n  independent = PythonOperator(\n    task_id=\"independent_task\",\n    python_callable=lambda: print(\"independent work runs regardless\"),\n    retries=0\n  )",
               "origin": "text"
             },
             {
@@ -317,8 +255,8 @@
         },
         {
           "id": "sec-5",
-          "title": "4. Orchestrate a pipeline that runs BigQuery queries, moves files in GCS, and",
-          "type": "coding-problem",
+          "title": "4. Orchestrate a pipeline that runs BigQuery queries, moves files in GCS, and triggers a Dataflow job which operators to use?",
+          "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
             8,
@@ -328,10 +266,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "triggers a Dataflow job which operators to use?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -395,37 +329,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "BigQueryCheckOperator"
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "from airflow.providers.google.cloud.transfers.gcs_to_gcs import GCSToGCSOperator\nfrom airflow.providers.google.cloud.operators.dataflow import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowStartFlexTemplateOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from airflow.operators.empty import EmptyOperator\nfrom datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"bq_gcs_dataflow_pipeline\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  run_bq = BigQueryInsertJobOperator(\n    task_id=\"run_bq_query\",\n    configuration={\n    \"query\": {\n        \"query\": \"SELECT * FROM dataset.table WHERE dt = '{{ ds }}'\",\n        \"useLegacySql\": False,\n        \"destinationTable\": {\n        \"projectId\": \"my-project\",\n        \"datasetId\": \"staging\",\n        \"tableId\": \"staged_{{ ds_nodash }}\"\n        },\n        \"writeDisposition\": \"WRITE_TRUNCATE\"\n    }\n    },\n  )\n  check_bq = BigQueryCheckOperator(\n    task_id=\"check_bq_results\",\n    sql=\"SELECT COUNT(1) FROM `my-project.staging.staged_{{ ds_nodash }}` WHERE TRUE\",\n    use_legacy_sql=False\n  )\n  move_to_processed = GCSToGCSOperator(\n    task_id=\"move_files_in_gcs\",\n    source_bucket=\"my-bucket-temp\",\n    source_object=\"outputs/{{ ds }}/**\",\n    destination_bucket=\"my-bucket-processed\",\n    destination_object=\"outputs/{{ ds }}/\",\n    move_object=True\n  )\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    body={\n    \"launchParameter\": {\n        \"jobName\": \"dataflow-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n        \"input\": \"gs://my-bucket-processed/outputs/{{ ds }}/\",\n        \"output\": \"gs://my-bucket-processed/results/{{ ds }}/\"\n        }\n    }\n    }\n  )\n  done = EmptyOperator(task_id=\"done\")",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,\nBigQueryCheckOperator\nfrom airflow.providers.google.cloud.transfers.gcs_to_gcs import GCSToGCSOperator\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nwith DAG(\"bq_gcs_dataflow_pipeline\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  run_bq = BigQueryInsertJobOperator(\n    task_id=\"run_bq_query\",\n    configuration={\n      \"query\": {\n        \"query\": \"SELECT * FROM dataset.table WHERE dt = '{{ ds }}'\",\n        \"useLegacySql\": False,\n        \"destinationTable\": {\n          \"projectId\": \"my-project\",\n          \"datasetId\": \"staging\",\n          \"tableId\": \"staged_{{ ds_nodash }}\"\n        },\n        \"writeDisposition\": \"WRITE_TRUNCATE\"\n      }\n    },\n  )\n  check_bq = BigQueryCheckOperator(\n    task_id=\"check_bq_results\",\n    sql=\"SELECT COUNT(1) FROM `my-project.staging.staged_{{ ds_nodash }}` WHERE TRUE\",\n    use_legacy_sql=False\n  )\n  move_to_processed = GCSToGCSOperator(\n    task_id=\"move_files_in_gcs\",\n    source_bucket=\"my-bucket-temp\",\n    source_object=\"outputs/{{ ds }}/**\",\n    destination_bucket=\"my-bucket-processed\",\n    destination_object=\"outputs/{{ ds }}/\",\n    move_object=True\n  )\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"dataflow-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n          \"input\": \"gs://my-bucket-processed/outputs/{{ ds }}/\",\n          \"output\": \"gs://my-bucket-processed/results/{{ ds }}/\"\n        }\n      }\n    }\n  )\n  done = EmptyOperator(task_id=\"done\")",
               "origin": "text"
             },
             {
@@ -436,9 +340,9 @@
         },
         {
           "id": "sec-6",
-          "title": "Cloud Composer?",
+          "title": "5. An external API must be called inside your workflow. How to integrate it with Cloud Composer?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q5",
           "sourcePages": [
             11,
             12,
@@ -495,49 +399,25 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.http.operators.http import SimpleHttpOperator\nfrom datetime import datetime, timedelta",
+              "code": "from airflow import DAG\nfrom airflow.providers.http.operators.http import SimpleHttpOperator\nfrom datetime import datetime, timedelta\nwith DAG(\"call_external_api_simple\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  call_api = SimpleHttpOperator(\n    task_id=\"call_api\",\n    method=\"POST\",\n    http_conn_id=\"my_api_conn\", # configured in Airflow Connections\n    endpoint=\"/v1/process\",\n    data='{\"key\":\"value\"}',\n    headers={\"Content-Type\": \"application/json\"},\n    response_check=lambda response: response.status_code == 200,\n    retries=3,\n    retry_delay=timedelta(seconds=30)\n  )",
               "origin": "text"
             },
             {
               "kind": "paragraph",
-              "text": "with DAG(\"call_external_api_simple\", start_date=datetime(2025,1,1),"
+              "text": "PythonOperator with HttpHook and tenacity-style backoff (example):"
             },
             {
               "kind": "code",
               "language": "Python",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  call_api = SimpleHttpOperator(\n    task_id=\"call_api\",\n    method=\"POST\",\n    http_conn_id=\"my_api_conn\", # configured in Airflow Connections\n    endpoint=\"/v1/process\",\n    data='{\"key\":\"value\"}',\n    headers={\"Content-Type\": \"application/json\"},\n    response_check=lambda response: response.status_code == 200,\n    retries=3,\n    retry_delay=timedelta(seconds=30)\n  )",
-              "origin": "text"
-            },
-            {
-              "kind": "subheading",
-              "text": "PythonOperator with HttpHook and tenacity-style backoff (example)"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.http.hooks.http import HttpHook\nfrom datetime import datetime, timedelta\nimport time\ndef call_api_with_backoff(**kwargs):\n  hook = HttpHook(method=\"POST\", http_conn_id=\"my_api_conn\")\n  payload = {\"key\":\"value\"}\n  max_attempts = 5\n  backoff = 5\n  for attempt in range(1, max_attempts + 1):\n    response = hook.run(endpoint=\"/v1/process\", json=payload)\n    if 200 <= response.status_code < 300:\n      return response.json()\n    if attempt == max_attempts:\n      response.raise_for_status()",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "time.sleep(backoff * attempt) # simple linear backoff"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"call_external_api_python\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  call_api = PythonOperator(\n    task_id=\"call_api_python\",\n    python_callable=call_api_with_backoff,\n    retries=0 # handled inside callable\n  )",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.http.hooks.http import HttpHook\nfrom datetime import datetime, timedelta\nimport time\ndef call_api_with_backoff(**kwargs):\n  hook = HttpHook(method=\"POST\", http_conn_id=\"my_api_conn\")\n  payload = {\"key\":\"value\"}\n  max_attempts = 5\n  backoff = 5\n  for attempt in range(1, max_attempts + 1):\n    response = hook.run(endpoint=\"/v1/process\", json=payload)\n    if 200 <= response.status_code < 300:\n      return response.json()\n    if attempt == max_attempts:\n      response.raise_for_status()\n    time.sleep(backoff * attempt) # simple linear backoff\nwith DAG(\"call_external_api_python\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  call_api = PythonOperator(\n    task_id=\"call_api_python\",\n    python_callable=call_api_with_backoff,\n    retries=0 # handled inside callable\n  )",
               "origin": "text"
             }
           ]
         },
         {
           "id": "sec-7",
-          "title": "6. A business requirement is to connect to an on-prem SQL Server database. How would",
-          "type": "coding-problem",
+          "title": "6. A business requirement is to connect to an on-prem SQL Server database. How would you implement this with hooks?",
+          "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
             14
@@ -545,10 +425,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement this with hooks?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -597,25 +473,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.microsoft.mssql.hooks.mssql import MsSqlHook\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef query_mssql(**kwargs):\n  hook = MsSqlHook(mssql_conn_id=\"my_mssql_conn\")\n  records = hook.get_records(\"SELECT TOP 10 * FROM my_table\")\n  print(records)",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"mssql_example\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  run_query = PythonOperator(\n    task_id=\"run_query\",\n    python_callable=query_mssql\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.microsoft.mssql.hooks.mssql import MsSqlHook\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef query_mssql(**kwargs):\n  hook = MsSqlHook(mssql_conn_id=\"my_mssql_conn\")\n  records = hook.get_records(\"SELECT TOP 10 * FROM my_table\")\n  print(records)\nwith DAG(\"mssql_example\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  run_query = PythonOperator(\n    task_id=\"run_query\",\n    python_callable=query_mssql\n  )",
               "origin": "text"
             }
           ]
         },
         {
           "id": "sec-8",
-          "title": "7. You must load daily CSV files from GCS into a partitioned BigQuery table. How would",
-          "type": "coding-problem",
+          "title": "7. You must load daily CSV files from GCS into a partitioned BigQuery table. How would you orchestrate this pipeline?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             15,
@@ -624,10 +490,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you orchestrate this pipeline?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -676,27 +538,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator\nfrom airflow.providers.google.cloud.sensors.gcs import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "GCSObjectsWithPrefixExistenceSensor"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"gcs_to_bq_partitioned\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  wait_for_file = GCSObjectsWithPrefixExistenceSensor(\n    task_id=\"wait_for_file\",\n    bucket=\"my-data-bucket\",\n    prefix=\"daily/{{ ds }}/\"\n  )\n  load_csv = GCSToBigQueryOperator(\n    task_id=\"load_to_bq\",\n    bucket=\"my-data-bucket\",\n    source_objects=[\"daily/{{ ds }}/file.csv\"],\n    destination_project_dataset_table=\"myproject.mydataset.mytable${{ ds_nodash }}\",\n    source_format=\"CSV\",\n    write_disposition=\"WRITE_APPEND\",\n    autodetect=True,\n    time_partitioning={\"type\": \"DAY\"}\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator\nfrom airflow.providers.google.cloud.sensors.gcs import\nGCSObjectsWithPrefixExistenceSensor\nfrom datetime import datetime\nwith DAG(\"gcs_to_bq_partitioned\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  wait_for_file = GCSObjectsWithPrefixExistenceSensor(\n    task_id=\"wait_for_file\",\n    bucket=\"my-data-bucket\",\n    prefix=\"daily/{{ ds }}/\"\n  )\n  load_csv = GCSToBigQueryOperator(\n    task_id=\"load_to_bq\",\n    bucket=\"my-data-bucket\",\n    source_objects=[\"daily/{{ ds }}/file.csv\"],\n    destination_project_dataset_table=\"myproject.mydataset.mytable${{ ds_nodash }}\",\n    source_format=\"CSV\",\n    write_disposition=\"WRITE_APPEND\",\n    autodetect=True,\n    time_partitioning={\"type\": \"DAY\"}\n  )",
               "origin": "text"
             },
             {
@@ -707,14 +549,12 @@
         },
         {
           "id": "sec-9",
-          "title": "A query needs to rebuild a summary table every night. How would you automate this?",
+          "title": "8. A query needs to rebuild a summary table every night. How would you automate this?",
           "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             17,
-            18,
-            19,
-            20
+            18
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -767,40 +607,82 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "BigQueryCheckOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"rebuild_summary_table\", start_date=datetime(2025,1,1), schedule_interval=\"0 0 * *"
-            },
-            {
-              "kind": "list",
-              "ordered": false,
-              "items": [
-                "\", catchup=False) as dag:"
-              ]
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "rebuild = BigQueryInsertJobOperator(\n    task_id=\"rebuild_summary\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n          SELECT region, SUM(sales) as total_sales\n          FROM `myproject.mydataset.transactions`\n          WHERE DATE(order_date) = '{{ ds }}'\n          GROUP BY region\n        \"destinationTable\": {\n          \"projectId\": \"myproject\",\n          \"datasetId\": \"analytics\",\n          \"tableId\": \"daily_summary\"\n        },\n        \"writeDisposition\": \"WRITE_TRUNCATE\",\n        \"useLegacySql\": False\n      }\n    }\n  )\n  check = BigQueryCheckOperator(\n    task_id=\"check_summary\",\n    sql=\"SELECT COUNT(1) FROM `myproject.analytics.daily_summary` WHERE\nDATE(_PARTITIONTIME) = '{{ ds }}'\",\n    use_legacy_sql=False\n  )\n  rebuild >> check\n9. A schema change in source data is causing BigQuery load failures. How would you\nmodify your Composer DAG to handle this?\nStep 1. Detect schema changes early — add a lightweight pre-load validation task that samples\nincoming files (peek header/JSON keys) and compares to the expected schema or a stored\nschema registry.\nStep 2. Route raw incoming files into a staging/raw table (or a separate raw GCS prefix) instead\nof loading directly into the production table so schema drift doesn't break consumers.\nStep 3. Use BigQuery load options that allow schema evolution where appropriate\n(schemaUpdateOptions like ALLOW_FIELD_ADDITION / ALLOW_FIELD_RELAXATION) when\nloading into a staging table.\nStep 4. If automatic schema update is not acceptable, create a transformation step that\nnormalizes incoming schema to the canonical schema (fill missing columns, cast types, drop\nunexpected fields) before final load.\nStep 5. Implement a merge step (MERGE or INSERT/UPDATE) from staging into the production\npartitioned table so you can control how new fields are handled and keep final table stable.\nStep 6. Add alerts and an automated approval path: when a schema change is detected, notify\nowners (Slack/email) and optionally pause automatic promotion until a human approves\nschema changes.\nStep 7. Keep the load idempotent: use run_id / file fingerprinting to avoid duplicate ingestion if\nyou retry with changed schema handling.\nStep 8. Add robust logging and persist the problematic file and schema diff to GCS/BigQuery so\nengineers can replay and debug.\nStep 9. Add unit/integration tests for schema evolution (sample files with new fields) and run\nthem in CI before enabling auto-promotion to prod.\nStep 10. Document the schema evolution policy and update the schema registry or contract so\ndownstream consumers know how changes are handled.\nCode: BigQuery load with schema update into staging, then MERGE to prod\nfrom airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef generate_merge_query(staging_table, prod_table):\n  return f\"\"\"\n  MERGE `{prod_table}` T\n  USING `{staging_table}` S\n  ON T.id = S.id\n  WHEN MATCHED THEN\n    UPDATE SET T.col1 = S.col1, T.col2 = S.col2\n  WHEN NOT MATCHED THEN",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,\nBigQueryCheckOperator\nfrom datetime import datetime\nwith DAG(\"rebuild_summary_table\", start_date=datetime(2025,1,1), schedule_interval=\"0 0 * *\n*\", catchup=False) as dag:\n  rebuild = BigQueryInsertJobOperator(\n    task_id=\"rebuild_summary\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n          SELECT region, SUM(sales) as total_sales\n          FROM `myproject.mydataset.transactions`\n          WHERE DATE(order_date) = '{{ ds }}'\n          GROUP BY region\n        \"destinationTable\": {\n          \"projectId\": \"myproject\",\n          \"datasetId\": \"analytics\",\n          \"tableId\": \"daily_summary\"\n        },\n        \"writeDisposition\": \"WRITE_TRUNCATE\",\n        \"useLegacySql\": False\n      }\n    }\n  )\n  check = BigQueryCheckOperator(\n    task_id=\"check_summary\",\n    sql=\"SELECT COUNT(1) FROM `myproject.analytics.daily_summary` WHERE\nDATE(_PARTITIONTIME) = '{{ ds }}'\",\n    use_legacy_sql=False\n  )\n  rebuild >> check",
               "origin": "text"
             }
           ]
         },
         {
           "id": "sec-10",
+          "title": "9. A schema change in source data is causing BigQuery load failures. How would you modify your Composer DAG to handle this?",
+          "type": "interview_question",
+          "badge": "Q9",
+          "sourcePages": [
+            19,
+            20
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
+                {
+                  "label": "Step 1",
+                  "text": "Detect schema changes early — add a lightweight pre-load validation task that samples incoming files (peek header/JSON keys) and compares to the expected schema or a stored schema registry."
+                },
+                {
+                  "label": "Step 2",
+                  "text": "Route raw incoming files into a staging/raw table (or a separate raw GCS prefix) instead of loading directly into the production table so schema drift doesn't break consumers."
+                },
+                {
+                  "label": "Step 3",
+                  "text": "Use BigQuery load options that allow schema evolution where appropriate (schemaUpdateOptions like ALLOW_FIELD_ADDITION / ALLOW_FIELD_RELAXATION) when loading into a staging table."
+                },
+                {
+                  "label": "Step 4",
+                  "text": "If automatic schema update is not acceptable, create a transformation step that normalizes incoming schema to the canonical schema (fill missing columns, cast types, drop unexpected fields) before final load."
+                },
+                {
+                  "label": "Step 5",
+                  "text": "Implement a merge step (MERGE or INSERT/UPDATE) from staging into the production partitioned table so you can control how new fields are handled and keep final table stable."
+                },
+                {
+                  "label": "Step 6",
+                  "text": "Add alerts and an automated approval path: when a schema change is detected, notify owners (Slack/email) and optionally pause automatic promotion until a human approves schema changes."
+                },
+                {
+                  "label": "Step 7",
+                  "text": "Keep the load idempotent: use run_id / file fingerprinting to avoid duplicate ingestion if you retry with changed schema handling."
+                },
+                {
+                  "label": "Step 8",
+                  "text": "Add robust logging and persist the problematic file and schema diff to GCS/BigQuery so engineers can replay and debug."
+                },
+                {
+                  "label": "Step 9",
+                  "text": "Add unit/integration tests for schema evolution (sample files with new fields) and run them in CI before enabling auto-promotion to prod."
+                },
+                {
+                  "label": "Step 10",
+                  "text": "Document the schema evolution policy and update the schema registry or contract so downstream consumers know how changes are handled."
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Code: BigQuery load with schema update into staging, then MERGE to prod"
+            },
+            {
+              "kind": "code",
+              "language": "Python",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime\ndef generate_merge_query(staging_table, prod_table):\n  return f\"\"\"\n  MERGE `{prod_table}` T\n  USING `{staging_table}` S\n  ON T.id = S.id\n  WHEN MATCHED THEN\n    UPDATE SET T.col1 = S.col1, T.col2 = S.col2\n  WHEN NOT MATCHED THEN",
+              "origin": "text"
+            }
+          ]
+        },
+        {
+          "id": "sec-11",
           "title": "INSERT ROW",
           "type": "concept",
           "badge": "Topic",
@@ -816,13 +698,9 @@
               "text": "\"\"\""
             },
             {
-              "kind": "paragraph",
-              "text": "with DAG(\"bq_schema_evolution\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
               "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:",
+              "language": "Python",
+              "code": "with DAG(\"bq_schema_evolution\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:",
               "origin": "text"
             },
             {
@@ -844,9 +722,9 @@
           ]
         },
         {
-          "id": "sec-11",
-          "title": "10. You need to trigger a parameterized Dataflow job daily with different input files. How",
-          "type": "coding-problem",
+          "id": "sec-12",
+          "title": "10. You need to trigger a parameterized Dataflow job daily with different input files. How would you design the DAG?",
+          "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
             21,
@@ -856,10 +734,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you design the DAG?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -912,33 +786,13 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.dataflow import",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom datetime import datetime\ndef discover_inputs(**kwargs):",
               "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowStartFlexTemplateOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime\ndef discover_inputs(**kwargs):",
-              "origin": "text"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "# return list of GCS URIs for today's inputs\nreturn [\n  \"gs://my-bucket/inputs/{{ ds }}/fileA.csv\",\n  \"gs://my-bucket/inputs/{{ ds }}/fileB.csv\",\n]",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"dataflow_param_jobs\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
             },
             {
               "kind": "code",
               "language": "SQL",
-              "code": "catchup=False) as dag:\n  discover = PythonOperator(\n    task_id=\"discover_inputs\",\n    python_callable=discover_inputs,\n    provide_context=True\n  )\n  # dynamically create tasks\n  inputs = [\"fileA\", \"fileB\"] # in practice you would pull from XCom of discover task\n  for idx, input_name in enumerate(inputs):\n    start_job = DataflowStartFlexTemplateOperator(\n    task_id=f\"start_dataflow_{input_name}\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n        \"launchParameter\": {\n        \"jobName\": f\"my-dataflow-job-{input_name}-{{{{ ds_nodash }}}}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n          \"input\": f\"gs://my-bucket/inputs/{{{{ ds }}}}/{input_name}.csv\",\n          \"output\": f\"gs://my-bucket/outputs/{{{{ ds }}}}/{input_name}/\"\n        }\n        }\n    }\n    )",
+              "code": "# return list of GCS URIs for today's inputs\n  return [\n    \"gs://my-bucket/inputs/{{ ds }}/fileA.csv\",\n    \"gs://my-bucket/inputs/{{ ds }}/fileB.csv\",\n  ]\nwith DAG(\"dataflow_param_jobs\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  discover = PythonOperator(\n    task_id=\"discover_inputs\",\n    python_callable=discover_inputs,\n    provide_context=True\n  )\n  # dynamically create tasks\n  inputs = [\"fileA\", \"fileB\"] # in practice you would pull from XCom of discover task\n  for idx, input_name in enumerate(inputs):\n    start_job = DataflowStartFlexTemplateOperator(\n    task_id=f\"start_dataflow_{input_name}\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n        \"launchParameter\": {\n        \"jobName\": f\"my-dataflow-job-{input_name}-{{{{ ds_nodash }}}}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n          \"input\": f\"gs://my-bucket/inputs/{{{{ ds }}}}/{input_name}.csv\",\n          \"output\": f\"gs://my-bucket/outputs/{{{{ ds }}}}/{input_name}/\"\n        }\n        }\n    }\n    )",
               "origin": "text"
             },
             {
@@ -948,9 +802,9 @@
           ]
         },
         {
-          "id": "sec-12",
-          "title": "11. A Dataflow job triggered from Composer is failing halfway. How would you capture its",
-          "type": "coding-problem",
+          "id": "sec-13",
+          "title": "11. A Dataflow job triggered from Composer is failing halfway. How would you capture its status and retry?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             23,
@@ -960,10 +814,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "status and retry?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1016,27 +866,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowStartFlexTemplateOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime, timedelta\ndef handle_failure(context):\n  job_id = context['ti'].xcom_pull(task_ids='start_dataflow', key='job_id')\n  # persist diagnostics or send alert\n  print(f\"Dataflow job failed: {job_id}\")",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"dataflow_monitor_and_retry\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  start = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n    \"launchParameter\": {\n        \"jobName\": \"dataflow-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\"input\": \"gs://my-bucket/inputs/{{ ds }}/\"}\n    }\n    }\n  )\n  watch = DataflowJobStatusSensor(\n    task_id=\"watch_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_dataflow', key='job_id') }}\",\n    poke_interval=60,\n    timeout=60 * 60 * 6 # 6 hours\n  )\n  # handle failure via sensor/operator failure callbacks; example shows on_failure set in default",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime, timedelta\ndef handle_failure(context):\n  job_id = context['ti'].xcom_pull(task_ids='start_dataflow', key='job_id')\n  # persist diagnostics or send alert\n  print(f\"Dataflow job failed: {job_id}\")\nwith DAG(\"dataflow_monitor_and_retry\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  start = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"dataflow-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\"input\": \"gs://my-bucket/inputs/{{ ds }}/\"}\n      }\n    }\n  )\n  watch = DataflowJobStatusSensor(\n    task_id=\"watch_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_dataflow', key='job_id') }}\",\n    poke_interval=60,\n    timeout=60 * 60 * 6 # 6 hours\n  )\n  # handle failure via sensor/operator failure callbacks; example shows on_failure set in default",
               "origin": "text"
             },
             {
@@ -1046,9 +876,9 @@
           ]
         },
         {
-          "id": "sec-13",
-          "title": "12. Your pipeline must choose between running a batch Dataflow job or skipping it based",
-          "type": "coding-problem",
+          "id": "sec-14",
+          "title": "12. Your pipeline must choose between running a batch Dataflow job or skipping it based on data availability. How would you implement this logic?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             25,
@@ -1058,10 +888,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "on data availability. How would you implement this logic?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1114,41 +940,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import BranchPythonOperator, PythonOperator\nfrom airflow.providers.google.cloud.operators.dataflow import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowStartFlexTemplateOperator"
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "from airflow.operators.empty import EmptyOperator\nfrom airflow.providers.google.cloud.sensors.gcs import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "GCSObjectsWithPrefixExistenceSensor"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime\ndef choose_branch(**kwargs):\n  files = kwargs['ti'].xcom_pull(task_ids='check_data')\n  if files:\n    return 'start_dataflow'\n  else:\n    return 'skip_dataflow'\ndef check_files():\n  # return list-like truthy if files exist (replace with real GCS listing)",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "return"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"conditional_dataflow\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  check = PythonOperator(\n    task_id=\"check_data\",\n    python_callable=check_files\n  )\n  branch = BranchPythonOperator(\n    task_id=\"decide\",\n    python_callable=choose_branch,\n    provide_context=True\n  )\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n    \"launchParameter\": {\n        \"jobName\": \"conditional-dataflow-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\"input\": \"gs://my-bucket/inputs/{{ ds }}/\"}\n    }\n    }\n  )\n  skip = EmptyOperator(task_id=\"skip_dataflow\")\n  join = EmptyOperator(task_id=\"join\", trigger_rule=\"one_success\")",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import BranchPythonOperator, PythonOperator\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.providers.google.cloud.sensors.gcs import\nGCSObjectsWithPrefixExistenceSensor\nfrom datetime import datetime\ndef choose_branch(**kwargs):\n  files = kwargs['ti'].xcom_pull(task_ids='check_data')\n  if files:\n    return 'start_dataflow'\n  else:\n    return 'skip_dataflow'\ndef check_files():\n  # return list-like truthy if files exist (replace with real GCS listing)\n  return\nwith DAG(\"conditional_dataflow\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  check = PythonOperator(\n    task_id=\"check_data\",\n    python_callable=check_files\n  )\n  branch = BranchPythonOperator(\n    task_id=\"decide\",\n    python_callable=choose_branch,\n    provide_context=True\n  )\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"myproject\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"conditional-dataflow-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\"input\": \"gs://my-bucket/inputs/{{ ds }}/\"}\n      }\n    }\n  )\n  skip = EmptyOperator(task_id=\"skip_dataflow\")\n  join = EmptyOperator(task_id=\"join\", trigger_rule=\"one_success\")",
               "origin": "text"
             },
             {
@@ -1158,9 +950,9 @@
           ]
         },
         {
-          "id": "sec-14",
-          "title": "13. A PySpark job must run daily on Dataproc, and the cluster should be deleted after",
-          "type": "coding-problem",
+          "id": "sec-15",
+          "title": "13. A PySpark job must run daily on Dataproc, and the cluster should be deleted after completion. How would you orchestrate it?",
+          "type": "interview_question",
           "badge": "Q13",
           "sourcePages": [
             27,
@@ -1171,10 +963,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "completion. How would you orchestrate it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1223,17 +1011,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocDeleteClusterOperator\n)\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\nCLUSTER_NAME = \"ephemeral-cluster-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nZONE = \"us-central1-a\"\nPYSPARK_URI = \"gs://my-bucket/jobs/my_pyspark_job.py\"\ndefault_args = {\n  \"owner\": \"data-eng\",\n  \"depends_on_past\": False,\n  \"retries\": 1,\n  \"retry_delay\": timedelta(minutes=5),\n}",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG( \"dataproc_pyspark_ephemeral\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args=default_args,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\n    \"gce_cluster_config\": {\"zone_uri\": ZONE},\n    \"master_config\": {\"num_instances\": 1, \"machine_type_uri\": \"n1-standard-4\"},\n    \"worker_config\": {\n        \"num_instances\": 2,\n        \"machine_type_uri\": \"n1-standard-4\",\n        \"num_preemptible_instances\": 2\n    },\n    # optional autoscaling / image version etc.\n    },\n  )\n  submit_pyspark = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_pyspark\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME,\n    # optional: dataproc_pyspark_properties, args, jar_uris, pyfiles, etc.\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocDeleteClusterOperator\n)\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\nCLUSTER_NAME = \"ephemeral-cluster-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nZONE = \"us-central1-a\"\nPYSPARK_URI = \"gs://my-bucket/jobs/my_pyspark_job.py\"\ndefault_args = {\n  \"owner\": \"data-eng\",\n  \"depends_on_past\": False,\n  \"retries\": 1,\n  \"retry_delay\": timedelta(minutes=5),\n}\nwith DAG(\n  \"dataproc_pyspark_ephemeral\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args=default_args,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\n      \"gce_cluster_config\": {\"zone_uri\": ZONE},\n      \"master_config\": {\"num_instances\": 1, \"machine_type_uri\": \"n1-standard-4\"},\n      \"worker_config\": {\n        \"num_instances\": 2,\n        \"machine_type_uri\": \"n1-standard-4\",\n        \"num_preemptible_instances\": 2\n      },\n      # optional autoscaling / image version etc.\n    },\n  )\n  submit_pyspark = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_pyspark\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME,\n    # optional: dataproc_pyspark_properties, args, jar_uris, pyfiles, etc.\n  )",
               "origin": "text"
             },
             {
@@ -1249,9 +1027,9 @@
           ]
         },
         {
-          "id": "sec-15",
-          "title": "14. You need to run a Hive query after a Spark job finishes on Dataproc. How would you",
-          "type": "coding-problem",
+          "id": "sec-16",
+          "title": "14. You need to run a Hive query after a Spark job finishes on Dataproc. How would you chain these in a Composer DAG?",
+          "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
             30,
@@ -1261,10 +1039,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "chain these in a Composer DAG?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1313,17 +1087,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocSubmitJobOperator,\n  DataprocDeleteClusterOperator\n)\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\nCLUSTER_NAME = \"chain-cluster-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nPYSPARK_URI = \"gs://my-bucket/jobs/my_pyspark_job.py\"\nHIVE_SCRIPT_GCS = \"gs://my-bucket/jobs/hive_transform.sql\"",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG( \"dataproc_spark_then_hive\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args={\"retries\": 1, \"retry_delay\": timedelta(minutes=5)}\n) as dag:\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\"master_config\": {\"num_instances\": 1}}\n  )\n  submit_spark = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_spark\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME\n  )\n  submit_hive = DataprocSubmitJobOperator(\n    task_id=\"submit_hive\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    job={\n    \"placement\": {\"cluster_name\": CLUSTER_NAME},\n    \"hiveJob\": {\n        \"queryFileUri\": HIVE_SCRIPT_GCS,\n        # or \"queryList\": {\"queries\": [\"INSERT ...\", \"ANOTHER ...\"]}\n    }\n    }\n  )\n  delete_cluster = DataprocDeleteClusterOperator(\n    task_id=\"delete_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    trigger_rule=\"all_done\"\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocSubmitJobOperator,\n  DataprocDeleteClusterOperator\n)\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\nCLUSTER_NAME = \"chain-cluster-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nPYSPARK_URI = \"gs://my-bucket/jobs/my_pyspark_job.py\"\nHIVE_SCRIPT_GCS = \"gs://my-bucket/jobs/hive_transform.sql\"\nwith DAG(\n  \"dataproc_spark_then_hive\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args={\"retries\": 1, \"retry_delay\": timedelta(minutes=5)}\n) as dag:\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\"master_config\": {\"num_instances\": 1}}\n  )\n  submit_spark = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_spark\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME\n  )\n  submit_hive = DataprocSubmitJobOperator(\n    task_id=\"submit_hive\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    job={\n      \"placement\": {\"cluster_name\": CLUSTER_NAME},\n      \"hiveJob\": {\n        \"queryFileUri\": HIVE_SCRIPT_GCS,\n        # or \"queryList\": {\"queries\": [\"INSERT ...\", \"ANOTHER ...\"]}\n      }\n    }\n  )\n  delete_cluster = DataprocDeleteClusterOperator(\n    task_id=\"delete_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    trigger_rule=\"all_done\"\n  )",
               "origin": "text"
             },
             {
@@ -1333,9 +1097,9 @@
           ]
         },
         {
-          "id": "sec-16",
-          "title": "15. A customer wants to reduce costs by using ephemeral Dataproc clusters. How would",
-          "type": "coding-problem",
+          "id": "sec-17",
+          "title": "15. A customer wants to reduce costs by using ephemeral Dataproc clusters. How would you implement this in Composer?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             33,
@@ -1345,10 +1109,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement this in Composer?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1397,27 +1157,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataprocCreateClusterOperator, DataprocDeleteClusterOperator, DataprocSubmitPySparkJobOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime, timedelta\nCLUSTER_NAME = \"ephemeral-cost-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nPYSPARK_URI = \"gs://my-bucket/jobs/job.py\"",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"dataproc_ephemeral_cost_savings\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "schedule_interval=\"@daily\", catchup=False,\n    default_args={\"retries\": 1, \"retry_delay\": timedelta(minutes=5)}) as dag:\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\n    \"master_config\": {\"num_instances\": 1, \"machine_type_uri\": \"n1-standard-4\"},\n    \"worker_config\": {\n        \"num_instances\": 2,\n        \"num_preemptible_instances\": 4, # cost-saving\n        \"machine_type_uri\": \"n1-standard-4\",\n    },\n    # consider autoscalingConfig or secondary worker pools\n    },\n  )\n  submit_job = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_job\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME\n  )\n  delete_cluster = DataprocDeleteClusterOperator(\n    task_id=\"delete_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    trigger_rule=\"all_done\",\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataproc import\nDataprocCreateClusterOperator, DataprocDeleteClusterOperator,\nDataprocSubmitPySparkJobOperator\nfrom datetime import datetime, timedelta\nCLUSTER_NAME = \"ephemeral-cost-{{ ds_nodash }}\"\nPROJECT_ID = \"my-gcp-project\"\nREGION = \"us-central1\"\nPYSPARK_URI = \"gs://my-bucket/jobs/job.py\"\nwith DAG(\"dataproc_ephemeral_cost_savings\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False,\n    default_args={\"retries\": 1, \"retry_delay\": timedelta(minutes=5)}) as dag:\n  create_cluster = DataprocCreateClusterOperator(\n    task_id=\"create_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    cluster_config={\n      \"master_config\": {\"num_instances\": 1, \"machine_type_uri\": \"n1-standard-4\"},\n      \"worker_config\": {\n        \"num_instances\": 2,\n        \"num_preemptible_instances\": 4, # cost-saving\n        \"machine_type_uri\": \"n1-standard-4\",\n      },\n      # consider autoscalingConfig or secondary worker pools\n    },\n  )\n  submit_job = DataprocSubmitPySparkJobOperator(\n    task_id=\"submit_job\",\n    project_id=PROJECT_ID,\n    region=REGION,\n    main=PYSPARK_URI,\n    cluster_name=CLUSTER_NAME\n  )\n  delete_cluster = DataprocDeleteClusterOperator(\n    task_id=\"delete_cluster\",\n    project_id=PROJECT_ID,\n    cluster_name=CLUSTER_NAME,\n    region=REGION,\n    trigger_rule=\"all_done\",\n  )",
               "origin": "text"
             },
             {
@@ -1427,9 +1167,9 @@
           ]
         },
         {
-          "id": "sec-17",
-          "title": "16. A DAG must start whenever a new file lands in a GCS bucket. How would you configure",
-          "type": "coding-problem",
+          "id": "sec-18",
+          "title": "16. A DAG must start whenever a new file lands in a GCS bucket. How would you configure this?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             35,
@@ -1438,10 +1178,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1506,9 +1242,9 @@
           ]
         },
         {
-          "id": "sec-18",
-          "title": "17. You need to archive files after processing them. How would you design your Composer",
-          "type": "coding-problem",
+          "id": "sec-19",
+          "title": "17. You need to archive files after processing them. How would you design your Composer workflow?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             37
@@ -1516,10 +1252,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "workflow?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1574,9 +1306,9 @@
           ]
         },
         {
-          "id": "sec-19",
-          "title": "18. Multiple file formats (CSV, JSON, Parquet) are landing in the same GCS bucket. How",
-          "type": "coding-problem",
+          "id": "sec-20",
+          "title": "18. Multiple file formats (CSV, JSON, Parquet) are landing in the same GCS bucket. How would you orchestrate ingestion?",
+          "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
             38,
@@ -1585,10 +1317,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you orchestrate ingestion?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1647,17 +1375,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "def handle_json(**kwargs):\n  # JSON processing logic\n  pass\ndef handle_parquet(**kwargs):\n  # Parquet processing logic\n  pass",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"multi_format_ingest\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  choose = BranchPythonOperator(task_id=\"choose_format\",\npython_callable=choose_handler, provide_context=True)\n  csv_task = PythonOperator(task_id=\"handle_csv\", python_callable=handle_csv)\n  json_task = PythonOperator(task_id=\"handle_json\", python_callable=handle_json)\n  parquet_task = PythonOperator(task_id=\"handle_parquet\", python_callable=handle_parquet)\n  unknown = EmptyOperator(task_id=\"handle_unknown\")\n  join = EmptyOperator(task_id=\"join\", trigger_rule=\"one_success\")",
+              "code": "def handle_json(**kwargs):\n  # JSON processing logic\n  pass\ndef handle_parquet(**kwargs):\n  # Parquet processing logic\n  pass\nwith DAG(\"multi_format_ingest\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  choose = BranchPythonOperator(task_id=\"choose_format\",\npython_callable=choose_handler, provide_context=True)\n  csv_task = PythonOperator(task_id=\"handle_csv\", python_callable=handle_csv)\n  json_task = PythonOperator(task_id=\"handle_json\", python_callable=handle_json)\n  parquet_task = PythonOperator(task_id=\"handle_parquet\", python_callable=handle_parquet)\n  unknown = EmptyOperator(task_id=\"handle_unknown\")\n  join = EmptyOperator(task_id=\"join\", trigger_rule=\"one_success\")",
               "origin": "text"
             },
             {
@@ -1667,28 +1385,17 @@
           ]
         },
         {
-          "id": "sec-20",
-          "title": "19. A streaming pipeline ingests data via Pub/Sub. You need to trigger batch jobs daily to",
-          "type": "coding-problem",
+          "id": "sec-21",
+          "title": "19. A streaming pipeline ingests data via Pub/Sub. You need to trigger batch jobs daily to aggregate this data. How would you design it?",
+          "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
             40,
-            41,
-            42,
-            43,
-            44,
-            45,
-            46,
-            47,
-            48
+            41
           ],
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "aggregate this data. How would you design it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1737,46 +1444,221 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator,\nBigQueryCheckOperator\nfrom datetime import datetime\nwith DAG(\"daily_stream_aggregation\", start_date=datetime(2025,1,1), schedule_interval=\"0 2 *\n* *\", catchup=False) as dag:",
               "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "BigQueryCheckOperator"
             },
             {
               "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime",
+              "language": "SQL",
+              "code": "# Example: aggregate streaming raw table into daily_summary partition\n  agg = BigQueryInsertJobOperator(\n    task_id=\"aggregate_to_daily_summary\",\n    configuration={\n    \"query\": {\n        \"query\": \"\"\"\n        CREATE OR REPLACE TABLE `myproj.analytics.daily_summary`\n        PARTITION BY DATE(event_date) AS\n        SELECT\n        DATE(event_timestamp) AS event_date,\n        user_id,\n        COUNT(*) AS events_count,\n        SUM(value) AS total_value\n        FROM `myproj.streaming.raw_events`\n        WHERE DATE(event_timestamp) = '{{ ds }}'\n        GROUP BY event_date, user_id\n        \"useLegacySql\": False\n    }\n    }\n  )\n  check = BigQueryCheckOperator(\n    task_id=\"check_rows\",\n    sql=\"SELECT COUNT(1) FROM `myproj.analytics.daily_summary` WHERE event_date = '{{\nds }}'\",\n    use_legacy_sql=False\n  )\n  agg >> check",
               "origin": "text"
-            },
+            }
+          ]
+        },
+        {
+          "id": "sec-22",
+          "title": "20. Some Pub/Sub messages are failing processing. How would you handle them in Composer?",
+          "type": "interview_question",
+          "badge": "Q20",
+          "sourcePages": [
+            42,
+            43
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
             {
-              "kind": "paragraph",
-              "text": "with DAG(\"daily_stream_aggregation\", start_date=datetime(2025,1,1), schedule_interval=\"0 2 *"
-            },
-            {
-              "kind": "list",
-              "ordered": false,
+              "kind": "steps",
               "items": [
-                "*\", catchup=False) as dag: # Example: aggregate streaming raw table into daily_summary partition"
+                {
+                  "label": "Step 1",
+                  "text": "Surface failures early: ensure your downstream consumer (Dataflow or Composer task) logs message-level errors and writes failing message payloads and metadata to a dead-letter location (DLQ) — e.g., Pub/Sub Dead Letter Topic or GCS/BigQuery table."
+                },
+                {
+                  "label": "Step 2",
+                  "text": "For Composer-driven processing, wrap per-message processing in idempotent logic and catch/record exceptions rather than crashing the whole batch; record the failed message and failure reason."
+                },
+                {
+                  "label": "Step 3",
+                  "text": "Implement a dead-letter processing DAG that periodically reads the DLQ (Pub/Sub dead-letter subscription, GCS prefix, or BigQuery table) and attempts retries with backoff or enrichment/repair steps."
+                },
+                {
+                  "label": "Step 4",
+                  "text": "Provide triage metadata: include original message, timestamp, error stack, and context (run_id, task_id) so engineers can reproduce and fix schema/transform issues."
+                },
+                {
+                  "label": "Step 5",
+                  "text": "For transient errors (rate limits, downstream service), implement automatic retry logic in the DLQ DAG with a controlled number of attempts; escalate to humans after thresholds are exceeded."
+                },
+                {
+                  "label": "Step 6",
+                  "text": "For poison-message scenarios (malformed or incompatible), implement a quarantine flow: mark message as permanently failed after N attempts and notify stakeholders to investigate and fix the upstream producer."
+                },
+                {
+                  "label": "Step 7",
+                  "text": "Use schema validation upfront (JSON schema, Protobuf, or AVRO) in the streaming pipeline to fail-fast and push invalid messages to DLQ rather than allow downstream corruption."
+                },
+                {
+                  "label": "Step 8",
+                  "text": "Expose a replay mechanism: keep raw messages (or pointers) so once a fix is in place you can reprocess the quarantined messages via a Composer DAG that reads DLQ and replays to main ingestion (or to a repair job)."
+                },
+                {
+                  "label": "Step 9",
+                  "text": "Monitor DLQ size and failure patterns with dashboards and alerts (increase in DLQ rate, recurring error types) to detect regressions."
+                },
+                {
+                  "label": "Step 10",
+                  "text": "Secure the DLQ and access to replay tools so only authorized operators can replay or delete problematic messages. DLQ replay DAG example (reads failed messages from BigQuery DLQ and retries):"
+                }
               ]
             },
             {
               "kind": "code",
               "language": "Python",
-              "code": "agg = BigQueryInsertJobOperator(\n    task_id=\"aggregate_to_daily_summary\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        CREATE OR REPLACE TABLE `myproj.analytics.daily_summary`\n        PARTITION BY DATE(event_date) AS\n        SELECT\n        DATE(event_timestamp) AS event_date,\n        user_id,\n        COUNT(*) AS events_count,\n        SUM(value) AS total_value\n        FROM `myproj.streaming.raw_events`\n        WHERE DATE(event_timestamp) = '{{ ds }}'\n        GROUP BY event_date, user_id\n        \"useLegacySql\": False\n      }\n    }\n  )\n  check = BigQueryCheckOperator(\n    task_id=\"check_rows\",\n    sql=\"SELECT COUNT(1) FROM `myproj.analytics.daily_summary` WHERE event_date = '{{\nds }}'\",\n    use_legacy_sql=False\n  )\n  agg >> check\n20. Some Pub/Sub messages are failing processing. How would you handle them in\nComposer?\nStep 1. Surface failures early: ensure your downstream consumer (Dataflow or Composer task)\nlogs message-level errors and writes failing message payloads and metadata to a dead-letter\nlocation (DLQ) — e.g., Pub/Sub Dead Letter Topic or GCS/BigQuery table.\nStep 2. For Composer-driven processing, wrap per-message processing in idempotent logic\nand catch/record exceptions rather than crashing the whole batch; record the failed message\nand failure reason.\nStep 3. Implement a dead-letter processing DAG that periodically reads the DLQ (Pub/Sub\ndead-letter subscription, GCS prefix, or BigQuery table) and attempts retries with backoff or\nenrichment/repair steps.\nStep 4. Provide triage metadata: include original message, timestamp, error stack, and context\n(run_id, task_id) so engineers can reproduce and fix schema/transform issues.\nStep 5. For transient errors (rate limits, downstream service), implement automatic retry logic\nin the DLQ DAG with a controlled number of attempts; escalate to humans after thresholds are\nexceeded.\nStep 6. For poison-message scenarios (malformed or incompatible), implement a quarantine\nflow: mark message as permanently failed after N attempts and notify stakeholders to\ninvestigate and fix the upstream producer.\nStep 7. Use schema validation upfront (JSON schema, Protobuf, or AVRO) in the streaming\npipeline to fail-fast and push invalid messages to DLQ rather than allow downstream\ncorruption.\nStep 8. Expose a replay mechanism: keep raw messages (or pointers) so once a fix is in place\nyou can reprocess the quarantined messages via a Composer DAG that reads DLQ and replays\nto main ingestion (or to a repair job).\nStep 9. Monitor DLQ size and failure patterns with dashboards and alerts (increase in DLQ rate,\nrecurring error types) to detect regressions.\nStep 10. Secure the DLQ and access to replay tools so only authorized operators can replay or\ndelete problematic messages.\nDLQ replay DAG example (reads failed messages from BigQuery DLQ and retries):\nfrom airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.hooks.pubsub import PubSubHook\nfrom datetime import datetime, timedelta\nfrom google.cloud import bigquery\ndef fetch_and_republish(**kwargs):\n  bq = bigquery.Client()\n  query = \"\"\"\n    SELECT message_data, failure_reason\n    FROM `myproj.dlq.failed_messages`\n    WHERE processed = FALSE\n    LIMIT 100\n  \"\"\"\n  rows = bq.query(query).result()\n  pub = PubSubHook(project_id=\"myproj\")\n  for row in rows:\n    pub.publish(project=\"myproj\", topic=\"raw-events\", messages=[row.message_data])\n    # mark as processed in BQ (omitted here for brevity)\nwith DAG(\"dlq_replay\", start_date=datetime(2025,1,1), schedule_interval=\"*/15 * * * *\",\ncatchup=False,\n    default_args={\"retries\": 0}) as dag:\n  replay = PythonOperator(task_id=\"fetch_and_republish\",\npython_callable=fetch_and_republish)\n21. You must coordinate a Pub/Sub → Dataflow → BigQuery pipeline using Composer. How\nwould you orchestrate it?\nStep 1. Keep Pub/Sub ingestion and Dataflow streaming job(s) independent of Composer for\ncontinuous ingestion — Dataflow streaming job subscribes to Pub/Sub and writes raw events to\nBigQuery or GCS.\nStep 2. Use Composer to manage lifecycle and batch operations: start/stop Dataflow jobs (if\nyou prefer ephemeral streaming jobs), perform backfill runs, and run scheduled batch\naggregations on BigQuery.\nStep 3. If you start Dataflow jobs from Composer, use\nDataflowStartTemplateOperator/DataflowStartFlexTemplateOperator to launch streaming jobs\nand capture job_id via XCom for later monitoring or teardown.\nStep 4. Monitor Dataflow job status with DataflowJobStatusSensor or custom polling via\nDataflowHook; have Composer react to job failures (alert, restart, or run a drain/cleanup flow).\nStep 5. Ensure the Dataflow pipeline writes durable intermediate artifacts (partitioned BigQuery\ntables or daily files in GCS) that Composer batch jobs can safely read for downstream\nprocessing.\nStep 6. Use Composer to run batch steps after Dataflow output is finalized (e.g., nightly\nsummary SQL in BigQuery using BigQueryInsertJobOperator), or to trigger downstream\ntransformations that depend on the streaming output.\nStep 7. Implement exactly-once/duplication controls between Dataflow and BigQuery (use\ndedup keys, write with MERGE, or use BigQuery streaming insert de-duplication patterns) so\nComposer jobs can safely reprocess if needed.\nStep 8. For error handling, have Dataflow push critical dead-letter events to Pub/Sub/GCS and\nlet Composer run remediation/replay DAGs to handle reprocessing of failed messages.\nStep 9. Use IAM and least-privilege service accounts: Composer service account can\nstart/monitor Dataflow, and Dataflow worker service account writes to BigQuery/GCS with\nminimal needed roles.\nStep 10. Add observability across the flow: correlate Pub/Sub message timestamps, Dataflow\njob_id, and BigQuery load job_ids in logs/monitoring so debugging and SLA reporting across\ncomponents is straightforward.\nExample: Composer DAG that starts a streaming Dataflow job, monitors it, then runs a\nnightly BigQuery aggregation\n(Dataflow start + DataflowJobStatusSensor + BigQueryInsertJobOperator example):\nfrom airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\nwith DAG(\"pubsub_dataflow_bigquery\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  start_stream = DataflowStartFlexTemplateOperator(\n    task_id=\"start_streaming_dataflow\",\n    project_id=\"myproj\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"streaming-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/streaming-flex.json\",\n        \"parameters\": {\"inputSubscription\": \"projects/myproj/subscriptions/raw-sub\"}\n      }\n    }\n  )\n  monitor_stream = DataflowJobStatusSensor(\n    task_id=\"monitor_stream_job\",\n    project_id=\"myproj\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull('start_streaming_dataflow', key='job_id') }}\",\n    poke_interval=300,\n    timeout=60 * 60 * 24 # optional\n  )\n  nightly_agg = BigQueryInsertJobOperator(\n    task_id=\"nightly_aggregate\",\n    configuration={\n      \"query\": {\n        \"query\": \"SQL_TO_AGGREGATE_FROM_raw_table WHERE DATE(event_timestamp) = '{{\nds }}'\",\n        \"useLegacySql\": False\n      }\n    },\n    trigger_rule=\"all_success\"\n  )\n  start_stream >> monitor_stream >> nightly_agg\n22. You must design a multi-step pipeline: GCS → Dataflow → BigQuery. How would you\norchestrate it in Composer?\nStep 1. Define a clear contract: what Dataflow expects from GCS (file pattern, schema) and\nwhat BigQuery table/schema will receive the output.\nStep 2. Trigger the DAG either on a schedule or on file arrival (Pub/Sub trigger) and pass the\nspecific GCS URIs into the DAG run via dag_run.conf.\nStep 3. Add a lightweight pre-check task that validates file existence, size, and basic schema\n(sample a few records) to avoid launching expensive jobs for bad inputs.\nStep 4. Start one or more Dataflow jobs using a template operator\n(DataflowStartTemplateOperator / DataflowStartFlexTemplateOperator) and pass the GCS\ninput paths and output staging paths as parameters.\nStep 5. Capture the Dataflow job_id in XCom so downstream tasks can monitor and reference\nit.\nStep 6. Monitor Dataflow to completion using a Dataflow job status sensor or a polling task that\ncalls the Dataflow API; fail fast on irrecoverable errors and gather diagnostics on failures.\nStep 7. Write Dataflow outputs to a durable staging location (partitioned GCS or a BigQuery\nstaging table). Prefer partitioned, discoverable locations so downstream loads are simple and\nidempotent.\nStep 8. Load or transform staged output into the final BigQuery table using BigQuery operators:\neither a direct BigQuery load (if Dataflow wrote files) or a BigQuery SQL MERGE/INSERT if\nDataflow wrote to a staging table.\nStep 9. Use idempotent load patterns: unique run identifiers, partitioned writes, and MERGE\nstatements to avoid duplicates when retries occur.\nStep 10. Add post-load validation, cleanup (archive or delete staging files), logging of job\nmetrics (job_id, rows processed, run_time), and alerts/SLAs for operational visibility.\nCode (example DAG: start Dataflow flex template, monitor it, then run a BigQuery load). The\noperator names below are bolded per your preference: DataflowStartFlexTemplateOperator,\nDataflowJobStatusSensor, BigQueryInsertJobOperator.\nfrom airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nwith DAG(\"gcs_dataflow_bq\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"etl-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n          \"input\": \"gs://my-bucket/inputs/{{ ds }}/\",\n          \"output\": \"gs://my-bucket/staging/{{ ds }}/\"\n        }\n      }\n    }\n  )\n  monitor_dataflow = DataflowJobStatusSensor(\n    task_id=\"monitor_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_dataflow', key='job_id') }}\",\n    poke_interval=60,\n    timeout=60 * 60 * 4\n  )\n  load_bq = BigQueryInsertJobOperator(\n    task_id=\"load_to_bq\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        -- example: load from staged files into partitioned table for {{ ds }}\n        CREATE OR REPLACE TABLE `myproj.analytics.daily_agg`\n        PARTITION BY DATE(run_date) AS\n        SELECT\n        run_date,\n        key,\n        SUM(value) AS total_value\n        FROM `myproj.staging.etl_output_{{ ds_nodash }}`\n        GROUP BY run_date, key\n        \"useLegacySql\": False\n      }\n    }\n  )\n  cleanup = EmptyOperator(task_id=\"cleanup\") # replace with GCS delete operator if needed",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.hooks.pubsub import PubSubHook\nfrom datetime import datetime, timedelta\nfrom google.cloud import bigquery\ndef fetch_and_republish(**kwargs):\n  bq = bigquery.Client()\n  query = \"\"\"\n    SELECT message_data, failure_reason\n    FROM `myproj.dlq.failed_messages`\n    WHERE processed = FALSE\n    LIMIT 100\n  \"\"\"\n  rows = bq.query(query).result()\n  pub = PubSubHook(project_id=\"myproj\")\n  for row in rows:\n    pub.publish(project=\"myproj\", topic=\"raw-events\", messages=[row.message_data])\n    # mark as processed in BQ (omitted here for brevity)\nwith DAG(\"dlq_replay\", start_date=datetime(2025,1,1), schedule_interval=\"*/15 * * * *\",\ncatchup=False,\n    default_args={\"retries\": 0}) as dag:\n  replay = PythonOperator(task_id=\"fetch_and_republish\",\npython_callable=fetch_and_republish)",
               "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "start_dataflow >> monitor_dataflow >> load_bq >> cleanup"
             }
           ]
         },
         {
-          "id": "sec-21",
-          "title": "23. A business requires incremental loads into BigQuery. How would you design an ELT",
-          "type": "coding-problem",
+          "id": "sec-23",
+          "title": "21. You must coordinate a Pub/Sub → Dataflow → BigQuery pipeline using Composer. How would you orchestrate it?",
+          "type": "interview_question",
+          "badge": "Q21",
+          "sourcePages": [
+            44,
+            45
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
+                {
+                  "label": "Step 1",
+                  "text": "Keep Pub/Sub ingestion and Dataflow streaming job(s) independent of Composer for continuous ingestion — Dataflow streaming job subscribes to Pub/Sub and writes raw events to BigQuery or GCS."
+                },
+                {
+                  "label": "Step 2",
+                  "text": "Use Composer to manage lifecycle and batch operations: start/stop Dataflow jobs (if you prefer ephemeral streaming jobs), perform backfill runs, and run scheduled batch aggregations on BigQuery."
+                },
+                {
+                  "label": "Step 3",
+                  "text": "If you start Dataflow jobs from Composer, use DataflowStartTemplateOperator/DataflowStartFlexTemplateOperator to launch streaming jobs and capture job_id via XCom for later monitoring or teardown."
+                },
+                {
+                  "label": "Step 4",
+                  "text": "Monitor Dataflow job status with DataflowJobStatusSensor or custom polling via DataflowHook; have Composer react to job failures (alert, restart, or run a drain/cleanup flow)."
+                },
+                {
+                  "label": "Step 5",
+                  "text": "Ensure the Dataflow pipeline writes durable intermediate artifacts (partitioned BigQuery tables or daily files in GCS) that Composer batch jobs can safely read for downstream processing."
+                },
+                {
+                  "label": "Step 6",
+                  "text": "Use Composer to run batch steps after Dataflow output is finalized (e.g., nightly summary SQL in BigQuery using BigQueryInsertJobOperator), or to trigger downstream transformations that depend on the streaming output."
+                },
+                {
+                  "label": "Step 7",
+                  "text": "Implement exactly-once/duplication controls between Dataflow and BigQuery (use dedup keys, write with MERGE, or use BigQuery streaming insert de-duplication patterns) so Composer jobs can safely reprocess if needed."
+                },
+                {
+                  "label": "Step 8",
+                  "text": "For error handling, have Dataflow push critical dead-letter events to Pub/Sub/GCS and let Composer run remediation/replay DAGs to handle reprocessing of failed messages."
+                },
+                {
+                  "label": "Step 9",
+                  "text": "Use IAM and least-privilege service accounts: Composer service account can start/monitor Dataflow, and Dataflow worker service account writes to BigQuery/GCS with minimal needed roles."
+                },
+                {
+                  "label": "Step 10",
+                  "text": "Add observability across the flow: correlate Pub/Sub message timestamps, Dataflow job_id, and BigQuery load job_ids in logs/monitoring so debugging and SLA reporting across components is straightforward. Example: Composer DAG that starts a streaming Dataflow job, monitors it, then runs a nightly BigQuery aggregation (Dataflow start + DataflowJobStatusSensor + BigQueryInsertJobOperator example):"
+                }
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Python",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\nwith DAG(\"pubsub_dataflow_bigquery\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  start_stream = DataflowStartFlexTemplateOperator(\n    task_id=\"start_streaming_dataflow\",\n    project_id=\"myproj\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"streaming-job-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/streaming-flex.json\",\n        \"parameters\": {\"inputSubscription\": \"projects/myproj/subscriptions/raw-sub\"}\n      }\n    }\n  )\n  monitor_stream = DataflowJobStatusSensor(\n    task_id=\"monitor_stream_job\",\n    project_id=\"myproj\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull('start_streaming_dataflow', key='job_id') }}\",\n    poke_interval=300,\n    timeout=60 * 60 * 24 # optional\n  )\n  nightly_agg = BigQueryInsertJobOperator(\n    task_id=\"nightly_aggregate\",\n    configuration={\n      \"query\": {\n        \"query\": \"SQL_TO_AGGREGATE_FROM_raw_table WHERE DATE(event_timestamp) = '{{\nds }}'\",\n        \"useLegacySql\": False\n      }\n    },\n    trigger_rule=\"all_success\"\n  )",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "start_stream >> monitor_stream >> nightly_agg"
+            }
+          ]
+        },
+        {
+          "id": "sec-24",
+          "title": "22. You must design a multi-step pipeline: GCS → Dataflow → BigQuery. How would you orchestrate it in Composer?",
+          "type": "interview_question",
+          "badge": "Q22",
+          "sourcePages": [
+            46,
+            47,
+            48
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
+                {
+                  "label": "Step 1",
+                  "text": "Define a clear contract: what Dataflow expects from GCS (file pattern, schema) and what BigQuery table/schema will receive the output."
+                },
+                {
+                  "label": "Step 2",
+                  "text": "Trigger the DAG either on a schedule or on file arrival (Pub/Sub trigger) and pass the specific GCS URIs into the DAG run via dag_run.conf."
+                },
+                {
+                  "label": "Step 3",
+                  "text": "Add a lightweight pre-check task that validates file existence, size, and basic schema (sample a few records) to avoid launching expensive jobs for bad inputs."
+                },
+                {
+                  "label": "Step 4",
+                  "text": "Start one or more Dataflow jobs using a template operator (DataflowStartTemplateOperator / DataflowStartFlexTemplateOperator) and pass the GCS input paths and output staging paths as parameters."
+                },
+                {
+                  "label": "Step 5",
+                  "text": "Capture the Dataflow job_id in XCom so downstream tasks can monitor and reference it."
+                },
+                {
+                  "label": "Step 6",
+                  "text": "Monitor Dataflow to completion using a Dataflow job status sensor or a polling task that calls the Dataflow API; fail fast on irrecoverable errors and gather diagnostics on failures."
+                },
+                {
+                  "label": "Step 7",
+                  "text": "Write Dataflow outputs to a durable staging location (partitioned GCS or a BigQuery staging table). Prefer partitioned, discoverable locations so downstream loads are simple and idempotent."
+                },
+                {
+                  "label": "Step 8",
+                  "text": "Load or transform staged output into the final BigQuery table using BigQuery operators: either a direct BigQuery load (if Dataflow wrote files) or a BigQuery SQL MERGE/INSERT if Dataflow wrote to a staging table."
+                },
+                {
+                  "label": "Step 9",
+                  "text": "Use idempotent load patterns: unique run identifiers, partitioned writes, and MERGE statements to avoid duplicates when retries occur."
+                },
+                {
+                  "label": "Step 10",
+                  "text": "Add post-load validation, cleanup (archive or delete staging files), logging of job metrics (job_id, rows processed, run_time), and alerts/SLAs for operational visibility. Code (example DAG: start Dataflow flex template, monitor it, then run a BigQuery load). The operator names below are bolded per your preference: DataflowStartFlexTemplateOperator, DataflowJobStatusSensor, BigQueryInsertJobOperator."
+                }
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Python",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nwith DAG(\"gcs_dataflow_bq\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  start_dataflow = DataflowStartFlexTemplateOperator(\n    task_id=\"start_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"etl-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/flex-template.json\",\n        \"parameters\": {\n          \"input\": \"gs://my-bucket/inputs/{{ ds }}/\",\n          \"output\": \"gs://my-bucket/staging/{{ ds }}/\"\n        }\n      }\n    }\n  )\n  monitor_dataflow = DataflowJobStatusSensor(\n    task_id=\"monitor_dataflow\",\n    project_id=\"my-project\",\n    region=\"us-central1\",\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_dataflow', key='job_id') }}\",\n    poke_interval=60,\n    timeout=60 * 60 * 4\n  )\n  load_bq = BigQueryInsertJobOperator(\n    task_id=\"load_to_bq\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        -- example: load from staged files into partitioned table for {{ ds }}\n        CREATE OR REPLACE TABLE `myproj.analytics.daily_agg`\n        PARTITION BY DATE(run_date) AS\n        SELECT\n        run_date,\n        key,\n        SUM(value) AS total_value\n        FROM `myproj.staging.etl_output_{{ ds_nodash }}`\n        GROUP BY run_date, key\n        \"useLegacySql\": False\n      }\n    }\n  )\n  cleanup = EmptyOperator(task_id=\"cleanup\") # replace with GCS delete operator if needed\n  start_dataflow >> monitor_dataflow >> load_bq >> cleanup",
+              "origin": "text"
+            }
+          ]
+        },
+        {
+          "id": "sec-25",
+          "title": "23. A business requires incremental loads into BigQuery. How would you design an ELT DAG?",
+          "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
             49,
@@ -1786,10 +1668,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "DAG?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1852,25 +1730,17 @@
               "origin": "text"
             },
             {
-              "kind": "paragraph",
-              "text": "# This is a placeholder for actual extraction logic."
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"incremental_elt\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
               "kind": "code",
               "language": "Python",
-              "code": "catchup=False) as dag:\n  get_watermark = PythonOperator(task_id=\"get_watermark\",\npython_callable=get_last_watermark, provide_context=True)\n  extract = PythonOperator(task_id=\"extract_incremental\",\npython_callable=extract_incremental, provide_context=True)\n  merge_to_prod = BigQueryInsertJobOperator(\n    task_id=\"merge_to_prod\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        MERGE `myproj.analytics.target_table` T\n        USING `myproj.staging.inc_{{ ds_nodash }}` S\n        ON T.id = S.id\n        WHEN MATCHED THEN UPDATE SET\n        col1 = S.col1,\n        col2 = S.col2,\n        last_modified = S.last_modified\n        WHEN NOT MATCHED THEN\n        INSERT (id, col1, col2, last_modified) VALUES (S.id, S.col1, S.col2, S.last_modified)\n        \"useLegacySql\": False\n      }\n    }\n  )\n  record_watermark = PythonOperator(task_id=\"\n**kw: print(\"record watermark\"))\n  get_watermark >> extract >> merge_to_prod >> record_watermark",
+              "code": "# This is a placeholder for actual extraction logic.\nwith DAG(\"incremental_elt\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  get_watermark = PythonOperator(task_id=\"get_watermark\",\npython_callable=get_last_watermark, provide_context=True)\n  extract = PythonOperator(task_id=\"extract_incremental\",\npython_callable=extract_incremental, provide_context=True)\n  merge_to_prod = BigQueryInsertJobOperator(\n    task_id=\"merge_to_prod\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        MERGE `myproj.analytics.target_table` T\n        USING `myproj.staging.inc_{{ ds_nodash }}` S\n        ON T.id = S.id\n        WHEN MATCHED THEN UPDATE SET\n        col1 = S.col1,\n        col2 = S.col2,\n        last_modified = S.last_modified\n        WHEN NOT MATCHED THEN\n        INSERT (id, col1, col2, last_modified) VALUES (S.id, S.col1, S.col2, S.last_modified)\n        \"useLegacySql\": False\n      }\n    }\n  )\n  record_watermark = PythonOperator(task_id=\"\n**kw: print(\"record watermark\"))\n  get_watermark >> extract >> merge_to_prod >> record_watermark",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-22",
-          "title": "24. A transformation step fails, but the business still wants the load step to run with partial",
-          "type": "coding-problem",
+          "id": "sec-26",
+          "title": "24. A transformation step fails, but the business still wants the load step to run with partial data. How would you handle this?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             51,
@@ -1880,10 +1750,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "data. How would you handle this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -1944,29 +1810,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "# business rule: proceed if at least one partition succeeded\n  if success_parts and len(success_parts) >= 1:\n    return 'load_partial'\n  else:\n    return 'abort_load'\ndef record_warning(**kwargs):",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "print(\"Transform failed partially; proceeding with partial load. See manifest at gs://...\")"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"partial_transform_then_load\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  transform_task = PythonOperator(task_id=\"transform\", python_callable=transform)\n  decide = BranchPythonOperator(task_id=\"decide\", python_callable=decide_proceed,\nprovide_context=True)\n  load_partial = BigQueryInsertJobOperator(\n    task_id=\"load_partial\",\n    configuration={\n    \"query\": {\n        \"query\": \"\"\"\n        -- load whatever is present in staging for this run\n        INSERT INTO `myproj.analytics.target_table` (cols...)\n        SELECT * FROM `myproj.staging.partial_{{ ds_nodash }}`\n        \"useLegacySql\": False\n    }\n    }\n  )\n  abort = EmptyOperator(task_id=\"abort_load\")\n  warn = PythonOperator(task_id=\"record_warning\", python_callable=record_warning)\n  transform_task >> decide\n  decide >> [load_partial, abort]\n  load_partial >> warn",
+              "code": "# business rule: proceed if at least one partition succeeded\n  if success_parts and len(success_parts) >= 1:\n    return 'load_partial'\n  else:\n    return 'abort_load'\ndef record_warning(**kwargs):\n  print(\"Transform failed partially; proceeding with partial load. See manifest at gs://...\")\nwith DAG(\"partial_transform_then_load\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  transform_task = PythonOperator(task_id=\"transform\", python_callable=transform)\n  decide = BranchPythonOperator(task_id=\"decide\", python_callable=decide_proceed,\nprovide_context=True)\n  load_partial = BigQueryInsertJobOperator(\n    task_id=\"load_partial\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        -- load whatever is present in staging for this run\n        INSERT INTO `myproj.analytics.target_table` (cols...)\n        SELECT * FROM `myproj.staging.partial_{{ ds_nodash }}`\n        \"useLegacySql\": False\n      }\n    }\n  )\n  abort = EmptyOperator(task_id=\"abort_load\")\n  warn = PythonOperator(task_id=\"record_warning\", python_callable=record_warning)\n  transform_task >> decide\n  decide >> [load_partial, abort]\n  load_partial >> warn",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-23",
-          "title": "25. A DAG must run every hour, but if it misses a run, it should catch up later. How would",
-          "type": "coding-problem",
+          "id": "sec-27",
+          "title": "25. A DAG must run every hour, but if it misses a run, it should catch up later. How would you configure this?",
+          "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
             53,
@@ -1975,10 +1827,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you configure this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2027,23 +1875,13 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG("
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "dag_id=\"hourly_with_catchup\",\n  start_date=datetime(2025, 1, 1), # fixed past start_date\n  schedule_interval=\"@hourly\",\n  catchup=True, # enable automatic catchup\n  max_active_runs=3, # throttle concurrent catchup runs\n  default_args={\"depends_on_past\": False},\n) as dag:\n  start = EmptyOperator(task_id=\"start\")",
+              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\nwith DAG(\n  dag_id=\"hourly_with_catchup\",\n  start_date=datetime(2025, 1, 1), # fixed past start_date\n  schedule_interval=\"@hourly\",\n  catchup=True, # enable automatic catchup\n  max_active_runs=3, # throttle concurrent catchup runs\n  default_args={\"depends_on_past\": False},\n) as dag:\n  start = EmptyOperator(task_id=\"start\")",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-24",
+          "id": "sec-28",
           "title": "How would you set this up?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -2102,17 +1940,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\ndef on_sla_miss(dag, task_list, blocking_task_list, slas, blocking_tis):\n  # send alert to Slack/email with details\n  print(\"SLA missed for DAG:\", dag.dag_id, \"tasks:\", task_list)\ndef do_work():\n  # long-running work\n  pass",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG("
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "dag_id=\"pipeline_with_sla\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  sla_miss_callback=on_sla_miss, # DAG-level SLA miss handler\n  catchup=False,\n) as dag:\n  work = PythonOperator(\n    task_id=\"etl_work\",\n    python_callable=do_work,\n    sla=timedelta(minutes=30), # task-level SLA = 30 minutes\n    execution_timeout=timedelta(minutes=45) # hard bound on single task\n  )\n  done = EmptyOperator(task_id=\"done\", sla=timedelta(minutes=30))",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime, timedelta\ndef on_sla_miss(dag, task_list, blocking_task_list, slas, blocking_tis):\n  # send alert to Slack/email with details\n  print(\"SLA missed for DAG:\", dag.dag_id, \"tasks:\", task_list)\ndef do_work():\n  # long-running work\n  pass\nwith DAG(\n  dag_id=\"pipeline_with_sla\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  sla_miss_callback=on_sla_miss, # DAG-level SLA miss handler\n  catchup=False,\n) as dag:\n  work = PythonOperator(\n    task_id=\"etl_work\",\n    python_callable=do_work,\n    sla=timedelta(minutes=30), # task-level SLA = 30 minutes\n    execution_timeout=timedelta(minutes=45) # hard bound on single task\n  )\n  done = EmptyOperator(task_id=\"done\", sla=timedelta(minutes=30))",
               "origin": "text"
             },
             {
@@ -2122,8 +1950,8 @@
           ]
         },
         {
-          "id": "sec-25",
-          "title": "A weekend job should run only on Saturdays. How would you configure scheduling?",
+          "id": "sec-29",
+          "title": "27. A weekend job should run only on Saturdays. How would you configure scheduling?",
           "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
@@ -2191,25 +2019,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nimport pendulum\nlocal_tz = pendulum.timezone(\"Asia/Kolkata\")",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG("
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "dag_id=\"saturday_job\",\n  start_date=datetime(2025,1,4, tzinfo=local_tz), # a Saturday in the past\n  schedule_interval=\"0 0 * * 6\", # run only on Saturdays\n  catchup=False,\n) as dag:\n  run = EmptyOperator(task_id=\"run\")",
+              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom datetime import datetime\nimport pendulum\nlocal_tz = pendulum.timezone(\"Asia/Kolkata\")\nwith DAG(\n  dag_id=\"saturday_job\",\n  start_date=datetime(2025,1,4, tzinfo=local_tz), # a Saturday in the past\n  schedule_interval=\"0 0 * * 6\", # run only on Saturdays\n  catchup=False,\n) as dag:\n  run = EmptyOperator(task_id=\"run\")",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-26",
-          "title": "28. A task connecting to an API fails due to intermittent network issues. How would you",
-          "type": "coding-problem",
+          "id": "sec-30",
+          "title": "28. A task connecting to an API fails due to intermittent network issues. How would you configure retries?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             57,
@@ -2219,10 +2037,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "configure retries?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2288,41 +2102,21 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "# If tenacity is available in your environment, you can use it:\ntry:\n  from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception_type\nexcept Exception:\n  retry = None\ndef call_api_payload(payload):\n  hook = HttpHook(method=\"POST\", http_conn_id=\"my_api_conn\")\n  resp = hook.run(endpoint=\"/v1/process\", json=payload, timeout=30)\n  if not (200 <= resp.status_code < 300):\n    resp.raise_for_status()\n  return resp.json()\nif retry:",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "@retry("
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "wait=wait_exponential(multiplier=2, min=4, max=60),\n    stop=stop_after_attempt(5),\n    retry=retry_if_exception_type(Exception)\n  )\n  def call_api_with_backoff(payload):\n    return call_api_payload(payload)\nelse:",
+              "code": "# If tenacity is available in your environment, you can use it:\ntry:\n  from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception_type\nexcept Exception:\n  retry = None\ndef call_api_payload(payload):\n  hook = HttpHook(method=\"POST\", http_conn_id=\"my_api_conn\")\n  resp = hook.run(endpoint=\"/v1/process\", json=payload, timeout=30)\n  if not (200 <= resp.status_code < 300):\n    resp.raise_for_status()\n  return resp.json()\nif retry:\n  @retry(\n    wait=wait_exponential(multiplier=2, min=4, max=60),\n    stop=stop_after_attempt(5),\n    retry=retry_if_exception_type(Exception)\n  )\n  def call_api_with_backoff(payload):\n    return call_api_payload(payload)\nelse:",
               "origin": "text"
             },
             {
               "kind": "code",
               "language": "Scala",
-              "code": "# fallback simple backoff if tenacity not installed\n  import time\n  def call_api_with_backoff(payload):\n    max_attempts = 5\n    for attempt in range(1, max_attempts + 1):\n    try:\n        return call_api_payload(payload)\n    except Exception as e:\n        if attempt == max_attempts:\n        raise\n        time.sleep(min(2 ** attempt, 60) + (attempt * 0.1)) # exponential + small jitter\ndef task_callable(**kwargs):\n  payload = {\"id\": kwargs['ds_nodash']}\n  result = call_api_with_backoff(payload)\n  print(\"API result:\", result)",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"api_retry_policy\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  call_api = PythonOperator(\n    task_id=\"call_api_with_backoff\",\n    python_callable=task_callable,\n    retries=0 # retries handled inside callable\n  )",
+              "code": "# fallback simple backoff if tenacity not installed\n  import time\n  def call_api_with_backoff(payload):\n    max_attempts = 5\n    for attempt in range(1, max_attempts + 1):\n    try:\n        return call_api_payload(payload)\n    except Exception as e:\n        if attempt == max_attempts:\n        raise\n        time.sleep(min(2 ** attempt, 60) + (attempt * 0.1)) # exponential + small jitter\ndef task_callable(**kwargs):\n  payload = {\"id\": kwargs['ds_nodash']}\n  result = call_api_with_backoff(payload)\n  print(\"API result:\", result)\nwith DAG(\"api_retry_policy\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  call_api = PythonOperator(\n    task_id=\"call_api_with_backoff\",\n    python_callable=task_callable,\n    retries=0 # retries handled inside callable\n  )",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-27",
-          "title": "29. A DAG fails at step 3 of 5. How would you design error handling so downstream tasks",
-          "type": "coding-problem",
+          "id": "sec-31",
+          "title": "29. A DAG fails at step 3 of 5. How would you design error handling so downstream tasks can still run?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             59,
@@ -2332,10 +2126,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "can still run?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2384,17 +2174,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator, BranchPythonOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.utils.trigger_rule import TriggerRule\nfrom datetime import datetime\ndef step1(): pass\ndef step2(): pass\ndef step3_may_fail(**kwargs):\n  # simulate failure for demo; in reality run transformation and raise on fatal error\n  raise Exception(\"step3 failed\")\ndef record_failure(**kwargs):\n  # record that step3 failed (write to GCS/BigQuery or XCom)\n  ti = kwargs['ti']\n  try:\n    ti.xcom_pull(task_ids='step3')\n  except Exception:\n    ti.xcom_push(key='step3_failed', value=True)\ndef decide_continue(**kwargs):\n  ti = kwargs['ti']\n  failed = ti.xcom_pull(key='step3_failed', task_ids='record_failure')\n  # business rule: proceed if we have at least partial data (for demo, proceed regardless)\n  return 'downstream_task'\ndef downstream(**kwargs):\n  # downstream should handle partial inputs\n  print(\"running downstream (can handle partial data)\")",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"tolerate_step3_failure\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  s1 = PythonOperator(task_id=\"step1\", python_callable=step1)\n  s2 = PythonOperator(task_id=\"step2\", python_callable=step2)\n  s3 = PythonOperator(task_id=\"step3\", python_callable=step3_may_fail)\n  # runs regardless of s3 success/failure\n  rec = PythonOperator(task_id=\"record_failure\", python_callable=record_failure,\ntrigger_rule=TriggerRule.ALL_DONE, provide_context=True)\n  branch = BranchPythonOperator(task_id=\"decide\", python_callable=decide_continue,\nprovide_context=True)\n  downstream_task = PythonOperator(task_id=\"downstream_task\",\npython_callable=downstream)\n  end = EmptyOperator(task_id=\"end\", trigger_rule=TriggerRule.ONE_SUCCESS)",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator, BranchPythonOperator\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.utils.trigger_rule import TriggerRule\nfrom datetime import datetime\ndef step1(): pass\ndef step2(): pass\ndef step3_may_fail(**kwargs):\n  # simulate failure for demo; in reality run transformation and raise on fatal error\n  raise Exception(\"step3 failed\")\ndef record_failure(**kwargs):\n  # record that step3 failed (write to GCS/BigQuery or XCom)\n  ti = kwargs['ti']\n  try:\n    ti.xcom_pull(task_ids='step3')\n  except Exception:\n    ti.xcom_push(key='step3_failed', value=True)\ndef decide_continue(**kwargs):\n  ti = kwargs['ti']\n  failed = ti.xcom_pull(key='step3_failed', task_ids='record_failure')\n  # business rule: proceed if we have at least partial data (for demo, proceed regardless)\n  return 'downstream_task'\ndef downstream(**kwargs):\n  # downstream should handle partial inputs\n  print(\"running downstream (can handle partial data)\")\nwith DAG(\"tolerate_step3_failure\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  s1 = PythonOperator(task_id=\"step1\", python_callable=step1)\n  s2 = PythonOperator(task_id=\"step2\", python_callable=step2)\n  s3 = PythonOperator(task_id=\"step3\", python_callable=step3_may_fail)\n  # runs regardless of s3 success/failure\n  rec = PythonOperator(task_id=\"record_failure\", python_callable=record_failure,\ntrigger_rule=TriggerRule.ALL_DONE, provide_context=True)\n  branch = BranchPythonOperator(task_id=\"decide\", python_callable=decide_continue,\nprovide_context=True)\n  downstream_task = PythonOperator(task_id=\"downstream_task\",\npython_callable=downstream)\n  end = EmptyOperator(task_id=\"end\", trigger_rule=TriggerRule.ONE_SUCCESS)",
               "origin": "text"
             },
             {
@@ -2404,8 +2184,8 @@
           ]
         },
         {
-          "id": "sec-28",
-          "title": "A business requires an alert whenever a DAG fails. How would you implement it?",
+          "id": "sec-32",
+          "title": "30. A business requires an alert whenever a DAG fails. How would you implement it?",
           "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
@@ -2479,25 +2259,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "if webhook:\n    try:\n      requests.post(webhook, json=msg, timeout=10)\n    except Exception as e:\n      print(\"Failed to send Slack alert:\", e)\n  else:\n    print(\"Slack webhook not configured; alert payload:\", msg)\ndef failing_task():\n  raise Exception(\"intentional failure to test alerts\")",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG("
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "dag_id=\"dag_with_failure_alerts\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=None,\n  catchup=False,\n  default_args={\"retries\": 0},\n  on_failure_callback=notify_slack\n) as dag:\n  t1 = PythonOperator(task_id=\"failing_task\", python_callable=failing_task)",
+              "code": "if webhook:\n    try:\n      requests.post(webhook, json=msg, timeout=10)\n    except Exception as e:\n      print(\"Failed to send Slack alert:\", e)\n  else:\n    print(\"Slack webhook not configured; alert payload:\", msg)\ndef failing_task():\n  raise Exception(\"intentional failure to test alerts\")\nwith DAG(\n  dag_id=\"dag_with_failure_alerts\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=None,\n  catchup=False,\n  default_args={\"retries\": 0},\n  on_failure_callback=notify_slack\n) as dag:\n  t1 = PythonOperator(task_id=\"failing_task\", python_callable=failing_task)",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-29",
-          "title": "31. A PythonOperator must pass a table name to a downstream BigQueryOperator. How",
-          "type": "coding-problem",
+          "id": "sec-33",
+          "title": "31. A PythonOperator must pass a table name to a downstream BigQueryOperator. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
             63,
@@ -2506,10 +2276,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you implement this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2569,17 +2335,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\ndef prepare_table(**kwargs):\n  # compute or choose table name\n  table = \"myproject.mydataset.temp_table_{{ ds_nodash }}\"\n  # push via return (Airflow stores return in XCom)\n  return table",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"pass_table_name_example\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "schedule_interval=None, catchup=False) as dag:\n  push_table = PythonOperator(\n    task_id=\"prepare_table\",\n    python_callable=prepare_table,\n    provide_context=True\n  )\n  # downstream reads XCom using Jinja templating\n  run_bq = BigQueryInsertJobOperator(\n    task_id=\"run_bq\",\n    configuration={\n    \"query\": {\n        \"query\": \"SELECT COUNT(1) as cnt FROM `{{ ti.xcom_pull(task_ids='prepare_table') }}`\",\n        \"useLegacySql\": False\n    }\n    }\n  )",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\ndef prepare_table(**kwargs):\n  # compute or choose table name\n  table = \"myproject.mydataset.temp_table_{{ ds_nodash }}\"\n  # push via return (Airflow stores return in XCom)\n  return table\nwith DAG(\"pass_table_name_example\", start_date=datetime(2025,1,1),\nschedule_interval=None, catchup=False) as dag:\n  push_table = PythonOperator(\n    task_id=\"prepare_table\",\n    python_callable=prepare_table,\n    provide_context=True\n  )\n  # downstream reads XCom using Jinja templating\n  run_bq = BigQueryInsertJobOperator(\n    task_id=\"run_bq\",\n    configuration={\n      \"query\": {\n        \"query\": \"SELECT COUNT(1) as cnt FROM `{{ ti.xcom_pull(task_ids='prepare_table') }}`\",\n        \"useLegacySql\": False\n      }\n    }\n  )",
               "origin": "text"
             },
             {
@@ -2589,9 +2345,9 @@
           ]
         },
         {
-          "id": "sec-30",
-          "title": "32. You must share a large dataset between tasks. Since XComs are not suitable, what",
-          "type": "coding-problem",
+          "id": "sec-34",
+          "title": "32. You must share a large dataset between tasks. Since XComs are not suitable, what alternative would you design?",
+          "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
             65,
@@ -2600,10 +2356,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "alternative would you design?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2652,17 +2404,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.hooks.gcs import GCSHook\nimport pandas as pd\nimport pyarrow as pa\nimport pyarrow.parquet as pq\nimport tempfile\nfrom datetime import datetime\ndef write_parquet_to_gcs(**kwargs):\n  df = pd.DataFrame({\"a\":[1,2,3]})\n  uri = f\"gs://my-bucket/staging/data_{{{{ ds_nodash }}}}.parquet\"\n  # write locally then upload (simplest)\n  with tempfile.NamedTemporaryFile(suffix=\".parquet\") as tmp:\n    table = pa.Table.from_pandas(df)\n    pq.write_table(table, tmp.name)\n    hook = GCSHook()\n    hook.upload(bucket_name=\"my-bucket\", object_name=f\"staging/data_{{{{ ds_nodash\n}}}}.parquet\", filename=tmp.name)\n  return uri # returned value stored in XCom\ndef read_parquet_from_gcs(**kwargs):\n  ti = kwargs['ti']\n  uri = ti.xcom_pull(task_ids='write_parquet_to_gcs')\n  # use GCSHook to download then read with pyarrow/pandas (omitted for brevity)\n  print(\"Read from\", uri)",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"large_dataset_sharing\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  write = PythonOperator(task_id=\"write_parquet_to_gcs\",\npython_callable=write_parquet_to_gcs)\n  read = PythonOperator(task_id=\"read_parquet_from_gcs\",\npython_callable=read_parquet_from_gcs)",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.hooks.gcs import GCSHook\nimport pandas as pd\nimport pyarrow as pa\nimport pyarrow.parquet as pq\nimport tempfile\nfrom datetime import datetime\ndef write_parquet_to_gcs(**kwargs):\n  df = pd.DataFrame({\"a\":[1,2,3]})\n  uri = f\"gs://my-bucket/staging/data_{{{{ ds_nodash }}}}.parquet\"\n  # write locally then upload (simplest)\n  with tempfile.NamedTemporaryFile(suffix=\".parquet\") as tmp:\n    table = pa.Table.from_pandas(df)\n    pq.write_table(table, tmp.name)\n    hook = GCSHook()\n    hook.upload(bucket_name=\"my-bucket\", object_name=f\"staging/data_{{{{ ds_nodash\n}}}}.parquet\", filename=tmp.name)\n  return uri # returned value stored in XCom\ndef read_parquet_from_gcs(**kwargs):\n  ti = kwargs['ti']\n  uri = ti.xcom_pull(task_ids='write_parquet_to_gcs')\n  # use GCSHook to download then read with pyarrow/pandas (omitted for brevity)\n  print(\"Read from\", uri)\nwith DAG(\"large_dataset_sharing\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  write = PythonOperator(task_id=\"write_parquet_to_gcs\",\npython_callable=write_parquet_to_gcs)\n  read = PythonOperator(task_id=\"read_parquet_from_gcs\",\npython_callable=read_parquet_from_gcs)",
               "origin": "text"
             },
             {
@@ -2672,9 +2414,9 @@
           ]
         },
         {
-          "id": "sec-31",
-          "title": "33. You want to track record counts across tasks. How would you store and share this",
-          "type": "coding-problem",
+          "id": "sec-35",
+          "title": "33. You want to track record counts across tasks. How would you store and share this information?",
+          "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
             67,
@@ -2683,10 +2425,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "information?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2735,27 +2473,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\ndef produce_count(**kwargs):\n  # compute count\n  count = 123\n  # push to XCom by returning\n  return count\ndef build_insert_query(run_id, task_id, count):\n  return f\"\"\"",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "INSERT INTO `myproj.metadata.task_counts` (run_id, task_id, record_count, ts)"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "VALUES ('{run_id}', '{task_id}', {count}, CURRENT_TIMESTAMP())\n\"\"\"",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"record_counts_example\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  produce = PythonOperator(task_id=\"produce_count\", python_callable=produce_count)",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\ndef produce_count(**kwargs):\n  # compute count\n  count = 123\n  # push to XCom by returning\n  return count\ndef build_insert_query(run_id, task_id, count):\n  return f\"\"\"\n  INSERT INTO `myproj.metadata.task_counts` (run_id, task_id, record_count, ts)\n  VALUES ('{run_id}', '{task_id}', {count}, CURRENT_TIMESTAMP())\n  \"\"\"\nwith DAG(\"record_counts_example\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  produce = PythonOperator(task_id=\"produce_count\", python_callable=produce_count)",
               "origin": "text"
             },
             {
@@ -2771,9 +2489,9 @@
           ]
         },
         {
-          "id": "sec-32",
-          "title": "34. A pipeline must run with different input paths for dev, test, and prod. How would you",
-          "type": "coding-problem",
+          "id": "sec-36",
+          "title": "34. A pipeline must run with different input paths for dev, test, and prod. How would you handle this?",
+          "type": "interview_question",
           "badge": "Q34",
           "sourcePages": [
             69,
@@ -2782,10 +2500,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "handle this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2844,25 +2558,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "key = f\"mypipeline.input.{env}\"\n  path = Variable.get(key, default_var=None)\n  if not path:\n    raise ValueError(f\"Missing Variable for env={env}: {key}\")\n  return {\"input_path\": path}\ndef process(**kwargs):\n  env = kwargs.get(\"params\", {}).get(\"env\") or Variable.get(\"composer_env\", \"dev\")\n  cfg = get_env_config(env)\n  input_path = cfg[\"input_path\"]\n  print(\"Using input path:\", input_path)\n  # pass input_path to real processing logic",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"env_specific_paths\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  run = PythonOperator(\n    task_id=\"process\",\n    python_callable=process,\n    provide_context=True,\n    params={\"env\": \"{{ dag_run.conf.get('env') if dag_run else '' }}\"} # allows runtime override\n  )",
+              "code": "key = f\"mypipeline.input.{env}\"\n  path = Variable.get(key, default_var=None)\n  if not path:\n    raise ValueError(f\"Missing Variable for env={env}: {key}\")\n  return {\"input_path\": path}\ndef process(**kwargs):\n  env = kwargs.get(\"params\", {}).get(\"env\") or Variable.get(\"composer_env\", \"dev\")\n  cfg = get_env_config(env)\n  input_path = cfg[\"input_path\"]\n  print(\"Using input path:\", input_path)\n  # pass input_path to real processing logic\nwith DAG(\"env_specific_paths\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  run = PythonOperator(\n    task_id=\"process\",\n    python_callable=process,\n    provide_context=True,\n    params={\"env\": \"{{ dag_run.conf.get('env') if dag_run else '' }}\"} # allows runtime override\n  )",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-33",
-          "title": "35. A SQL query in BigQuery must run dynamically based on yesterday’s date. How would",
-          "type": "coding-problem",
+          "id": "sec-37",
+          "title": "35. A SQL query in BigQuery must run dynamically based on yesterday’s date. How would you implement it in Composer?",
+          "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
             71,
@@ -2871,10 +2575,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement it in Composer?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -2937,25 +2637,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"bq_yesterday_query\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "catchup=False) as dag:\n  run_query = BigQueryInsertJobOperator(\n    task_id=\"run_yesterday_query\",\n    configuration={\n    \"query\": {\n        \"query\": \"\"\"\n        SELECT user_id, COUNT(*) as events\n        FROM `myproj.streaming.raw_events`\n        WHERE DATE(event_timestamp) = '{{ macros.ds_add(ds, -1) }}'\n        GROUP BY user_id\n        \"useLegacySql\": False\n    }\n    }\n  )",
+              "code": "from airflow import DAG\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime\nwith DAG(\"bq_yesterday_query\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  run_query = BigQueryInsertJobOperator(\n    task_id=\"run_yesterday_query\",\n    configuration={\n      \"query\": {\n        \"query\": \"\"\"\n        SELECT user_id, COUNT(*) as events\n        FROM `myproj.streaming.raw_events`\n        WHERE DATE(event_timestamp) = '{{ macros.ds_add(ds, -1) }}'\n        GROUP BY user_id\n        \"useLegacySql\": False\n      }\n    }\n  )",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-34",
-          "title": "36. Your workflow requires environment-specific parameters. How would you configure",
-          "type": "coding-problem",
+          "id": "sec-38",
+          "title": "36. Your workflow requires environment-specific parameters. How would you configure them in Composer?",
+          "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
             72,
@@ -2964,10 +2654,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "them in Composer?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3016,25 +2702,15 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.models import Variable\nimport os\ndef load_config(env):\n  # prefer Airflow Variable\n  key = f\"mypipeline.config.{env}\"\n  cfg = Variable.get(key, default_var=None)\n  if cfg:\n    return cfg # assume JSON string or similar parsed by caller\n  # fallback to environment variable (or secret backend)\n  fallback = os.environ.get(f\"MYPipeline_CONFIG_{env.upper()}\")\n  if fallback:\n    return fallback\n  raise ValueError(f\"No config found for env={env}\")\ndef task_using_config(**kwargs):\n  env = Variable.get(\"composer_env\", \"dev\")\n  cfg = load_config(env)\n  print(\"Loaded config for\", env, cfg)",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"env_config_example\", start_date=datetime(2025,1,1), schedule_interval=None,"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  t = PythonOperator(task_id=\"use_config\", python_callable=task_using_config)",
+              "code": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.models import Variable\nimport os\ndef load_config(env):\n  # prefer Airflow Variable\n  key = f\"mypipeline.config.{env}\"\n  cfg = Variable.get(key, default_var=None)\n  if cfg:\n    return cfg # assume JSON string or similar parsed by caller\n  # fallback to environment variable (or secret backend)\n  fallback = os.environ.get(f\"MYPipeline_CONFIG_{env.upper()}\")\n  if fallback:\n    return fallback\n  raise ValueError(f\"No config found for env={env}\")\ndef task_using_config(**kwargs):\n  env = Variable.get(\"composer_env\", \"dev\")\n  cfg = load_config(env)\n  print(\"Loaded config for\", env, cfg)\nwith DAG(\"env_config_example\", start_date=datetime(2025,1,1), schedule_interval=None,\ncatchup=False) as dag:\n  t = PythonOperator(task_id=\"use_config\", python_callable=task_using_config)",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-35",
-          "title": "37. A task runs successfully, but you want to capture its execution time for reporting. How",
-          "type": "coding-problem",
+          "id": "sec-39",
+          "title": "37. A task runs successfully, but you want to capture its execution time for reporting. How would you set this up?",
+          "type": "interview_question",
           "badge": "Q37",
           "sourcePages": [
             74,
@@ -3043,10 +2719,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you set this up?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3107,9 +2779,9 @@
           ]
         },
         {
-          "id": "sec-36",
-          "title": "38. A DAG fails in production, but the logs are too large to view in the UI. How would you",
-          "type": "coding-problem",
+          "id": "sec-40",
+          "title": "38. A DAG fails in production, but the logs are too large to view in the UI. How would you troubleshoot it?",
+          "type": "interview_question",
           "badge": "Q38",
           "sourcePages": [
             76,
@@ -3118,10 +2790,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "troubleshoot it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3192,8 +2860,8 @@
           ]
         },
         {
-          "id": "sec-37",
-          "title": "A business wants Slack notifications for all failed jobs. How would you configure this?",
+          "id": "sec-41",
+          "title": "39. A business wants Slack notifications for all failed jobs. How would you configure this?",
           "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
@@ -3261,26 +2929,16 @@
             },
             {
               "kind": "code",
-              "language": "SQL",
-              "code": "log_url = f\"{airflow_base}/dags/{dag_id}/grid?execution_date={exec_date}\"\n  message = (\n    f\":red_circle: DAG *{dag_id}* failed\\n\"\n    f\">*Task*: {task_id}\\n\"\n    f\">*Run*: {run_id}\\n\"\n    f\">*Execution Date*: {exec_date}\\n\"\n    f\">*Error*: {exception}\\n\"\n    f\"<{log_url}|View logs>\"\n  )\n  # read webhook from Airflow Variable or env (prefer Variable/Connection in production)\n  webhook = os.environ.get(\"SLACK_WEBHOOK\") # or Variable.get(\"slack_webhook\")\n  if webhook:\n    hook = SlackWebhookHook(http_conn_id=None, webhook_token=webhook,\nmessage=message)\n    try:\n    hook.execute()\n    except Exception as e:\n    print(\"Failed to send Slack message:\", e)\n  else:\n    print(\"Slack webhook not configured; message:\", message)\n# Example DAG using notify_slack as on_failure_callback",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"example_with_slack_alerts\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
               "language": "Python",
-              "code": "schedule_interval=None, catchup=False,\n    default_args={\"retries\": 0}, on_failure_callback=notify_slack) as dag:\n  def fail_task():\n    raise Exception(\"intentional failure\")\n  t = PythonOperator(task_id=\"failing_task\", python_callable=fail_task)",
+              "code": "log_url = f\"{airflow_base}/dags/{dag_id}/grid?execution_date={exec_date}\"\n  message = (\n    f\":red_circle: DAG *{dag_id}* failed\\n\"\n    f\">*Task*: {task_id}\\n\"\n    f\">*Run*: {run_id}\\n\"\n    f\">*Execution Date*: {exec_date}\\n\"\n    f\">*Error*: {exception}\\n\"\n    f\"<{log_url}|View logs>\"\n  )\n  # read webhook from Airflow Variable or env (prefer Variable/Connection in production)\n  webhook = os.environ.get(\"SLACK_WEBHOOK\") # or Variable.get(\"slack_webhook\")\n  if webhook:\n    hook = SlackWebhookHook(http_conn_id=None, webhook_token=webhook,\nmessage=message)\n    try:\n      hook.execute()\n    except Exception as e:\n      print(\"Failed to send Slack message:\", e)\n  else:\n    print(\"Slack webhook not configured; message:\", message)\n# Example DAG using notify_slack as on_failure_callback\nwith DAG(\"example_with_slack_alerts\", start_date=datetime(2025,1,1),\nschedule_interval=None, catchup=False,\n    default_args={\"retries\": 0}, on_failure_callback=notify_slack) as dag:\n  def fail_task():\n    raise Exception(\"intentional failure\")\n  t = PythonOperator(task_id=\"failing_task\", python_callable=fail_task)",
               "origin": "text"
             }
           ]
         },
         {
-          "id": "sec-38",
-          "title": "40. A DAG must version-control DAGs and promote them from dev → test → prod. How",
-          "type": "coding-problem",
+          "id": "sec-42",
+          "title": "40. A DAG must version-control DAGs and promote them from dev → test → prod. How would you implement this?",
+          "type": "interview_question",
           "badge": "Q40",
           "sourcePages": [
             79
@@ -3288,10 +2946,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you implement this?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3340,9 +2994,9 @@
           ]
         },
         {
-          "id": "sec-39",
-          "title": "41. A team wants automated DAG deployment using Cloud Build. How would you design",
-          "type": "coding-problem",
+          "id": "sec-43",
+          "title": "41. A team wants automated DAG deployment using Cloud Build. How would you design the process?",
+          "type": "interview_question",
           "badge": "Q41",
           "sourcePages": [
             80,
@@ -3353,10 +3007,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "the process?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3500,8 +3150,8 @@
               "text": "PY"
             },
             {
-              "kind": "subheading",
-              "text": "Run a specific DAG task locally (for unit/integration during dev)"
+              "kind": "paragraph",
+              "text": "Run a specific DAG task locally (for unit/integration during dev):"
             },
             {
               "kind": "paragraph",
@@ -3510,9 +3160,9 @@
           ]
         },
         {
-          "id": "sec-40",
-          "title": "43. You need to orchestrate a daily batch pipeline that loads GCS → BigQuery. How would",
-          "type": "coding-problem",
+          "id": "sec-44",
+          "title": "43. You need to orchestrate a daily batch pipeline that loads GCS → BigQuery. How would you design the DAG?",
+          "type": "interview_question",
           "badge": "Q43",
           "sourcePages": [
             84,
@@ -3523,10 +3173,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design the DAG?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3575,27 +3221,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator\nfrom airflow.providers.google.cloud.transfers.gcs_to_gcs import GCSToGCSOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.providers.google.cloud.sensors.gcs import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "GCSObjectsWithPrefixExistenceSensor"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from datetime import datetime, timedelta\nPROJECT = \"my-project\"\nSTAGING_DATASET = \"staging\"\nPROD_DATASET = \"analytics\"\nINPUT_BUCKET = \"ingest-bucket\"\nARCHIVE_BUCKET = \"archive-bucket\"\ndefault_args = {\n  \"owner\": \"data-eng\",\n  \"depends_on_past\": False,\n  \"retries\": 1,\n  \"retry_delay\": timedelta(minutes=5),\n}",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG( \"gcs_to_bq_daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args=default_args,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")",
+              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator\nfrom airflow.providers.google.cloud.transfers.gcs_to_gcs import GCSToGCSOperator\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom airflow.providers.google.cloud.sensors.gcs import\nGCSObjectsWithPrefixExistenceSensor\nfrom datetime import datetime, timedelta\nPROJECT = \"my-project\"\nSTAGING_DATASET = \"staging\"\nPROD_DATASET = \"analytics\"\nINPUT_BUCKET = \"ingest-bucket\"\nARCHIVE_BUCKET = \"archive-bucket\"\ndefault_args = {\n  \"owner\": \"data-eng\",\n  \"depends_on_past\": False,\n  \"retries\": 1,\n  \"retry_delay\": timedelta(minutes=5),\n}\nwith DAG(\n  \"gcs_to_bq_daily\",\n  start_date=datetime(2025,1,1),\n  schedule_interval=\"@daily\",\n  catchup=False,\n  default_args=default_args,\n) as dag:\n  start = EmptyOperator(task_id=\"start\")",
               "origin": "text"
             },
             {
@@ -3617,9 +3243,9 @@
           ]
         },
         {
-          "id": "sec-41",
-          "title": "44. A hybrid pipeline requires Dataproc batch + Dataflow streaming + BigQuery. How would",
-          "type": "coding-problem",
+          "id": "sec-45",
+          "title": "44. A hybrid pipeline requires Dataproc batch + Dataflow streaming + BigQuery. How would you orchestrate it?",
+          "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
             88,
@@ -3630,10 +3256,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you orchestrate it?"
-            },
             {
               "kind": "steps",
               "items": [
@@ -3659,8 +3281,19 @@
                 },
                 {
                   "label": "Step 6",
-                  "text": "Use DataflowStartFlexTemplateOperator or DataflowStartTemplateOperator to launch streaming jobs (or ensure they are running), and DataprocCreateClusterOperator + DataprocSubmitPySparkJobOperator (or Workflow Templates) to run batch jobs."
-                },
+                  "text": "Use DataflowStartFlexTemplateOperator or DataflowStartTemplateOperator to launch streaming jobs (or ensure they are running), and DataprocCreateClusterOperator +"
+                }
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "DataprocSubmitPySparkJobOperator (or Workflow Templates) to run batch jobs.",
+              "origin": "text"
+            },
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 7",
                   "text": "Monitor jobs with sensors: DataflowJobStatusSensor for streaming job health and Dataproc job sensors (or use operator wait flags) for batch completion; capture logs/job messages on failures."
@@ -3682,27 +3315,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.providers.google.cloud.operators.dataflow import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowStartFlexTemplateOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Python",
-              "code": "from airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocDeleteClusterOperator,\n)\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime, timedelta\nPROJECT = \"my-project\"\nREGION = \"us-central1\"\nCLUSTER_NAME = \"hybrid-cluster-{{ ds_nodash }}\"",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"hybrid_dataproc_dataflow_bq\", start_date=datetime(2025,1,1),"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "schedule_interval=\"@daily\", catchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  # Ensure streaming Dataflow job is running (idempotent start)\n  start_stream = DataflowStartFlexTemplateOperator(\n    task_id=\"start_streaming\",\n    project_id=PROJECT,\n    region=REGION,\n    body={\n    \"launchParameter\": {\n        \"jobName\": \"streaming-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/streaming-flex.json\",\n        \"parameters\": {\"inputSubscription\": \"projects/myproj/subscriptions/raw-sub\"}\n    }\n    },\n  )\n  # Optionally monitor streaming job health\n  monitor_stream = DataflowJobStatusSensor(\n    task_id=\"monitor_stream\",\n    project_id=PROJECT,\n    region=REGION,\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_streaming', key='job_id') }}\",\n    poke_interval=300,\n    timeout=60 * 60 * 1,\n  )",
+              "code": "from airflow import DAG\nfrom airflow.operators.empty import EmptyOperator\nfrom airflow.providers.google.cloud.operators.dataflow import\nDataflowStartFlexTemplateOperator\nfrom airflow.providers.google.cloud.sensors.dataflow import DataflowJobStatusSensor\nfrom airflow.providers.google.cloud.operators.dataproc import (\n  DataprocCreateClusterOperator,\n  DataprocSubmitPySparkJobOperator,\n  DataprocDeleteClusterOperator,\n)\nfrom airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator\nfrom datetime import datetime, timedelta\nPROJECT = \"my-project\"\nREGION = \"us-central1\"\nCLUSTER_NAME = \"hybrid-cluster-{{ ds_nodash }}\"\nwith DAG(\"hybrid_dataproc_dataflow_bq\", start_date=datetime(2025,1,1),\nschedule_interval=\"@daily\", catchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")\n  # Ensure streaming Dataflow job is running (idempotent start)\n  start_stream = DataflowStartFlexTemplateOperator(\n    task_id=\"start_streaming\",\n    project_id=PROJECT,\n    region=REGION,\n    body={\n      \"launchParameter\": {\n        \"jobName\": \"streaming-{{ ds_nodash }}\",\n        \"containerSpecGcsPath\": \"gs://my-templates/streaming-flex.json\",\n        \"parameters\": {\"inputSubscription\": \"projects/myproj/subscriptions/raw-sub\"}\n      }\n    },\n  )\n  # Optionally monitor streaming job health\n  monitor_stream = DataflowJobStatusSensor(\n    task_id=\"monitor_stream\",\n    project_id=PROJECT,\n    region=REGION,\n    job_id=\"{{ task_instance.xcom_pull(task_ids='start_streaming', key='job_id') }}\",\n    poke_interval=300,\n    timeout=60 * 60 * 1,\n  )",
               "origin": "text"
             },
             {
@@ -3714,10 +3327,10 @@
           ]
         },
         {
-          "id": "sec-42",
-          "title": "BigQuery. How would you design this in Composer?",
+          "id": "sec-46",
+          "title": "45. You need to add data quality checks (nulls, duplicates) before loading data into BigQuery. How would you design this in Composer?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q45",
           "sourcePages": [
             92,
             93,
@@ -3798,17 +3411,7 @@
             {
               "kind": "code",
               "language": "Python",
-              "code": "# Decide: if any critical check >0 then fail branch\nif not results:\n  return 'dq_fail'\nif results.get('nulls', 0) > 0 or results.get('duplicates', 0) > 0:\n  return 'dq_fail'\nreturn 'proceed_to_load'",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "with DAG(\"dq_before_load\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\","
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "catchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")",
+              "code": "# Decide: if any critical check >0 then fail branch\n  if not results:\n    return 'dq_fail'\n  if results.get('nulls', 0) > 0 or results.get('duplicates', 0) > 0:\n    return 'dq_fail'\n  return 'proceed_to_load'\nwith DAG(\"dq_before_load\", start_date=datetime(2025,1,1), schedule_interval=\"@daily\",\ncatchup=False) as dag:\n  start = EmptyOperator(task_id=\"start\")",
               "origin": "text"
             },
             {
@@ -3827,7 +3430,7 @@
       "category": "Cloud Composer",
       "kind": "",
       "pageCount": 37,
-      "sectionCount": 30,
+      "sectionCount": 25,
       "source": {
         "document": "GCP/GCP SERVICES/CLOUD COMPOSER/THEORY Q&A.pdf",
         "pageCount": 37,
@@ -3838,8 +3441,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. Why should DAGs in Composer be broken into smaller workflows instead of one big",
-          "type": "coding-problem",
+          "title": "1. Why should DAGs in Composer be broken into smaller workflows instead of one big monolithic DAG?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2
@@ -3849,29 +3452,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "monolithic DAG?"
-            },
-            {
-              "kind": "paragraph",
               "text": "Breaking DAGs into smaller workflows is important because it makes the pipelines easier to manage, more reliable, and more maintainable. If I put everything into one big monolithic DAG:"
             },
             {
               "kind": "list",
               "ordered": false,
               "items": [
-                "It becomes very complex to read and debug. If one part fails, it can be hard to isolate"
-              ]
-            },
-            {
-              "kind": "code",
-              "language": "SQL",
-              "code": "where the problem is.",
-              "origin": "text"
-            },
-            {
-              "kind": "list",
-              "ordered": false,
-              "items": [
+                "It becomes very complex to read and debug. If one part fails, it can be hard to isolate where the problem is.",
                 "Small changes can require redeploying the entire DAG, which increases risk.",
                 "The scheduler and executor may be overloaded with too many tasks in one place, slowing everything down. By splitting into smaller DAGs, each workflow can focus on a specific business process (like data ingestion, data transformation, or report generation). This makes it easier to test, monitor, and recover from failures. If one DAG fails, it doesn’t bring down the whole system. Also, smaller DAGs allow for reusability. For example, if I have a standard ingestion DAG, multiple teams or other DAGs can trigger it without duplicating logic. So, smaller workflows mean better reliability, scalability, and team collaboration. 2. How do you define dependencies between tasks in an Airflow DAG? In Airflow, dependencies between tasks are defined using operators in the DAG file. The typical way is with the >> and << operators or the set_upstream() and set_downstream() methods."
               ]
@@ -3904,7 +3491,7 @@
         },
         {
           "id": "sec-2",
-          "title": "What is the benefit of running tasks in parallel within a DAG?",
+          "title": "3. What is the benefit of running tasks in parallel within a DAG?",
           "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
@@ -3937,7 +3524,7 @@
         },
         {
           "id": "sec-3",
-          "title": "Why is DAG versioning important for production data pipelines?",
+          "title": "4. Why is DAG versioning important for production data pipelines?",
           "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
@@ -4001,7 +3588,7 @@
         },
         {
           "id": "sec-4",
-          "title": "Which Composer operator would you use to run a BigQuery SQL query?",
+          "title": "6. Which Composer operator would you use to run a BigQuery SQL query?",
           "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
@@ -4037,7 +3624,7 @@
         },
         {
           "id": "sec-5",
-          "title": "How can you orchestrate a Dataflow job using Cloud Composer?",
+          "title": "7. How can you orchestrate a Dataflow job using Cloud Composer?",
           "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
@@ -4070,17 +3657,7 @@
             {
               "kind": "code",
               "language": "SQL",
-              "code": "from airflow.providers.google.cloud.operators.dataflow import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "DataflowTemplatedJobStartOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "dataflow_task = DataflowTemplatedJobStartOperator(\n  task_id=\"start_dataflow_job\",\n  template=\"gs://my-bucket/templates/my_template\",\n  parameters={\"input\": \"gs://data-bucket/input\", \"output\": \"gs://data-bucket/output\"},\n  location=\"us-central1\"\n)",
+              "code": "from airflow.providers.google.cloud.operators.dataflow import\nDataflowTemplatedJobStartOperator\ndataflow_task = DataflowTemplatedJobStartOperator(\n  task_id=\"start_dataflow_job\",\n  template=\"gs://my-bucket/templates/my_template\",\n  parameters={\"input\": \"gs://data-bucket/input\", \"output\": \"gs://data-bucket/output\"},\n  location=\"us-central1\"\n)",
               "origin": "text"
             },
             {
@@ -4091,7 +3668,7 @@
         },
         {
           "id": "sec-6",
-          "title": "How can Composer interact with Cloud Storage buckets in a DAG?",
+          "title": "8. How can Composer interact with Cloud Storage buckets in a DAG?",
           "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
@@ -4122,17 +3699,7 @@
             {
               "kind": "code",
               "language": "SQL",
-              "code": "from airflow.providers.google.cloud.transfers.local_to_gcs import",
-              "origin": "text"
-            },
-            {
-              "kind": "paragraph",
-              "text": "LocalFilesystemToGCSOperator"
-            },
-            {
-              "kind": "code",
-              "language": "Text",
-              "code": "upload_task = LocalFilesystemToGCSOperator(\n  task_id=\"upload_to_gcs\",\n  src=\"/tmp/myfile.csv\",\n  dst=\"data/myfile.csv\",\n  bucket=\"my_bucket\"\n)",
+              "code": "from airflow.providers.google.cloud.transfers.local_to_gcs import\nLocalFilesystemToGCSOperator\nupload_task = LocalFilesystemToGCSOperator(\n  task_id=\"upload_to_gcs\",\n  src=\"/tmp/myfile.csv\",\n  dst=\"data/myfile.csv\",\n  bucket=\"my_bucket\"\n)",
               "origin": "text"
             },
             {
@@ -4147,7 +3714,7 @@
         },
         {
           "id": "sec-7",
-          "title": "What is a Hook in Airflow, and when would you use it?",
+          "title": "9. What is a Hook in Airflow, and when would you use it?",
           "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
@@ -4206,7 +3773,7 @@
         },
         {
           "id": "sec-8",
-          "title": "Which operator can be used to load data from GCS to BigQuery?",
+          "title": "12. Which operator can be used to load data from GCS to BigQuery?",
           "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
@@ -4270,8 +3837,8 @@
               "text": "BigQuery makes this efficient because I can use the PARTITION BY clause to automatically place rows in the correct partition."
             },
             {
-              "kind": "subheading",
-              "text": "To optimize, I would"
+              "kind": "paragraph",
+              "text": "To optimize, I would:"
             },
             {
               "kind": "list",
@@ -4317,7 +3884,7 @@
         },
         {
           "id": "sec-9",
-          "title": "How can Composer help optimize Dataproc costs?",
+          "title": "25. How can Composer help optimize Dataproc costs?",
           "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
@@ -4346,7 +3913,7 @@
         },
         {
           "id": "sec-10",
-          "title": "How can Composer trigger a pipeline when a new file arrives in GCS?",
+          "title": "26. How can Composer trigger a pipeline when a new file arrives in GCS?",
           "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
@@ -4375,7 +3942,7 @@
         },
         {
           "id": "sec-11",
-          "title": "What operator would you use to move files from one GCS bucket to another?",
+          "title": "27. What operator would you use to move files from one GCS bucket to another?",
           "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
@@ -4400,7 +3967,7 @@
         },
         {
           "id": "sec-12",
-          "title": "How can you validate schema for GCS files before loading into BigQuery?",
+          "title": "28. How can you validate schema for GCS files before loading into BigQuery?",
           "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
@@ -4453,8 +4020,11 @@
               "origin": "text"
             },
             {
-              "kind": "paragraph",
-              "text": "o Provide DAGs for backfills and reprocessing specific date ranges."
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Provide DAGs for backfills and reprocessing specific date ranges."
+              ]
             },
             {
               "kind": "code",
@@ -4489,7 +4059,7 @@
         },
         {
           "id": "sec-13",
-          "title": "How can Composer coordinate Pub/Sub ingestion with Dataflow → BigQuery pipelines?",
+          "title": "35. How can Composer coordinate Pub/Sub ingestion with Dataflow → BigQuery pipelines?",
           "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
@@ -4506,41 +4076,7 @@
         },
         {
           "id": "sec-14",
-          "title": "2. A long-running Dataflow streaming job subscribes to Pub/Sub and ingests events. This",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            18
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Dataflow job performs parsing, enrichment, and writes data to BigQuery (usually into a raw or staging table)."
-            }
-          ]
-        },
-        {
-          "id": "sec-15",
-          "title": "3. Composer is responsible for deploying and managing that Dataflow job. In my DAG, I",
-          "type": "coding-problem",
-          "badge": "Q3",
-          "sourcePages": [
-            18
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "can use operators like DataflowStartFlexTemplateOperator to start the streaming pipeline or to restart it if it fails."
-            }
-          ]
-        },
-        {
-          "id": "sec-16",
-          "title": "4. Composer can also schedule downstream batch jobs that read the staging BigQuery",
+          "title": "4. Composer can also schedule downstream batch jobs that read the staging BigQuery tables (populated via Pub/Sub → Dataflow) and then perform daily aggregations, partition merges, or move curated data into analytics tables.",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -4551,21 +4087,18 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "tables (populated via Pub/Sub → Dataflow) and then perform daily aggregations, partition merges, or move curated data into analytics tables."
-            },
-            {
-              "kind": "paragraph",
               "text": "So Composer doesn’t directly ingest from Pub/Sub but makes sure the Dataflow job is running, healthy, and followed up by the right BigQuery processing. It provides scheduling, retries, monitoring, and coordination across all components."
             }
           ]
         },
         {
-          "id": "sec-17",
-          "title": "How can Composer orchestrate a multi-step ETL pipeline?",
+          "id": "sec-15",
+          "title": "36. How can Composer orchestrate a multi-step ETL pipeline?",
           "type": "interview_question",
           "badge": "Q36",
           "sourcePages": [
-            18
+            18,
+            19
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -4577,40 +4110,17 @@
             {
               "kind": "subheading",
               "text": "tasks in a DAG. For example"
-            }
-          ]
-        },
-        {
-          "id": "sec-18",
-          "title": "1. Extract: first task pulls raw data from sources like GCS, APIs, or databases. I can use",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            18
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Extract: first task pulls raw data from sources like GCS, APIs, or databases. I can use operators such as GCSToGCSOperator, MySqlToGCSOperator, or even custom PythonOperators."
+              ]
+            },
             {
               "kind": "paragraph",
-              "text": "operators such as GCSToGCSOperator, MySqlToGCSOperator, or even custom PythonOperators."
-            }
-          ]
-        },
-        {
-          "id": "sec-19",
-          "title": "2. 3. 4. the DAG as complete. Transform: next tasks process and clean the data. This can be a Spark job on Dataproc,",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            18
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "a batch Dataflow template, or even BigQuery SQL transformations. Composer triggers these jobs, waits for them to finish, and moves to the next step."
+              "text": "2. 3. 4. the DAG as complete. Transform: next tasks process and clean the data. This can be a Spark job on Dataproc, a batch Dataflow template, or even BigQuery SQL transformations. Composer triggers these jobs, waits for them to finish, and moves to the next step."
             },
             {
               "kind": "paragraph",
@@ -4619,37 +4129,18 @@
             {
               "kind": "paragraph",
               "text": "Validation: I usually add checks, like row counts or schema validation, before marking"
-            }
-          ]
-        },
-        {
-          "id": "sec-20",
-          "title": "5. Notifications: optional steps send success/failure alerts via email, Slack, or Pub/Sub.",
-          "type": "coding-problem",
-          "badge": "Q5",
-          "sourcePages": [
-            18
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Notifications: optional steps send success/failure alerts via email, Slack, or Pub/Sub."
+              ]
+            },
             {
               "kind": "paragraph",
-              "text": "The benefit is that Composer lets me clearly define dependencies between steps (load happens only if transform succeeds, etc.), manage retries for each task, and monitor the pipeline end-to-end. It turns a complex ETL flow into a reliable, automated DAG that can run daily, hourly, or on-demand."
-            }
-          ]
-        },
-        {
-          "id": "sec-21",
-          "title": "What is the difference between ETL vs ELT in Composer workflows?",
-          "type": "interview_question",
-          "badge": "Q37",
-          "sourcePages": [
-            19
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
+              "text": "The benefit is that Composer lets me clearly define dependencies between steps (load happens only if transform succeeds, etc.), manage retries for each task, and monitor the pipeline end-to-end. It turns a complex ETL flow into a reliable, automated DAG that can run daily, hourly, or on-demand. 37. What is the difference between ETL vs ELT in Composer workflows?"
+            },
             {
               "kind": "paragraph",
               "text": "ETL means Extract → Transform → Load. In this style, I first pull the raw data out of the source (Extract), then apply transformations outside the warehouse, usually using Dataflow, Dataproc, or Spark (Transform), and finally load the cleaned and shaped data into BigQuery (Load). Composer orchestrates this by chaining these steps as separate tasks in the DAG. This approach is useful if transformations are heavy, require distributed compute, or if the warehouse should only store clean data."
@@ -4665,8 +4156,8 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "How would you orchestrate incremental loads in a pipeline with Composer?",
+          "id": "sec-16",
+          "title": "38. How would you orchestrate incremental loads in a pipeline with Composer?",
           "type": "interview_question",
           "badge": "Q38",
           "sourcePages": [
@@ -4686,25 +4177,8 @@
           ]
         },
         {
-          "id": "sec-23",
-          "title": "1. Extraction task queries the source system with a filter like WHERE last_updated >",
-          "type": "coding-problem",
-          "badge": "Q1",
-          "sourcePages": [
-            19
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "<last_run_time>. I can pass this value dynamically using Airflow macros (for example {{ ds }} for the execution date)."
-            }
-          ]
-        },
-        {
-          "id": "sec-24",
-          "title": "4. Finally, I merge into the target BigQuery table using a MERGE SQL statement. This way,",
+          "id": "sec-17",
+          "title": "4. Finally, I merge into the target BigQuery table using a MERGE SQL statement. This way, new rows are inserted and existing rows are updated.",
           "type": "coding-problem",
           "badge": "Q4",
           "sourcePages": [
@@ -4715,17 +4189,13 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "new rows are inserted and existing rows are updated."
-            },
-            {
-              "kind": "paragraph",
               "text": "Composer makes this repeatable by scheduling it daily or hourly, and it ensures each step runs in order. I also add checkpoints (like storing the last successful watermark in Composer Variables or GCS) so if a job fails, I don’t lose track of where to restart."
             }
           ]
         },
         {
-          "id": "sec-25",
-          "title": "How do you handle errors across multiple ETL steps in Composer?",
+          "id": "sec-18",
+          "title": "39. How do you handle errors across multiple ETL steps in Composer?",
           "type": "interview_question",
           "badge": "Q39",
           "sourcePages": [
@@ -4805,8 +4275,8 @@
           ]
         },
         {
-          "id": "sec-26",
-          "title": "How can you backfill missed DAG runs in Composer?",
+          "id": "sec-19",
+          "title": "44. How can you backfill missed DAG runs in Composer?",
           "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
@@ -4828,8 +4298,43 @@
               "ordered": false,
               "items": [
                 "Use the Airflow UI: I can go to the DAG runs page, pick past dates, and trigger them manually.",
-                "Use the CLI: I can run a backfill command with gcloud composer environments run <env> --location <region> dags backfill -- <dag_id> -s <start_date> -e <end_date>. This forces DAG runs for that date range. I usually use staging tables or flags to make sure backfilled data doesn’t overwrite production until I validate it. This gives me flexibility to replay history safely. 45. How can SLAs be defined for data pipeline tasks in Composer? In Composer, SLAs are like time promises for tasks. I can define an SLA by adding the sla parameter in the task. For example, if I expect a task to finish within 30 minutes, I can write sla=timedelta(minutes=30). Airflow will then track this, and if the task takes longer than expected, it marks it as an SLA miss. SLA misses can trigger alerts. I can set up sla_miss_callback in the DAG to send an email, push a Pub/Sub message, or post to Slack. This way, my team knows if a task is running slower than it should. Defining SLAs helps in real projects because business users often need guarantees, like “data must be available in BigQuery by 7 AM.” By putting SLAs in Composer, I can monitor if I’m meeting those expectations. 46. How do you configure the number of retries for a task in Composer? Retries are defined per task or globally in default_args. If I want a task to retry, I add the retries parameter, for example retries=3. I can also set a retry_delay, like"
+                "Use the CLI: I can run a backfill command with gcloud composer environments run <env> --location <region> dags backfill -- <dag_id> -s <start_date> -e <end_date>. This forces DAG runs for that date range. I usually use staging tables or flags to make sure backfilled data doesn’t overwrite production until I validate it. This gives me flexibility to replay history safely. 45. How can SLAs be defined for data pipeline tasks in Composer? In Composer, SLAs are like time promises for tasks. I can define an SLA by adding the sla parameter in the task. For example, if I expect a task to finish within 30 minutes, I can write"
               ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "sla=timedelta(minutes=30). Airflow will then track this, and if the task takes longer than",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "expected, it marks it as an SLA miss."
+            },
+            {
+              "kind": "paragraph",
+              "text": "SLA misses can trigger alerts. I can set up sla_miss_callback in the DAG to send an email, push a Pub/Sub message, or post to Slack. This way, my team knows if a task is running slower than it should."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Defining SLAs helps in real projects because business users often need guarantees, like “data must be available in BigQuery by 7 AM.” By putting SLAs in Composer, I can monitor if I’m meeting those expectations."
+            }
+          ]
+        },
+        {
+          "id": "sec-20",
+          "title": "46. How do you configure the number of retries for a task in Composer?",
+          "type": "interview_question",
+          "badge": "Q46",
+          "sourcePages": [
+            22
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Retries are defined per task or globally in default_args. If I want a task to retry, I add the retries parameter, for example retries=3. I can also set a retry_delay, like"
             },
             {
               "kind": "code",
@@ -4852,8 +4357,8 @@
           ]
         },
         {
-          "id": "sec-27",
-          "title": "How would you handle transient errors vs permanent errors in DAGs?",
+          "id": "sec-21",
+          "title": "47. How would you handle transient errors vs permanent errors in DAGs?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -4891,8 +4396,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "I set up alerts on multiple levels so failures are visible quickly"
+              "kind": "paragraph",
+              "text": "I set up alerts on multiple levels so failures are visible quickly:"
             },
             {
               "kind": "list",
@@ -4933,8 +4438,8 @@
           ]
         },
         {
-          "id": "sec-28",
-          "title": "Why should large payloads not be passed using XComs?",
+          "id": "sec-22",
+          "title": "52. Why should large payloads not be passed using XComs?",
           "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
@@ -4978,8 +4483,8 @@
           ]
         },
         {
-          "id": "sec-29",
-          "title": "What are best practices for sharing metadata between tasks in Composer?",
+          "id": "sec-23",
+          "title": "55. What are best practices for sharing metadata between tasks in Composer?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -5007,13 +4512,13 @@
                 "Prefer TaskFlow / XComArg for clarity: when using the TaskFlow API, XComArg and function annotations make intent clearer and reduce manual xcom_pull boilerplate.",
                 "Keep lifecycle and ownership clear: document what upstream task creates the value and which downstream tasks consume it; this avoids brittle DAG coupling. Following these makes metadata passing predictable, debuggable and safe. 56. How can you use Airflow variables to configure runtime parameters? Airflow Variables are my go-to for runtime config and small environment settings. Key points I mention in interviews:",
                 "Where to set them: Variables can be created via the Airflow UI (Admin -> Variables), via CLI, or programmatically (and in Composer you can use gcloud composer environments run ... variables -- ... to set them).",
-                "How to read them in code: use from airflow.models import Variable and then Variable.get(\"my_var\"). You can provide a default: default_var=\"default\"). For JSON configs use Variable.get(\"config\","
+                "How to read them in code: use from airflow.models import Variable and then Variable.get(\"my_var\"). You can provide a default:"
               ]
             },
             {
               "kind": "code",
               "language": "Text",
-              "code": "deserialize_json=True).",
+              "code": "default_var=\"default\"). For JSON configs use Variable.get(\"config\",\ndeserialize_json=True).",
               "origin": "text"
             },
             {
@@ -5046,20 +4551,15 @@
           ]
         },
         {
-          "id": "sec-30",
-          "title": "How can you pass different configs for dev, test, and prod environments?",
+          "id": "sec-24",
+          "title": "58. How can you pass different configs for dev, test, and prod environments?",
           "type": "interview_question",
           "badge": "Q58",
           "sourcePages": [
             29,
             30,
             31,
-            32,
-            33,
-            34,
-            35,
-            36,
-            37
+            32
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -5069,8 +4569,8 @@
               "text": "I separate environment config from DAG code so the same DAG can run in dev/test/prod with"
             },
             {
-              "kind": "subheading",
-              "text": "different settings. Common approaches I use"
+              "kind": "paragraph",
+              "text": "different settings. Common approaches I use:"
             },
             {
               "kind": "list",
@@ -5155,8 +4655,44 @@
               "items": [
                 "Email: In default_args, I set email=['team@example.com'] and email_on_failure=True. This way, if any task fails, Airflow sends an email with details. Composer uses the configured SMTP backend, so I just need to make sure SMTP is set up.",
                 "Slack: I use on_failure_callback on the DAG or task. This is a Python function that posts a message to Slack using a webhook or the Slack API. For example, I create a small Python function that formats the task ID, DAG ID, and error message, then sends it to the Slack channel.",
-                "Cloud Monitoring: Since Composer sends logs to Cloud Logging, I can also create an alerting policy in Cloud Monitoring that triggers when it sees a “Task failed” log entry. That alert can send notifications via email, Slack, PagerDuty, or SMS. In real projects, I usually combine email (for basic alerts) with Slack (for faster team visibility). For business-critical DAGs, I also set up Cloud Monitoring alerts to ensure failures are never missed. 64. How can you track pipeline execution time for SLA monitoring? In Composer, I can track execution time in a few ways. The simplest is to use the Airflow UI — it has a Gantt chart and a Duration view that show how long each task and DAG run took. This helps me see if tasks are running longer than usual. For formal SLA monitoring, I define sla parameters on critical tasks. For example, I might say sla=timedelta(minutes=30). If the task takes longer than 30 minutes, Airflow marks it as an SLA miss. I can also set up an sla_miss_callback to alert the team when that happens. Additionally, since Composer pushes logs and metrics into Cloud Logging and Cloud Monitoring, I can create dashboards and alerts to track DAG run duration and detect anomalies. This way, I get notified automatically if a DAG exceeds its normal runtime. 65. Why might you add custom logging in Composer DAGs? I add custom logging in Composer DAGs so that debugging and monitoring become easier. By default, Airflow logs system messages, but that often isn’t enough when I want to know what happened inside my pipeline."
+                "Cloud Monitoring: Since Composer sends logs to Cloud Logging, I can also create an alerting policy in Cloud Monitoring that triggers when it sees a “Task failed” log entry. That alert can send notifications via email, Slack, PagerDuty, or SMS. In real projects, I usually combine email (for basic alerts) with Slack (for faster team visibility). For business-critical DAGs, I also set up Cloud Monitoring alerts to ensure failures are never missed. 64. How can you track pipeline execution time for SLA monitoring? In Composer, I can track execution time in a few ways. The simplest is to use the Airflow UI — it has a Gantt chart and a Duration view that show how long each task and DAG run took. This helps me see if tasks are running longer than usual. For formal SLA monitoring, I define sla parameters on critical tasks. For example, I might say"
               ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "sla=timedelta(minutes=30). If the task takes longer than 30 minutes, Airflow marks it as an SLA",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "miss. I can also set up an sla_miss_callback to alert the team when that happens."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Additionally, since Composer pushes logs and metrics into Cloud Logging and Cloud Monitoring, I can create dashboards and alerts to track DAG run duration and detect anomalies. This way, I get notified automatically if a DAG exceeds its normal runtime."
+            }
+          ]
+        },
+        {
+          "id": "sec-25",
+          "title": "65. Why might you add custom logging in Composer DAGs?",
+          "type": "interview_question",
+          "badge": "Q65",
+          "sourcePages": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I add custom logging in Composer DAGs so that debugging and monitoring become easier. By default, Airflow logs system messages, but that often isn’t enough when I want to know what happened inside my pipeline."
             },
             {
               "kind": "subheading",

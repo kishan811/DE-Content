@@ -29,9 +29,9 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "1. Basic Commands:",
-              "type": "coding-problem",
-              "badge": "Q1",
+              "title": "Linux Commands Cheat Sheet 1. Basic Commands:",
+              "type": "concept",
+              "badge": "Topic",
               "sourcePages": [
                 2,
                 3
@@ -253,7 +253,7 @@
             },
             {
               "id": "sec-12",
-              "title": "13. Compression & Archiving",
+              "title": "13. Compression & Archiving Command Description Example tar Used to create or extract archive files, tar -cvzf archive.tar file.txt",
               "type": "coding-problem",
               "badge": "Q13",
               "sourcePages": [
@@ -264,7 +264,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Command Description Example tar Used to create or extract archive files, tar -cvzf archive.tar file.txt Common flags include -c (create), -x tar -xvzf archive.tar.gz (extract), -v (verbose), -z (gzip compression), and -f (specify archive file)."
+                  "text": "Common flags include -c (create), -x tar -xvzf archive.tar.gz (extract), -v (verbose), -z (gzip compression), and -f (specify archive file)."
                 },
                 {
                   "kind": "paragraph",
@@ -274,7 +274,7 @@
             },
             {
               "id": "sec-13",
-              "title": "14. Scheduling & Automation",
+              "title": "14. Scheduling & Automation Command Description Example cron Daemon to execute scheduled | (Runs automatically in the commands background) crontab Manage cron jobs crontab -e at Schedule a one-time job echo 'shutdown now' | at 10:00",
               "type": "coding-problem",
               "badge": "Q14",
               "sourcePages": [
@@ -285,15 +285,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Command Description Example"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "cron Daemon to execute scheduled | (Runs automatically in the"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "commands background) crontab Manage cron jobs crontab -e at Schedule a one-time job echo 'shutdown now' | at 10:00 batch Run commands when system load is echo './script.sh' | batch low sleep Delay for a specified time sleep 10s"
+                  "text": "batch Run commands when system load is echo './script.sh' | batch low sleep Delay for a specified time sleep 10s"
                 }
               ]
             },

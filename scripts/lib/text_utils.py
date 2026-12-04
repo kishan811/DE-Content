@@ -32,6 +32,18 @@ CHAR_TRANSLATIONS = str.maketrans({
     "\u2212": "-",
     "\u2043": "-",
     "\u00a0": " ",
+    # Cyrillic homoglyphs from Vision OCR on uppercase letters
+    "\u0410": "A",
+    "\u0412": "B",
+    "\u0415": "E",
+    "\u041a": "K",
+    "\u041c": "M",
+    "\u041d": "H",
+    "\u041e": "O",
+    "\u0420": "P",
+    "\u0421": "C",
+    "\u0422": "T",
+    "\u0425": "X",
 })
 
 # Space-split ligature phrases where PDFKit dropped ff/fi/fl/ffi/ffl into a space
@@ -291,6 +303,11 @@ def clean_line_text(text: str) -> str:
         return ""
     s = repair_ligatures(s)
     s = collapse_faux_bold(s)
+    # Pre-normalize unmistakable OCR Python identifier glitches so code detection recognizes them directly
+    if re.search(r"(?:^|\b)(?:def\s+1cm\(|1st\s*=|1st\.(?:pop|sort|append)\(|bubble_sort\(1st\)|len\(1st\)|Ist\s*=)", s):
+        s = re.sub(r"\b1st\b", "lst", s)
+        s = re.sub(r"\bIst\b", "lst", s)
+        s = re.sub(r"\b1cm\b", "lcm", s)
     return s.strip()
 
 

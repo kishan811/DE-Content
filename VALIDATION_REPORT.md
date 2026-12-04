@@ -4,34 +4,30 @@
 
 - **JSON Content Files Validated**: 29 / 29 (+ `miniProjectsData.js`: 14 projects)
 - **Total Documents Processed**: 136
-- **Semantic Sections Built**: 5050
-- **Code Blocks Extracted**: 3527 (`770` OCR-recovered)
-- **Languages Detected**: `Python` (1223), `SQL` (1142), `PySpark` (583), `Scala` (230), `Text` (199), `Bash` (139), `JavaScript` (5), `Java` (3), `JSON` (3)
-- **Structured Tables / Steps / Outputs**: 462 tables · 155 step sequences · 349 outputs
+- **Semantic Sections Built**: 4567
+- **Code Blocks Extracted**: 3596 (`769` OCR-recovered)
+- **Languages Detected**: `Python` (1211), `SQL` (1167), `PySpark` (610), `Scala` (237), `Text` (221), `Bash` (139), `JavaScript` (5), `Java` (3), `JSON` (3)
+- **Structured Tables / Steps / Outputs**: 462 tables · 179 step sequences · 347 outputs
 - **Critical Schema / Leak Errors**: **0**
-- **Quality / Review Warnings**: **763** across `59` source-flagged sections
+- **Quality / Review Warnings**: **801** across `60` source-flagged sections
 
 ## Warning Breakdown by Category
 
-- **PYTHON_SYNTAX**: 466
-- **UNBALANCED_BRACKETS**: 211
+- **PYTHON_SYNTAX**: 496
+- **UNBALANCED_BRACKETS**: 218
 - **SOURCE_REVIEW_FLAG**: 68
 - **PYTHON_INDENT**: 12
 - **DANGLING_LABEL**: 3
 - **LANG_LABEL**: 3
+- **DUPLICATE_SECTION**: 1
 
 ## Detailed Review Items (Top 60)
 
-- **[UNBALANCED_BRACKETS]** `docs/data/core/data-modeling.json` → `data-modeling` (*RETURNS BOOLEAN*): Unmatched ')' in SQL: SELECT 1 FROM Order_Items oi
-JOIN Orders o ON oi.order_
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*3. 4. Is Empty: Check if the stack is empty. Peek/Top: *): Line 2: expected an indented block |   def __init__(self):
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*3. 4. Is Empty: Check if the stack is empty. Peek/Top: *): Line 3: unindent does not match any outer indentation level |   def pop(self):
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*3. 4. Is Empty: Check if the queue is empty. Front: Ret*): Line 2: expected an indented block |   def __init__(self):
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*3. 4. Is Empty: Check if the queue is empty. Front: Ret*): Line 3: unindent does not match any outer indentation level |   def dequeue(self):
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*4. Search: Retrieves an element from the hash table usi*): Line 10: invalid syntax |       self.table[index] =
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*4. Search: Retrieves an element from the hash table usi*): Line 9: unindent does not match any outer indentation level |   def search(self, key):
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*1. 2. 3. 4. Insertion: Add a new node to the list (at h*): Line 2: unexpected indent |   while current.next:
-- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*1. 2. 3. 4. Insertion: Add a new node to the list (at h*): Line 2: unexpected indent |     while current and current.data != key:
+- **[UNBALANCED_BRACKETS]** `docs/data/core/data-warehousing.json` → `data-warehosuing` (*When to Use?*): Unmatched ')' in SQL: SELECT * FROM customers WHERE id = 100)
+- **[UNBALANCED_BRACKETS]** `docs/data/core/data-warehousing.json` → `data-warehosuing` (*When to Use?*): Unmatched ')' in SQL: SELECT SUM(revenue) FROM sales)
+- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*Why Use Stacks?*): Line 3: invalid syntax |     self.stack =
+- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*Why Use Queues?*): Line 3: invalid syntax |     self.queue =
+- **[PYTHON_SYNTAX]** `docs/data/core/dsa.json` → `dsa-notes` (*Why Use Hashing?*): Line 10: invalid syntax |       self.table[index] =
 - **[SOURCE_REVIEW_FLAG]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*PYSPARK CHEATSHEET*): OCR Python block near line 3 may reflect source clipping or OCR syntax discrepancy (unexpected indent).
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*PYSPARK CHEATSHEET*): Line 3: unexpected indent |                 Creating a Resilient Distributed Dataset (RD
 - **[SOURCE_REVIEW_FLAG]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*HANDLING MISSING DATA*): OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (invalid syntax).
@@ -47,11 +43,15 @@ JOIN Orders o ON oi.order_
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*TRANSFORMATIONS ON DSTREAMS*): Line 1: EOL while scanning string literal | spark.sql("CREATE TABLE IF NOT EXISTS employees (name STRING
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*TRANSFORMATIONS ON DSTREAMS*): Line 1: EOL while scanning string literal | spark.sql("CREATE TABLE employees (name STRING, age INT) PAR
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-cheatsheet` (*TRANSFORMATIONS ON DSTREAMS*): Line 1: EOL while scanning string literal | spark.sql("LOAD DATA LOCAL INPATH 'input/file/path' INTO TAB
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `scenario-based-q-a` (*1. Find the top N most frequent words in a large text f*): Line 1: invalid syntax | return the top N most common words.
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `scenario-based-q-a` (*10. Calculate Running Total of Stock Prices for Each Sy*): Line 3: invalid syntax | window_spec =
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `scenario-based-q-a` (*23. Replace Department Name 'Finance' with 'Financial S*): Line 2: EOL while scanning string literal | df_updated = df.withColumn("department", when(col("departmen
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `100-pyspark-functions` (*1. Create an empty DataFrame*): Line 4: invalid syntax | empty_df = spark.createDataFrame( , "id INT, name STRING")
-- **[SOURCE_REVIEW_FLAG]** `docs/data/core/pyspark.json` → `data-cleaning` (*Data Cleaning with Apache Spark*): OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (EOL while scanning string literal).
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `data-cleaning` (*Data Cleaning with Apache Spark*): Line 1: EOL while scanning string literal | aa_dfw_df = spark.read.format('csv').options(Header=True).lo
-- **[UNBALANCED_BRACKETS]** `docs/data/core/pyspark.json` → `data-cleaning` (*Data Cleaning with Apache Spark*): Unmatched ']' in PySpark: aa_dfw_df = spark.read.format('csv').options(Header=Tru
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `scenario-based-q-a` (*Q57. Problem Explanation:*): Line 2: invalid syntax | windowSpec =
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `scenario-based-q-a` (*Q63. Problem Explanation:*): Line 2: invalid syntax | windowSpec =
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `100-pyspark-functions` (*100 PYSPARK FUNCTIONS 1. Create an empty DataFrame*): Line 4: invalid syntax | empty_df = spark.createDataFrame( , "id INT, name STRING")
+- **[SOURCE_REVIEW_FLAG]** `docs/data/core/pyspark.json` → `data-cleaning` (*DATA CLEANING IN PYSPARK Data Cleaning with Apache Spark Spa*): OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (EOL while scanning string literal).
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `data-cleaning` (*DATA CLEANING IN PYSPARK Data Cleaning with Apache Spar*): Line 1: EOL while scanning string literal | aa_dfw_df = spark.read.format('csv').options(Header=True).lo
+- **[UNBALANCED_BRACKETS]** `docs/data/core/pyspark.json` → `data-cleaning` (*DATA CLEANING IN PYSPARK Data Cleaning with Apache Spar*): Unmatched ']' in PySpark: aa_dfw_df = spark.read.format('csv').options(Header=Tru
 - **[SOURCE_REVIEW_FLAG]** `docs/data/core/pyspark.json` → `data-cleaning` (*YARN*): OCR Python block near line 4 may reflect source clipping or OCR syntax discrepancy (invalid syntax).
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `data-cleaning` (*YARN*): Line 4: invalid syntax |   df = spark.read.format('csv').load('datafile').schema(sche
 - **[UNBALANCED_BRACKETS]** `docs/data/core/pyspark.json` → `data-cleaning` (*YARN*): Unclosed ([ in PySpark: schema = StructType([
@@ -74,14 +74,14 @@ annota
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `etl-processes-using-pyspark` (*21. Handling Nested and Complex Structures*): Line 1: unmatched ')' | F.rank().over(windowSpec))
 - **[UNBALANCED_BRACKETS]** `docs/data/core/pyspark.json` → `etl-processes-using-pyspark` (*21. Handling Nested and Complex Structures*): Unmatched ')' in PySpark: F.rank().over(windowSpec))
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `etl-processes-using-pyspark` (*28. Advanced Spark SQL Techniques*): Line 1: EOL while scanning string literal | df.createOrReplaceTempView('temp_view'); spark.sql('SELECT *
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Union and UnionByName transformation*): Line 6: EOL while scanning string literal | data_frame2 = spark.createDataFrame( [("Naveen", 91.123), ("
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*PYSPARK CONCEPTS Union and UnionByName transformation C*): Line 6: EOL while scanning string literal | data_frame2 = spark.createDataFrame( [("Naveen", 91.123), ("
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Employee_Name • Age • Department • Salary • 1 Nitya 28 *): Line 1: invalid syntax | Using cume_dist():
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Employee_Name • Age • Department • Salary • cume_dist •*): Line 1: invalid syntax | Using lag()
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Employee_Name • Age • Department • Salary • Lag •*): Line 1: invalid syntax | Using lead()
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Roll_No • Student_Name • Subject • Marks • row_number •*): Line 1: invalid syntax | Using rank()
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Roll_No • Student_Name • Subject • Marks • rank •*): Line 1: invalid syntax | Using percent_rank()
 - **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*date and timestamp functions in timestamp*): Line 9: EOL while scanning string literal | df = spark.createDataFrame([["1", "2019-07-01 12:01:19.000"]
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*2 2 2019-06-24*): Line 1: invalid syntax | Select top N rows from each group
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*employee_name • department • Salary •*): Line 2: invalid syntax | df1 = df.withColumn("row", row_number().over(windowSpec)) df
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*ID • NAME • Company • ID • salary • department •*): Line 1: EOL while scanning string literal | spark.sql("select * from student INNER JOIN department on st
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Filter Columns with None or Null Values*): Line 1: illegal target for annotation | df.filter(condition) : This function returns the new datafra
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Filter Columns with None or Null Values*): Line 1: illegal target for annotation | df.column_name.isNotNull() : This function is used to filter
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pysaprk-theory-56-q-a` (*DRIVER*): Line 2: invalid syntax | sc = SparkContext("local", "Spark") from pyspark import Spar
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pysaprk-theory-56-q-a` (*DRIVER*): Line 1: invalid syntax | sc.stop() print(sc.appName)
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pysaprk-theory-56-q-a` (*DRIVER*): Line 2: unexpected indent |                 rdd2 = rdd.coalesce(4)
-- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pysaprk-theory-56-q-a` (*DRIVER*): Line 1: invalid syntax | df1 =
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*id • to_date(input_timestamp) • 1 1 2019-07-01 2 2 2019*): Line 1: invalid syntax | Select top N rows from each group
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*employee_name • department • Salary • 1 Nitya Sales 300*): Line 2: invalid syntax | df1 = df.withColumn("row", row_number().over(windowSpec)) df
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*ID • NAME • Company • ID • salary • department •*): Line 2: EOL while scanning string literal | spark.sql("select * from student INNER JOIN department on st
+- **[PYTHON_SYNTAX]** `docs/data/core/pyspark.json` → `pyspark-concepts-overall` (*Filter Columns with None or Null Values the dataframes *): Line 1: illegal target for annotation | df.filter(condition) : This function returns the new datafra

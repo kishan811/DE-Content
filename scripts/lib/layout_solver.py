@@ -386,8 +386,34 @@ def solve_document_layout(rel_path: str, geom_doc: dict | None, ocr_doc: dict | 
         while ordered_page_items and re.match(r"^\d{1,3}$", ordered_page_items[-1]["t"]):
             ordered_page_items.pop()
 
-        for it in ordered_page_items:
+        for idx_it, it in enumerate(ordered_page_items):
             it["page"] = pg_num
+            nxt_t = ordered_page_items[idx_it + 1]["t"].strip() if idx_it + 1 < len(ordered_page_items) else ""
+            # Split inline SQL SELECT clause glued to prose ("... use the SELECT DeptID, MAX(Salary) MAX()..." + next "FROM Employee")
+            if not re.match(r"^(?:SELECT|WITH|INSERT|UPDATE|DELETE|CREATE)\b", it["t"], re.I):
+                m_tail_sql = re.match(
+                    r"^(.+?)\s+(SELECT\s+(?:\*(?:\s+FROM\b.*)?|DISTINCT\s+\S+(?:\s*,\s*\S+)*(?:\s+FROM\b.*)?|(?:[A-Za-z_]\w*(?:\s*\([^)]*\))?)(?:\s*,\s*(?:[A-Za-z_]\w*(?:\s*\([^)]*\))?|\*))*\s*(?:FROM\b.*)?))$",
+                    it["t"],
+                )
+                if m_tail_sql and (re.search(r"\bFROM\b", m_tail_sql.group(2), re.I) or re.match(r"^FROM\b", nxt_t, re.I)):
+                    pref_sql, sql_tail = m_tail_sql.group(1).strip(), m_tail_sql.group(2).strip()
+                    if len(pref_sql) >= 5:
+                        events.append({"kind": "line", **{**it, "t": pref_sql}})
+                        events.append({"kind": "line", **{**it, "t": sql_tail, "m": True}})
+                        continue
+                if re.match(r"^FROM\b", nxt_t, re.I):
+                    m_mid_sql = re.search(
+                        r"\b(SELECT\s+(?:\*|DISTINCT\s+[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*|(?:[A-Za-z_]\w*\s*\([^)]*\)|[A-Za-z_]\w*)(?:\s*,\s*(?:[A-Za-z_]\w*\s*\([^)]*\)|[A-Za-z_]\w*))*))\s+",
+                        it["t"],
+                    )
+                    if m_mid_sql:
+                        sql_chunk = m_mid_sql.group(1).strip()
+                        prose_clean = (it["t"][:m_mid_sql.start()] + " " + it["t"][m_mid_sql.end():]).strip()
+                        prose_clean = re.sub(r"\s{2,}", " ", prose_clean)
+                        if prose_clean:
+                            events.append({"kind": "line", **{**it, "t": prose_clean}})
+                        events.append({"kind": "line", **{**it, "t": sql_chunk, "m": True}})
+                        continue
             # Split out faux-bold duplicated Q&A or Topic headings glued onto the end/middle of another PDFKit line
             m_inline_q = re.search(r"^(.*?)\s+([A-Z][^?.!\n]{8,160}\?)\s+\2(.*)$", it["t"])
             if m_inline_q and m_inline_q.group(1).strip():
@@ -397,7 +423,9 @@ def solve_document_layout(rel_path: str, geom_doc: dict | None, ocr_doc: dict | 
                 if tail:
                     events.append({"kind": "line", **{**it, "t": tail}})
                 continue
-            m_inline_hdr = re.search(r"^(.*?[\.\)\:,;])\s+((?:Advantages\s+and\s+Disadvantages\s+of|What\s+(?:is|are)\s+|How\s+(?:to|do|does|can)\s+)[A-Za-z0-9\s\-(),?/]+)$", it["t"])
+            m_inline_hdr = None
+            if not re.match(r"^(?:Question\s+\d+|Q\d+[\.:]|\d{1,4}[\.\)]|[•◦*-])", it["t"].lstrip(), re.I):
+                m_inline_hdr = re.search(r"^(.*?[\.\)\:,;])\s+((?:Advantages\s+and\s+Disadvantages\s+of|What\s+is\s+|Difference\s+[Bb]etween\s+)[A-Za-z0-9\s\-(),?/]+)$", it["t"])
             if m_inline_hdr and len(m_inline_hdr.group(1).strip()) >= 25:
                 prefix, h_txt = m_inline_hdr.group(1).strip(), m_inline_hdr.group(2).strip()
                 events.append({"kind": "line", **{**it, "t": prefix}})

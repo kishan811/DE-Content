@@ -25,8 +25,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. Your company wants to separate raw, curated, and analytics data zones in GCS. How",
-          "type": "coding-problem",
+          "title": "1. Your company wants to separate raw, curated, and analytics data zones in GCS. How would you design the bucket/folder structure?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2
@@ -34,10 +34,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you design the bucket/folder structure?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with the goals up front: immutability for raw, discoverability and schema stability for curated, and fast query/layout for analytics. Those goals drive the namespace and access model - raw needs write-once, append-only paths; curated needs partitioned columnar layouts and metastore registration; analytics needs formats and locations optimized for the query engine (BigQuery, Presto, etc.). Keep the structure predictable so automation and manual consumers can find data without guessing."
@@ -70,8 +66,8 @@
         },
         {
           "id": "sec-2",
-          "title": "2. A project requires storing data for users across multiple regions. How would you decide",
-          "type": "coding-problem",
+          "title": "2. A project requires storing data for users across multiple regions. How would you decide between regional and multi-regional buckets?",
+          "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
             3
@@ -79,10 +75,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "between regional and multi-regional buckets?"
-            },
             {
               "kind": "paragraph",
               "text": "Make the decision from three primary axes: compliance/residency, latency & performance, and cost/operational complexity. If regulation or contracts require data to remain inside a particular country/region, pick a regional bucket in that specific location - compliance trumps everything. Regional buckets give you clear geographic residency and are colocated with regional compute to avoid cross-region egress and offer predictable performance for local users."
@@ -107,8 +99,8 @@
         },
         {
           "id": "sec-3",
-          "title": "3. You need to batch-ingest daily flat files from an on-prem server into GCS. How would",
-          "type": "coding-problem",
+          "title": "3. You need to batch-ingest daily flat files from an on-prem server into GCS. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             4
@@ -116,10 +108,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d keep it simple and reliable: a daily pull or push from on-prem into a “raw” GCS path, wrapped with manifesting, validation, and idempotent promotion. On the on-prem side, I’d schedule an extraction job that lands flat files (CSV/TSV/JSON) into a staging folder with stable, timestamped names and a daily manifest listing expected files plus checksums (MD5/SHA256). That manifest becomes the contract for completeness and integrity."
@@ -144,8 +132,8 @@
         },
         {
           "id": "sec-4",
-          "title": "4. Streaming IoT sensor data must land in GCS for further ETL. How would you implement",
-          "type": "coding-problem",
+          "title": "4. Streaming IoT sensor data must land in GCS for further ETL. How would you implement this using Pub/Sub and Dataflow?",
+          "type": "interview_question",
           "badge": "Q4",
           "sourcePages": [
             5
@@ -153,10 +141,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this using Pub/Sub and Dataflow?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start at ingestion with Pub/Sub as the durable buffer. Each device (or edge gateway) publishes events to a topic with attributes like device_id, event_time, and site. If devices speak MQTT, I’d place a thin gateway (Cloud Run or a managed bridge) that authenticates devices, validates payloads, and forwards to Pub/Sub; otherwise, direct HTTPS publishing with service credentials works. Topics are partitioned by domain (e.g., telemetry, alerts) to keep schemas clean and consumers decoupled."
@@ -181,8 +165,8 @@
         },
         {
           "id": "sec-5",
-          "title": "5. You have CSV files in GCS that must be loaded into a partitioned BigQuery table. How",
-          "type": "coding-problem",
+          "title": "5. You have CSV files in GCS that must be loaded into a partitioned BigQuery table. How would you orchestrate this?",
+          "type": "interview_question",
           "badge": "Q5",
           "sourcePages": [
             6
@@ -190,10 +174,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you orchestrate this?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat this as a reliable, idempotent ETL DAG and use Airflow / Cloud Composer (or Workflows if you prefer a lighter orchestration) as the orchestrator. The DAG starts with a sensor that watches for a daily manifest or GCS prefix (using GCS notifications → Pub/Sub or an Airflow GCSPrefixSensor) so you only trigger when the expected files for a partition arrive. Using a manifest (list + checksums) makes completeness and retry logic much simpler than relying on “any object appears”."
@@ -228,8 +208,8 @@
         },
         {
           "id": "sec-6",
-          "title": "6. Analysts want to query data directly from GCS without ingestion. How would you set up",
-          "type": "coding-problem",
+          "title": "6. Analysts want to query data directly from GCS without ingestion. How would you set up federated queries?",
+          "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
             7
@@ -237,10 +217,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "federated queries?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d expose the GCS objects as BigQuery external (federated) tables so analysts can query them with SQL without copying data into BigQuery storage. Create external table definitions that point to your GCS URIs (wildcards allowed) and specify the correct format (CSV, Parquet, Avro, ORC, or newline-delimited JSON). For production use, prefer columnar formats (Parquet/Avro) over CSV for much better performance and lower query costs."
@@ -265,9 +241,9 @@
         },
         {
           "id": "sec-7",
-          "title": "Parquet. How would you design this Dataflow pipeline?",
+          "title": "7. You must read JSON files from GCS, transform them, and write the output back as Parquet. How would you design this Dataflow pipeline?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q7",
           "sourcePages": [
             8
           ],
@@ -298,8 +274,8 @@
         },
         {
           "id": "sec-8",
-          "title": "8. A streaming Dataflow pipeline is writing too many small files to GCS. How would you",
-          "type": "coding-problem",
+          "title": "8. A streaming Dataflow pipeline is writing too many small files to GCS. How would you optimize this?",
+          "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             9
@@ -307,10 +283,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "optimize this?"
-            },
             {
               "kind": "paragraph",
               "text": "First principle: small files usually mean too-frequent finalization. Move from per-record or verysmall-window writes to windowed, coalesced writes. Use Beam’s windowing and FileIO.write() (or WriteToFiles/Parquet sink) with reasonable window durations (e.g., 1–5 minutes or larger depending on latency tolerance) so each window produces a handful of larger files instead of thousands of tiny ones. Increase the allowed lateness carefully so late events still get placed correctly without exploding file counts."
@@ -335,7 +307,7 @@
         },
         {
           "id": "sec-9",
-          "title": "You are running Spark jobs on Dataproc. Would you use HDFS or GCS for storage? Why?",
+          "title": "9. You are running Spark jobs on Dataproc. Would you use HDFS or GCS for storage? Why?",
           "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
@@ -358,7 +330,17 @@
             },
             {
               "kind": "paragraph",
-              "text": "If you need transactional updates, ACID semantics or incremental ingestion patterns, I prefer using table formats (Hudi/Iceberg/Delta) on top of GCS rather than a persistent HDFS cluster. These formats provide snapshotting, upserts and compaction while keeping storage on GCS so you retain the cloud benefits and enable schema evolution and efficient reads by downstream engines."
+              "text": "If you need transactional updates, ACID semantics or incremental ingestion patterns, I prefer"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using table formats (Hudi/Iceberg/Delta) on top of GCS rather than a persistent HDFS cluster.",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "These formats provide snapshotting, upserts and compaction while keeping storage on GCS so you retain the cloud benefits and enable schema evolution and efficient reads by downstream engines."
             },
             {
               "kind": "paragraph",
@@ -368,8 +350,8 @@
         },
         {
           "id": "sec-10",
-          "title": "10. Your Spark job performance is poor because of thousands of small files in GCS. How",
-          "type": "coding-problem",
+          "title": "10. Your Spark job performance is poor because of thousands of small files in GCS. How would you fix it?",
+          "type": "interview_question",
           "badge": "Q10",
           "sourcePages": [
             11
@@ -377,10 +359,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you fix it?"
-            },
             {
               "kind": "paragraph",
               "text": "First, stop the root cause: change upstream producers or ETL to write larger files - batch writes, increase flush/rollover thresholds, and avoid per-record or tiny-window commits. If the producer is a streaming sink, increase window size or use batching so each sink write produces fewer, bigger files. Preventing tiny files is far cheaper and more effective than constantly compacting later."
@@ -405,8 +383,8 @@
         },
         {
           "id": "sec-11",
-          "title": "11. You need a DAG to trigger whenever a new file lands in GCS. How would you configure",
-          "type": "coding-problem",
+          "title": "11. You need a DAG to trigger whenever a new file lands in GCS. How would you configure it?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             12
@@ -414,10 +392,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d avoid polling sensors and use event-driven triggers: enable GCS object-change notifications that publish to a Pub/Sub topic whenever an object is finalized, and subscribe with a small Cloud Function (or Cloud Run service) that receives the Pub/Sub event. The Cloud Function’s job is lightweight: validate the event (bucket, prefix, metageneration/finalized state), optionally check file stability (size unchanged after a short wait), and then trigger the Composer/Airflow DAG with the object path as a parameter via the Airflow REST API or by publishing a trigger message to a DAG-specific Pub/Sub topic that an in-DAG sensor pulls. This keeps latency low and avoids expensive, long-running Airflow sensors."
@@ -442,8 +416,8 @@
         },
         {
           "id": "sec-12",
-          "title": "12. After ETL, processed files must be moved to an archive bucket. How would you design",
-          "type": "coding-problem",
+          "title": "12. After ETL, processed files must be moved to an archive bucket. How would you design the workflow in Composer?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             13
@@ -453,11 +427,17 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "the workflow in Composer?"
+              "text": "I’d make the archive move an explicit, final task in the ETL DAG that only runs on successful completion of all upstream tasks - that keeps semantics simple (success → archive, failure → keep for triage). The task should copy objects from the staging/raw prefix to the archive bucket"
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using the GoogleCloudStorageToCloudStorageOperator (or a small Python gcs client task) and",
+              "origin": "text"
             },
             {
               "kind": "paragraph",
-              "text": "I’d make the archive move an explicit, final task in the ETL DAG that only runs on successful completion of all upstream tasks - that keeps semantics simple (success → archive, failure → keep for triage). The task should copy objects from the staging/raw prefix to the archive bucket using the GoogleCloudStorageToCloudStorageOperator (or a small Python gcs client task) and then verify the copy by checksum or object size before deleting the source. Do copy-then-verifythen-delete rather than a blind rename to avoid accidental data loss."
+              "text": "then verify the copy by checksum or object size before deleting the source. Do copy-then-verifythen-delete rather than a blind rename to avoid accidental data loss."
             },
             {
               "kind": "paragraph",
@@ -479,9 +459,9 @@
         },
         {
           "id": "sec-13",
-          "title": "Avro, and why?",
+          "title": "13. A downstream ML pipeline requires columnar storage. Would you choose Parquet or Avro, and why?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q13",
           "sourcePages": [
             14
           ],
@@ -512,8 +492,8 @@
         },
         {
           "id": "sec-14",
-          "title": "14. You are ingesting logs in JSON but queries are slow. How would you improve",
-          "type": "coding-problem",
+          "title": "14. You are ingesting logs in JSON but queries are slow. How would you improve performance with file format and compression?",
+          "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
             15
@@ -521,10 +501,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "performance with file format and compression?"
-            },
             {
               "kind": "paragraph",
               "text": "First, stop querying raw JSON blobs directly. JSON is convenient for ingestion but expensive to parse and scan repeatedly. Convert the logs to a columnar format (Parquet or ORC) as early in the pipeline as possible - ideally in the ETL stage - so queries can read only needed columns, benefit from predicate pushdown, and avoid expensive runtime JSON parsing. If you need schema evolution, stage in Avro or keep a schema registry, then write Parquet for query."
@@ -549,8 +525,8 @@
         },
         {
           "id": "sec-15",
-          "title": "15. You must store daily transactions in GCS for BigQuery ingestion. How would you design",
-          "type": "coding-problem",
+          "title": "15. You must store daily transactions in GCS for BigQuery ingestion. How would you design partitioned directories?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             16,
@@ -559,10 +535,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "partitioned directories?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a clear, consistent, Hive-style partition layout keyed by the event or business date that BigQuery will use as the partition column - for example gs://bucket/raw/transactions/source=<src>/year=YYYY/month=MM/day=DD/. This makes it trivial for ETL jobs and BigQuery load jobs to target a single day with a simple wildcard, and it maps naturally to partitioned tables so partition pruning works end-to-end. Keep the partition key based on event time (or business date) rather than ingestion time unless you have a strong reason otherwise."
@@ -617,8 +589,8 @@
         },
         {
           "id": "sec-16",
-          "title": "17. You need to design a GCS data lake with raw, curated, and analytics zones. How would",
-          "type": "coding-problem",
+          "title": "17. You need to design a GCS data lake with raw, curated, and analytics zones. How would you implement it?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             18
@@ -626,10 +598,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement it?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d start by creating a clear physical and logical separation: either one environment bucket with top-level prefixes (/raw/, /curated/, /analytics/) or three buckets (proj-raw, proj-curated, projanalytics) if you need stricter IAM, CMEK, or VPC-SC boundaries. Use the simpler single-bucket layout when policies are uniform and the multi-bucket approach when you must enforce isolation, different retention rules, or billing segmentation. Name and label everything consistently so automation and people can find data without guessing."
@@ -654,8 +622,8 @@
         },
         {
           "id": "sec-17",
-          "title": "18. Your team wants schema-on-read flexibility in the raw zone but schema enforcement",
-          "type": "coding-problem",
+          "title": "18. Your team wants schema-on-read flexibility in the raw zone but schema enforcement in the curated zone. How would you design this?",
+          "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
             19
@@ -663,10 +631,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "in the curated zone. How would you design this?"
-            },
             {
               "kind": "paragraph",
               "text": "Make schema-on-read the explicit contract for raw: accept whatever the producer sends, store the original payload and keep a metadata manifest describing observed fields, producer version, and checksum. Don’t mutate raw objects. Provide lightweight validation utilities that consumers can run when they need to interpret raw (for example a schema-discovery job that infers types and records anomalies), but keep raw accessible strictly to ETL/service accounts and auditors - analysts should not write back into raw."
@@ -691,8 +655,8 @@
         },
         {
           "id": "sec-18",
-          "title": "19. You want to trigger Dataflow whenever a new file arrives in GCS. How would you build",
-          "type": "coding-problem",
+          "title": "19. You want to trigger Dataflow whenever a new file arrives in GCS. How would you build this event-driven pipeline?",
+          "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
             20
@@ -700,10 +664,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "this event-driven pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with eventing: enable GCS object notifications to publish OBJECT_FINALIZE events to a Pub/Sub topic. This ensures you only react once the upload completes (avoid partial files). Use a small Cloud Function or Cloud Run service subscribed to that topic as the lightweight front door - it receives the event, validates bucket/prefix/filename against your expected contract, and normalizes the payload (include bucket, name, generation, size, eventTime) before taking action."
@@ -728,8 +688,8 @@
         },
         {
           "id": "sec-19",
-          "title": "20. Some GCS event notifications are failing. How would you design error handling and",
-          "type": "coding-problem",
+          "title": "20. Some GCS event notifications are failing. How would you design error handling and retries?",
+          "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
             21
@@ -737,10 +697,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "retries?"
-            },
             {
               "kind": "paragraph",
               "text": "Assume failures are normal and design a resilient pipeline: first, rely on Pub/Sub delivery guarantees. Use a Pub/Sub subscription with appropriate ack deadlines and retry policy; pushmode subscriptions should ack only after Cloud Function validation succeeds. If the function fails transiently, Pub/Sub will redeliver; if failures persist, configure a dead-letter Pub/Sub topic"
@@ -771,8 +727,8 @@
         },
         {
           "id": "sec-20",
-          "title": "21. A business needs near real-time updates in GCS from Pub/Sub messages. How would",
-          "type": "coding-problem",
+          "title": "21. A business needs near real-time updates in GCS from Pub/Sub messages. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q21",
           "sourcePages": [
             22
@@ -780,10 +736,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use Pub/Sub as the durable ingestion layer and run a streaming Dataflow job as the primary mover to write batches to GCS. The Dataflow pipeline subscribes to the Pub/Sub topic, parses and validates messages, and groups them by a small, configurable window (for example 30s– 2min depending on SLA) so we produce compact files instead of tiny objects. Windowing gives you a good compromise between latency and file-size efficiency while keeping downstream ETL simple."
@@ -808,8 +760,8 @@
         },
         {
           "id": "sec-21",
-          "title": "22. A daily batch job loads millions of records into GCS. How would you explain when",
-          "type": "coding-problem",
+          "title": "22. A daily batch job loads millions of records into GCS. How would you explain when batch is better than streaming?",
+          "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
             23
@@ -817,10 +769,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "batch is better than streaming?"
-            },
             {
               "kind": "paragraph",
               "text": "Batch is the right choice when latency requirements are lax (minutes to hours) and you can amortize overhead across many records - if you load millions of records once a day, a single well-optimized batch job will be far more cost- and resource-efficient than keeping a streaming pipeline running 24/7. Batch lets you coalesce work, compact outputs into large files, and avoid the small-file and coordination headaches streaming can introduce at scale."
@@ -884,8 +832,8 @@
         },
         {
           "id": "sec-23",
-          "title": "24. A file upload to GCS is incomplete or corrupted. How would you detect and handle it in",
-          "type": "coding-problem",
+          "title": "24. A file upload to GCS is incomplete or corrupted. How would you detect and handle it in your pipeline?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             25,
@@ -894,10 +842,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "your pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "Design the ingestion contract so uploads are finalized atomically and observable: producers should either upload to a staging prefix (e.g., .../_tmp/...) and then move/rename to the final prefix once complete, or provide a manifest that lists all objects and their checksums. Use GCS OBJECT_FINALIZE events (not OBJECT_METADATA_UPDATE) to trigger processing, and in your trigger verify object metadata (size, crc32c/md5Hash, generation) before accepting the file for ETL - those fields let you detect zero-byte, truncated or tampered files quickly."
@@ -955,8 +899,8 @@
         },
         {
           "id": "sec-24",
-          "title": "26. Your Dataflow pipeline writes thousands of tiny files to GCS. What strategies would",
-          "type": "coding-problem",
+          "title": "26. Your Dataflow pipeline writes thousands of tiny files to GCS. What strategies would you apply to compact them?",
+          "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
             27
@@ -964,10 +908,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you apply to compact them?"
-            },
             {
               "kind": "paragraph",
               "text": "First, fix the sink behavior: change windowing/triggering so writes are coarser-grained. Use Beam/Dataflow windowing with reasonable durations (e.g., 1–5 minutes or longer depending on latency needs) and set triggers that reduce finalization frequency. That alone often collapses many tiny files into a handful of larger ones per window."
@@ -992,8 +932,8 @@
         },
         {
           "id": "sec-25",
-          "title": "27. You need raw files kept for 7 days and then automatically archived. How would you",
-          "type": "coding-problem",
+          "title": "27. You need raw files kept for 7 days and then automatically archived. How would you configure GCS lifecycle rules?",
+          "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
             28
@@ -1001,10 +941,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "configure GCS lifecycle rules?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d configure an object lifecycle management policy on the raw bucket. The policy would have a rule that applies to all objects (or just the raw/ prefix if you’re using a shared bucket) with the condition age > 7 days. The action for that rule would be to SetStorageClass → move the files into a cheaper archival tier like Nearline, Coldline, or Archive depending on access requirements. For example, if analysts occasionally reprocess the raw data, Nearline (30-day minimum) is a good fit; if the files are rarely touched after 7 days, Coldline or Archive would save more."
@@ -1053,8 +989,8 @@
         },
         {
           "id": "sec-28",
-          "title": "28. Temporary staging data in GCS must be deleted automatically after ETL runs. How",
-          "type": "coding-problem",
+          "title": "28. Temporary staging data in GCS must be deleted automatically after ETL runs. How would you set this up?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             29
@@ -1062,10 +998,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you set this up?"
-            },
             {
               "kind": "paragraph",
               "text": "For ephemeral staging, the simplest option is to apply a lifecycle delete rule to the staging/ prefix. Configure a lifecycle policy with a condition like age > 1 or even createdBefore if you"
@@ -1096,7 +1028,7 @@
         },
         {
           "id": "sec-29",
-          "title": "You need to migrate a Hadoop data lake into GCS. How would you plan the migration?",
+          "title": "29. You need to migrate a Hadoop data lake into GCS. How would you plan the migration?",
           "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
@@ -1129,8 +1061,8 @@
         },
         {
           "id": "sec-30",
-          "title": "30. Your ML pipeline requires storing feature sets in GCS before training in Vertex AI. How",
-          "type": "coding-problem",
+          "title": "30. Your ML pipeline requires storing feature sets in GCS before training in Vertex AI. How would you design this workflow?",
+          "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
             31
@@ -1140,11 +1072,17 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "would you design this workflow?"
+              "text": "Design with reproducibility and low-latency serving in mind. Compute features (batch or streaming) using Dataflow/Dataproc depending on workload, and write canonical, versioned feature snapshots to GCS in a query- and ML-friendly format. For tabular features prefer columnar Parquet for offline training (good for Spark/Pandas) or TFRecord/TFExample for TensorFlow pipelines - pick the format that the training framework reads most efficiently."
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "Partition by date/run and include metadata (run-id, schema version, provenance JSON) next to",
+              "origin": "text"
             },
             {
               "kind": "paragraph",
-              "text": "Design with reproducibility and low-latency serving in mind. Compute features (batch or streaming) using Dataflow/Dataproc depending on workload, and write canonical, versioned feature snapshots to GCS in a query- and ML-friendly format. For tabular features prefer columnar Parquet for offline training (good for Spark/Pandas) or TFRecord/TFExample for TensorFlow pipelines - pick the format that the training framework reads most efficiently. Partition by date/run and include metadata (run-id, schema version, provenance JSON) next to the snapshot so you can reproduce training datasets exactly."
+              "text": "the snapshot so you can reproduce training datasets exactly."
             },
             {
               "kind": "paragraph",
@@ -1172,7 +1110,7 @@
       "category": "Google Cloud Storage",
       "kind": "",
       "pageCount": 23,
-      "sectionCount": 38,
+      "sectionCount": 45,
       "source": {
         "document": "GCP/GCP SERVICES/GOOGLE CLOUD STORAGE/THEORY Q&A.pdf",
         "pageCount": 23,
@@ -1183,8 +1121,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. What are the best practices for naming buckets and folder structures in a GCS-based",
-          "type": "coding-problem",
+          "title": "1. What are the best practices for naming buckets and folder structures in a GCS-based data lake?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2,
@@ -1194,17 +1132,11 @@
             6,
             7,
             8,
-            9,
-            10,
-            11
+            9
           ],
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "data lake?"
-            },
             {
               "kind": "paragraph",
               "text": "When I design a GCS data lake, I try to make the bucket names and folder structures very clear and consistent so that anyone can understand what’s inside. Buckets are global, so I usually include project name, environment, region, and data domain in the name. For example: projectprod-us-central1-datalake. This makes it easy to know which project and region the bucket belongs to."
@@ -1238,8 +1170,8 @@
               "text": "Processed zone is for aggregated or transformed data, like ready-to-use datasets for reporting, dashboards, or machine learning."
             },
             {
-              "kind": "subheading",
-              "text": "By separating zones, I can"
+              "kind": "paragraph",
+              "text": "By separating zones, I can:"
             },
             {
               "kind": "list",
@@ -1283,8 +1215,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "A few strategies help optimize performance and cost"
+              "kind": "paragraph",
+              "text": "A few strategies help optimize performance and cost:"
             },
             {
               "kind": "list",
@@ -1295,17 +1227,199 @@
                 "Use sharding wisely. Dataflow lets me control the number of output shards. More shards increase parallelism, but too many create small files. A balance is needed based on data size.",
                 "Compress text outputs (GZIP) to reduce storage and network costs.",
                 "Place GCS buckets in the same region as the Dataflow job to avoid cross-region egress.",
-                "Monitor pipeline logs to catch backpressure or retries, which can cause duplicate file writes. By tuning these, I can make sure the sink is efficient, cost-effective, and easy to use for downstream systems. 21. Why is GCS typically used instead of HDFS as storage in Dataproc? The main reason is that GCS is fully managed and highly scalable, while HDFS is tied to the cluster. With HDFS, when the Dataproc cluster is deleted, the data stored in it also goes away unless I move it out. With GCS, the data lives independently of the cluster, so I can create ephemeral clusters on demand to process data and shut them down later without losing storage. GCS also gives durability, high availability, and cheaper storage compared to managing HDFS disks. On top of that, it integrates natively with other GCP services like BigQuery and Dataflow, making it more versatile for pipelines. That’s why Dataproc clusters are usually configured with GCS as the main storage layer instead of HDFS. 22. How does Dataproc read and write data directly from GCS? Dataproc uses a connector called the GCS Hadoop connector (sometimes referred to as the gs:// connector). This allows Spark, Hive, and Hadoop jobs on Dataproc to treat GCS buckets like a native filesystem. So instead of hdfs:// paths, I just use gs:// paths in code or configuration. For example, Spark can read with spark.read.parquet(\"gs://bucket/data/\") or write with df.write.json(\"gs://bucket/output/\"). Behind the scenes, the connector handles authentication, parallel I/O, and retries, so jobs can work with GCS just like HDFS. 23. What are the trade-offs between HDFS and GCS in Spark jobs? HDFS is faster for very small, frequent reads and writes because it is tightly coupled with the cluster’s local disks and supports low-latency operations. GCS, being an object store, has slightly higher latency for metadata operations and doesn’t support features like append. But the trade-off is that GCS is much more scalable, durable, and cost-effective. With HDFS, I need to manage disk capacity, replication, and backups, while with GCS all of that is handled automatically. So the trade-off is: use HDFS if ultra-low latency is required and the cluster is long-lived. Use GCS for almost all other cases because it gives persistence beyond the cluster, scales effortlessly, and is cheaper to maintain. 24. How does the small-file problem affect Dataproc jobs with GCS? The small-file problem happens when there are thousands or millions of tiny files stored in GCS. Each file access in GCS has overhead, so Spark jobs end up spending more time listing and opening files than actually processing data. This causes high job latency, stragglers, and sometimes even job failures due to too many metadata operations. For example, if log data is written as one file per event, Dataproc jobs will run very slowly when aggregating those logs. A better practice is to batch small files into larger ones, like 100MB–1GB per file, before storing them in GCS. This way, Spark can process data in parallel without wasting time on excessive file operations. 25. Why are Parquet or ORC preferred formats when storing processed data in GCS for Spark? Parquet and ORC are columnar formats, which means they store data by columns instead of rows. This makes them very efficient for analytical queries where Spark jobs only need a few columns. Reading fewer columns reduces I/O and speeds up processing. They also support compression and encoding techniques that reduce file size and improve scan performance. Another advantage is that they preserve schema and support nested structures, which makes data easier to integrate with BigQuery and other downstream tools. Compared to CSV or JSON, which are row-based and uncompressed, Parquet and ORC use less storage, are faster to read, and are better optimized for parallel processing. That’s why they are the standard choice for storing curated or processed data in GCS for Spark workloads. 26. How can you trigger a Composer DAG when a new file lands in GCS? The common way is to use GCS-to-Pub/Sub notifications. I enable notifications on the bucket so that whenever a new file is uploaded, a Pub/Sub message is published. Then I configure my Composer environment to listen to that Pub/Sub topic using a TriggerDagRunOperator or a sensor. This way, the DAG is triggered automatically when new data arrives. Another option is to use a GCSObjectExistenceSensor or GCSObjectUpdateSensor inside the DAG, but that involves polling, which is less efficient. The Pub/Sub-triggered approach is event- driven and preferred for near real-time pipelines. 27. What operator would you use to move files across buckets after processing? I would use the GCSToGCSOperator in Airflow (Composer). This operator allows me to copy or move objects between buckets or within the same bucket. For example, after ETL is complete, I can move the processed file from a staging bucket to an archive bucket. If I only need to delete or clean up files, I can also use the GCSDeleteObjectsOperator. But for moving between buckets, GCSToGCSOperator is the right choice. 28. Why might you archive raw data into another bucket after ETL? Archiving raw data provides a safety net. If something goes wrong in the ETL process or downstream consumers report issues, I can always go back to the original unmodified data. Keeping raw data separate also helps with compliance, auditing, and replaying pipelines in case of schema changes or new business logic. Archiving into a different bucket also allows me to apply cheaper storage classes like Nearline or Coldline, so I save costs while still retaining the raw data for future use. This separation between raw and processed zones makes the pipeline more reliable and easier to maintain. 29. How can you enforce schema validation in Composer DAGs with GCS ingestion? Inside the DAG, I can add a validation task before loading data. For example, I can use a PythonOperator to check if the incoming file matches the expected schema. The script can validate field names, data types, mandatory columns, and even row counts. Another approach is to call a Dataflow job from Composer that validates schema during ingestion. If the schema does not match, the DAG can stop further tasks and alert the team. By enforcing schema validation in the DAG, I make sure that only correct and compatible data gets loaded into the curated or processed zones, reducing the risk of failures later. 30. How would you orchestrate a pipeline from GCS → BigQuery using Composer?"
+                "Monitor pipeline logs to catch backpressure or retries, which can cause duplicate file writes. By tuning these, I can make sure the sink is efficient, cost-effective, and easy to use for downstream systems. 21. Why is GCS typically used instead of HDFS as storage in Dataproc? The main reason is that GCS is fully managed and highly scalable, while HDFS is tied to the cluster. With HDFS, when the Dataproc cluster is deleted, the data stored in it also goes away unless I move it out. With GCS, the data lives independently of the cluster, so I can create ephemeral clusters on demand to process data and shut them down later without losing storage. GCS also gives durability, high availability, and cheaper storage compared to managing HDFS disks. On top of that, it integrates natively with other GCP services like BigQuery and Dataflow, making it more versatile for pipelines. That’s why Dataproc clusters are usually configured with GCS as the main storage layer instead of HDFS. 22. How does Dataproc read and write data directly from GCS? Dataproc uses a connector called the GCS Hadoop connector (sometimes referred to as the gs:// connector). This allows Spark, Hive, and Hadoop jobs on Dataproc to treat GCS buckets like a native filesystem. So instead of hdfs:// paths, I just use gs:// paths in code or configuration. For example, Spark can read with spark.read.parquet(\"gs://bucket/data/\") or write with"
               ]
             },
             {
-              "kind": "subheading",
-              "text": "I would design the DAG with the following steps"
+              "kind": "code",
+              "language": "PySpark",
+              "code": "df.write.json(\"gs://bucket/output/\"). Behind the scenes, the connector handles authentication,",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "parallel I/O, and retries, so jobs can work with GCS just like HDFS."
             }
           ]
         },
         {
           "id": "sec-2",
+          "title": "23. What are the trade-offs between HDFS and GCS in Spark jobs?",
+          "type": "interview_question",
+          "badge": "Q23",
+          "sourcePages": [
+            10
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "HDFS is faster for very small, frequent reads and writes because it is tightly coupled with the cluster’s local disks and supports low-latency operations. GCS, being an object store, has slightly higher latency for metadata operations and doesn’t support features like append."
+            },
+            {
+              "kind": "paragraph",
+              "text": "But the trade-off is that GCS is much more scalable, durable, and cost-effective. With HDFS, I need to manage disk capacity, replication, and backups, while with GCS all of that is handled automatically."
+            },
+            {
+              "kind": "paragraph",
+              "text": "So the trade-off is: use HDFS if ultra-low latency is required and the cluster is long-lived. Use GCS for almost all other cases because it gives persistence beyond the cluster, scales effortlessly, and is cheaper to maintain."
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "24. How does the small-file problem affect Dataproc jobs with GCS?",
+          "type": "interview_question",
+          "badge": "Q24",
+          "sourcePages": [
+            10
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "The small-file problem happens when there are thousands or millions of tiny files stored in GCS. Each file access in GCS has overhead, so Spark jobs end up spending more time listing and opening files than actually processing data. This causes high job latency, stragglers, and sometimes even job failures due to too many metadata operations."
+            },
+            {
+              "kind": "paragraph",
+              "text": "For example, if log data is written as one file per event, Dataproc jobs will run very slowly when aggregating those logs. A better practice is to batch small files into larger ones, like 100MB–1GB per file, before storing them in GCS. This way, Spark can process data in parallel without wasting time on excessive file operations."
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "25. Why are Parquet or ORC preferred formats when storing processed data in GCS for Spark?",
+          "type": "interview_question",
+          "badge": "Q25",
+          "sourcePages": [
+            10
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Parquet and ORC are columnar formats, which means they store data by columns instead of rows. This makes them very efficient for analytical queries where Spark jobs only need a few columns. Reading fewer columns reduces I/O and speeds up processing."
+            },
+            {
+              "kind": "paragraph",
+              "text": "They also support compression and encoding techniques that reduce file size and improve scan performance. Another advantage is that they preserve schema and support nested structures, which makes data easier to integrate with BigQuery and other downstream tools."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Compared to CSV or JSON, which are row-based and uncompressed, Parquet and ORC use less storage, are faster to read, and are better optimized for parallel processing. That’s why they are the standard choice for storing curated or processed data in GCS for Spark workloads."
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "26. How can you trigger a Composer DAG when a new file lands in GCS?",
+          "type": "interview_question",
+          "badge": "Q26",
+          "sourcePages": [
+            10
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "The common way is to use GCS-to-Pub/Sub notifications. I enable notifications on the bucket so that whenever a new file is uploaded, a Pub/Sub message is published. Then I configure my Composer environment to listen to that Pub/Sub topic using a TriggerDagRunOperator or a sensor. This way, the DAG is triggered automatically when new data arrives."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Another option is to use a GCSObjectExistenceSensor or GCSObjectUpdateSensor inside the DAG, but that involves polling, which is less efficient. The Pub/Sub-triggered approach is eventdriven and preferred for near real-time pipelines."
+            }
+          ]
+        },
+        {
+          "id": "sec-6",
+          "title": "27. What operator would you use to move files across buckets after processing?",
+          "type": "interview_question",
+          "badge": "Q27",
+          "sourcePages": [
+            11
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I would use the GCSToGCSOperator in Airflow (Composer). This operator allows me to copy or move objects between buckets or within the same bucket. For example, after ETL is complete, I can move the processed file from a staging bucket to an archive bucket."
+            },
+            {
+              "kind": "paragraph",
+              "text": "If I only need to delete or clean up files, I can also use the GCSDeleteObjectsOperator. But for moving between buckets, GCSToGCSOperator is the right choice."
+            }
+          ]
+        },
+        {
+          "id": "sec-7",
+          "title": "28. Why might you archive raw data into another bucket after ETL?",
+          "type": "interview_question",
+          "badge": "Q28",
+          "sourcePages": [
+            11
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Archiving raw data provides a safety net. If something goes wrong in the ETL process or downstream consumers report issues, I can always go back to the original unmodified data. Keeping raw data separate also helps with compliance, auditing, and replaying pipelines in case of schema changes or new business logic."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Archiving into a different bucket also allows me to apply cheaper storage classes like Nearline or Coldline, so I save costs while still retaining the raw data for future use. This separation between raw and processed zones makes the pipeline more reliable and easier to maintain."
+            }
+          ]
+        },
+        {
+          "id": "sec-8",
+          "title": "29. How can you enforce schema validation in Composer DAGs with GCS ingestion?",
+          "type": "interview_question",
+          "badge": "Q29",
+          "sourcePages": [
+            11
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Inside the DAG, I can add a validation task before loading data. For example, I can use a PythonOperator to check if the incoming file matches the expected schema. The script can validate field names, data types, mandatory columns, and even row counts."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Another approach is to call a Dataflow job from Composer that validates schema during ingestion. If the schema does not match, the DAG can stop further tasks and alert the team."
+            },
+            {
+              "kind": "paragraph",
+              "text": "By enforcing schema validation in the DAG, I make sure that only correct and compatible data gets loaded into the curated or processed zones, reducing the risk of failures later."
+            }
+          ]
+        },
+        {
+          "id": "sec-9",
+          "title": "30. How would you orchestrate a pipeline from GCS → BigQuery using Composer?",
+          "type": "interview_question",
+          "badge": "Q30",
+          "sourcePages": [
+            11
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I would design the DAG with the following steps:"
+            }
+          ]
+        },
+        {
+          "id": "sec-10",
           "title": "2. 3. A validation step using a PythonOperator or Dataflow to check schema and data quality.",
           "type": "coding-problem",
           "badge": "Q2",
@@ -1322,24 +1436,7 @@
           ]
         },
         {
-          "id": "sec-3",
-          "title": "4. Optionally, a transformation step using BigQueryOperator to clean, join, or aggregate",
-          "type": "coding-problem",
-          "badge": "Q4",
-          "sourcePages": [
-            11
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "data after loading."
-            }
-          ]
-        },
-        {
-          "id": "sec-4",
+          "id": "sec-11",
           "title": "5. A final task to move the raw file into an archive bucket using GCSToGCSOperator.",
           "type": "coding-problem",
           "badge": "Q5",
@@ -1356,8 +1453,8 @@
           ]
         },
         {
-          "id": "sec-5",
-          "title": "Why are Parquet and Avro preferred over CSV for large-scale data pipelines?",
+          "id": "sec-12",
+          "title": "31. Why are Parquet and Avro preferred over CSV for large-scale data pipelines?",
           "type": "interview_question",
           "badge": "Q31",
           "sourcePages": [
@@ -1377,9 +1474,9 @@
           ]
         },
         {
-          "id": "sec-6",
-          "title": "32. What are the trade-offs between row-based and columnar file formats in GCS",
-          "type": "coding-problem",
+          "id": "sec-13",
+          "title": "32. What are the trade-offs between row-based and columnar file formats in GCS pipelines?",
+          "type": "interview_question",
           "badge": "Q32",
           "sourcePages": [
             12
@@ -1387,10 +1484,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "pipelines?"
-            },
             {
               "kind": "paragraph",
               "text": "Row-based formats like Avro are best for write-heavy and streaming scenarios. They store data row by row, so writing is fast, and reading full rows is efficient. They are good for transactional or real-time pipelines where I need complete records."
@@ -1406,8 +1499,8 @@
           ]
         },
         {
-          "id": "sec-7",
-          "title": "How does schema evolution work in Avro or Parquet?",
+          "id": "sec-14",
+          "title": "33. How does schema evolution work in Avro or Parquet?",
           "type": "interview_question",
           "badge": "Q33",
           "sourcePages": [
@@ -1435,8 +1528,8 @@
           ]
         },
         {
-          "id": "sec-8",
-          "title": "Why is Snappy compression often used in GCS-based pipelines?",
+          "id": "sec-15",
+          "title": "34. Why is Snappy compression often used in GCS-based pipelines?",
           "type": "interview_question",
           "badge": "Q34",
           "sourcePages": [
@@ -1456,9 +1549,9 @@
           ]
         },
         {
-          "id": "sec-9",
-          "title": "35. How do you decide the right file format based on the downstream system (BigQuery,",
-          "type": "coding-problem",
+          "id": "sec-16",
+          "title": "35. How do you decide the right file format based on the downstream system (BigQuery, Spark, ML)?",
+          "type": "interview_question",
           "badge": "Q35",
           "sourcePages": [
             13,
@@ -1471,11 +1564,7 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "Spark, ML)?"
-            },
-            {
-              "kind": "subheading",
-              "text": "The choice depends on how the data will be consumed"
+              "text": "The choice depends on how the data will be consumed:"
             },
             {
               "kind": "list",
@@ -1500,8 +1589,8 @@
           ]
         },
         {
-          "id": "sec-10",
-          "title": "How can you trigger Dataflow or Composer pipelines when a new file lands in GCS?",
+          "id": "sec-17",
+          "title": "47. How can you trigger Dataflow or Composer pipelines when a new file lands in GCS?",
           "type": "interview_question",
           "badge": "Q47",
           "sourcePages": [
@@ -1525,8 +1614,8 @@
           ]
         },
         {
-          "id": "sec-11",
-          "title": "How can event-driven ingestion automate BigQuery loads?",
+          "id": "sec-18",
+          "title": "48. How can event-driven ingestion automate BigQuery loads?",
           "type": "interview_question",
           "badge": "Q48",
           "sourcePages": [
@@ -1546,8 +1635,8 @@
           ]
         },
         {
-          "id": "sec-12",
-          "title": "What is a typical use case of real-time ingestion pipelines using GCS events?",
+          "id": "sec-19",
+          "title": "49. What is a typical use case of real-time ingestion pipelines using GCS events?",
           "type": "interview_question",
           "badge": "Q49",
           "sourcePages": [
@@ -1567,8 +1656,8 @@
           ]
         },
         {
-          "id": "sec-13",
-          "title": "How do you handle errors when event triggers fail in GCS pipelines?",
+          "id": "sec-20",
+          "title": "50. How do you handle errors when event triggers fail in GCS pipelines?",
           "type": "interview_question",
           "badge": "Q50",
           "sourcePages": [
@@ -1592,8 +1681,8 @@
           ]
         },
         {
-          "id": "sec-14",
-          "title": "When is GCS best used as a batch staging area?",
+          "id": "sec-21",
+          "title": "51. When is GCS best used as a batch staging area?",
           "type": "interview_question",
           "badge": "Q51",
           "sourcePages": [
@@ -1613,8 +1702,8 @@
           ]
         },
         {
-          "id": "sec-15",
-          "title": "How can GCS act as a sink for streaming pipelines?",
+          "id": "sec-22",
+          "title": "52. How can GCS act as a sink for streaming pipelines?",
           "type": "interview_question",
           "badge": "Q52",
           "sourcePages": [
@@ -1634,8 +1723,8 @@
           ]
         },
         {
-          "id": "sec-16",
-          "title": "What are the trade-offs between batch vs streaming pipelines with GCS?",
+          "id": "sec-23",
+          "title": "53. What are the trade-offs between batch vs streaming pipelines with GCS?",
           "type": "interview_question",
           "badge": "Q53",
           "sourcePages": [
@@ -1659,8 +1748,8 @@
           ]
         },
         {
-          "id": "sec-17",
-          "title": "How can you combine Dataflow streaming with GCS batch processing?",
+          "id": "sec-24",
+          "title": "54. How can you combine Dataflow streaming with GCS batch processing?",
           "type": "interview_question",
           "badge": "Q54",
           "sourcePages": [
@@ -1684,8 +1773,8 @@
           ]
         },
         {
-          "id": "sec-18",
-          "title": "How does data freshness requirement affect the choice of batch vs streaming in GCS?",
+          "id": "sec-25",
+          "title": "55. How does data freshness requirement affect the choice of batch vs streaming in GCS?",
           "type": "interview_question",
           "badge": "Q55",
           "sourcePages": [
@@ -1709,8 +1798,8 @@
           ]
         },
         {
-          "id": "sec-19",
-          "title": "How can you validate schema before ingesting GCS files into BigQuery?",
+          "id": "sec-26",
+          "title": "56. How can you validate schema before ingesting GCS files into BigQuery?",
           "type": "interview_question",
           "badge": "Q56",
           "sourcePages": [
@@ -1734,8 +1823,8 @@
           ]
         },
         {
-          "id": "sec-20",
-          "title": "How can you detect corrupt or incomplete files in GCS?",
+          "id": "sec-27",
+          "title": "57. How can you detect corrupt or incomplete files in GCS?",
           "type": "interview_question",
           "badge": "Q57",
           "sourcePages": [
@@ -1759,8 +1848,8 @@
           ]
         },
         {
-          "id": "sec-21",
-          "title": "What strategies can you use to handle duplicate file uploads in GCS?",
+          "id": "sec-28",
+          "title": "58. What strategies can you use to handle duplicate file uploads in GCS?",
           "type": "interview_question",
           "badge": "Q58",
           "sourcePages": [
@@ -1784,8 +1873,8 @@
           ]
         },
         {
-          "id": "sec-22",
-          "title": "How can Dataflow or Composer help automate data quality checks for GCS pipelines?",
+          "id": "sec-29",
+          "title": "59. How can Dataflow or Composer help automate data quality checks for GCS pipelines?",
           "type": "interview_question",
           "badge": "Q59",
           "sourcePages": [
@@ -1809,8 +1898,8 @@
           ]
         },
         {
-          "id": "sec-23",
-          "title": "Why is it useful to store validation logs alongside data in GCS?",
+          "id": "sec-30",
+          "title": "60. Why is it useful to store validation logs alongside data in GCS?",
           "type": "interview_question",
           "badge": "Q60",
           "sourcePages": [
@@ -1834,8 +1923,8 @@
           ]
         },
         {
-          "id": "sec-24",
-          "title": "Why are too many small files a problem in Spark, Dataflow, or BigQuery pipelines?",
+          "id": "sec-31",
+          "title": "61. Why are too many small files a problem in Spark, Dataflow, or BigQuery pipelines?",
           "type": "interview_question",
           "badge": "Q61",
           "sourcePages": [
@@ -1855,8 +1944,8 @@
           ]
         },
         {
-          "id": "sec-25",
-          "title": "What are common strategies to merge or compact small files in GCS?",
+          "id": "sec-32",
+          "title": "62. What are common strategies to merge or compact small files in GCS?",
           "type": "interview_question",
           "badge": "Q62",
           "sourcePages": [
@@ -1880,8 +1969,8 @@
           ]
         },
         {
-          "id": "sec-26",
-          "title": "How can Dataflow sinks be tuned to reduce the number of small files in GCS?",
+          "id": "sec-33",
+          "title": "63. How can Dataflow sinks be tuned to reduce the number of small files in GCS?",
           "type": "interview_question",
           "badge": "Q63",
           "sourcePages": [
@@ -1905,8 +1994,8 @@
           ]
         },
         {
-          "id": "sec-27",
-          "title": "How does partition tuning help reduce small file impact in BigQuery loads?",
+          "id": "sec-34",
+          "title": "64. How does partition tuning help reduce small file impact in BigQuery loads?",
           "type": "interview_question",
           "badge": "Q64",
           "sourcePages": [
@@ -1930,8 +2019,8 @@
           ]
         },
         {
-          "id": "sec-28",
-          "title": "How can you design ingestion pipelines to avoid generating small files in GCS?",
+          "id": "sec-35",
+          "title": "65. How can you design ingestion pipelines to avoid generating small files in GCS?",
           "type": "interview_question",
           "badge": "Q65",
           "sourcePages": [
@@ -1955,8 +2044,8 @@
           ]
         },
         {
-          "id": "sec-29",
-          "title": "How do lifecycle policies in GCS help manage raw and processed data?",
+          "id": "sec-36",
+          "title": "66. How do lifecycle policies in GCS help manage raw and processed data?",
           "type": "interview_question",
           "badge": "Q66",
           "sourcePages": [
@@ -1976,8 +2065,8 @@
           ]
         },
         {
-          "id": "sec-30",
-          "title": "Why is archiving processed data into Coldline/Archive storage useful?",
+          "id": "sec-37",
+          "title": "67. Why is archiving processed data into Coldline/Archive storage useful?",
           "type": "interview_question",
           "badge": "Q67",
           "sourcePages": [
@@ -1997,8 +2086,8 @@
           ]
         },
         {
-          "id": "sec-31",
-          "title": "What retention policies should you apply to staging data in GCS?",
+          "id": "sec-38",
+          "title": "68. What retention policies should you apply to staging data in GCS?",
           "type": "interview_question",
           "badge": "Q68",
           "sourcePages": [
@@ -2018,8 +2107,8 @@
           ]
         },
         {
-          "id": "sec-32",
-          "title": "How can you automate cleanup of temporary data in GCS pipelines?",
+          "id": "sec-39",
+          "title": "69. How can you automate cleanup of temporary data in GCS pipelines?",
           "type": "interview_question",
           "badge": "Q69",
           "sourcePages": [
@@ -2043,8 +2132,8 @@
           ]
         },
         {
-          "id": "sec-33",
-          "title": "How do lifecycle rules help optimize cost in GCS-based ETL pipelines?",
+          "id": "sec-40",
+          "title": "70. How do lifecycle rules help optimize cost in GCS-based ETL pipelines?",
           "type": "interview_question",
           "badge": "Q70",
           "sourcePages": [
@@ -2068,8 +2157,8 @@
           ]
         },
         {
-          "id": "sec-34",
-          "title": "How can GCS act as a staging layer for BigQuery data warehouses?",
+          "id": "sec-41",
+          "title": "71. How can GCS act as a staging layer for BigQuery data warehouses?",
           "type": "interview_question",
           "badge": "Q71",
           "sourcePages": [
@@ -2093,8 +2182,8 @@
           ]
         },
         {
-          "id": "sec-35",
-          "title": "What is a typical IoT ingestion pipeline using Pub/Sub, Dataflow, and GCS?",
+          "id": "sec-42",
+          "title": "72. What is a typical IoT ingestion pipeline using Pub/Sub, Dataflow, and GCS?",
           "type": "interview_question",
           "badge": "Q72",
           "sourcePages": [
@@ -2118,8 +2207,8 @@
           ]
         },
         {
-          "id": "sec-36",
-          "title": "How can ML pipelines use GCS for feature storage?",
+          "id": "sec-43",
+          "title": "73. How can ML pipelines use GCS for feature storage?",
           "type": "interview_question",
           "badge": "Q73",
           "sourcePages": [
@@ -2143,8 +2232,8 @@
           ]
         },
         {
-          "id": "sec-37",
-          "title": "How would you migrate an on-prem Hadoop data lake into GCS?",
+          "id": "sec-44",
+          "title": "74. How would you migrate an on-prem Hadoop data lake into GCS?",
           "type": "interview_question",
           "badge": "Q74",
           "sourcePages": [
@@ -2168,8 +2257,8 @@
           ]
         },
         {
-          "id": "sec-38",
-          "title": "How would you design a multi-team GCS data lake with raw and curated zones?",
+          "id": "sec-45",
+          "title": "75. How would you design a multi-team GCS data lake with raw and curated zones?",
           "type": "interview_question",
           "badge": "Q75",
           "sourcePages": [

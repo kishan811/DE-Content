@@ -122,16 +122,25 @@ def _looks_like_prose(t: str) -> bool:
     ):
         return True
     # Prose imperative instructions like "Select the employees...", "From the above table...", "Write a query..."
+    # Guard against table alias "a." or bare "Update a" (where "a" is a SQL alias, NOT the English article "a").
     if re.match(
         r"^(?:Select|Create|Drop|Alter|Update|Delete|Insert|Explain|Show|Find|Write|Report|List|Return|Get|Use|Set|"
-        r"For|From|With|Having|Where|Group|Order|Join|On|If|When|While|Print|Import)\s+"
-        r"(?:all|the|a|an|every|each|only|those|this|that|these|if|when|how|what|why|which|where|who|your|our|more|"
-        r"example|below|above|employees|customers|students|products|users|records|rows|data|table|tables)\b",
+        r"For|From|With|Having|Where|Group|Order|Join|On|If|When|While|Print|Import|Using)\s+"
+        r"(?:all\b|the\b|a\s+[a-z]{2,}\b|an\b|every\b|each\b|only\b|those\b|this\b|that\b|these\b|if\b|when\b|how\b|what\b|why\b|which\b|where\b|who\b|your\b|our\b|more\b|"
+        r"example\b|below\b|above\b|employees\b|customers\b|students\b|products\b|users\b|records\b|rows\b|data\b|table\b|tables\b)",
         s,
-    ) and not re.search(r"[=;{}()\[\]`_]", s):
+    ) and not re.search(r"[=;{}()\[\]`_]|(?<=\w)\.(?=\w)", s):
         return True
-    # Sentence ending in period with normal English words and NO code tokens
-    if re.search(r"\.\s+[A-Z][a-z]+", s) and not re.match(r"^(?:--|#|//|\"\"\"|''')", s) and not s.endswith(";"):
+    # Lowercase prepositional phrase starting with SQL keyword + article + plain words (e.g. "from the employees table.")
+    if re.match(r"^(?:from|where|with|using|having|into|on|in)\s+(?:the|a|an|this|that|each|all|your|our)\s+[a-z]{2,}(?:\s+[a-z]+)*\.?$", s) and not re.search(r"[=;{}()\[\]`_*]|(?<=\w)\.(?=\w)", s):
+        return True
+    # Sentence ending in period with normal English words and NO code tokens (guard OCR spaces like "t1. Company =")
+    if (
+        re.search(r"\.\s+[A-Z][a-z]+", s)
+        and not re.match(r"^(?:--|#|//|\"\"\"|''')", s)
+        and not s.endswith(";")
+        and not re.search(r"[=<>()]|\b(?:SELECT|FROM|WHERE|JOIN|GROUP\s+BY|ORDER\s+BY|HAVING)\b", s, re.I)
+    ):
         return True
     # Parenthetical prose tail ending a sentence: "HashPartitioner, RangePartitioner)." or "collect), performing computations..."
     if re.search(r"\)\.\s*$", s) and not re.search(r"[=<>+\-*/]|SELECT|FROM|import\b", s):
@@ -161,6 +170,10 @@ def is_strong_code_line(line_obj: dict | str, doc_hint: str = "") -> bool:
     if is_mono and (re.search(r"[=()\[\]{};:_<>|.]", t) or SQL_KW_RE.search(t)):
         return True
 
+    # Python / PySpark "from pkg import ..." MUST be checked before SQL FROM clauses
+    if re.match(r"^from\s+[\w.]+\s+import(?:\s*\S|\s*$)", t):
+        return True
+
     # 1. SQL
     if re.match(
         r"^(?:\(\s*)?SELECT\b(?:\s*$|\s+(?:\*|DISTINCT\b|TOP\b|ALL\b|CASE\b|IF\b|COALESCE\b|ROUND\b|SUM\b|AVG\b|COUNT\b|MIN\b|MAX\b|DENSE_RANK\b|RANK\b|ROW_NUMBER\b|LEAD\b|LAG\b|[a-zA-Z0-9_@<`\"][\w.*`\"\[\]<>]*))",
@@ -172,10 +185,12 @@ def is_strong_code_line(line_obj: dict | str, doc_hint: str = "") -> bool:
         return True
 
     if re.match(
-        r"^(?:WITH\s+[a-zA-Z_]\w*\s+AS\s*\(|INSERT\s+INTO\s+\w+|UPDATE\s+\w+\s+SET\s+|DELETE\s+(?:\w+\s+)?FROM\s+\w+|"
+        r"^(?:WITH\s+[a-zA-Z_`]\w*\s+AS\s*\(|INSERT\s+INTO\s+[a-zA-Z_`][\w.`]*|"
+        r"UPDATE\s+(?:SET\s+[`a-zA-Z_][\w.`]*|[a-zA-Z_`][\w.`]*(?:\s+[a-zA-Z_]\w*)?(?:\s+SET\s+|\s*$))|"
+        r"DELETE\s+(?:\w+\s+)?FROM\s+[a-zA-Z_`][\w.`]*|"
         r"CREATE\s+(?:OR\s+REPLACE\s+)?(?:MATERIALIZED\s+VIEW|TABLE|VIEW|DATABASE|FUNCTION|PROCEDURE|TRIGGER|INDEX)\s+|"
-        r"REFRESH\s+MATERIALIZED\s+VIEW\s+\w+|MERGE\s+INTO\s+\w+|GRANT\s+.+\s+ON\s+|REVOKE\s+.+\s+ON\s+|"
-        r"ALTER\s+(?:TABLE|VIEW|DATABASE)\s+\w+|DROP\s+(?:TABLE|VIEW|MATERIALIZED\s+VIEW|DATABASE|INDEX)\s+|TRUNCATE\s+TABLE\s+\w+|"
+        r"REFRESH\s+MATERIALIZED\s+VIEW\s+[a-zA-Z_`]\w*|MERGE\s+(?:INTO\s+)?[`a-zA-Z_{][\w.`{}]*|GRANT\s+.+\s+ON\s+|REVOKE\s+.+\s+ON\s+|"
+        r"ALTER\s+(?:TABLE|VIEW|DATABASE)\s+[a-zA-Z_`][\w.`]*|DROP\s+(?:TABLE|VIEW|MATERIALIZED\s+VIEW|DATABASE|INDEX)\s+|TRUNCATE\s+TABLE\s+[a-zA-Z_`][\w.`]*|"
         r"EXPLAIN\s+(?:SELECT|WITH|ANALYZE)\b|USE\s+\w+\s*;?$|(?:BEGIN|COMMIT|ROLLBACK|SAVEPOINT\s+\w+)\s*;?$)",
         t,
         re.I,
@@ -183,23 +198,26 @@ def is_strong_code_line(line_obj: dict | str, doc_hint: str = "") -> bool:
         return True
 
     if re.match(
-        r"^(?:FROM\s+(?:\(|[a-zA-Z_][\w.`]*)|WHERE\s+(?:\(|[a-zA-Z_][\w.`']*)|GROUP\s+BY\s+\S|ORDER\s+BY\s+\S|"
-        r"HAVING\s+\S|(?:LEFT|RIGHT|INNER|OUTER|FULL|CROSS)?\s*JOIN\s+\S|ON\s+[\w.`']+\s*=|USING\s*\(|"
-        r"UNION(?:\s+ALL)?$|EXCEPT$|INTERSECT$|LIMIT\s+\d+|OFFSET\s+\d+|SET\s+@?\w+\s*=|"
-        r"ADD\s+CONSTRAINT\b|VALUES\s*\(|WHEN\s+.+\s+THEN\b)",
+        r"^(?:FROM\s+(?:\(|[`a-zA-Z_][\w.`]*)|WHERE\s+(?:\(|[`a-zA-Z0-9_'\"-][\w.`']*)|GROUP\s+BY\s+\S|ORDER\s+BY\s+\S|"
+        r"CLUSTER\s+BY\s+\S|PARTITION\s+BY\s+\S|DISTRIBUTE\s+BY\s+\S|SORT\s+BY\s+\S|QUALIFY\s+\S|WINDOW\s+\w+\s+AS\b|"
+        r"OPTIONS\s*\(|USING\s+(?:\(|[`a-zA-Z_][\w.`]*)|HAVING\s+\S|(?:LEFT|RIGHT|INNER|OUTER|FULL|CROSS)?\s*JOIN\s+[`a-zA-Z_(]\S*|ON\s+[\w.`']+\s*=|"
+        r"UNION(?:\s+ALL)?$|EXCEPT$|INTERSECT$|LIMIT\s+\d+|OFFSET\s+\d+|SET\s+@?[`a-zA-Z_][\w.`]*\s*=|"
+        r"ADD\s+CONSTRAINT\b|VALUES\s*\(|WHEN\s+.+\s+THEN\b|WHEN\s+(?:NOT\s+)?MATCHED\b|RETURN\s+(?:EXISTS\s*\(|\(|[A-Z_]+\b)|RETURNS\s+(?:INT|TABLE|VARCHAR|BOOLEAN|STRING|FLOAT)\b|"
+        r"LATERAL\s+VIEW\b|STORED\s+AS\b|ROW\s+FORMAT\b|TBLPROPERTIES\s*\()",
         t,
         re.I,
     ):
-        if re.match(r"^(?:FROM|WHERE|GROUP|ORDER|HAVING|JOIN|ON|SET)\s+[a-z]+\s+[a-z]+\s+[a-z]+", t) and not re.search(r"[=().,;*`']", t):
+        has_inner_sql_kw = bool(re.search(r"\b(?:AS|ON|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|UNION|IS\s+NULL|IS\s+NOT\s+NULL|NOT\s+IN|BETWEEN|LIKE|AND|OR|ASC|DESC)\b", t, re.I))
+        if not has_inner_sql_kw and re.match(r"^(?:FROM|WHERE|GROUP|ORDER|CLUSTER|PARTITION|USING|HAVING|JOIN|ON|SET|OPTIONS|from|where|using)\s+[a-z]+\s+[a-z]+\s+[a-z]+", t) and not re.search(r"[=().,;*`']", t):
             return False
         return True
 
-    # 2. Python / PySpark / Scala / Java / JS (including REPL >>> lines)
+    # 2. Python / PySpark / Airflow / Scala / Java / JS (including REPL >>> lines)
     if re.match(
-        r"^(?:>>>\s+\S|\.\.\.\s+\S|from\s+[\w.]+\s+import\s+\S|import\s+[\w.]+(?:\s+as\s+\w+)?(?:\s*,\s*[\w.]+)*$|def\s+[a-zA-Z_]\w*\s*\(|"
-        r"class\s+[a-zA-Z_]\w*\s*[:(\{]|return\s+(?!(?:the|all|only|rows|top)\b)\S|yield\b|raise\b|lambda\s+[^:]+:|print\s*\(|"
+        r"^(?:>>>\s+\S|\.\.\.\s+\S|from\s+[\w.]+\s+import(?:\s*\S|\s*$)|import\s+[\w.]+(?:\s+as\s+\w+)?(?:\s*,\s*[\w.]+)*$|def\s+[a-zA-Z_]\w*\s*\(|"
+        r"class\s+[a-zA-Z_]\w*\s*[:(\{]|return(?:\s+(?!(?:the|all|only|rows|top)\b)\S|\s*$)|yield\b|raise\b|lambda\s+[^:]+:|print\s*\(|"
         r"(?:for|while)\s+.+:\s*(?:#.*)?$|(?:if|elif)\s+[^:]+:\s*(?:#.*)?$|(?:else|try|finally)\s*:\s*(?:#.*)?$|"
-        r"except(?:\s+.*)?:\s*(?:#.*)?$|with\s+.+\s+as\s+\w+\s*:|"
+        r"except(?:\s+.*)?:\s*(?:#.*)?$|with\s+(?:[a-zA-Z_]\w*\s*\(|.+\s+as\s+\w+\s*:)|"
         r"public\s+(?:class|static|void)\b|(?:const|let|var)\s+[a-zA-Z_]\w*\s*=|\b(?:val|var)\s+[a-zA-Z_]\w*(?:\s*:\s*\w+)?\s*=)",
         t,
     ):
@@ -207,12 +225,17 @@ def is_strong_code_line(line_obj: dict | str, doc_hint: str = "") -> bool:
 
     if (
         re.match(r"^(?:df\d*|rdd\w*|spark|sc|ssc|np|pd|plt|F|arr\w*|fig|ax)\s*(?:(?:\.\s*\w+)+\(|\[\s*['\"]|\s*=)", t)
-        or re.match(r"^(?:StructType|StructField|PythonOperator|BashOperator|BigQueryInsertJobOperator|DAG)\s*\(", t)
+        or re.match(r"^(?:StructType|StructField|PythonOperator|BashOperator|BigQueryInsertJobOperator|DataflowStartFlexTemplateOperator|Dataproc\w+|GCS\w+|DAG)\s*[\(,]", t)
         or re.match(r'^@[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)?(?:\(.*\))?$', t)
-        or re.match(r"^[a-zA-Z_]\w*(?:\.\s*[a-zA-Z_]\w*|\[[^\]]+\])*(?:\s*,\s*[a-zA-Z_]\w*)*\s*(?:[+\-*/]?=|:=)\s*\S", t)
+        or re.match(r"^@[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)?\($", t)
+        or re.match(r"^[a-zA-Z_]\w*(?:\[[^\]]+\]|\.[a-zA-Z_]\w*)+\([^\)]*\)?(?:\s*#.*)?$", t)
+        or re.match(r"^[a-zA-Z_]\w*(?:\.\s*[a-zA-Z_]\w*|\[[^\]]+\])*(?:\s*,\s*[a-zA-Z_]\w*)*\s*(?:[+\-*/]?=|:=)(?:\s*\S|\s*$)", t)
     ):
         # Avoid plain text like "A = 10 percent" unless looks like code literal/expr
         if re.match(r"^[A-Z][a-z]+(?:\s+\w+)*\s*=", t):
+            return False
+        # Avoid plain English prose like "data.Something()" without real code symbols
+        if re.match(r"^[A-Z][a-z]+", t) and not re.search(r"[_=(){}\[\]]", t):
             return False
         return True
 
@@ -248,8 +271,9 @@ def is_continuation_code_line(line_obj: dict | str, in_lang_hint: str = "") -> b
     if re.match(r"^\|.*LeetCode$", t, re.I):
         return False
     return bool(
-        (in_lang_hint == "SQL" and re.match(r"^(?:SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|HAVING|VALUES|UNION(?:\s+ALL)?)\s*$", t, re.I))
-        or re.match(r"^(?:AND\s+|OR\s+|ON\s+[\w.]+|CASE\b|WHEN\s+|THEN\s+|ELSE\b|END\b|AS\s+\w+|INTO\s+|VALUES\s*\(|LIMIT\s+\d+|OFFSET\s+\d+|\(\s*SELECT\b|PARTITION\s+BY\b|OVER\s*\()", t, re.I)
+        (in_lang_hint == "SQL" and re.match(r"^(?:SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|CLUSTER\s+BY|PARTITION\s+BY|HAVING|VALUES|AS|BEGIN|END;?|UNION(?:\s+ALL)?)\s*$", t, re.I))
+        or re.match(r"^(?:[A-Z]\w*(?:Operator|Sensor|Hook)\s*,?)+$", t)
+        or re.match(r"^(?:AND\s+|OR\s+|ON\s+[`\w.]+|CASE\b|WHEN\s+|THEN\s+|ELSE\b|END\b|AS\s+[`\w]+|INTO\s+|VALUES\s*\(|LIMIT\s+\d+|OFFSET\s+\d+|\(\s*SELECT\b|PARTITION\s+BY\b|CLUSTER\s+BY\b|OVER\s*\()", t, re.I)
         or re.search(r"\b(?:OVER\s*\(|PARTITION\s+BY|UNBOUNDED\s+PRECEDING|CURRENT\s+ROW|FOLLOWING\b)", t, re.I)
         or re.match(r'^[a-zA-Z_"`][\w.*`"\'()\[\]]*(?:\s+(?:AS\s+)?[a-zA-Z_]\w*)?\s*[,;]$', t, re.I)
         or re.match(r'^(?:AVG|SUM|COUNT|MIN|MAX|ROW_NUMBER|RANK|DENSE_RANK|NTILE|LEAD|LAG|COALESCE|IFNULL|NULLIF|ROUND|CAST|CONCAT|EXTRACT|DATEDIFF|DATE_ADD)\s*\(', t, re.I)
@@ -336,12 +360,28 @@ def _classify_section_start(line_obj: dict, next_obj: dict | None, prev_section:
             short_title = f"Q{qnum}. {nt_preview}"
         return {"type": "certification_question", "badge": f"Q{qnum}", "title": short_title, "wrap_fs": fs}
 
-    # 3b. Numbered Interview Question / Coding Program ("1. What is ...?", "Q1. ...", "Question 1: ...")
+    # 3b. Numbered Interview Question / Coding Program ("1. What is ...?", "Q1. ...", "Question 1: ...", "Question: ...")
+    m_bare_qlabel = re.match(r"^Question\s*:\s+(.+)$", t, re.I)
+    if m_bare_qlabel:
+        body = m_bare_qlabel.group(1).strip()
+        if len(body) >= 6:
+            return {
+                "type": "interview_question",
+                "badge": "Q&A",
+                "title": f"Question: {body}",
+                "wrap_incomplete": not body.endswith(("?", ".", "!")),
+                "wrap_fs": fs,
+            }
+
     m_num = re.match(r"^(?:Question\s+(\d+)[\.:]?|Q(\d+)[\.:]|Problem\s+(\d+)[\.:]?|(\d{1,4})[\.\)])\s+(.+)$", t)
     if m_num:
         qnum = m_num.group(1) or m_num.group(2) or m_num.group(3) or m_num.group(4)
         body = m_num.group(5).strip()
-        # Guard false split inside sub-bullets (e.g. "1. Add column" right after "Options:" or numbered tips inside an answer)
+        # Do NOT split inline numbered definition bullets ("1. Space: Can consume more storage...", "2. Range Partitioning: Data is...") into separate top-level cards!
+        is_inline_def_bullet = bool(re.match(r"^[A-Za-z][A-Za-z0-9\s\-()/]{1,42}:\s+\S{4,}", body)) and fs <= median_fs + 1.0
+        if is_inline_def_bullet:
+            return None
+        # Guard false split inside sub-bullets (e.g. "1. Add column" right after "Options:")
         if prev_section and prev_section.get("_has_open_list"):
             return None
         # Inside SQL CHEATSHEET 1 ("1. Get all the listings..."), small sequential queries belong inside their topic
@@ -352,13 +392,19 @@ def _classify_section_start(line_obj: dict, next_obj: dict | None, prev_section:
             return {
                 "type": "interview_question" if is_q else "coding-problem",
                 "badge": f"Q{qnum}",
-                "title": body if is_q else f"{qnum}. {body}",
+                "title": f"{qnum}. {body}",
+                "qnum": qnum,
+                "wrap_incomplete": not body.endswith(("?", ".", "!")),
                 "wrap_fs": fs,
             }
 
     # 4. Interview experience Round headings ("Round 1:", "Technical Round 2", "HR Round")
     if re.match(r"^(?:Round\s+\d+|Technical\s+Round\s*\d*|Coding\s+Round|System\s+Design\s+Round|Managerial\s+Round|HR\s+Round)\b", t, re.I):
         return {"type": "interview-experience", "badge": "Round", "title": t.rstrip(":"), "wrap_fs": fs}
+
+    # Inside an active certification exam question (PCA / PDE / ACE), do NOT break inner stems into separate sections
+    if prev_section and prev_section.get("type") == "certification_question":
+        return None
 
     # 5. Relative font-size heading OR clear ALL-CAPS/titled chapter headers (no 13.5pt floor so 9.6pt over 7.2pt works!)
     is_ocr = line_obj.get("origin") == "ocr"
@@ -371,8 +417,8 @@ def _classify_section_start(line_obj: dict, next_obj: dict | None, prev_section:
         clean_t = re.sub(r"^#{1,4}\s+", "", t).rstrip(":")
         if len(clean_t) >= 4 and not (prev_section and prev_section.get("type") == "scenario" and not is_large_font and len(clean_t.split()) <= 3):
             if clean_t.endswith("?") or re.match(r"^(?:What|How|Why|Which|Difference\s+Between|Explain|Describe)\b", clean_t, re.I):
-                return {"type": "interview_question", "badge": "Q&A", "title": clean_t, "wrap_fs": fs}
-            return {"type": "concept", "badge": "Topic", "title": clean_t, "wrap_fs": fs}
+                return {"type": "interview_question", "badge": "Q&A", "title": clean_t, "wrap_incomplete": not clean_t.endswith(("?", ".", "!")), "wrap_fs": fs}
+            return {"type": "concept", "badge": "Topic", "title": clean_t, "wrap_incomplete": is_large_font and not clean_t.endswith(("?", ".", "!")), "wrap_fs": fs}
 
     # 6. Standalone Interview Question ending with "?" at standard left margin
     if 12 <= len(t) <= 210 and t[0].isupper() and t.endswith("?") and not re.match(r"^(?:Note|Tip|Why\?|What if\?):", t, re.I):
@@ -547,16 +593,52 @@ def parse_document_events(
         next_ev = events[i + 1] if i + 1 < n and events[i + 1]["kind"] == "line" else None
         sec_start = _classify_section_start(ev, next_ev, cur_sec, median_fs, doc_hint)
         if sec_start:
-            # Handle wrapped second line of big Scenario/Title header (e.g. Scenario: Enforcing Data Consistency / with Check Constraints)
-            while (
-                i + 1 < n
-                and events[i + 1]["kind"] == "line"
-                and abs(float(events[i + 1].get("fs", 0)) - sec_start["wrap_fs"]) <= 3.0
-                and sec_start["wrap_fs"] >= max(18.0, median_fs * 1.18)
-                and not re.match(r"^(?:Question|For Example|Scenario):", events[i + 1]["t"], re.I)
-            ):
-                sec_start["title"] = (sec_start["title"] + " " + events[i + 1]["t"].strip()).strip()
-                i += 1
+            # Handle wrapped multi-line headings / questions (including 21pt headings and across soft page boundaries)
+            last_hdr_y = float(ev.get("y", 0))
+            last_hdr_pg = pg
+            max_dy = max(24.0, float(sec_start["wrap_fs"]) * 1.65)
+            wrap_steps = 0
+            while wrap_steps < 5:
+                look_idx = i + 1
+                while look_idx < n and events[look_idx]["kind"] == "page_end":
+                    look_idx += 1
+                if look_idx >= n or events[look_idx]["kind"] != "line":
+                    break
+                nxt_ev = events[look_idx]
+                nt = nxt_ev["t"].strip()
+                nt_pg = int(nxt_ev.get("page", last_hdr_pg))
+                nt_y = float(nxt_ev.get("y", last_hdr_y))
+                dy = (last_hdr_y - nt_y) if nt_pg == last_hdr_pg else 0.0
+                if not nt or dy > max_dy or len(sec_start["title"]) + len(nt) > 280:
+                    break
+                if re.match(r"^(?:Question\s+\d+|Question:|For Example|Scenario:|Step\s+\d+|Options\b|Answer:|Correct\s+Answer|[A-D]\.|Explanation\b|Logic\b|Program\b|•|◦)", nt, re.I) or is_strong_code_line(nxt_ev, doc_hint):
+                    break
+                cur_title = sec_start["title"]
+                # Stop merging if title ALREADY ended with ? / ! / . (unless large-font Scenario/Title)
+                is_big_title = sec_start["wrap_fs"] >= max(18.0, median_fs * 1.18) and abs(float(nxt_ev.get("fs", 0)) - sec_start["wrap_fs"]) <= 3.0
+                if cur_title.endswith(("?", "!", ".")) and not is_big_title:
+                    break
+                # Append wrapped continuation of incomplete title/question (e.g., "pipelines?", "answer?", "manipulate intermediate data?")
+                same_font = abs(float(nxt_ev.get("fs", sec_start["wrap_fs"])) - sec_start["wrap_fs"]) <= 1.2
+                looks_cont = same_font or nt[0].islower() or nt.endswith("?") or len(nt.split()) <= 5
+                allow_wrap = is_big_title or (bool(sec_start.get("wrap_incomplete") or "qnum" in sec_start) and not cur_title.endswith((".", "?", "!", ":")))
+                if allow_wrap and looks_cont:
+                    sec_start["title"] = (cur_title + " " + nt).strip()
+                    last_hdr_y = nt_y
+                    last_hdr_pg = nt_pg
+                    wrap_steps += 1
+                    i = look_idx
+                    if nt_pg != pg:
+                        # Record crossed page so sourcePages catches both start and continuation page later
+                        pg = nt_pg
+                    if sec_start["title"].endswith(("?", ".", "!")):
+                        break
+                else:
+                    break
+
+            # Promote to interview_question whenever full unwrapped title ends with '?'
+            if sec_start["title"].endswith("?") and sec_start["type"] in ("coding-problem", "concept"):
+                sec_start["type"] = "interview_question"
 
             close_section()
             cur_sec = {
@@ -674,8 +756,10 @@ def parse_document_events(
 
                 prev_txt = "\n".join(c["t"] for c in code_items)
                 open_depth = _bracket_balance(prev_txt)
-                prev_backslash = code_items[-1]["t"].rstrip().endswith("\\")
-                if open_depth > 0 or prev_backslash or is_continuation_code_line(nxt, in_lang_hint):
+                prev_last_line = code_items[-1]["t"].rstrip()
+                prev_backslash = prev_last_line.endswith(("\\", "="))
+                prev_unfinished_import = bool(re.match(r"^from\s+[\w.]+\s+import\s*$", prev_last_line))
+                if open_depth > 0 or prev_backslash or prev_unfinished_import or is_continuation_code_line(nxt, in_lang_hint):
                     add_page_ref(sec, int(nxt.get("page", pg)), nxt.get("origin", "text"))
                     if nxt.get("origin") == "ocr":
                         code_origin = "ocr"
@@ -749,8 +833,47 @@ def parse_document_events(
             sec["_has_open_list"] = False
             continue
 
-        # 4. Bullet lists ("• ..." / "- ...")
-        m_bul = re.match(r"^(?:[•◦\*]|-\s+)\s*(.+)$", t)
+        # 4a. Inline numbered definition list ("1. Space: Can consume...", "2. Range Partitioning: Data...")
+        m_ord = re.match(r"^(\d{1,3})\.\s+([A-Za-z][A-Za-z0-9\s\-()/]{1,42}:\s+\S.*)$", t)
+        if m_ord:
+            ord_lines = [m_ord.group(2).strip()]
+            ord_y = float(ev.get("y", 0))
+            ord_pg = pg
+            i += 1
+            while i < n:
+                nxt = events[i]
+                if nxt["kind"] == "page_end":
+                    i += 1
+                    continue
+                if nxt["kind"] != "line":
+                    break
+                nt = nxt["t"].strip()
+                ny = float(nxt.get("y", ord_y))
+                npg = int(nxt.get("page", ord_pg))
+                dy = (ord_y - ny) if npg == ord_pg else 0.0
+                if (
+                    not nt
+                    or dy >= 22.0
+                    or re.match(r"^(?:\d{1,3}\.\s+|[•◦\*]|-\s+|Step\s+\d+)", nt, re.I)
+                    or _classify_section_start(nxt, None, sec, median_fs, doc_hint)
+                    or is_strong_code_line(nxt, doc_hint)
+                ):
+                    break
+                add_page_ref(sec, npg, nxt.get("origin", "text"))
+                ord_lines.append(nt)
+                ord_y = ny
+                ord_pg = npg
+                i += 1
+            item_txt = " ".join(ord_lines)
+            if sec["blocks"] and sec["blocks"][-1]["kind"] == "list" and sec["blocks"][-1]["ordered"]:
+                sec["blocks"][-1]["items"].append(item_txt)
+            else:
+                sec["blocks"].append({"kind": "list", "ordered": True, "items": [item_txt]})
+            sec["_has_open_list"] = True
+            continue
+
+        # 4b. Bullet lists ("• ..." / "- ..." / hollow "o ...")
+        m_bul = re.match(r"^(?:[•◦\*]|-\s+|o(?=\s+[A-Z]))\s*(.+)$", t)
         if m_bul:
             bul_lines = [m_bul.group(1).strip()]
             i += 1
@@ -783,9 +906,10 @@ def parse_document_events(
             continue
 
         # 5. Subheadings ("Explanation:", "Logic:", "Question:", "Key Points:", "Solution 1:")
-        if re.match(r"^(?:Question|Explanation|Logic|For\s+Example|Example(?:\s+\d+)?|Solution(?:\s+\d+)?|Answer|Key\s+Points|Advantages|Disadvantages|Summary|Syntax|Goal|Tables?)\s*:?$", t, re.I) or (
-            t.endswith(":") and len(t) <= 68 and not re.match(r"^https?:", t)
-        ):
+        # Avoid promoting long conversational prose sentences ending with ':' (e.g. "In SQL, I define it like this:")
+        is_explicit_subhdr = bool(re.match(r"^(?:Question|Explanation|Logic|For\s+Example|Example(?:\s+\d+)?|Solution(?:\s+\d+)?|Answer|Key\s+Points|Advantages|Disadvantages|Summary|Syntax|Goal|Tables?|Code\s+of\s+.+)\s*:?$", t, re.I))
+        is_short_label = t.endswith(":") and len(t) <= 42 and "," not in t and not re.match(r"^(?:https?:|For example|In\s+SQL|To\s+do|If\s+)", t, re.I)
+        if is_explicit_subhdr or is_short_label:
             sec["blocks"].append({"kind": "subheading", "text": t.rstrip(":")})
             sec["_has_open_list"] = False
             i += 1

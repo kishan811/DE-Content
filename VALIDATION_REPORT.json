@@ -2,116 +2,81 @@
   "summary": {
     "json_files": 29,
     "docs": 136,
-    "sections": 5050,
-    "code_blocks": 3527,
+    "sections": 4567,
+    "code_blocks": 3596,
     "table_blocks": 462,
-    "steps_blocks": 155,
-    "output_blocks": 349,
-    "ocr_code_blocks": 770,
-    "review_flagged_sections": 59,
+    "steps_blocks": 179,
+    "output_blocks": 347,
+    "ocr_code_blocks": 769,
+    "review_flagged_sections": 60,
     "languages": {
-      "SQL": 1142,
-      "Text": 199,
-      "Python": 1223,
+      "Text": 221,
+      "SQL": 1167,
+      "Python": 1211,
       "Bash": 139,
-      "PySpark": 583,
-      "Scala": 230,
+      "PySpark": 610,
+      "Scala": 237,
       "Java": 3,
       "JavaScript": 5,
       "JSON": 3
     },
     "errors": 0,
-    "warnings": 763,
+    "warnings": 801,
     "warningBreakdown": {
-      "UNBALANCED_BRACKETS": 211,
-      "PYTHON_SYNTAX": 466,
+      "UNBALANCED_BRACKETS": 218,
+      "PYTHON_SYNTAX": 496,
       "SOURCE_REVIEW_FLAG": 68,
       "PYTHON_INDENT": 12,
       "DANGLING_LABEL": 3,
-      "LANG_LABEL": 3
+      "LANG_LABEL": 3,
+      "DUPLICATE_SECTION": 1
     }
   },
   "errors": [],
   "warnings": [
     {
-      "filename": "docs/data/core/data-modeling.json",
-      "topic": "data-modeling",
-      "recordId": "RETURNS BOOLEAN",
+      "filename": "docs/data/core/data-warehousing.json",
+      "topic": "data-warehosuing",
+      "recordId": "When to Use?",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in SQL: SELECT 1 FROM Order_Items oi\nJOIN Orders o ON oi.order_",
+      "detail": "Unmatched ')' in SQL: SELECT * FROM customers WHERE id = 100)",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/data-warehousing.json",
+      "topic": "data-warehosuing",
+      "recordId": "When to Use?",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT SUM(revenue) FROM sales)",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/core/dsa.json",
       "topic": "dsa-notes",
-      "recordId": "3. 4. Is Empty: Check if the stack is empty. Peek/Top: ",
+      "recordId": "Why Use Stacks?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: expected an indented block |   def __init__(self):",
+      "detail": "Line 3: invalid syntax |     self.stack =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/dsa.json",
       "topic": "dsa-notes",
-      "recordId": "3. 4. Is Empty: Check if the stack is empty. Peek/Top: ",
+      "recordId": "Why Use Queues?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 3: unindent does not match any outer indentation level |   def pop(self):",
+      "detail": "Line 3: invalid syntax |     self.queue =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/dsa.json",
       "topic": "dsa-notes",
-      "recordId": "3. 4. Is Empty: Check if the queue is empty. Front: Ret",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: expected an indented block |   def __init__(self):",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/dsa.json",
-      "topic": "dsa-notes",
-      "recordId": "3. 4. Is Empty: Check if the queue is empty. Front: Ret",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 3: unindent does not match any outer indentation level |   def dequeue(self):",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/dsa.json",
-      "topic": "dsa-notes",
-      "recordId": "4. Search: Retrieves an element from the hash table usi",
+      "recordId": "Why Use Hashing?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 10: invalid syntax |       self.table[index] =",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/dsa.json",
-      "topic": "dsa-notes",
-      "recordId": "4. Search: Retrieves an element from the hash table usi",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 9: unindent does not match any outer indentation level |   def search(self, key):",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/dsa.json",
-      "topic": "dsa-notes",
-      "recordId": "1. 2. 3. 4. Insertion: Add a new node to the list (at h",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unexpected indent |   while current.next:",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/dsa.json",
-      "topic": "dsa-notes",
-      "recordId": "1. 2. 3. 4. Insertion: Add a new node to the list (at h",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unexpected indent |     while current and current.data != key:",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -252,6 +217,24 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "scenario-based-q-a",
+      "recordId": "1. Find the top N most frequent words in a large text f",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | return the top N most common words.",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "10. Calculate Running Total of Stock Prices for Each Sy",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 3: invalid syntax | window_spec =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "scenario-based-q-a",
       "recordId": "23. Replace Department Name 'Finance' with 'Financial S",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
@@ -260,8 +243,26 @@
     },
     {
       "filename": "docs/data/core/pyspark.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "Q57. Problem Explanation:",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | windowSpec =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "Q63. Problem Explanation:",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | windowSpec =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
       "topic": "100-pyspark-functions",
-      "recordId": "1. Create an empty DataFrame",
+      "recordId": "100 PYSPARK FUNCTIONS 1. Create an empty DataFrame",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 4: invalid syntax | empty_df = spark.createDataFrame( , \"id INT, name STRING\")",
@@ -270,7 +271,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "data-cleaning",
-      "recordId": "Data Cleaning with Apache Spark",
+      "recordId": "DATA CLEANING IN PYSPARK Data Cleaning with Apache Spark Spa",
       "issueType": "SOURCE_REVIEW_FLAG",
       "severity": "warning",
       "detail": "OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (EOL while scanning string literal).",
@@ -279,7 +280,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "data-cleaning",
-      "recordId": "Data Cleaning with Apache Spark",
+      "recordId": "DATA CLEANING IN PYSPARK Data Cleaning with Apache Spar",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: EOL while scanning string literal | aa_dfw_df = spark.read.format('csv').options(Header=True).lo",
@@ -288,7 +289,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "data-cleaning",
-      "recordId": "Data Cleaning with Apache Spark",
+      "recordId": "DATA CLEANING IN PYSPARK Data Cleaning with Apache Spar",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ']' in PySpark: aa_dfw_df = spark.read.format('csv').options(Header=Tru",
@@ -477,10 +478,55 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-concepts-overall",
-      "recordId": "Union and UnionByName transformation",
+      "recordId": "PYSPARK CONCEPTS Union and UnionByName transformation C",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 6: EOL while scanning string literal | data_frame2 = spark.createDataFrame( [(\"Naveen\", 91.123), (\"",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Employee_Name • Age • Department • Salary • 1 Nitya 28 ",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using cume_dist():",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Employee_Name • Age • Department • Salary • cume_dist •",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using lag()",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Employee_Name • Age • Department • Salary • Lag •",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using lead()",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Roll_No • Student_Name • Subject • Marks • row_number •",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using rank()",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Roll_No • Student_Name • Subject • Marks • rank •",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using percent_rank()",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -495,7 +541,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-concepts-overall",
-      "recordId": "2 2 2019-06-24",
+      "recordId": "id • to_date(input_timestamp) • 1 1 2019-07-01 2 2 2019",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | Select top N rows from each group",
@@ -504,7 +550,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-concepts-overall",
-      "recordId": "employee_name • department • Salary •",
+      "recordId": "employee_name • department • Salary • 1 Nitya Sales 300",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax | df1 = df.withColumn(\"row\", row_number().over(windowSpec)) df",
@@ -516,13 +562,13 @@
       "recordId": "ID • NAME • Company • ID • salary • department •",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: EOL while scanning string literal | spark.sql(\"select * from student INNER JOIN department on st",
+      "detail": "Line 2: EOL while scanning string literal | spark.sql(\"select * from student INNER JOIN department on st",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-concepts-overall",
-      "recordId": "Filter Columns with None or Null Values",
+      "recordId": "Filter Columns with None or Null Values the dataframes ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: illegal target for annotation | df.filter(condition) : This function returns the new datafra",
@@ -531,10 +577,28 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-concepts-overall",
-      "recordId": "Filter Columns with None or Null Values",
+      "recordId": "Filter Columns with None or Null Values the dataframes ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: illegal target for annotation | df.column_name.isNotNull() : This function is used to filter",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "drop all columns with null values PySpark drop() Syntax",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using cached findspark-2.0.1-py2.py3-none-any.whl (4.4 kB)",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pyspark-concepts-overall",
+      "recordId": "Count rows based on condition in Pyspark",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using where() function.",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -576,7 +640,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "What is Unpersist ?",
+      "recordId": "17. What is Unpersist ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | broadcastVar = spark.sc.broadcast( [0, 1, 2, 3] ) accum = sp",
@@ -585,7 +649,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "What is Unpersist ?",
+      "recordId": "17. What is Unpersist ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax | print(accum.value) o/p : 15",
@@ -594,7 +658,16 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "54. Deal with bad data : when df reading or creating wi",
+      "recordId": "19. What is shuffling in spark ?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | using the SQL Engine.",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pysaprk-theory-56-q-a",
+      "recordId": "53. Orc vs Parquet vs Csv vs Json CSV JSON Parquet Avro",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | df = spark.read .schema(df_schema).option(columnNameOfCorrup",
@@ -603,7 +676,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "54. Deal with bad data : when df reading or creating wi",
+      "recordId": "53. Orc vs Parquet vs Csv vs Json CSV JSON Parquet Avro",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in PySpark: df = spark.read .schema(df_schema).option(columnNameOfC",
@@ -612,7 +685,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | from pyspark import SparkContext from pyspark import SparkCo",
@@ -621,7 +694,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | sc.stop() from pyspark.sql.types import *",
@@ -630,7 +703,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: trailing comma not allowed without surrounding parentheses | from pyspark import SparkConf,",
@@ -639,7 +712,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |                 import pyspark",
@@ -648,16 +721,25 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: invalid syntax | df= spark.createDataFrame(rdd).toDF(columns:_*)",
+      "detail": "Line 1: invalid syntax | Using rdd3 =spark.sparkContext.wholeTextFiles(\"/path/textFil",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | Using Spark createDataFrame() : from SparkSession",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/pyspark.json",
+      "topic": "pysaprk-theory-56-q-a",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | import spark.implicits.",
@@ -666,7 +748,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "How to Remove Duplicate Rows ?",
+      "recordId": "56. How to Remove Duplicate Rows ?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 5: unexpected indent |                 .xml(r \"/path/filename . xml\")",
@@ -696,13 +778,13 @@
       "recordId": "6. Count of Not null in DataFrame muiltiple columns",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | //Starts with a String",
+      "detail": "Line 1: invalid syntax | Using Spark SQL Expression :",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "1. 2. 3. df.count(): This function is used to extract n",
+      "recordId": "1. Get number of rows and columns of PySpark dataframe ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: illegal target for annotation | df.distinct().count(): This functions is used to extract dis",
@@ -711,7 +793,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pysaprk-theory-56-q-a",
-      "recordId": "1. 2. 3. df.count(): This function is used to extract n",
+      "recordId": "1. Get number of rows and columns of PySpark dataframe ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | from pyspark.sql.function",
@@ -720,7 +802,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-theory-110-q-a",
-      "recordId": "What are the components of the Apache Spark Ecosystem?",
+      "recordId": "3. What are the components of the Apache Spark Ecosyste",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | collect), performing computations and returning a result.",
@@ -729,7 +811,7 @@
     {
       "filename": "docs/data/core/pyspark.json",
       "topic": "pyspark-theory-110-q-a",
-      "recordId": "What are the components of the Apache Spark Ecosystem?",
+      "recordId": "3. What are the components of the Apache Spark Ecosyste",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in PySpark: collect), performing computations and returning a resul",
@@ -954,7 +1036,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "String Methods",
+      "recordId": "String Methods String to uppercase",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | my_string.lower() String to lowercase",
@@ -999,7 +1081,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Inspecting Your Array",
+      "recordId": "Boolean type storing TRUE and FALSE values Sorting Arra",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | a.shape >>> len(a) >>> b.ndim >>> e.size >>> b.dtype >>> b.d",
@@ -1008,7 +1090,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Arithmetic Operations",
+      "recordId": "Array Mathematics Arithmetic Operations",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | g = a - b array([[-0.5, 0. , 0. ], Subtraction",
@@ -1017,7 +1099,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Arithmetic Operations",
+      "recordId": "Array Mathematics Arithmetic Operations",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ([ in Python: >>> g = a - b array([[-0.5, 0. , 0. ], Subtraction\n    ",
@@ -1026,7 +1108,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Element-wise natural logarithm Changing Array Shape",
+      "recordId": "Element-wise natural logarithm Changing Array Shape Dot",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ']' | [ 7., 7.]])",
@@ -1035,7 +1117,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Element-wise natural logarithm Changing Array Shape",
+      "recordId": "Element-wise natural logarithm Changing Array Shape Dot",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ']' in Python: [ 7., 7.]])",
@@ -1089,7 +1171,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Transposing Array",
+      "recordId": "Array Manipulation Transposing Array Permute array dime",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | b.ravel() Flaen the array",
@@ -1116,7 +1198,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Spliing Arrays",
+      "recordId": "Spliing Arrays index",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ']' | [ 4. , 5. , 6. ]]]),",
@@ -1125,7 +1207,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Spliing Arrays",
+      "recordId": "Spliing Arrays index",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ']' in Python: [ 4. , 5. , 6. ]]]),\narray([[[ 3., 2., 3.],\n      [ 4.,",
@@ -1206,7 +1288,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Inverse",
+      "recordId": "Basic Matrix Routines Inverse",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | A.I >>> linalg.inv(A) >>> A.T >>> A.H >>> np.trace(A) Norm",
@@ -1215,7 +1297,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Inverse",
+      "recordId": "Basic Matrix Routines Inverse",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | linalg.norm(A) Frobenius norm",
@@ -1224,7 +1306,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Inverse",
+      "recordId": "Basic Matrix Routines Inverse",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | Least-squares solution to linear matrix >>> linalg.sinhm(D) ",
@@ -1260,7 +1342,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Addition",
+      "recordId": "Matrix Functions Addition",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | np.add(A,D) Subtraction",
@@ -1269,7 +1351,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Addition",
+      "recordId": "Matrix Functions Addition",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | linalg.expm(A) >>> linalg.expm2(A) >>> linalg.expm3(D) Logar",
@@ -1278,7 +1360,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Addition",
+      "recordId": "Matrix Functions Addition",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | np.sigm(A) Matrix Square Root Matrix sign function",
@@ -1287,7 +1369,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Eigenvalues and Eigenvectors",
+      "recordId": "Decompositions Eigenvalues and Eigenvectors eigenvalue ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | U,s,Vh = linalg.svd(B) >>> M,N = B.shape Singular Value Deco",
@@ -1314,7 +1396,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Geing",
+      "recordId": "Selection Also see NumPy Arrays Geing",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | s['b'] -5 Get one element",
@@ -1323,7 +1405,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "By Position",
+      "recordId": "Selecting, Boolean Indexing & Seing Basic Information B",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | df.iloc([0],[0]) 'Belgium' >>> df.iat([0],[0])",
@@ -1359,7 +1441,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "the help of the fill methods",
+      "recordId": "Arithmetic Operations with Fill Methods You can also do",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | s.add(s3, fill_value=0) a 10.0",
@@ -1368,7 +1450,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "implements a range of machine learning, >>> from sklear",
+      "recordId": "Scikit-learn is an open source Python library that impl",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | preprocessing, cross-validation and visualization >>> gnb = ",
@@ -1386,7 +1468,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Standardization Encoding Categorical Features",
+      "recordId": "Preprocessing The Data Standardization Encoding Categor",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | scaler = StandardScaler().fit(X_train) >>> enc = LabelEncode",
@@ -1413,7 +1495,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Accuracy Score",
+      "recordId": "Predict labels in clustering algos Grid Search Evaluate",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | knn.score(X_test, y_test) Estimator score method",
@@ -1440,7 +1522,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Ploing Routines 3",
+      "recordId": "Ploing Routines 3 1D Data",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | fig, ax = plt.subplots() >>> lines = ax.plot(x,y) Draw point",
@@ -1449,7 +1531,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Ploing Routines 3",
+      "recordId": "Ploing Routines 3 1D Data",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: positional argument follows keyword argument | im = ax.imshow(img, cmap='gist_earth', Colormapped or RGB ar",
@@ -1458,7 +1540,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Ploing Routines 3",
+      "recordId": "Ploing Routines 3 1D Data",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in Python: >>> fig, ax = plt.subplots()\n>>> im = ax.imshow(img, cm",
@@ -1494,7 +1576,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Close & Clear",
+      "recordId": "6 Show Plot Close & Clear",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | plt.cla() Clear an axis",
@@ -1503,7 +1585,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Seaborn",
+      "recordId": "Python For Data Science Cheat Sheet 3 Ploing With Seabo",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | Learn Data Science Interactively at www.DataCamp.com >>> g =",
@@ -1512,7 +1594,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Seaborn",
+      "recordId": "Python For Data Science Cheat Sheet 3 Ploing With Seabo",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed (( in Python: Learn Data Science Interactively at www.DataCamp.com >>",
@@ -1557,7 +1639,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "4. Further customize your plot",
+      "recordId": "1. Prepare some data 2. Control figure aesthetics Bar C",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | import matplotlib.pyplot as plt Count Plot",
@@ -1566,7 +1648,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "4. Further customize your plot",
+      "recordId": "1. Prepare some data 2. Control figure aesthetics Bar C",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed (((( in Python: >>> import matplotlib.pyplot as plt Count Plot\n>>> impo",
@@ -1746,7 +1828,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Axisgrid Objects",
+      "recordId": "Further Customizations 4 Also see Matplotlib Axisgrid O",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | g.set_ylabels(\"Survived\") Set the labels of the y-axis",
@@ -1782,7 +1864,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "5. Show or save the results",
+      "recordId": "2. Create a new plot 3. Add renderers for your data, wi",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed (( in SQL: >>> from bokeh.plotting import figure\n>>> from bokeh.io",
@@ -1800,7 +1882,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Glyphs",
+      "recordId": "Glyphs Scaer Markers",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected EOF while parsing | p2.square(np.array([1.5,3.5,5.5]), [1,4,3],",
@@ -1809,7 +1891,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Glyphs",
+      "recordId": "Glyphs Scaer Markers",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected EOF while parsing | p2.multi_line(pd.DataFrame([[1,2,3],[5,6,7]]),",
@@ -1818,7 +1900,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Selection and Non-Selection Glyphs",
+      "recordId": "Customized Glyphs Also see Data Selection and Non-Selec",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected EOF while parsing | p.circle('mpg', 'cyl', source=cds_df,",
@@ -1836,7 +1918,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Legend Location",
+      "recordId": "Legend Location Inside Plot Area",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | location=(0, -30))",
@@ -1845,7 +1927,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Legend Location",
+      "recordId": "Legend Location Inside Plot Area",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: location=(0, -30))",
@@ -1854,7 +1936,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "numpy-cheatsheet",
-      "recordId": "Linked Plots",
+      "recordId": "Linked Plots Linked Axes",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: positional argument follows keyword argument | p5 = figure(plot_width = 200,",
@@ -1902,6 +1984,24 @@
       "recordId": "PANDAS CHEATSHEET 1",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
+      "detail": "Line 1: invalid syntax | Merge on indexes",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "pandas-cheatsheet-1",
+      "recordId": "PANDAS CHEATSHEET 1",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Merge on columns",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "pandas-cheatsheet-1",
+      "recordId": "PANDAS CHEATSHEET 1",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
       "detail": "Line 1: invalid syntax | Join on indexes (another way of merging)",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
@@ -1936,10 +2036,10 @@
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-1",
       "recordId": "PANDAS CHEATSHEET 1",
-      "issueType": "PYTHON_SYNTAX",
+      "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Line 11: invalid syntax | Also: year, month, day [of month], hour, minute, second,",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+      "detail": "Unmatched ']' in SQL: idx = pd.period_range('2015-01',\n        periods=len(df",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/core/python.json",
@@ -1962,7 +2062,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "1. Data Loading",
+      "recordId": "#_ Exploratory Data Analysis (EDA) with Pandas [CheatSh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | aggfunc='mean')",
@@ -1971,7 +2071,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "1. Data Loading",
+      "recordId": "#_ Exploratory Data Analysis (EDA) with Pandas [CheatSh",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: aggfunc='mean')",
@@ -1980,7 +2080,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "1. Data Loading",
+      "recordId": "#_ Exploratory Data Analysis (EDA) with Pandas [CheatSh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | annot=True)",
@@ -1989,7 +2089,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "1. Data Loading",
+      "recordId": "#_ Exploratory Data Analysis (EDA) with Pandas [CheatSh",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: annot=True)",
@@ -2016,7 +2116,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "21. Specialized Data Types Handling",
+      "recordId": "23. Visualization Enhancement",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | by='cat_column')",
@@ -2025,7 +2125,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "pandas-cheatsheet-2",
-      "recordId": "21. Specialized Data Types Handling",
+      "recordId": "23. Visualization Enhancement",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: by='cat_column')",
@@ -2367,10 +2467,37 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "Beginner's Python Cheat Sheet",
+      "recordId": "Beginner's Python Cheat Sheet Variables and Strings",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 3: unexpected indent |                 Lists (cont.)",
+      "detail": "Line 1: invalid syntax | bikes =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet Variables and Strings",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | squares =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "What are lists?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | users =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "What are lists?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | squares =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -2385,7 +2512,16 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are dictionaries?",
+      "recordId": "What are lists?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | dogs =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: unmatched ')' | reverse=True):",
@@ -2394,7 +2530,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are dictionaries?",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: reverse=True):\nprint(f\"{name}: language\")",
@@ -2403,10 +2539,46 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are dictionaries?",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | users =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | from two lists.",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax | Using zip() to make a dictionary",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Dictionaries What are d",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | aliens =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "What are if statements? What are while loops?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | players =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -2433,13 +2605,31 @@
       "recordId": "What are if statements? What are while loops?",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 4: invalid syntax | players =",
+      "detail": "Line 1: invalid syntax | Using continue in a loop",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are functions?",
+      "recordId": "Beginner's Python Cheat Sheet – Functions What are func",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using positional arguments",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Functions What are func",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 7: invalid syntax | Using None to make an argument optional",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Functions What are func",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 6: unexpected indent |         person['age'] = age",
@@ -2448,7 +2638,25 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet – Functions What are func",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 10: invalid syntax | printed =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Functions What are func",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 10: invalid syntax | printed =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 18: unexpected indent |                 Creating and using a class (cont.)",
@@ -2457,7 +2665,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax |     --snip--",
@@ -2466,7 +2674,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax |     --snip--",
@@ -2475,7 +2683,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     self.size = size",
@@ -2484,7 +2692,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax |     --snip--",
@@ -2493,7 +2701,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: invalid character '—' (U+2014) |     --snip—",
@@ -2502,7 +2710,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 5: unexpected EOF while parsing | my_tesla = ElectricCar('tesla', 'model s',",
@@ -2511,7 +2719,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are classes?",
+      "recordId": "Beginner's Python Cheat Sheet - Classes What are classe",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in Python: from car import Car, ElectricCar\nmy_beetle = Car('volks",
@@ -2520,7 +2728,16 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "2016)",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | gas_fleet =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-2",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 5: unexpected indent |                 Reading from a file (cont.)",
@@ -2529,7 +2746,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 5: unexpected indent |                 File paths (cont.)",
@@ -2538,7 +2755,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \\UXXXXXXXX escape | f_path = \"C:\\Users\\ehmatthes\\books\\alice.txt\"",
@@ -2547,7 +2764,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: expected an indented block | for f_name in f_names:",
@@ -2556,7 +2773,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 5: expected an indented block | except FileNotFoundError:",
@@ -2565,7 +2782,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | else:",
@@ -2574,7 +2791,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: expected an indented block | except Exception as e:",
@@ -2583,10 +2800,10 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-cheatsheet-2",
-      "recordId": "What are files? What are exceptions?",
+      "recordId": "Beginner's Python Cheat Sheet – Files and Exceptions Wh",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 6: invalid syntax | Using json.load() to read data",
+      "detail": "Line 1: invalid syntax | Using json.dump() to store data",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -2667,6 +2884,15 @@
       "recordId": "Python Cheat Sheet - Functions and Tricks",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
+      "detail": "Line 1: invalid syntax | Merge two dictionaries Use unpacking to merge two dictionari",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-3",
+      "recordId": "Python Cheat Sheet - Functions and Tricks",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
       "detail": "Line 1: invalid syntax | print( \"\\n \\t 42 \\t \" .strip()) 42",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
@@ -2703,7 +2929,7 @@
       "recordId": "Python Cheat Sheet: 14 Interview Questions",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | def is_anagram (s1, s2): Find max",
+      "detail": "Line 2: unexpected indent |       seen.add(element)",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -2722,6 +2948,15 @@
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | return qsort([x for x in L[ 1 :] if x< L[ 0 ]]) + L[ 0 : 1 ]",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-cheatsheet-3",
+      "recordId": "Python Cheat Sheet: NumPy",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | np.matmul(a,b), a@b The standard matrix multiplication opera",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -2820,24 +3055,6 @@
       "recordId": "Python Cheat Sheet: List Methods",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: invalid syntax | Set An unordered collection of basket = {'apple', 'eggs',",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-cheatsheet-3",
-      "recordId": "Python Cheat Sheet: List Methods",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched '}' in Python: Set An unordered collection of basket = {'apple', 'eggs",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-cheatsheet-3",
-      "recordId": "Python Cheat Sheet: List Methods",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
       "detail": "Line 1: invalid syntax | decimal point such as 3. print(x + y) # = 5",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
@@ -2883,17 +3100,8 @@
       "recordId": "5. Concatenation \"hi\".upper() # Uppercase: 'HI'",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: invalid syntax | more for or if clauses. in range(3) if x>y] # [0, 0, 2]",
+      "detail": "Line 1: invalid syntax | clause. Close with zero or l2 = [x * y for x in range(3) for",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-cheatsheet-3",
-      "recordId": "5. Concatenation \"hi\".upper() # Uppercase: 'HI'",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ']' in Python: more for or if clauses. in range(3) if x>y] # [0, 0, 2]",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/core/python.json",
@@ -3492,7 +3700,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-29-programs-for-data-engineers",
-      "recordId": "9. Prime Number: Divisible by 1 and Itself.",
+      "recordId": "8. Find the Maximum Repeated Character in a String.",
       "issueType": "SOURCE_REVIEW_FLAG",
       "severity": "warning",
       "detail": "OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (invalid syntax).",
@@ -3501,7 +3709,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-29-programs-for-data-engineers",
-      "recordId": "9. Prime Number: Divisible by 1 and Itself.",
+      "recordId": "8. Find the Maximum Repeated Character in a String.",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | def is_prime(n): | dekar",
@@ -3513,16 +3721,7 @@
       "recordId": "21. Merge Strings Alternately",
       "issueType": "SOURCE_REVIEW_FLAG",
       "severity": "warning",
-      "detail": "OCR Python block near line 1 may reflect source clipping or OCR syntax discrepancy (expected an indented block).",
-      "suggestedReviewAction": "Inspect original PDF image crop/edge for clipped lines."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-29-programs-for-data-engineers",
-      "recordId": "21. Merge Strings Alternately",
-      "issueType": "SOURCE_REVIEW_FLAG",
-      "severity": "warning",
-      "detail": "OCR Python block near line 2 may reflect source clipping or OCR syntax discrepancy (unexpected indent).",
+      "detail": "OCR Python block near line 2 may reflect source clipping or OCR syntax discrepancy (invalid syntax).",
       "suggestedReviewAction": "Inspect original PDF image crop/edge for clipped lines."
     },
     {
@@ -3531,16 +3730,7 @@
       "recordId": "21. Merge Strings Alternately",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: expected an indented block | def merge_alternately(word1, word2) :",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-29-programs-for-data-engineers",
-      "recordId": "21. Merge Strings Alternately",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unexpected indent |     while i < len(word1) or j < len(word2) :",
+      "detail": "Line 2: invalid syntax |     result =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -3549,7 +3739,7 @@
       "recordId": "21. Merge Strings Alternately",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in Python: i, j = 0,0\n    while i < len(word1) or j < len(word2) :",
+      "detail": "Unmatched ')' in Python: def merge_alternately(word1, word2) :\n    result =\n    ",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -3627,7 +3817,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-85-basic-programs",
-      "recordId": "How can we manually convert a decimal number to binary, octa",
+      "recordId": "25. How can we manually convert a decimal number to binary, ",
       "issueType": "SOURCE_REVIEW_FLAG",
       "severity": "warning",
       "detail": "OCR Python block near line 2 may reflect source clipping or OCR syntax discrepancy (invalid syntax).",
@@ -3636,7 +3826,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-85-basic-programs",
-      "recordId": "How can we manually convert a decimal number to binary,",
+      "recordId": "25. How can we manually convert a decimal number to bin",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax |     binary=",
@@ -3645,7 +3835,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-85-basic-programs",
-      "recordId": "How can we manually convert a decimal number to binary,",
+      "recordId": "25. How can we manually convert a decimal number to bin",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Python: def decimal_to_binary(n):\n    binary=\n    while n > 0:\n",
@@ -3657,7 +3847,7 @@
       "recordId": "27. Write a Python Program to Make a Simple Calculator with ",
       "issueType": "SOURCE_REVIEW_FLAG",
       "severity": "warning",
-      "detail": "OCR Python block near line 3 may reflect source clipping or OCR syntax discrepancy (invalid syntax).",
+      "detail": "OCR Python block near line 16 may reflect source clipping or OCR syntax discrepancy (invalid syntax).",
       "suggestedReviewAction": "Inspect original PDF image crop/edge for clipped lines."
     },
     {
@@ -3666,7 +3856,7 @@
       "recordId": "27. Write a Python Program to Make a Simple Calculator ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 3: invalid syntax | if choice == *1':",
+      "detail": "Line 16: invalid syntax | if choice == *1':",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4140,24 +4330,6 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Using Escape Character",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 1: invalid syntax | mystr = \"My favourite TV Series is \"Game of Thrones\"\"",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-hands-on",
-      "recordId": "Using Escape Character",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 3: invalid syntax | My favourite series is \"Game of Thrones\"",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/core/python.json",
-      "topic": "python-hands-on",
       "recordId": "List Membership",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
@@ -4239,7 +4411,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Arithmetic Operators",
+      "recordId": "Arithmetic Operators In [81]: a = 5",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed (( in SQL: b = 2\nx = 'Asif'\ny = 'Bhat'\n# Addition\nc = a + b\nprint(",
@@ -4266,7 +4438,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Assignment Operators",
+      "recordId": "Assignment Operators In [120]: x = 10",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: print('Initialize x with value 10 (x=10)) :- ',x)\nx+=20",
@@ -4275,7 +4447,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     print('User ID is :- ', userid)",
@@ -4284,7 +4456,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     return n",
@@ -4293,7 +4465,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: unindent does not match any outer indentation level |     else:",
@@ -4302,7 +4474,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     print (fullname)",
@@ -4311,7 +4483,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     print (fullname)",
@@ -4320,7 +4492,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: invalid syntax | Most Populous City :- Mumbai",
@@ -4329,7 +4501,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     print(var2)",
@@ -4338,7 +4510,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Modularity",
+      "recordId": "Modularity In [582]: def myfunc():",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ((( in Scala: def myfunc(list1):\n            del list1[0]\n           ",
@@ -4347,7 +4519,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "args & kwargs",
+      "recordId": "args & kwargs *args",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |     print(\"arg_2:\", arg_2)",
@@ -4356,7 +4528,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "args & kwargs",
+      "recordId": "args & kwargs *args",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |             UserDetails(Name='Asif' , ID=7412 , Pincode=4110",
@@ -4365,7 +4537,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "args & kwargs",
+      "recordId": "args & kwargs *args",
       "issueType": "PYTHON_INDENT",
       "severity": "warning",
       "detail": "Suspicious missing indentation after 'for key,val in kwargs.items():'",
@@ -4374,7 +4546,7 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "args & kwargs",
+      "recordId": "args & kwargs *args",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed (( in Python: print(kwargs)\n            UserDetails(Name='Asif' , ID=",
@@ -4545,10 +4717,10 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-hands-on",
-      "recordId": "Error & Exception Handling",
+      "recordId": "PPENDED IN THE FILE'",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: invalid syntax | except:",
+      "detail": "Line 1: EOL while scanning string literal | fileobj.write(\"NEW CONTENT ADDED IN THE FILE. PREVIOUS CONTE",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4566,7 +4738,16 @@
       "recordId": "Error & Exception Handling",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | else:",
+      "detail": "Line 2: invalid syntax | except:",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-hands-on",
+      "recordId": "Error & Exception Handling",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | except: print(\"BELOW EXCEPTION OCCURED\") # Below statement w",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4689,6 +4870,42 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-theory-q-a",
+      "recordId": "2. 3. lambda function. The iterables passed to map() mu",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | Using map() with a Built-in Function",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-theory-q-a",
+      "recordId": "2. 3. lambda function. The iterables passed to map() mu",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 4: invalid syntax | Using map() with a User-defined Function",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-theory-q-a",
+      "recordId": "2. 3. lambda function. The iterables passed to map() mu",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 6: invalid syntax | Using map() with a Lambda Function",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-theory-q-a",
+      "recordId": "2. 3. lambda function. The iterables passed to map() mu",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 4: invalid syntax | Using map() with Multiple Iterables",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-theory-q-a",
       "recordId": "1. Defining the Closure:",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
@@ -4702,6 +4919,15 @@
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: unexpected indent |             return count",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/core/python.json",
+      "topic": "python-theory-q-a",
+      "recordId": "12. How do you use the reduce() function in Python?",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | functools.reduce(function, iterable[, initializer])",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4752,19 +4978,19 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-theory-q-a",
-      "recordId": "1. Logging:",
+      "recordId": "3. __enter__ and __exit__ Methods:",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 3: EOL while scanning string literal |             print(f\"Logging: {func.__name__} was called with",
+      "detail": "Line 1: invalid syntax | Using a Class:",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-theory-q-a",
-      "recordId": "2. Access Control:",
+      "recordId": "1. Logging:",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: unexpected indent |       return wrapper",
+      "detail": "Line 3: EOL while scanning string literal |             print(f\"Logging: {func.__name__} was called with",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4815,19 +5041,19 @@
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-theory-q-a",
-      "recordId": "How do you create a singleton class in Python?",
+      "recordId": "2. Memory Allocation",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | argument to getrefcount)",
+      "detail": "Line 2: invalid syntax | a =",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/core/python.json",
       "topic": "python-theory-q-a",
-      "recordId": "How do you create a singleton class in Python?",
+      "recordId": "2. Memory Allocation",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in Python: print(sys.getrefcount(a)) # Output: 2 (one in the varia",
+      "detail": "Unmatched ')' in Python: import sys\na =\nprint(sys.getrefcount(a)) # Output: 2 (o",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -4917,7 +5143,7 @@
       "recordId": "4. Checking Object Identity:",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | '__main__.C'>, <class '__main__.A'>, <class 'object'>]",
+      "detail": "Line 15: invalid syntax | '__main__.C'>, <class '__main__.A'>, <class 'object'>]",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4926,7 +5152,7 @@
       "recordId": "4. Checking Object Identity:",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ']' in Python: print(D.mro()) # Output: [<class '__main__.D'>, <class ",
+      "detail": "Unmatched ']' in Python: class A:\n      def method(self):\n            print(\"Met",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -4935,7 +5161,7 @@
       "recordId": "4. Checking Object Identity:",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 2: invalid syntax | '__main__.C'>, <class '__main__.A'>, <class 'object'>]",
+      "detail": "Line 15: invalid syntax | '__main__.C'>, <class '__main__.A'>, <class 'object'>]",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -4944,7 +5170,7 @@
       "recordId": "4. Checking Object Identity:",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ']' in Python: print(D.mro()) # Output: [<class '__main__.D'>, <class ",
+      "detail": "Unmatched ']' in Python: class A:\n      def method(self):\n            print(\"Met",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5022,19 +5248,10 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "leetcode-sql-coding-q-a-70",
-      "recordId": "TEKT",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in SQL: WHEN t2.Salary>t1.Salary THEN -1\n            WHEN t2.Sa",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/core/sql.json",
-      "topic": "leetcode-sql-coding-q-a-70",
       "recordId": "JOIN",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in SQL: FROM numbers AS t1, numbers AS t2\nGROUP BY t1.Number) A",
+      "detail": "Unmatched ')' in SQL: SELECT player_id, MIN(event_date)\nFROM Activity\nGROUP B",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5058,6 +5275,15 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "leetcode-sql-coding-q-a-70",
+      "recordId": "JOIN",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT left(pay_date, 7)\nFROM salary JOIN employee\nON s",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "leetcode-sql-coding-q-a-70",
       "recordId": "LEFT JOIN",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
@@ -5076,10 +5302,28 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "leetcode-sql-coding-q-a-70",
+      "recordId": "1084. Sales Analysis III Easy || | LeetCode",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT DISTINCT\nFROM Sales s LEFT JOIN Product p ON\n   ",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "leetcode-sql-coding-q-a-70",
+      "recordId": "1084. Sales Analysis III Easy || | LeetCode",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT DISTINCT\nFROM Sales s LEFT JOIN Product p ON\n   ",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "leetcode-sql-coding-q-a-70",
       "recordId": "TEKT",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in SQL: SELECT login_date, COUNT(user_id) AS user_count\nFROM (S",
+      "detail": "Unmatched ')' in SQL: SELECT login_date, COUNT(user_id) AS user_count\nFROM ( ",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5220,6 +5464,24 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "leetcode-sql-coding-q-a-70",
+      "recordId": "1164. Product Price at a Given Date",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT distinct\nFROM Products) AS t1 LEFT JOIN",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "leetcode-sql-coding-q-a-70",
+      "recordId": "1164. Product Price at a Given Date",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT product_id, new_price\n    FROM Products\n    WHER",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "leetcode-sql-coding-q-a-70",
       "recordId": "1173. Immediate Food Delivery I",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
@@ -5247,7 +5509,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "update the salary; otherwise, insert the",
+      "recordId": "You need to merge new employee records with existing on",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: CREATE TABLE new_employees (\n        employee_id INT PR",
@@ -5265,7 +5527,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "PARTITION BY clause to assign a unique number to each d",
+      "recordId": "Question: How can you remove duplicate rows from a tabl",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH CTE AS (\n      SELECT id, employee_name, departmen",
@@ -5274,7 +5536,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "Recursive query to find the hierarchy of employees",
+      "recordId": "Question: How can you retrieve the hierarchy of employe",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: SELECT id, employee_name, manager_id\n      FROM employe",
@@ -5283,7 +5545,16 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "Generating All Possible Combinations of Employees and",
+      "recordId": "Question: How can you ensure that when a department is ",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unclosed ( in SQL: CREATE TABLE employees (\n      employee_id INT PRIMARY ",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/core/sql.json",
+      "topic": "sql-coding-q-a-100",
+      "recordId": "Question: How would you generate every possible combination ",
       "issueType": "DANGLING_LABEL",
       "severity": "warning",
       "detail": "Section ends with label 'For Example' with no code/content underneath.",
@@ -5292,7 +5563,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "for Simplifying Queries",
+      "recordId": "Question: How can you use a CTE to simplify a query for",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH HighSalary AS (\n    SELECT name, salary FROM emplo",
@@ -5301,7 +5572,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "ROW_NUMBER( function?",
+      "recordId": "Question: How would you identify and remove duplicate e",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH RankedEmployees AS (\n    SELECT employee_id, name,",
@@ -5310,7 +5581,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "ROW_NUMBER( function?",
+      "recordId": "Question: How would you identify and remove duplicate e",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH RankedEmployees AS (\n    SELECT employee_id, name,",
@@ -5319,7 +5590,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "Using Recursive CTEs for",
+      "recordId": "Question: How can you calculate cumulative sales using ",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH MonthlySales AS (\n    SELECT month, sales,\n       ",
@@ -5328,7 +5599,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "Identify the top 3 earners in",
+      "recordId": "Question: How can you use RANK() to identify the top 3 ",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH RankedEmployees AS (\n        SELECT department_id,",
@@ -5337,7 +5608,7 @@
     {
       "filename": "docs/data/core/sql.json",
       "topic": "sql-coding-q-a-100",
-      "recordId": "Using Recursive CTEs for",
+      "recordId": "Question: How can you calculate cumulative sales using ",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: WITH MonthlySales AS (\n    SELECT month, sales,\n       ",
@@ -5425,18 +5696,9 @@
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
-      "filename": "docs/data/core/sql.json",
-      "topic": "theory-q-a-175",
-      "recordId": "SQL Query to find second highest salary of Employee",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in SQL: FROM employees emp2\nWHERE emp2.salary > emp1.salary);",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
       "filename": "docs/data/gcp/bigquery.json",
       "topic": "scenario-based-q-a",
-      "recordId": "How do you structure the",
+      "recordId": "29. You are asked to join a table with an array column.",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: FROM UNNEST(items) AS it WHERE it.item_id = 'X') to avo",
@@ -5445,7 +5707,16 @@
     {
       "filename": "docs/data/gcp/bigquery.json",
       "topic": "scenario-based-q-a",
-      "recordId": "How do you fix it?",
+      "recordId": "How do you enable this?",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: SELECT * FROM bq_table t JOIN dataset.sheet_ext s ON t.",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/gcp/bigquery.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "51. Your query is failing due to shuffle size limit. Ho",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: select only needed columns in subqueries) so each stage",
@@ -5453,8 +5724,17 @@
     },
     {
       "filename": "docs/data/gcp/bigquery.json",
+      "topic": "theory-q-a-part-1",
+      "recordId": "10. What is clustering in BigQuery and how does it diff",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: from the other). Used rarely, like for generating combi",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/gcp/bigquery.json",
       "topic": "theory-q-a-part-2",
-      "recordId": "How can you track the state of a BigQuery job?",
+      "recordId": "64. What are query stages in BigQuery?",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: from Pub/Sub) and load them continuously into BigQuery,",
@@ -5463,7 +5743,7 @@
     {
       "filename": "docs/data/gcp/bigquery.json",
       "topic": "theory-q-a-part-2",
-      "recordId": "How do Pub/Sub and BigQuery work together in real-time pipel",
+      "recordId": "73. How do Pub/Sub and BigQuery work together in real-time p",
       "issueType": "DANGLING_LABEL",
       "severity": "warning",
       "detail": "Section ends with label 'For example' with no code/content underneath.",
@@ -5472,64 +5752,10 @@
     {
       "filename": "docs/data/gcp/cloud-bigtable.json",
       "topic": "theory-q-a",
-      "recordId": "What is a composite row key, and why is it useful in Bi",
+      "recordId": "11. What is the difference between using the Mutation A",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: from the app's event stream) and writes incrementally t",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "1. A DAG has 100+ tasks, and developers struggle to mai",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 1: cannot assign to literal | schedule_interval=\"@daily\", catchup=False) as dag:",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "1. A DAG has 100+ tasks, and developers struggle to mai",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: schedule_interval=\"@daily\", catchup=False) as dag:\n  st",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "2. A pipeline has dependencies between multiple DAGs. H",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 1: unmatched ')' | catchup=False) as dag:",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "2. A pipeline has dependencies between multiple DAGs. H",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: catchup=False) as dag:\n  wait = ExternalTaskSensor(\n   ",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "DAG)",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unexpected indent |   schedule_interval=\"@daily\",",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "DAG)",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: start_date=datetime(2025,1,1),\n  schedule_interval=\"@da",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5540,33 +5766,6 @@
       "severity": "warning",
       "detail": "Line 2: trailing comma not allowed without surrounding parentheses | from airflow.providers.google.cloud.operators.bigquery impor",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "4. Orchestrate a pipeline that runs BigQuery queries, m",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in SQL: schedule_interval=\"@daily\", catchup=False) as dag:\n  ru",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "Cloud Composer?",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 1: cannot assign to literal | schedule_interval=\"@daily\", catchup=False) as dag:",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "Cloud Composer?",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: schedule_interval=\"@daily\", catchup=False) as dag:\n  ca",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5580,7 +5779,7 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "A query needs to rebuild a summary table every night. H",
+      "recordId": "8. A query needs to rebuild a summary table every night",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: trailing comma not allowed without surrounding parentheses | from airflow.providers.google.cloud.operators.bigquery impor",
@@ -5589,20 +5788,29 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "A query needs to rebuild a summary table every night. H",
+      "recordId": "8. A query needs to rebuild a summary table every night",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in Python: from airflow import DAG\nfrom airflow.providers.google.c",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/gcp/cloud-composer.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "9. A schema change in source data is causing BigQuery l",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 60: invalid syntax |   MERGE `{prod_table}` T",
+      "detail": "Line 12: EOF while scanning triple-quoted string literal |   WHEN NOT MATCHED THEN",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "A query needs to rebuild a summary table every night. H",
-      "issueType": "UNBALANCED_BRACKETS",
+      "recordId": "INSERT ROW",
+      "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Unclosed ({{ in Python: rebuild = BigQueryInsertJobOperator(\n    task_id=\"rebui",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+      "detail": "Line 2: expected an indented block | catchup=False) as dag:",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5612,24 +5820,6 @@
       "severity": "warning",
       "detail": "Line 3: invalid syntax | from airflow.providers.google.cloud.operators.dataflow impor",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "10. You need to trigger a parameterized Dataflow job da",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: expected an indented block | def discover_inputs(**kwargs):",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "10. You need to trigger a parameterized Dataflow job da",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in SQL: catchup=False) as dag:\n  discover = PythonOperator(\n   ",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5647,15 +5837,6 @@
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: invalid syntax | from airflow.providers.google.cloud.operators.dataflow impor",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "12. Your pipeline must choose between running a batch D",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 9: expected an indented block |   # return list-like truthy if files exist (replace with rea",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -5698,10 +5879,37 @@
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
       "recordId": "19. A streaming pipeline ingests data via Pub/Sub. You ",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: # Example: aggregate streaming raw table into daily_sum",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/gcp/cloud-composer.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "21. You must coordinate a Pub/Sub → Dataflow → BigQuery",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 65: invalid syntax |     SELECT message_data, failure_reason",
+      "detail": "Line 2: invalid syntax | from airflow.providers.google.cloud.operators.dataflow impor",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/gcp/cloud-composer.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "22. You must design a multi-step pipeline: GCS → Datafl",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | from airflow.providers.google.cloud.operators.dataflow impor",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/gcp/cloud-composer.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "22. You must design a multi-step pipeline: GCS → Datafl",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in Python: from airflow import DAG\nfrom airflow.providers.google.c",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5736,7 +5944,7 @@
       "recordId": "23. A business requires incremental loads into BigQuery",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: unmatched ')' | catchup=False) as dag:",
+      "detail": "Line 28: EOF while scanning triple-quoted string literal |   get_watermark >> extract >> merge_to_prod >> record_waterm",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -5745,7 +5953,7 @@
       "recordId": "23. A business requires incremental loads into BigQuery",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in Python: catchup=False) as dag:\n  get_watermark = PythonOperator",
+      "detail": "Unmatched ')' in Python: # This is a placeholder for actual extraction logic.\nwi",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5781,7 +5989,7 @@
       "recordId": "24. A transformation step fails, but the business still",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched ')' in SQL: schedule_interval=\"@daily\", catchup=False) as dag:\n  tr",
+      "detail": "Unmatched ')' in Python: # business rule: proceed if at least one partition succ",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -5790,31 +5998,13 @@
       "recordId": "28. A task connecting to an API fails due to intermitte",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 12: expected an indented block | if retry:",
+      "detail": "Line 20: expected an indented block | else:",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "28. A task connecting to an API fails due to intermitte",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unexpected indent |     stop=stop_after_attempt(5),",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "28. A task connecting to an API fails due to intermitte",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: wait=wait_exponential(multiplier=2, min=4, max=60),\n   ",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "A business requires an alert whenever a DAG fails. How ",
+      "recordId": "30. A business requires an alert whenever a DAG fails. ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 9: EOL while scanning string literal |     \"text\": f\":red_circle: DAG *{dag_id}* failed.\\nRun: {run",
@@ -5823,7 +6013,7 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "A business requires an alert whenever a DAG fails. How ",
+      "recordId": "30. A business requires an alert whenever a DAG fails. ",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 6: unindent does not match any outer indentation level |   else:",
@@ -5832,28 +6022,10 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "31. A PythonOperator must pass a table name to a downst",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in SQL: schedule_interval=None, catchup=False) as dag:\n  push_t",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
       "recordId": "32. You must share a large dataset between tasks. Since",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 17: EOL while scanning string literal |     hook.upload(bucket_name=\"my-bucket\", object_name=f\"stagi",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "33. You want to track record counts across tasks. How w",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 11: EOF while scanning triple-quoted string literal |   return f\"\"\"",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -5878,10 +6050,10 @@
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
       "recordId": "35. A SQL query in BigQuery must run dynamically based ",
-      "issueType": "UNBALANCED_BRACKETS",
+      "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Unmatched ')' in SQL: catchup=False) as dag:\n  run_query = BigQueryInsertJobO",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+      "detail": "Line 18: EOF while scanning triple-quoted string literal |   )",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5904,20 +6076,11 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "A business wants Slack notifications for all failed job",
+      "recordId": "39. A business wants Slack notifications for all failed",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
-      "detail": "Line 1: cannot assign to None | schedule_interval=None, catchup=False,",
+      "detail": "Line 2: unexpected indent |   message = (",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/gcp/cloud-composer.json",
-      "topic": "scenario-based-q-a",
-      "recordId": "A business wants Slack notifications for all failed job",
-      "issueType": "UNBALANCED_BRACKETS",
-      "severity": "warning",
-      "detail": "Unmatched ')' in Python: schedule_interval=None, catchup=False,\n    default_args",
-      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/gcp/cloud-composer.json",
@@ -5958,7 +6121,7 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "BigQuery. How would you design this in Composer?",
+      "recordId": "45. You need to add data quality checks (nulls, duplica",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: SELECT COUNT(1) FROM staging WHERE col IS NULL).",
@@ -5967,10 +6130,28 @@
     {
       "filename": "docs/data/gcp/cloud-composer.json",
       "topic": "scenario-based-q-a",
-      "recordId": "BigQuery. How would you design this in Composer?",
+      "recordId": "45. You need to add data quality checks (nulls, duplica",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: unexpected indent |   if not results:",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/gcp/cloud-composer.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "45. You need to add data quality checks (nulls, duplica",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: # run DQ check SQLs and write results to a small table ",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/gcp/dataflow.json",
+      "topic": "scenario-based-q-a",
+      "recordId": "24. Your pipeline is overloaded with late events. How w",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched ')' in SQL: from raw archive/GCS) when finalization finds discrepan",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -6028,9 +6209,18 @@
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
+      "filename": "docs/data/gcp/gcs.json",
+      "topic": "theory-q-a",
+      "recordId": "1. What are the best practices for naming buckets and f",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | df.write.json(\"gs://bucket/output/\"). Behind the scenes, the",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
       "filename": "docs/data/gcp/pubsub.json",
       "topic": "scenario-based-q-a",
-      "recordId": "Pub/Sub → Dataflow → BigQuery?",
+      "recordId": "10. You need to build a near real-time reporting dashbo",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: from Pub/Sub snapshots or GCS) so you can recover misse",
@@ -6044,6 +6234,15 @@
       "severity": "warning",
       "detail": "Unmatched ')' in SQL: from the original topic to multiple subscriptions if ap",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/career-prep.json",
+      "topic": "github-repos-for-des",
+      "recordId": "GITHUB REPOS FOR DEs",
+      "issueType": "SOURCE_REVIEW_FLAG",
+      "severity": "warning",
+      "detail": "No extractable body text after boilerplate filtering; verify source document.",
+      "suggestedReviewAction": "Inspect original PDF image crop/edge for clipped lines."
     },
     {
       "filename": "docs/data/additional/interviews.json",
@@ -6093,7 +6292,7 @@
     {
       "filename": "docs/data/additional/interviews.json",
       "topic": "meesho",
-      "recordId": "4. Final Calculation: Find the average of the session c",
+      "recordId": "1. 2. 3. Subquery: We can use a subquery to filter the ",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unclosed ( in SQL: SELECT ROUND(AVG(session_count), 2) AS avg_sessions_per",
@@ -6133,6 +6332,15 @@
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax |     span =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/interviews.json",
+      "topic": "myntra",
+      "recordId": "1. Project-Based Discussion:",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | using broadcast joins.",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
     },
     {
@@ -6258,6 +6466,15 @@
       "recordId": "BIG DATA COURSE",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readLine()\n  }",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-1",
+      "recordId": "BIG DATA COURSE",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
       "detail": "Unmatched '}' in Scala: val word = result._1\nval count = result._2\nprintln(s\"$w",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
@@ -6327,7 +6544,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-1",
-      "recordId": "2. Comments",
+      "recordId": "3. foreach in scala we were using foreach but in python",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val arr = Array(1,2,3,4,5)\narr.foreach(println)\n}",
@@ -6336,7 +6553,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-1",
-      "recordId": "2. Comments",
+      "recordId": "3. foreach in scala we were using foreach but in python",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 3: expected an indented block | print(a)",
@@ -6345,7 +6562,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-1",
-      "recordId": "2. Comments",
+      "recordId": "3. foreach in scala we were using foreach but in python",
       "issueType": "PYTHON_INDENT",
       "severity": "warning",
       "detail": "Suspicious missing indentation after 'for a in arr:'",
@@ -6453,11 +6670,29 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-2",
-      "recordId": "1. Narrow and Wide transformations",
+      "recordId": "1. Narrow and Wide transformations ====================",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | rdd1.map(x => x.length)",
       "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-2",
+      "recordId": "2. Stages in spark =============== Why stages are diffe",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 1: invalid syntax | For.eg(session 10 DAG)",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-2",
+      "recordId": "CODE",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readLine()\n}",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/additional/personal-notes.json",
@@ -6471,7 +6706,16 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-2",
-      "recordId": "3. To save the output we can use",
+      "recordId": "CODE",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readLine()\n}",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-2",
+      "recordId": "3. To save the output we can use ======================",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval i",
@@ -6502,6 +6746,15 @@
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval i",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-3",
+      "recordId": "SESSION 16",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readline()\n}",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -6562,24 +6815,15 @@
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-3",
       "recordId": "How to convert a dataframe to a dataset?",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unmatched '}' | }",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/additional/personal-notes.json",
-      "topic": "spark-3",
-      "recordId": "How to convert a dataframe to a dataset?",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched '}' in PySpark: spark.stop()\n}",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readLine()\nspark.stop()\n}",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-3",
-      "recordId": "1. Programatically using StructType",
+      "recordId": "1. Programatically using StructType ===================",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: invalid syntax | StructType(It is like a structure) is applicable for one row",
@@ -6607,18 +6851,9 @@
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
       "recordId": "5. Idea is to give structure to your data and then use ",
-      "issueType": "PYTHON_SYNTAX",
-      "severity": "warning",
-      "detail": "Line 2: unmatched '}' | }",
-      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
-    },
-    {
-      "filename": "docs/data/additional/personal-notes.json",
-      "topic": "spark-4",
-      "recordId": "5. Idea is to give structure to your data and then use ",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
-      "detail": "Unmatched '}' in PySpark: spark.stop()\n}",
+      "detail": "Unmatched '}' in Scala: scala.io.StdIn.readLine()\nspark.stop()\n}",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -6642,7 +6877,34 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "4. maxRecordsPerFile",
+      "recordId": "CODE",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax |     count(\"*\").as(\"RowCount\"),",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-4",
+      "recordId": "CODE",
+      "issueType": "DUPLICATE_SECTION",
+      "severity": "warning",
+      "detail": "Consecutive duplicate section detected.",
+      "suggestedReviewAction": "Confirm whether duplicate entries appear verbatim in PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-4",
+      "recordId": "1. reading the data - Reader API 2. crunching of data -",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: invalid syntax | .mode(SaveMode.Overwrite).option(\"path\",\"/Users/trendytech/D",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-4",
+      "recordId": "1. simple repartition - repartition 2. partitioning - p",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 13: EOL while scanning string literal | resultDf = spark.sql(\"select order_customer_id, count(*) as ",
@@ -6651,7 +6913,16 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "1. Column object expression",
+      "recordId": "3. saving as table.",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 12: invalid syntax | final_df =",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-4",
+      "recordId": "1. Column object expression ========================",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 13: expected an indented block | def ageCheck(age):",
@@ -6660,7 +6931,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "1. Column object expression",
+      "recordId": "1. Column object expression ========================",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax | else:",
@@ -6669,7 +6940,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "1. Column object expression",
+      "recordId": "1. Column object expression ========================",
       "issueType": "PYTHON_INDENT",
       "severity": "warning",
       "detail": "Suspicious missing indentation after 'else:'",
@@ -6678,7 +6949,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "2. SQL expression",
+      "recordId": "2. SQL expression ==============",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 13: expected an indented block | def ageCheck(age):",
@@ -6687,7 +6958,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "2. SQL expression",
+      "recordId": "2. SQL expression ==============",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 2: invalid syntax | else:",
@@ -6696,7 +6967,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "2. SQL expression",
+      "recordId": "2. SQL expression ==============",
       "issueType": "PYTHON_INDENT",
       "severity": "warning",
       "detail": "Suspicious missing indentation after 'else:'",
@@ -6705,7 +6976,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-4",
-      "recordId": "3. window aggregates",
+      "recordId": "1. Simple aggregations 2. Grouping aggregations 3. wind",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: from pyspark import SparkConf\nfrom pyspark.sql import S",
@@ -6804,7 +7075,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-6",
-      "recordId": "4. Physical Plan",
+      "recordId": "4. Physical Plan ============= consider you are doing a",
       "issueType": "PYTHON_SYNTAX",
       "severity": "warning",
       "detail": "Line 1: EOL while scanning string literal | spark.sql(\"select student_id from (select student_id, exam_c",
@@ -6813,7 +7084,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-7",
-      "recordId": "3. sliding interval - 20 seconds (After 20 sec we get r",
+      "recordId": "1. batch interval - 10 seconds (In every 10 sec new rdd",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval s",
@@ -6822,7 +7093,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-7",
-      "recordId": "2. A function to update the state",
+      "recordId": "2. A function to update the state scala code =========",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval s",
@@ -6831,7 +7102,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-7",
-      "recordId": "4. the sliding interval. Seconds(2)",
+      "recordId": "1. the summary function. (x,y) => x+y 2. the inverse fu",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval s",
@@ -6840,7 +7111,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-7",
-      "recordId": "4. the sliding interval. Seconds(2)",
+      "recordId": "1. the summary function. (x,y) => x+y 2. the inverse fu",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval s",
@@ -6849,7 +7120,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-7",
-      "recordId": "4. the sliding interval. Seconds(2)",
+      "recordId": "1. the summary function. (x,y) => x+y 2. the inverse fu",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val sc = new SparkContext(\"local[*]\",\"wordcount\")\nval s",
@@ -6867,7 +7138,7 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-8",
-      "recordId": "4. Kafka source - we will talk about it later when we l",
+      "recordId": "3. File source - you will basically have a folder (dire",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val spark = SparkSession.builder()\n.master(\"local[2]\")\n",
@@ -6876,10 +7147,46 @@
     {
       "filename": "docs/data/additional/personal-notes.json",
       "topic": "spark-8",
-      "recordId": "4. Kafka source - we will talk about it later when we l",
+      "recordId": "3. File source - you will basically have a folder (dire",
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched '}' in Scala: val spark = SparkSession.builder()\n.master(\"local[2]\")\n",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "11:45 - 12",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: unmatched '}' | }",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "11:45 - 12",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in PySpark: ordersQuery.awaitTermination()\n}",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "There is a concept with the name watermark what is a wa",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: unmatched '}' | }",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "There is a concept with the name watermark what is a wa",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in PySpark: ordersQuery.awaitTermination()\n}",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {
@@ -6889,6 +7196,42 @@
       "issueType": "UNBALANCED_BRACKETS",
       "severity": "warning",
       "detail": "Unmatched ')' in Scala: val valueDf = transactionDf.select(from_json(col(\"value",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "1. Streaming Dataframe to static dataframe - Inner Join",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: unmatched '}' | }",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "1. Streaming Dataframe to static dataframe - Inner Join",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in PySpark: transactionQuery.awaitTermination()\n}",
+      "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "1. impression 2. click We need to make sure we clean th",
+      "issueType": "PYTHON_SYNTAX",
+      "severity": "warning",
+      "detail": "Line 2: unmatched '}' | }",
+      "suggestedReviewAction": "Verify original snippet or interactive REPL formatting against PDF source."
+    },
+    {
+      "filename": "docs/data/additional/personal-notes.json",
+      "topic": "spark-8",
+      "recordId": "1. impression 2. click We need to make sure we clean th",
+      "issueType": "UNBALANCED_BRACKETS",
+      "severity": "warning",
+      "detail": "Unmatched '}' in PySpark: campaignQuery.awaitTermination()\n}",
       "suggestedReviewAction": "Verify multi-line statement boundaries or intentionally abbreviated pseudocode."
     },
     {

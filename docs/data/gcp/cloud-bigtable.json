@@ -14,7 +14,7 @@
       "category": "Cloud Bigtable",
       "kind": "",
       "pageCount": 19,
-      "sectionCount": 4,
+      "sectionCount": 18,
       "source": {
         "document": "GCP/GCP SERVICES/CLOUD BIGTABLE/SCENARIO BASED Q&A.pdf",
         "pageCount": 19,
@@ -25,29 +25,15 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "SCENARIO BASED Q&A",
-          "type": "concept",
-          "badge": "Overview",
+          "title": "Question: 1. You need to store IoT sensor readings with device IDs and timestamps while supporting queries for the last 24 hours per device. How would you design the row key?",
+          "type": "interview_question",
+          "badge": "Q&A",
           "sourcePages": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            2
           ],
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "Question: 1. You need to store IoT sensor readings with device IDs and timestamps while supporting queries for the last 24 hours per device. How would you design the row key?"
-            },
             {
               "kind": "subheading",
               "text": "Answer"
@@ -92,8 +78,30 @@
               "items": [
                 {
                   "label": "Step 6",
-                  "text": "Add practical operational notes - set column-family TTL/GC to expire older data, choose consistent encoding and delimiters, monitor per-device throughput and consider sharding a single very-high-volume device if it still hotspots (see Question 2), and test with representative load to confirm range-scan performance. Question: 2. Your Bigtable workload is suffering from hotspotting due to sequential row keys. How would you fix it? Answer"
-                },
+                  "text": "Add practical operational notes - set column-family TTL/GC to expire older data, choose consistent encoding and delimiters, monitor per-device throughput and consider sharding a single very-high-volume device if it still hotspots (see Question 2), and test with representative load to confirm range-scan performance."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "Question: 2. Your Bigtable workload is suffering from hotspotting due to sequential row keys. How would you fix it?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            3
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "subheading",
+              "text": "Answer"
+            },
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Diagnose the hotspot cause - verify that writes concentrate on a narrow key range (e.g., sequential timestamps or monotonically increasing prefixes) by checking per-node CPU, latency, and tablet-server metrics; hotspotting results when a single tablet receives most of the writes."
@@ -120,8 +128,26 @@
                 },
                 {
                   "label": "Step 7",
-                  "text": "Combine approaches when needed - a good production pattern is reversed-time + moderate sharding or time-bucketing for very hot devices, plus monitoring and iterative tuning so you minimize hotspots while keeping reads efficient. Question: 3. You need to decide between using wide tables (many columns) vs tall tables (many rows) for a recommendation engine. How would you choose?"
-                },
+                  "text": "Combine approaches when needed - a good production pattern is reversed-time + moderate sharding or time-bucketing for very hot devices, plus monitoring and iterative tuning so you minimize hotspots while keeping reads efficient."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "Question: 3. You need to decide between using wide tables (many columns) vs tall tables (many rows) for a recommendation engine. How would you choose?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Start from access patterns - determine exactly how the application will read and write data (for example: \"fetch latest 100 recommendations for a user\", \"update a single item score\", \"compute offline model over all interactions\") because Bigtable schema should be driven by queries; choose the layout that makes the most common queries single-row or single-range operations."
@@ -161,8 +187,26 @@
                 },
                 {
                   "label": "Step 8",
-                  "text": "Operational guidelines and monitoring - pre-split the table based on expected key distribution, design row keys to avoid hotspots, set column-family GC/TTL for retention, and monitor latency/throughput. Start with the schema that optimizes your hottest production path (serve latency or bulk analytics), and adjust using the hybrid pattern if you need both high write throughput and low-latency reads. Question: 4. You must bulk load 10 years of historical data from GCS into Bigtable. How would you design this ingestion pipeline?"
-                },
+                  "text": "Operational guidelines and monitoring - pre-split the table based on expected key distribution, design row keys to avoid hotspots, set column-family GC/TTL for retention, and monitor latency/throughput. Start with the schema that optimizes your hottest production path (serve latency or bulk analytics), and adjust using the hybrid pattern if you need both high write throughput and low-latency reads."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "Question: 4. You must bulk load 10 years of historical data from GCS into Bigtable. How would you design this ingestion pipeline?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            5
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Prepare and validate the source data in GCS - normalize formats (Parquet/Avro or newline-delimited JSON/CSV), validate schema, clean corrupt rows, canonicalize device/user IDs and timestamps, and produce a sample of keys to analyze key distribution before loading."
@@ -201,8 +245,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Plan for repeatability and rollback - keep the pipeline code and run parameters in version control, store run manifests (which files were ingested), and design idempotent ingestion (use dedupe keys or use a watermark) so you can safely re-run or roll back parts of the load without corrupting production data. Question: 5. Real-time financial transactions must flow from Pub/Sub into Bigtable with sub-second latency. How would you implement this?"
-                },
+                  "text": "Plan for repeatability and rollback - keep the pipeline code and run parameters in version control, store run manifests (which files were ingested), and design idempotent ingestion (use dedupe keys or use a watermark) so you can safely re-run or roll back parts of the load without corrupting production data."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "Question: 5. Real-time financial transactions must flow from Pub/Sub into Bigtable with sub-second latency. How would you implement this?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            6
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Clarify latency and consistency goals and design constraints - decide what “sub- second” means (e.g., 500 ms end-to-end), whether exactly-once or at-least-once delivery is required, throughput (tx/sec), and retention/TTL; these requirements determine trade-offs for batching, retries, and deduplication."
@@ -229,8 +291,26 @@
                 },
                 {
                   "label": "Step 7",
-                  "text": "Monitor, test, and run chaos experiments - instrument end-to-end latency (Pub/Sub → consumer → Bigtable), per-tablet latencies, RPC latencies, CPU, and hotspots; load-test the full path to verify sub-second SLO under realistic peaks; and add alerts and autoscaling policies (Dataflow workers or consumer instances, and Bigtable nodes) to maintain the SLO. Question: 6. You want to support incremental ingestion where only changed records are written into Bigtable. How would you approach it?"
-                },
+                  "text": "Monitor, test, and run chaos experiments - instrument end-to-end latency (Pub/Sub → consumer → Bigtable), per-tablet latencies, RPC latencies, CPU, and hotspots; load-test the full path to verify sub-second SLO under realistic peaks; and add alerts and autoscaling policies (Dataflow workers or consumer instances, and Bigtable nodes) to maintain the SLO."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-6",
+          "title": "Question: 6. You want to support incremental ingestion where only changed records are written into Bigtable. How would you approach it?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            7
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Choose a change-detection strategy - decide whether the source system can emit change events (CDC), or you must diff snapshots; preferred is CDC (e.g., change stream, Debezium, or Pub/Sub events) because it provides per-row deltas with timestamps and reduces unnecessary work."
@@ -269,8 +349,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Make the pipeline observable and re-runnable - persist processing offsets (Pub/Sub ack ids or CDC positions), log failures with contextual keys, and design the pipeline to replay ranges safely (idempotent writes and version checks) so incremental ingestion is robust and maintainable. Question: 7. A business user needs to fetch a single customer record by ID instantly. How would you design the query and schema?"
-                },
+                  "text": "Make the pipeline observable and re-runnable - persist processing offsets (Pub/Sub ack ids or CDC positions), log failures with contextual keys, and design the pipeline to replay ranges safely (idempotent writes and version checks) so incremental ingestion is robust and maintainable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-7",
+          "title": "Question: 7. A business user needs to fetch a single customer record by ID instantly. How would you design the query and schema?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            8
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Clarify access pattern and SLAs - confirm that the dominant operation is single-row lookup by customer ID with strict low-latency SLO (e.g., sub-10ms), and note any update patterns (frequency of writes/updates), row size limits, and whether atomic multi-field updates are required."
@@ -301,8 +399,26 @@
                 },
                 {
                   "label": "Step 8",
-                  "text": "Operationalize with monitoring and fallback - instrument read latency, cache very hot customer rows in an in-memory cache (e.g., Memorystore/Redis) if needed, set GC/TTL policies for aged data, and provide an out-of-band reconciliation path for rare stale reads. Question: 8. Analysts need to run range queries for events between two timestamps. How would you model the row key?"
-                },
+                  "text": "Operationalize with monitoring and fallback - instrument read latency, cache very hot customer rows in an in-memory cache (e.g., Memorystore/Redis) if needed, set GC/TTL policies for aged data, and provide an out-of-band reconciliation path for rare stale reads."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-8",
+          "title": "Question: 8. Analysts need to run range queries for events between two timestamps. How would you model the row key?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            9
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Capture query shape precisely - determine whether analysts query across all entities (global time range) or per-entity (events for a specific customer/device between timestamps), whether they expect ascending or descending order, and the expected time-window sizes (minutes/hours/days)."
@@ -333,8 +449,26 @@
                 },
                 {
                   "label": "Step 8",
-                  "text": "Operational considerations - maintain GC/TTL for aging event data, build helper utilities that translate analyst-friendly time ranges into the corresponding key ranges (including which buckets to scan), provide parallel scanning across buckets for performance, and monitor per- tablet metrics to adjust bucket size or sharding if needed. Question: 9. Your team needs secondary indexes for querying by email, but Bigtable doesn’t support indexes."
-                },
+                  "text": "Operational considerations - maintain GC/TTL for aging event data, build helper utilities that translate analyst-friendly time ranges into the corresponding key ranges (including which buckets to scan), provide parallel scanning across buckets for performance, and monitor per- tablet metrics to adjust bucket size or sharding if needed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-9",
+          "title": "Question: 9. Your team needs secondary indexes for querying by email, but Bigtable doesn’t support indexes.",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            10
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Create a separate lightweight index table that maps the secondary key to the primary key - design a table (for example email_to_user) where the row key is the normalized email (lowercased, trimmed) and the value is the primary customerID (or pointer to the primary row). A single GetRow on this table returns the customerID quickly."
@@ -369,23 +503,19 @@
                 },
                 {
                   "label": "Step 9",
-                  "text": "Plan monitoring, metrics, and TTLs - instrument index write failures, reconciliation mismatches, lookup latencies, and ensure GC/TTL rules are set if you want stale indexes cleaned automatically; keep alerts for high error rates so you can react quickly. Question: 10. You need to build a pipeline where streaming events from Pub/Sub flow into"
+                  "text": "Plan monitoring, metrics, and TTLs - instrument index write failures, reconciliation mismatches, lookup latencies, and ensure GC/TTL rules are set if you want stale indexes cleaned automatically; keep alerts for high error rates so you can react quickly."
                 }
               ]
             }
           ]
         },
         {
-          "id": "sec-2",
-          "title": "Bigtable through Dataflow. How would you design this?",
+          "id": "sec-10",
+          "title": "Question: 10. You need to build a pipeline where streaming events from Pub/Sub flow into Bigtable through Dataflow. How would you design this?",
           "type": "interview_question",
           "badge": "Q&A",
           "sourcePages": [
-            11,
-            12,
-            13,
-            14,
-            15
+            11
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -423,16 +553,49 @@
                 },
                 {
                   "label": "Step 8",
-                  "text": "Pre-split and provision Bigtable for ingest - before heavy streaming, pre-split the table using sampled keys or create pre-defined split keys, provision enough nodes (or enable autoscaling) to handle expected write TPS, and monitor tablet hotness to adjust sharding or capacity."
-                },
+                  "text": "Pre-split and provision Bigtable for ingest - before heavy streaming, pre-split the table"
+                }
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using sampled keys or create pre-defined split keys, provision enough nodes (or enable\nautoscaling) to handle expected write TPS, and monitor tablet hotness to adjust sharding or",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "capacity."
+            },
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 9",
                   "text": "Observe and autoscale components - emit metrics (Pub/Sub ack lag, Dataflow processing latency, Bigtable mutation latency, per-tablet CPU), set alerts, and allow Dataflow autoscaling and Bigtable node scaling (manual or autoscaler) to react to load spikes. Also expose tracing for message flow (publish → Dataflow → Bigtable) for debugging."
                 },
                 {
                   "label": "Step 10",
-                  "text": "Test end-to-end and enable replayability - implement tests and chaos runs to validate latency and correctness; persist processing offsets or use Pub/Sub acknowledgements carefully so you can replay ranges from Pub/Sub (or replay source exports) and make the pipeline idempotent so replays do not corrupt Bigtable. Question: 11. Your Dataflow job is writing to Bigtable but throughput is low. What optimizations would you apply?"
-                },
+                  "text": "Test end-to-end and enable replayability - implement tests and chaos runs to validate latency and correctness; persist processing offsets or use Pub/Sub acknowledgements carefully so you can replay ranges from Pub/Sub (or replay source exports) and make the pipeline idempotent so replays do not corrupt Bigtable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-11",
+          "title": "Question: 11. Your Dataflow job is writing to Bigtable but throughput is low. What optimizations would you apply?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            12
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Measure and identify the bottleneck - collect end-to-end metrics (Dataflow shuffle/worker CPU, Pub/Sub ack lag, Bigtable mutation latency, per-tablet hotness, RPC error/429 rates). Knowing whether the bottleneck is client-side, network, Bigtable nodes, or hotspots determines which optimizations to apply."
@@ -471,8 +634,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Iterate with load tests and continuous monitoring - run controlled load tests, observe tablet-level metrics and Dataflow worker profiles, then incrementally tune batching, concurrency, key design, and Bigtable nodes until throughput meets targets while keeping latency and error rates acceptable. Question: 12. Duplicate messages are causing inconsistent data in Bigtable. How would you ensure idempotency in Dataflow → Bigtable writes?"
-                },
+                  "text": "Iterate with load tests and continuous monitoring - run controlled load tests, observe tablet-level metrics and Dataflow worker profiles, then incrementally tune batching, concurrency, key design, and Bigtable nodes until throughput meets targets while keeping latency and error rates acceptable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-12",
+          "title": "Question: 12. Duplicate messages are causing inconsistent data in Bigtable. How would you ensure idempotency in Dataflow → Bigtable writes?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            13
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Adopt an idempotency design principle up front - decide whether you will use a unique event ID, a monotonically increasing version/timestamp, conditional writes (compare-and- mutate), or a persistent dedupe index. Each has tradeoffs in storage, latency, and complexity."
@@ -511,8 +692,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Test and monitor idempotency behavior - create tests that replay messages multiple times, verify no double-application, monitor metrics (duplicate rejection rate, check-and- mutate failures, DLQ volume), and alert on unusual patterns so you can adjust dedupe windows, metadata retention, or index sizing. Question: 13. You must run a Spark MLlib model using data stored in Bigtable. How would you set up the integration?"
-                },
+                  "text": "Test and monitor idempotency behavior - create tests that replay messages multiple times, verify no double-application, monitor metrics (duplicate rejection rate, check-and- mutate failures, DLQ volume), and alert on unusual patterns so you can adjust dedupe windows, metadata retention, or index sizing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-13",
+          "title": "Question: 13. You must run a Spark MLlib model using data stored in Bigtable. How would you set up the integration?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            14
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Clarify data volume, schema, and access pattern - determine whether you need to train on a full historical dataset (large, batch) or incremental/online updates, what features/columns are needed, row-key design, and whether reads are per-row or wide scans; this decides whether to read directly from Bigtable or export to GCS first."
@@ -551,21 +750,19 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Safety, reproducibility, and governance - record manifests (which Bigtable ranges were read), seed and schema versions for feature transforms, store models and evaluation metrics in GCS, and provide a tested replay procedure to reproduce training runs exactly. Question: 14. You need to transform raw CSVs from GCS, enrich them, and load them into"
+                  "text": "Safety, reproducibility, and governance - record manifests (which Bigtable ranges were read), seed and schema versions for feature transforms, store models and evaluation metrics in GCS, and provide a tested replay procedure to reproduce training runs exactly."
                 }
               ]
             }
           ]
         },
         {
-          "id": "sec-3",
-          "title": "Bigtable. How would you design this ETL pipeline using Dataproc?",
+          "id": "sec-14",
+          "title": "Question: 14. You need to transform raw CSVs from GCS, enrich them, and load them into Bigtable. How would you design this ETL pipeline using Dataproc?",
           "type": "interview_question",
           "badge": "Q&A",
           "sourcePages": [
-            15,
-            16,
-            17
+            15
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -611,8 +808,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Automate, schedule, and monitor - wrap the job in a workflow (Cloud Composer / Airflow or a scheduled Dataproc job), emit metrics (records/sec, write latency, DLQ size), and clean up the transient cluster after completion; maintain versioned ETL code and run manifests for reproducibility. Question: 15. A Spark job querying Bigtable is running very slowly. What steps would you take to improve performance?"
-                },
+                  "text": "Automate, schedule, and monitor - wrap the job in a workflow (Cloud Composer / Airflow or a scheduled Dataproc job), emit metrics (records/sec, write latency, DLQ size), and clean up the transient cluster after completion; maintain versioned ETL code and run manifests for reproducibility."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-15",
+          "title": "Question: 15. A Spark job querying Bigtable is running very slowly. What steps would you take to improve performance?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            16
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Profile the job and identify hotspots - collect Spark job UI metrics (task durations, shuffle sizes), connector/HBase RPC metrics, per-tablet Bigtable CPU/latency, and check for skewed partitions or stragglers to know if the bottleneck is network, Bigtable throughput, or Spark parallelism."
@@ -651,21 +866,19 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Iterate with targeted load tests and benchmarking - run controlled experiments changing one variable at a time (scanner.caching, partition count, batch sizes, Bigtable nodes), measure effect on task latency, and converge on the combination that yields acceptable job runtime while keeping cost and latency balanced. Question: 16. You need to sync operational data from Bigtable into BigQuery for analytics."
+                  "text": "Iterate with targeted load tests and benchmarking - run controlled experiments changing one variable at a time (scanner.caching, partition count, batch sizes, Bigtable nodes), measure effect on task latency, and converge on the combination that yields acceptable job runtime while keeping cost and latency balanced."
                 }
               ]
             }
           ]
         },
         {
-          "id": "sec-4",
+          "id": "sec-16",
           "title": "How would you design the pipeline?",
           "type": "interview_question",
           "badge": "Q&A",
           "sourcePages": [
-            17,
-            18,
-            19
+            17
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -726,8 +939,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Automate and secure the workflow - schedule/trigger pipelines (Cloud Scheduler / Cloud Composer) for batch jobs, grant least-privilege IAM (Dataflow service account Bigtable/BigQuery/GCS permissions), and version pipeline config so the sync is repeatable and auditable. Question: 17. Your hybrid architecture requires Pub/Sub → Bigtable for real-time storage and BigQuery for reporting. How would you orchestrate it?"
-                },
+                  "text": "Automate and secure the workflow - schedule/trigger pipelines (Cloud Scheduler / Cloud Composer) for batch jobs, grant least-privilege IAM (Dataflow service account Bigtable/BigQuery/GCS permissions), and version pipeline config so the sync is repeatable and auditable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-17",
+          "title": "Question: 17. Your hybrid architecture requires Pub/Sub → Bigtable for real-time storage and BigQuery for reporting. How would you orchestrate it?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            18
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Define a single canonical event stream and schema - have producers publish a canonical event (protobuf/Avro) to Pub/Sub that contains keys, timestamps, event_id, and payload so downstream consumers share the same source of truth and schema evolution is manageable."
@@ -766,8 +997,26 @@
                 },
                 {
                   "label": "Step 10",
-                  "text": "Document ownership and SLAs - define which team owns the canonical stream, Bigtable serving contracts (P99 latency, TTL), and BigQuery reporting freshness and data quality SLAs; maintain runbooks for incidents and periodic reconciliation jobs to keep both sides consistent. Question: 18. Schema mapping between Bigtable rows and BigQuery tables is causing ingestion issues. How would you resolve it?"
-                },
+                  "text": "Document ownership and SLAs - define which team owns the canonical stream, Bigtable serving contracts (P99 latency, TTL), and BigQuery reporting freshness and data quality SLAs; maintain runbooks for incidents and periodic reconciliation jobs to keep both sides consistent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-18",
+          "title": "Question: 18. Schema mapping between Bigtable rows and BigQuery tables is causing ingestion issues. How would you resolve it?",
+          "type": "interview_question",
+          "badge": "Q&A",
+          "sourcePages": [
+            19
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "steps",
+              "items": [
                 {
                   "label": "Step 1",
                   "text": "Formalize a canonical schema contract and mapping spec - document the Bigtable row model (column families, column qualifiers, datatypes, and nullable behavior) and the target BigQuery schema with an explicit one-to-one mapping, type coercion rules, and handling of missing/extra fields."
@@ -820,7 +1069,7 @@
       "category": "Cloud Bigtable",
       "kind": "",
       "pageCount": 22,
-      "sectionCount": 6,
+      "sectionCount": 7,
       "source": {
         "document": "GCP/GCP SERVICES/CLOUD BIGTABLE/THEORY Q&A.pdf",
         "pageCount": 22,
@@ -831,7 +1080,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "How does row key design impact performance when querying Bigtable?",
+          "title": "1. How does row key design impact performance when querying Bigtable?",
           "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
@@ -860,7 +1109,7 @@
         },
         {
           "id": "sec-2",
-          "title": "What is a composite row key, and why is it useful in Bigtable schema design?",
+          "title": "2. What is a composite row key, and why is it useful in Bigtable schema design?",
           "type": "interview_question",
           "badge": "Q2",
           "sourcePages": [
@@ -868,20 +1117,7 @@
             3,
             4,
             5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19
+            6
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -989,7 +1225,52 @@
               "items": [
                 "Source system: Keeps track of changes using timestamps, offsets, or change data capture (CDC).",
                 "Pipeline (e.g., Dataflow): Reads only the new events or records since the last checkpoint.",
-                "Write to Bigtable: Each new record is written as a row in Bigtable using its row key. If the key already exists, Bigtable overwrites the old value with the new one (Bigtable always keeps the latest value by default). For example, in an IoT system, each device sends new sensor readings every second. Instead of reloading all historical data, my pipeline just ingests the fresh readings and writes them into Bigtable rows keyed by deviceId#timestamp. This works well because Bigtable is designed for low-latency, idempotent writes if a row arrives late or needs updating, I can just write again with the same row key, and Bigtable will store the latest value. So, incremental ingestion in Bigtable is about continuously applying new events or updates using row keys that naturally capture uniqueness (like userId#timestamp), rather than replacing entire datasets. 11. What is the difference between using the Mutation API vs the Bulk Mutation API in Bigtable? Both APIs are used to write data into Bigtable, but they differ in scale and efficiency.",
+                "Write to Bigtable: Each new record is written as a row in Bigtable using its row key. If the key already exists, Bigtable overwrites the old value with the new one (Bigtable always keeps the latest value by default). For example, in an IoT system, each device sends new sensor readings every second. Instead of reloading all historical data, my pipeline just ingests the fresh readings and writes them into Bigtable rows keyed by deviceId#timestamp. This works well because Bigtable is designed for low-latency, idempotent writes if a row arrives late or needs updating, I can just write again with the same row key, and Bigtable will store the latest value. So, incremental ingestion in Bigtable is about continuously applying new events or updates"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "using row keys that naturally capture uniqueness (like userId#timestamp), rather than replacing",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "entire datasets."
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "11. What is the difference between using the Mutation API vs the Bulk Mutation API in Bigtable?",
+          "type": "interview_question",
+          "badge": "Q11",
+          "sourcePages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Both APIs are used to write data into Bigtable, but they differ in scale and efficiency."
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Mutation API:",
                 "Used for writing or updating a single row at a time.",
                 "Each Mutation represents an operation like “insert this value in column X” or “delete this cell.”",
@@ -1076,8 +1357,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "How idempotency helps and how to implement it"
+              "kind": "paragraph",
+              "text": "How idempotency helps and how to implement it:"
             },
             {
               "kind": "list",
@@ -1203,8 +1484,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Practical steps I follow when exporting to BigQuery"
+              "kind": "paragraph",
+              "text": "Practical steps I follow when exporting to BigQuery:"
             },
             {
               "kind": "list",
@@ -1213,8 +1494,38 @@
                 "Flatten Bigtable’s column-family/qualifier model to a BigQuery schema (choose types carefully).",
                 "Handle nulls and repeated/nested patterns explicitly (map Bigtable cells to columns or repeated records).",
                 "Use streaming inserts or load jobs depending on latency vs cost preferences (load jobs from GCS are cheaper at large scale).",
-                "Ensure proper partitioning/clustering in BigQuery on load (partition by event_date, cluster by keys) to keep queries fast and cost-effective.",
-                "Test with a subset and validate data fidelity before full export. In short: for most use cases I choose Dataflow to read Bigtable and write to BigQuery (directly or via GCS), because it scales, lets me transform data, and supports both batch and streaming patterns. 28. How can Dataflow be used to sync Bigtable data into BigQuery? I’d treat Dataflow as the glue that reads Bigtable rows, transforms/normalizes them, and writes them into BigQuery either as a batch job for backfills or as a continuous streaming job for near- real-time sync. Practically I do this in a few clear steps:",
+                "Ensure proper partitioning/clustering in BigQuery on load (partition by event_date,"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "cluster by keys) to keep queries fast and cost-effective.",
+              "origin": "text"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Test with a subset and validate data fidelity before full export. In short: for most use cases I choose Dataflow to read Bigtable and write to BigQuery (directly or via GCS), because it scales, lets me transform data, and supports both batch and streaming patterns."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "28. How can Dataflow be used to sync Bigtable data into BigQuery?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "I’d treat Dataflow as the glue that reads Bigtable rows, transforms/normalizes them, and writes them into BigQuery either as a batch job for backfills or as a continuous streaming job for near-"
+            },
+            {
+              "kind": "paragraph",
+              "text": "real-time sync. Practically I do this in a few clear steps:"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Read from Bigtable: use the BigtableIO source in Apache Beam (Dataflow). Configure range scans or row-key filters so the read is parallel and bounded for batches, or sliding windows for streaming-like behavior.",
                 "Transform / flatten: Bigtable stores data as column families and qualifiers; Dataflow code maps those cells into a flat record shape that fits BigQuery (for example, build a dictionary → convert to a strongly typed row). Here I also: validate types, convert timestamps, handle missing values, and optionally denormalize or enrich (lookups, geolocation).",
                 "Deduplicate / idempotency: if needed, dedupe by event-id or apply logic so replays don’t create duplicates in BigQuery. For streaming, I use windows or keep small state (in-memory or side inputs) to support bounded dedupe.",
@@ -1231,8 +1542,8 @@
           ]
         },
         {
-          "id": "sec-3",
-          "title": "In what scenarios should you choose Bigtable vs BigQuery for storing data?",
+          "id": "sec-4",
+          "title": "29. In what scenarios should you choose Bigtable vs BigQuery for storing data?",
           "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
@@ -1294,8 +1605,8 @@
           ]
         },
         {
-          "id": "sec-4",
-          "title": "How can schema mapping between Bigtable rows and BigQuery tables be handled?",
+          "id": "sec-5",
+          "title": "30. How can schema mapping between Bigtable rows and BigQuery tables be handled?",
           "type": "interview_question",
           "badge": "Q30",
           "sourcePages": [
@@ -1329,7 +1640,7 @@
           ]
         },
         {
-          "id": "sec-5",
+          "id": "sec-6",
           "title": "BigQuery for analytics?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -1350,7 +1661,7 @@
           ]
         },
         {
-          "id": "sec-6",
+          "id": "sec-7",
           "title": "1. Ingestion & serving path (low-latency)",
           "type": "coding-problem",
           "badge": "Q1",

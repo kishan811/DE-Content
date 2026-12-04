@@ -18,7 +18,7 @@
           "category": "Data Warehousing",
           "kind": "pdf-text",
           "pageCount": 28,
-          "sectionCount": 30,
+          "sectionCount": 26,
           "source": {
             "document": "CORE TOPICS/DATA WAREHOSUING/DATA WAREHOSUING.pdf",
             "pageCount": 28,
@@ -29,7 +29,7 @@
           "sections": [
             {
               "id": "sec-1",
-              "title": "What is a Data Warehouse?",
+              "title": "1. What is a Data Warehouse?",
               "type": "interview_question",
               "badge": "Q1",
               "sourcePages": [
@@ -49,57 +49,16 @@
                 {
                   "kind": "paragraph",
                   "text": "Data warehouses follow a set of rules proposed by Bill Inmon in 1990. These rules are:"
-                }
-              ]
-            },
-            {
-              "id": "sec-2",
-              "title": "2. Subject-oriented: Data is reorganized by subjects, making it easier to analyze specific topics",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "or areas of interest."
-                }
-              ]
-            },
-            {
-              "id": "sec-3",
-              "title": "3. Time-variant: They store historical data, not just current data, allowing for trend analysis and",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "tracking changes over time."
-                }
-              ]
-            },
-            {
-              "id": "sec-4",
-              "title": "4. Non-volatile: Data warehouses remain stable between refreshes, with new and updated data",
-              "type": "coding-problem",
-              "badge": "Q4",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "loaded periodically in batches. This ensures that the data does not change during analysis, allowing for consistent strategic planning and decision-making."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Integrated: They combine data from different source systems into a unified environment.",
+                    "Subject-oriented: Data is reorganized by subjects, making it easier to analyze specific topics or areas of interest.",
+                    "Time-variant: They store historical data, not just current data, allowing for trend analysis and tracking changes over time.",
+                    "Non-volatile: Data warehouses remain stable between refreshes, with new and updated data loaded periodically in batches. This ensures that the data does not change during analysis, allowing for consistent strategic planning and decision-making."
+                  ]
                 },
                 {
                   "kind": "paragraph",
@@ -108,12 +67,13 @@
               ]
             },
             {
-              "id": "sec-5",
-              "title": "Why do we need a Data Warehouse?",
+              "id": "sec-2",
+              "title": "2. Why do we need a Data Warehouse?",
               "type": "interview_question",
               "badge": "Q2",
               "sourcePages": [
-                2
+                2,
+                3
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -121,58 +81,19 @@
                 {
                   "kind": "paragraph",
                   "text": "Primary reasons for investing time, resources, and money into building a data warehouse:"
-                }
-              ]
-            },
-            {
-              "id": "sec-6",
-              "title": "1. Data-driven decision-making: Data warehouses enable organizations to make decisions",
-              "type": "coding-problem",
-              "badge": "Q1",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                },
                 {
-                  "kind": "paragraph",
-                  "text": "based on data, rather than solely relying on experience, intuition, or hunches."
-                }
-              ]
-            },
-            {
-              "id": "sec-7",
-              "title": "2. One-stop shopping: A data warehouse consolidates data from various transactional and",
-              "type": "coding-problem",
-              "badge": "Q2",
-              "sourcePages": [
-                2
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "operational applications into a single location, making it easier to access and analyze the data."
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    "Data-driven decision-making: Data warehouses enable organizations to make decisions based on data, rather than solely relying on experience, intuition, or hunches.",
+                    "One-stop shopping: A data warehouse consolidates data from various transactional and operational applications into a single location, making it easier to access and analyze the data."
+                  ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Data warehouses provide a comprehensive view of an organization's past, present, and potential future/forecast data. They also offer insights into unknown patterns or trends through advanced analytics and Business Intelligence (BI). In conclusion, Business Intelligence and data warehousing are closely related disciplines that provide immense value to organizations by facilitating data-driven decision-making and offering a centralized data repository for analysis."
-                }
-              ]
-            },
-            {
-              "id": "sec-8",
-              "title": "3. Data Warehouse vs Data Lake",
-              "type": "coding-problem",
-              "badge": "Q3",
-              "sourcePages": [
-                3
-              ],
-              "origin": "text",
-              "reviewFlags": [],
-              "blocks": [
+                  "text": "Data warehouses provide a comprehensive view of an organization's past, present, and potential future/forecast data. They also offer insights into unknown patterns or trends through advanced analytics and Business Intelligence (BI). In conclusion, Business Intelligence and data warehousing are closely related disciplines that provide immense value to organizations by facilitating data-driven decision-making and offering a centralized data repository for analysis. 3. Data Warehouse vs Data Lake"
+                },
                 {
                   "kind": "paragraph",
                   "text": "valuable tools in data management."
@@ -236,7 +157,7 @@
               ]
             },
             {
-              "id": "sec-9",
+              "id": "sec-3",
               "title": "4. Simple End-to-End Data Warehouse Environment",
               "type": "coding-problem",
               "badge": "Q4",
@@ -257,7 +178,7 @@
               ]
             },
             {
-              "id": "sec-10",
+              "id": "sec-4",
               "title": "5. Data Mart",
               "type": "coding-problem",
               "badge": "Q5",
@@ -274,8 +195,8 @@
               ]
             },
             {
-              "id": "sec-11",
-              "title": "What are the different types of data marts in the context of data warehousing?",
+              "id": "sec-5",
+              "title": "6. What are the different types of data marts in the context of data warehousing?",
               "type": "interview_question",
               "badge": "Q6",
               "sourcePages": [
@@ -296,8 +217,8 @@
               ]
             },
             {
-              "id": "sec-12",
-              "title": "7. What do you mean by data mining? Differentiate between data mining and data",
+              "id": "sec-6",
+              "title": "7. What do you mean by data mining? Differentiate between data mining and data warehousing.",
               "type": "coding-problem",
               "badge": "Q7",
               "sourcePages": [
@@ -307,10 +228,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "warehousing."
-                },
                 {
                   "kind": "paragraph",
                   "text": "data that will help a company to make data-driven decisions from large amounts of data. In other words, Data Mining is the method of analysing hidden patterns of data from various perspectives for categorization into useful data, which is gathered and assembled in specific areas such as data warehouses, efficient analysis, data mining algorithm, assisting decision making, and other data requirements, ultimately resulting in cost-cutting and revenue generation. Data mining is the process of automatically examining enormous amounts of data for patterns and trends that go beyond simple analysis. Data mining estimates the probability of future events by utilising advanced mathematical algorithms for data segments."
@@ -370,7 +287,7 @@
               ]
             },
             {
-              "id": "sec-13",
+              "id": "sec-7",
               "title": "8. OLTP VS OLAP",
               "type": "coding-problem",
               "badge": "Q8",
@@ -427,8 +344,8 @@
               ]
             },
             {
-              "id": "sec-14",
-              "title": "What are the advantages of a data warehouse?",
+              "id": "sec-8",
+              "title": "9. What are the advantages of a data warehouse?",
               "type": "interview_question",
               "badge": "Q9",
               "sourcePages": [
@@ -441,8 +358,8 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "subheading",
-                  "text": "Following are the advantages of using a data warehouse"
+                  "kind": "paragraph",
+                  "text": "Following are the advantages of using a data warehouse:"
                 },
                 {
                   "kind": "subheading",
@@ -472,8 +389,8 @@
                   ]
                 },
                 {
-                  "kind": "subheading",
-                  "text": "Data standardization and Consistency are achieved"
+                  "kind": "paragraph",
+                  "text": "Data standardization and Consistency are achieved:"
                 },
                 {
                   "kind": "list",
@@ -604,8 +521,8 @@
               ]
             },
             {
-              "id": "sec-15",
-              "title": "What are the characteristics of a data warehouse?",
+              "id": "sec-9",
+              "title": "13. What are the characteristics of a data warehouse?",
               "type": "interview_question",
               "badge": "Q13",
               "sourcePages": [
@@ -633,8 +550,8 @@
               ]
             },
             {
-              "id": "sec-16",
-              "title": "14. Enlist a few data warehouse solutions that are currently being used in the",
+              "id": "sec-10",
+              "title": "14. Enlist a few data warehouse solutions that are currently being used in the industry.",
               "type": "coding-problem",
               "badge": "Q14",
               "sourcePages": [
@@ -645,10 +562,6 @@
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "paragraph",
-                  "text": "industry."
-                },
                 {
                   "kind": "paragraph",
                   "text": "Some of the major data warehouse solutions currently being used in the industry are as follows"
@@ -682,20 +595,16 @@
               ]
             },
             {
-              "id": "sec-17",
-              "title": "3. Loads entire dataset into target",
+              "id": "sec-11",
+              "title": "1. Truncates the target table 2. Extracts ALL records from source 3. Loads entire dataset into target Characteristics:",
               "type": "coding-problem",
-              "badge": "Q3",
+              "badge": "Q1",
               "sourcePages": [
                 13
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Characteristics"
-                },
                 {
                   "kind": "list",
                   "ordered": false,
@@ -727,8 +636,8 @@
               ]
             },
             {
-              "id": "sec-18",
-              "title": "2. Upsert (Merge Load)",
+              "id": "sec-12",
+              "title": "2. Upsert (Merge Load) Definition: Combination of update existing records and insert new records (UPDATE + INSERT = UPSERT).",
               "type": "coding-problem",
               "badge": "Q2",
               "sourcePages": [
@@ -738,31 +647,22 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Definition: Combination of update existing records and insert new records (UPDATE + INSERT = UPSERT)."
-                },
-                {
                   "kind": "subheading",
                   "text": "How it Works"
                 }
               ]
             },
             {
-              "id": "sec-19",
-              "title": "3. Inserts non-matching records",
+              "id": "sec-13",
+              "title": "1. Compares source and target using key fields 2. Updates matching records 3. Inserts non-matching records Characteristics:",
               "type": "coding-problem",
-              "badge": "Q3",
+              "badge": "Q1",
               "sourcePages": [
-                13,
                 14
               ],
               "origin": "text",
               "reviewFlags": [],
               "blocks": [
-                {
-                  "kind": "subheading",
-                  "text": "Characteristics"
-                },
                 {
                   "kind": "list",
                   "ordered": false,
@@ -788,24 +688,14 @@
                 {
                   "kind": "code",
                   "language": "SQL",
-                  "code": "MERGE INTO target_table t",
-                  "origin": "text"
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "USING source_table s"
-                },
-                {
-                  "kind": "code",
-                  "language": "Text",
-                  "code": "ON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.col1 = s.col1, t.col2 = s.col2\nWHEN NOT MATCHED THEN INSERT (id, col1, col2) VALUES (s.id, s.col1, s.col2);",
+                  "code": "MERGE INTO target_table t\nUSING source_table s\nON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.col1 = s.col1, t.col2 = s.col2\nWHEN NOT MATCHED THEN INSERT (id, col1, col2) VALUES (s.id, s.col1, s.col2);",
                   "origin": "text"
                 }
               ]
             },
             {
-              "id": "sec-20",
-              "title": "3. Incremental Load (Delta Load)",
+              "id": "sec-14",
+              "title": "3. Incremental Load (Delta Load) Definition: Only loads new or changed records since last load.",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
@@ -815,17 +705,13 @@
               "reviewFlags": [],
               "blocks": [
                 {
-                  "kind": "paragraph",
-                  "text": "Definition: Only loads new or changed records since last load."
-                },
-                {
                   "kind": "subheading",
                   "text": "How it Works"
                 }
               ]
             },
             {
-              "id": "sec-21",
+              "id": "sec-15",
               "title": "1. Identifies changed records using:",
               "type": "coding-problem",
               "badge": "Q1",
@@ -908,7 +794,7 @@
               ]
             },
             {
-              "id": "sec-22",
+              "id": "sec-16",
               "title": "1. Row-Store (Row-Oriented Storage)",
               "type": "coding-problem",
               "badge": "Q1",
@@ -933,7 +819,7 @@
               ]
             },
             {
-              "id": "sec-23",
+              "id": "sec-17",
               "title": "When to Use?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -945,7 +831,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "OLTP systems (transaction-heavy workloads) Queries fetching entire rows (e.g., SELECT * FROM customers WHERE id = 100)"
+                  "text": "OLTP systems (transaction-heavy workloads) Queries fetching entire rows (e.g.,"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "SELECT * FROM customers WHERE id = 100)",
+                  "origin": "text"
                 },
                 {
                   "kind": "paragraph",
@@ -966,7 +858,7 @@
               ]
             },
             {
-              "id": "sec-24",
+              "id": "sec-18",
               "title": "2. Column-Store (Column-Oriented Storage)",
               "type": "coding-problem",
               "badge": "Q2",
@@ -991,7 +883,7 @@
               ]
             },
             {
-              "id": "sec-25",
+              "id": "sec-19",
               "title": "When to Use?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1003,7 +895,13 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "✔ Data warehousing & analytics ✔ Queries scanning large datasets but few columns (e.g., SELECT SUM(revenue) FROM sales)"
+                  "text": "✔ Data warehousing & analytics ✔ Queries scanning large datasets but few columns (e.g.,"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "SELECT SUM(revenue) FROM sales)",
+                  "origin": "text"
                 },
                 {
                   "kind": "paragraph",
@@ -1028,7 +926,7 @@
               ]
             },
             {
-              "id": "sec-26",
+              "id": "sec-20",
               "title": "3. Hybrid Store (Row + Column Storage)",
               "type": "coding-problem",
               "badge": "Q3",
@@ -1053,7 +951,7 @@
               ]
             },
             {
-              "id": "sec-27",
+              "id": "sec-21",
               "title": "When to Use?",
               "type": "interview_question",
               "badge": "Q&A",
@@ -1089,7 +987,7 @@
               ]
             },
             {
-              "id": "sec-28",
+              "id": "sec-22",
               "title": "Types of Normalisations - 1NF, 2NF, 3NF, BCNF",
               "type": "concept",
               "badge": "Topic",
@@ -1120,14 +1018,13 @@
               ]
             },
             {
-              "id": "sec-29",
+              "id": "sec-23",
               "title": "1. 1NF (First Normal Form):",
               "type": "coding-problem",
               "badge": "Q1",
               "sourcePages": [
                 23,
-                24,
-                25
+                24
               ],
               "origin": "text",
               "reviewFlags": [],
@@ -1145,9 +1042,61 @@
                   "ordered": false,
                   "items": [
                     "Each column contains atomic (indivisible) values.",
-                    "The combination of StudentID and Course can serve as a unique identifier. 2. 2NF (Second Normal Form): Remove partial dependencies of any column on the primary key. We’ll break down the table to remove columns that are dependent only on a part of the primary key: 3. 3NF (Third Normal Form): Remove transitive dependencies of non-key attributes. In our 2NF tables, there’s no transitive dependency. If, however, our Courses Table included a column like “InstructorOffice,” which is dependent on the Instructor (and not on the course), it would be a transitive dependency, and we would need to remove it to another table to achieve 3NF. 4. BCNF (Boyce-Codd Normal Form): For every non-trivial functional dependency, the left-hand side is a superkey. In the current design, our tables already meet BCNF. However, suppose there was a scenario where a course could be taught by multiple instructors. The course alone would no longer determine the instructor, and we would need further normalization to satisfy BCNF.These are simplistic examples, and actual normalization in a real-world scenario would consider many more attributes and complexities. 22. Data Warehouse Architecture The single-tier Data Warehouse architecture is composed of a single hardware layer. This hardware layer is composed of a single hardware layer. There are three approaches to creating a data warehouse layer: Single-tier, two-tier, and three-tier. Single-tier architecture: A single-layer structure aimed at keeping data space minimal. This structure is rarely used in real life. Two-tier architecture: Data warehouse is the aggregation of data in a format that is easy to transform and load into a database. Data warehouses can be implemented in a number of different ways, and it is important to pick the right one for your business needs. The most important thing to consider is scalability. If you want to store large amounts of data in a small amount of space, then you should consider using a data warehouse. Three-Tier Data Warehouse Architecture: The Top, Middle, and Bottom Tiers of this Architecture of Data Warehouse are collectively referred to as the Top Tier. 1. The bottom tier of the Datawarehouse is a relational database system. This database system typically contains a relational database system. Back-end tools clean, transform, and load data into this layer. 2. A middle tier OLAP server is either ROLAP or MOLAP-based. It abstracts OLAP from the end user by serving as a middle tier OLAP server. Data warehouses that facilitate end- user interaction with the database and middle tier OLAP servers that abstract OLAP"
+                    "The combination of StudentID and Course can serve as a unique identifier. 2. 2NF (Second Normal Form): Remove partial dependencies of any column on the primary key. We’ll break down the table to remove columns that are dependent only on a part of the primary key: 3. 3NF (Third Normal Form): Remove transitive dependencies of non-key attributes. In our 2NF tables, there’s no transitive dependency. If, however, our Courses Table included a column like “InstructorOffice,” which is dependent on the Instructor (and not on the course), it would be a transitive dependency, and we would need to remove it to another table to achieve 3NF. 4. BCNF (Boyce-Codd Normal Form): For every non-trivial functional dependency, the left-hand side is a superkey. In the current design, our tables already meet BCNF. However, suppose there was a scenario"
                   ]
                 },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "where a course could be taught by multiple instructors. The course alone would no longer",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "determine the instructor, and we would need further normalization to satisfy BCNF.These are simplistic examples, and actual normalization in a real-world scenario would consider many more attributes and complexities."
+                }
+              ]
+            },
+            {
+              "id": "sec-24",
+              "title": "22. Data Warehouse Architecture",
+              "type": "coding-problem",
+              "badge": "Q22",
+              "sourcePages": [
+                25
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "The single-tier Data Warehouse architecture is composed of a single hardware layer. This hardware layer is composed of a single hardware layer. There are three approaches to creating a data warehouse layer: Single-tier, two-tier, and three-tier."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Single-tier architecture: A single-layer structure aimed at keeping data space minimal. This structure is rarely used in real life."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Two-tier architecture: Data warehouse is the aggregation of data in a format that is easy to transform and load into a database. Data warehouses can be implemented in a number of different ways, and it is important to pick the right one for your business needs. The most important thing to consider is scalability. If you want to store large amounts of data in a small amount of space, then you should consider using a data warehouse."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Three-Tier Data Warehouse Architecture: The Top, Middle, and Bottom Tiers of this Architecture of Data Warehouse are collectively referred to as the Top Tier."
+                }
+              ]
+            },
+            {
+              "id": "sec-25",
+              "title": "2. A middle tier OLAP server is either ROLAP or MOLAP-based. It abstracts OLAP from the end user by serving as a middle tier OLAP server. Data warehouses that facilitate end- user interaction with the database and middle tier OLAP servers that abstract OLAP",
+              "type": "coding-problem",
+              "badge": "Q2",
+              "sourcePages": [
+                25
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
                 {
                   "kind": "code",
                   "language": "SQL",
@@ -1157,8 +1106,8 @@
               ]
             },
             {
-              "id": "sec-30",
-              "title": "3. The front-end client layer of the top-tier is important because it is the first point of",
+              "id": "sec-26",
+              "title": "3. The front-end client layer of the top-tier is important because it is the first point of interaction with the data. It is where data is presented to the end user, and decisions are made with the data. The front-end client layer of top-tier must work with real-time",
               "type": "coding-problem",
               "badge": "Q3",
               "sourcePages": [
@@ -1172,7 +1121,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "interaction with the data. It is where data is presented to the end user, and decisions are made with the data. The front-end client layer of top-tier must work with real-time data and must be able to process data quickly. It is also important to work with data that is in a format that top-tier can understand and use. Typically, top-tier data is in a relational database format, but it could be a file or a stream. Top-tier data must be wellstructured, must be validated, and must be structured in a way that allows for easier data profiling and analytics. Data Warehouse Architecture Properties"
+                  "text": "data and must be able to process data quickly. It is also important to work with data that is in a format that top-tier can understand and use. Typically, top-tier data is in a relational database format, but it could be a file or a stream. Top-tier data must be wellstructured, must be validated, and must be structured in a way that allows for easier data profiling and analytics. Data Warehouse Architecture Properties"
                 },
                 {
                   "kind": "list",

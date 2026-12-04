@@ -25,8 +25,8 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "1. A file lands in a GCS bucket and must automatically trigger downstream ETL. How would",
-          "type": "coding-problem",
+          "title": "1. A file lands in a GCS bucket and must automatically trigger downstream ETL. How would you design this with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
             2
@@ -34,10 +34,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design this with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d use a Cloud Function as the simple, fast trigger not the heavy worker. The function subscribes to the GCS OBJECT_FINALIZE event, does quick validation (filename pattern, size, basic header check) and extracts metadata like generationId and producer checksum. If the file clearly fails these quick checks, move it to a quarantine prefix and emit a metric/alert so ops can investigate; don’t try to salvage big failures inside the function."
@@ -96,8 +92,8 @@
         },
         {
           "id": "sec-3",
-          "title": "3. Business requires a BigQuery summary table to be updated when new data arrives. How",
-          "type": "coding-problem",
+          "title": "3. Business requires a BigQuery summary table to be updated when new data arrives. How would you orchestrate this with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q3",
           "sourcePages": [
             3
@@ -105,10 +101,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you orchestrate this with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d keep the Cloud Function as the orchestrator/lightweight trigger and push heavy aggregation to BigQuery or a batch job. When new data arrives, the function validates the event and either performs a small, cheap update (for trivial increments) or writes normalized rows to a staging table/GCS and triggers a BigQuery load or a Dataflow job for heavier aggregation. That keeps the function responsive and avoids long-running work inside serverless."
@@ -133,9 +125,9 @@
         },
         {
           "id": "sec-4",
-          "title": "BigQuery. How would you implement this?",
+          "title": "4. A CSV file lands in a raw bucket and needs to be validated, transformed, and loaded to BigQuery. How would you implement this?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q4",
           "sourcePages": [
             4
           ],
@@ -166,9 +158,9 @@
         },
         {
           "id": "sec-5",
-          "title": "Cloud Functions?",
+          "title": "5. Some files uploaded to GCS are corrupt. How would you detect and handle them with Cloud Functions?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q5",
           "sourcePages": [
             5
           ],
@@ -199,8 +191,8 @@
         },
         {
           "id": "sec-6",
-          "title": "6. You need to move processed files from the raw zone to an archive bucket. How would",
-          "type": "coding-problem",
+          "title": "6. You need to move processed files from the raw zone to an archive bucket. How would you design the workflow?",
+          "type": "interview_question",
           "badge": "Q6",
           "sourcePages": [
             5
@@ -208,10 +200,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you design the workflow?"
-            },
             {
               "kind": "paragraph",
               "text": "Move files only after a deterministic success marker either a BigQuery job completion, Dataflow job success, or an explicit processed flag written to a manifest table. Don’t rely on file age alone. The worker that completes processing should emit the “processed” event (manifest update or Pub/Sub message) that triggers the archival step."
@@ -236,8 +224,8 @@
         },
         {
           "id": "sec-7",
-          "title": "7. Your Pub/Sub topic receives thousands of JSON messages per second. How would you",
-          "type": "coding-problem",
+          "title": "7. Your Pub/Sub topic receives thousands of JSON messages per second. How would you use Cloud Functions to process and write them to BigQuery?",
+          "type": "interview_question",
           "badge": "Q7",
           "sourcePages": [
             6
@@ -245,10 +233,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "use Cloud Functions to process and write them to BigQuery?"
-            },
             {
               "kind": "paragraph",
               "text": "I’d treat Cloud Functions as the lightweight, stateless transformer and put durable buffering/aggregation where throughput matters. The function should do quick validation and normalization (parse JSON, coerce types, add ingest metadata and correlation id) and avoid per-message BigQuery calls. Instead it should batch rows either buffer small batches inmemory (flush on N rows or T ms) or write transformed NDJSON/Avro files to a staging GCS location and then trigger a load job. Batching reduces API calls, cost, and contention against BigQuery."
@@ -273,8 +257,8 @@
         },
         {
           "id": "sec-8",
-          "title": "8. Some messages are failing processing due to schema mismatch. How would you handle",
-          "type": "coding-problem",
+          "title": "8. Some messages are failing processing due to schema mismatch. How would you handle retries or DLQs?",
+          "type": "interview_question",
           "badge": "Q8",
           "sourcePages": [
             7
@@ -282,10 +266,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "retries or DLQs?"
-            },
             {
               "kind": "paragraph",
               "text": "First, classify failures as transient (downstream unavailability) or permanent (schema mismatch or poison data). For transient errors rely on Pub/Sub’s retry redelivery with exponential backoff; for permanent schema mismatch avoid infinite retries and route the message to a Dead Letter Topic (DLQ) after a small retry count so the pipeline isn’t clogged by poison messages. Configure the subscription with a DLQ and a sensible maxDeliveryAttempts."
@@ -310,8 +290,8 @@
         },
         {
           "id": "sec-9",
-          "title": "9. One Pub/Sub event must trigger multiple downstream actions (BigQuery load, GCS",
-          "type": "coding-problem",
+          "title": "9. One Pub/Sub event must trigger multiple downstream actions (BigQuery load, GCS write). How would you design this fan-out pattern?",
+          "type": "interview_question",
           "badge": "Q9",
           "sourcePages": [
             7,
@@ -320,10 +300,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "write). How would you design this fan-out pattern?"
-            },
             {
               "kind": "paragraph",
               "text": "Prefer native Pub/Sub fan-out: create multiple subscriptions on the same topic and have each subscription trigger its own single-responsibility consumer (one Cloud Function writes to BigQuery, another writes to GCS, etc.). This keeps each consumer independent, scales per consumer, and isolates failures so one downstream action doesn’t block others. Correlate work using a shared correlation id in the original message so logs and traces can be stitched together."
@@ -377,8 +353,8 @@
         },
         {
           "id": "sec-11",
-          "title": "11. A streaming insert from Cloud Functions to BigQuery is failing due to invalid rows. How",
-          "type": "coding-problem",
+          "title": "11. A streaming insert from Cloud Functions to BigQuery is failing due to invalid rows. How would you fix it?",
+          "type": "interview_question",
           "badge": "Q11",
           "sourcePages": [
             9
@@ -386,10 +362,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you fix it?"
-            },
             {
               "kind": "paragraph",
               "text": "First, capture and examine the row-level errors returned by the BigQuery streaming API those messages tell you whether the problem is type coercion, missing required fields, or unknown fields. Don’t ignore insert errors; implement code in the function that inspects BigQuery’s response, logs the failing rows with the error reasons, and routes them to a rejects store (GCS/BigQuery rejects table or DLQ) for later triage and replay. That immediate visibility is critical."
@@ -414,8 +386,8 @@
         },
         {
           "id": "sec-12",
-          "title": "12. After inserting data, a summary aggregation query must run. How would you",
-          "type": "coding-problem",
+          "title": "12. After inserting data, a summary aggregation query must run. How would you orchestrate both steps with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q12",
           "sourcePages": [
             9,
@@ -424,10 +396,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "orchestrate both steps with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat the insertion and aggregation as two discrete, observable steps and avoid doing heavy aggregation inside the trigger function. The Cloud Function that consumes the event should validate and write raw/normalized rows to a staging table (or to GCS), and then emit a lightweight completion event either update a manifest row in BigQuery or publish a message to a dedicated Pub/Sub topic like ingest-complete. That keeps the ingest path fast and reliable."
@@ -448,9 +416,9 @@
         },
         {
           "id": "sec-13",
-          "title": "Cloud Function trigger?",
+          "title": "13. Your Dataflow job must run whenever a new file arrives in GCS. How would you set up a Cloud Function trigger?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q13",
           "sourcePages": [
             10
           ],
@@ -481,8 +449,8 @@
         },
         {
           "id": "sec-14",
-          "title": "14. A Dataflow job requires dynamic parameters (file path, date). How would you pass",
-          "type": "coding-problem",
+          "title": "14. A Dataflow job requires dynamic parameters (file path, date). How would you pass them from Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q14",
           "sourcePages": [
             11
@@ -490,10 +458,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "them from Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Pass parameters as runtime arguments to the Dataflow template or as configuration in a Pub/Sub message that the Dataflow job reads. The straightforward approach is to invoke a Flex Template run and include a parameters map for example {\"inputFile\":\"gs://bucket/path\",\"processingDate\":\"2025-09-12\",\"outputTable\":\"proj:ds.tbl\"} so the template receives them as --inputFile, --processingDate, etc. That keeps the contract explicit and avoids ad-hoc config files."
@@ -518,8 +482,8 @@
         },
         {
           "id": "sec-15",
-          "title": "15. Your Dataflow job fails occasionally. How would you design Cloud Functions to handle",
-          "type": "coding-problem",
+          "title": "15. Your Dataflow job fails occasionally. How would you design Cloud Functions to handle retries or notifications?",
+          "type": "interview_question",
           "badge": "Q15",
           "sourcePages": [
             11,
@@ -528,10 +492,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "retries or notifications?"
-            },
             {
               "kind": "paragraph",
               "text": "Design the trigger and orchestration so Cloud Functions don’t blindly re-launch jobs; instead make them manifest-driven and stateful. When the function launches a Dataflow job, write a manifest record with ingest_id, job_id, status=PENDING and increment attempts. Dataflow job state changes (success/failure) should be captured via Dataflow job notifications (Dataflow can publish job state changes to Pub/Sub) or by polling the Dataflow API from a small watcher service. That way retries are decisioned by state, not blind re-trigger."
@@ -552,8 +512,8 @@
         },
         {
           "id": "sec-16",
-          "title": "16. A JSON file arrives in GCS and must be parsed, filtered, and saved as Parquet. How",
-          "type": "coding-problem",
+          "title": "16. A JSON file arrives in GCS and must be parsed, filtered, and saved as Parquet. How would you do this with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q16",
           "sourcePages": [
             12
@@ -561,10 +521,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you do this with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with the trigger and a cheap safety check: use a Cloud Function on GCS OBJECT_FINALIZE for the bucket so the function runs only after the upload completes. In the function do very small, fast checks filename pattern, size threshold, crc32c if provided, and sample-parsing the first N JSON objects to confirm it’s valid JSON. If the file fails these checks move it to a quarantine prefix and emit a metric; don’t waste cycles trying to salvage obviously broken files."
@@ -589,8 +545,8 @@
         },
         {
           "id": "sec-17",
-          "title": "17. Your transformation logic is too heavy for Cloud Functions. How would you decide",
-          "type": "coding-problem",
+          "title": "17. Your transformation logic is too heavy for Cloud Functions. How would you decide when to push processing to Dataflow?",
+          "type": "interview_question",
           "badge": "Q17",
           "sourcePages": [
             13
@@ -598,10 +554,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "when to push processing to Dataflow?"
-            },
             {
               "kind": "paragraph",
               "text": "Make the decision on objective, measurable factors: input size, CPU/memory needs, processing time, statefulness, and throughput/latency requirements. If files are consistently large (hundreds of MBs or GBs), transforms require joins/windowing/aggregation, or processing time regularly exceeds function timeouts, that’s a clear sign to move to Dataflow. Similarly, if you need exactly-once semantics, event-time windowing, or complex fan-in/fan-out, Dataflow/Beam gives battle-tested semantics you’ll want."
@@ -626,8 +578,8 @@
         },
         {
           "id": "sec-18",
-          "title": "18. You need to enrich records by calling an external API before saving to BigQuery. How",
-          "type": "coding-problem",
+          "title": "18. You need to enrich records by calling an external API before saving to BigQuery. How would you design this?",
+          "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
             14
@@ -635,10 +587,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you design this?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat external API enrichment as a potentially slow, rate-limited, and unreliable dependency design for batching, caching, and graceful degradation. I’d avoid calling the external API perrecord synchronously inside a Cloud Function at high volume. Instead, validate and normalize incoming records quickly, then enrich via a separate enrichment stage that supports batching and retries. For small volumes or low QPS, synchronous calls from Cloud Functions with careful timeouts and rate-limiting can work; for higher volumes use an async pipeline."
@@ -663,8 +611,8 @@
         },
         {
           "id": "sec-19",
-          "title": "19. You need to validate incoming CSV files against a predefined schema. How would you",
-          "type": "coding-problem",
+          "title": "19. You need to validate incoming CSV files against a predefined schema. How would you implement this in Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q19",
           "sourcePages": [
             15
@@ -672,10 +620,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement this in Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a Cloud Function triggered on GCS OBJECT_FINALIZE for the raw CSV bucket so validation runs only after the upload completes. The function should first perform cheap, deterministic checks filename pattern, size limit, and optionally compare producer-provided checksum then open the file as a stream and read only a small sample (first N rows) to sanitycheck encoding and headers before full validation. This keeps the function fast-failing on obvious problems."
@@ -700,8 +644,8 @@
         },
         {
           "id": "sec-20",
-          "title": "20. If invalid rows are found, you must log them separately in GCS. How would you design",
-          "type": "coding-problem",
+          "title": "20. If invalid rows are found, you must log them separately in GCS. How would you design the pipeline?",
+          "type": "interview_question",
           "badge": "Q20",
           "sourcePages": [
             16
@@ -709,10 +653,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "the pipeline?"
-            },
             {
               "kind": "paragraph",
               "text": "On detecting invalid rows during the streaming validation pass, don’t throw them away emit them to a rejects sink immediately. In the Cloud Function stream, collect invalid rows into small in-memory buffers and flush periodically to ndjson or CSV reject files in a dedicated GCS “rejects” prefix (e.g., gs://bucket/rejects/YYYY/MM/DD/<source>-<shard>- <timestamp>.ndjson). Include for each rejected row the original row, the validation error code/reason, and minimal provenance (source file, row_number, generationId, correlation_id) so debugging and replay are easy."
@@ -737,8 +677,8 @@
         },
         {
           "id": "sec-21",
-          "title": "21. Business requires a report of validation errors for each batch of files. How would you",
-          "type": "coding-problem",
+          "title": "21. Business requires a report of validation errors for each batch of files. How would you implement it using Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q21",
           "sourcePages": [
             17
@@ -746,10 +686,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "implement it using Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Create a small reporting pipeline that aggregates per-file validation results into a batch-level report. Each validation run (the Cloud Function) should write a per-file validation summary to a central table (BigQuery or Firestore) include file name, generationId, schema_version, total_rows, valid_rows, invalid_rows, top_error_types (with counts), rejects_file_paths, start_time, end_time, and correlation_id. These row-level summaries are the atomic inputs for the batch report."
@@ -774,8 +710,8 @@
         },
         {
           "id": "sec-22",
-          "title": "22. A file lands in GCS, must be validated, and then trigger a Composer DAG. How would",
-          "type": "coding-problem",
+          "title": "22. A file lands in GCS, must be validated, and then trigger a Composer DAG. How would you implement this with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q22",
           "sourcePages": [
             18
@@ -783,10 +719,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you implement this with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a Cloud Function that subscribes to GCS OBJECT_FINALIZE so it only runs when upload is complete. Keep the function’s work minimal: quick filename/size/encoding checks, sample-parse the header to validate basic schema, and compute a provenance tuple (object path, generationId, crc32c). If the file fails quick checks, move it to a quarantine prefix and write a manifest row with the failure reason; don’t try heavy validation inside the function."
@@ -811,8 +743,8 @@
         },
         {
           "id": "sec-23",
-          "title": "23. A Dataproc PySpark job must be triggered after raw data is available. How would you",
-          "type": "coding-problem",
+          "title": "23. A Dataproc PySpark job must be triggered after raw data is available. How would you orchestrate this with Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q23",
           "sourcePages": [
             19
@@ -820,10 +752,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "orchestrate this with Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Use a Cloud Function triggered by the GCS OBJECT_FINALIZE event to perform quick validation and then hand off job submission. The function should check the filename pattern and do a lightweight head-check (crc32c or small sample parse). If the file is invalid, quarantine it and write a manifest row; if valid, path, generationId). This manifest is your single source of truth for idempotency and replays."
@@ -848,8 +776,8 @@
         },
         {
           "id": "sec-24",
-          "title": "24. You must connect a Pub/Sub → Cloud Function → BigQuery → Looker pipeline. How",
-          "type": "coding-problem",
+          "title": "24. You must connect a Pub/Sub → Cloud Function → BigQuery → Looker pipeline. How would you glue the services together?",
+          "type": "interview_question",
           "badge": "Q24",
           "sourcePages": [
             20
@@ -857,10 +785,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you glue the services together?"
-            },
             {
               "kind": "paragraph",
               "text": "Treat each step as a single responsibility and make state transitions explicit. Have Cloud Functions subscribe to the Pub/Sub topic and perform lightweight validation/normalization of incoming JSON events. The function should enrich with ingest metadata, attach a correlation_id, validate schema, and then write rows to a staging BigQuery table or to GCS staging files (depending on latency and volume). Use batch writes or the BigQuery Storage Write API for high throughput and include an ingest_id or insert_id for idempotency."
@@ -885,8 +809,8 @@
         },
         {
           "id": "sec-25",
-          "title": "25. Your Cloud Function fails intermittently due to API timeouts. How would you handle",
-          "type": "coding-problem",
+          "title": "25. Your Cloud Function fails intermittently due to API timeouts. How would you handle retries?",
+          "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
             21
@@ -894,10 +818,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "retries?"
-            },
             {
               "kind": "paragraph",
               "text": "First, make retries safe and intentional. Don’t rely on blind automatic retries decide whether the function should retry a failing call, and where that retry logic lives (the function itself, Pub/Sub redelivery, or an external retrier like Cloud Tasks). For transient API timeouts, prefer exponential backoff with jitter inside the function for the specific external call (eg. retry 3 times with 200ms→1s→2s + jitter) so you give the remote service a chance to recover without thundering-herd effects. Keep retries bounded so you don’t blow past the function timeout."
@@ -922,8 +842,8 @@
         },
         {
           "id": "sec-26",
-          "title": "26. Duplicate messages are causing duplicate loads in BigQuery. How would you make",
-          "type": "coding-problem",
+          "title": "26. Duplicate messages are causing duplicate loads in BigQuery. How would you make your function idempotent?",
+          "type": "interview_question",
           "badge": "Q26",
           "sourcePages": [
             22
@@ -931,10 +851,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "your function idempotent?"
-            },
             {
               "kind": "paragraph",
               "text": "Start by attaching a strong, unique id to every incoming event use the native message_id from Pub/Sub or generate an ingest_id derived from source+generationId. Persist that id in a durable manifest (BigQuery/Firestore) or include it as insertId when using BigQuery streaming/Storage Write API so BigQuery can dedupe within a short window. Treat that id as the single source of truth for dedupe checks."
@@ -969,8 +885,8 @@
         },
         {
           "id": "sec-27",
-          "title": "27. You need to monitor all pipeline errors centrally. How would you configure logging and",
-          "type": "coding-problem",
+          "title": "27. You need to monitor all pipeline errors centrally. How would you configure logging and alerts for Cloud Functions?",
+          "type": "interview_question",
           "badge": "Q27",
           "sourcePages": [
             23
@@ -978,10 +894,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "alerts for Cloud Functions?"
-            },
             {
               "kind": "paragraph",
               "text": "Centralize structured logs first. Ensure every Cloud Function emits structured JSON logs with fields like severity, timestamp, correlation_id, ingest_id, component, error_code, and contextual metadata. Use Cloud Logging (Stackdriver) as the central sink and standardize log keys so downstream log-based metrics and queries are reliable. Also attach trace IDs for distributed tracing across Pub/Sub → Function → BigQuery."
@@ -1006,8 +918,8 @@
         },
         {
           "id": "sec-28",
-          "title": "28. A GCS → Cloud Function → BigQuery pipeline for daily sales data ingestion. How would",
-          "type": "coding-problem",
+          "title": "28. A GCS → Cloud Function → BigQuery pipeline for daily sales data ingestion. How would you do it?",
+          "type": "interview_question",
           "badge": "Q28",
           "sourcePages": [
             24
@@ -1015,10 +927,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "you do it?"
-            },
             {
               "kind": "paragraph",
               "text": "Start with a Cloud Function that listens to GCS OBJECT_FINALIZE on the raw sales bucket and performs fast deterministic checks: filename convention, date extraction, size limits and a quick header/sample parse to ensure the CSV/Parquet looks sane. If the file fails those checks, copy it to a quarantine prefix and write an error record to an audit table fail fast and surface the problem rather than letting bad data reach downstream. The function’s role is a gatekeeper, not the full transform."
@@ -1043,8 +951,8 @@
         },
         {
           "id": "sec-29",
-          "title": "29. A Pub/Sub → Cloud Function → BigQuery pipeline for real-time fraud detection. How",
-          "type": "coding-problem",
+          "title": "29. A Pub/Sub → Cloud Function → BigQuery pipeline for real-time fraud detection. How would you design it?",
+          "type": "interview_question",
           "badge": "Q29",
           "sourcePages": [
             25
@@ -1052,10 +960,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "would you design it?"
-            },
             {
               "kind": "paragraph",
               "text": "Design for low-latency, resiliency and safe enrichment. Have producers publish transaction events to a Pub/Sub topic; a lightweight Cloud Function subscribes to that topic, validates and normalizes the JSON, attaches correlation/ingest ids, and enriches with small cached lookups (e.g., user risk score from Memorystore). Keep synchronous work minimal anything heavier goes to an async stage. The function then publishes enriched events to a “scored” topic or directly buffers to a streaming sink."
@@ -1080,9 +984,9 @@
         },
         {
           "id": "sec-30",
-          "title": "AI. How would you use Cloud Functions here?",
+          "title": "30. Your ML team needs feature files validated and staged in GCS before training in Vertex AI. How would you use Cloud Functions here?",
           "type": "interview_question",
-          "badge": "Q&A",
+          "badge": "Q30",
           "sourcePages": [
             26
           ],
@@ -1129,7 +1033,7 @@
       "category": "Cloud Functions",
       "kind": "",
       "pageCount": 28,
-      "sectionCount": 10,
+      "sectionCount": 11,
       "source": {
         "document": "GCP/GCP SERVICES/CLOUD FUNCTION/THEORY Q&A.pdf",
         "pageCount": 28,
@@ -1140,7 +1044,7 @@
       "sections": [
         {
           "id": "sec-1",
-          "title": "How can Cloud Functions be triggered when a new file is uploaded to a GCS bucket?",
+          "title": "1. How can Cloud Functions be triggered when a new file is uploaded to a GCS bucket?",
           "type": "interview_question",
           "badge": "Q1",
           "sourcePages": [
@@ -1149,11 +1053,7 @@
             4,
             5,
             6,
-            7,
-            8,
-            9,
-            10,
-            11
+            7
           ],
           "origin": "text",
           "reviewFlags": [],
@@ -1163,8 +1063,8 @@
               "text": "You wire Cloud Functions to Cloud Storage events. In practice I do this by creating a Cloud Function with a Cloud Storage trigger (event type google.storage.object.finalize for new/overwritten objects). When a file lands in the bucket, GCS emits an event and Cloud Functions automatically invokes the function with an event payload that contains metadata (bucket name, object name, size, contentType, timeCreated, etc.)."
             },
             {
-              "kind": "subheading",
-              "text": "As a candidate I would describe the steps I follow"
+              "kind": "paragraph",
+              "text": "As a candidate I would describe the steps I follow:"
             },
             {
               "kind": "list",
@@ -1198,8 +1098,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Important practical considerations I always mention"
+              "kind": "paragraph",
+              "text": "Important practical considerations I always mention:"
             },
             {
               "kind": "list",
@@ -1265,7 +1165,72 @@
                 "Log and alert: log an informative error with file name, line number (if applicable), and error type. Publish a message to a monitoring Pub/Sub topic or call an on_failure alert so the team can triage quickly. Include sample rows where safe.",
                 "Record state: write an entry to a control table (BigQuery or Firestore) recording the file status (failed, quarantine path, error), so downstream processes know it shouldn’t be processed until fixed.",
                 "Retry & repair strategy: for transient corruption (partial uploads), I implement retries with exponential backoff or expect the producer to re-upload. For data issues (schema mismatch), create a repair DAG or manual procedure to fix and re-submit the file. Provide a reprocess action that reads the quarantined file, applies fixes, and re-injects it into the pipeline.",
-                "Avoid duplicate side-effects: ensure the function’s processing is idempotent or that the system records which files were successfully processed so reprocessing the fixed file doesn’t double-insert data. In short: detect → isolate → notify → record → repair/reprocess. This keeps production clean while preserving raw artifacts for root-cause analysis and recovery. 11. How can a Cloud Function subscribe to a Pub/Sub topic? You create a Cloud Function that is triggered by a Pub/Sub subscription. Practically I do this by either: creating a function and selecting Pub/Sub as the trigger in the console, or deploying with gcloud functions deploy and passing --trigger-topic <topic-name>. That creates a subscription for the function under the hood so every published message invokes the function. When deploying I pay attention to these operational details: the function’s service account needs the right IAM (pubsub.subscriptions.consume or the managed roles), choose the right memory / timeout for message processing, and design the function to be idempotent because Pub/Sub delivers at-least-once. For higher control (ack/nack, dead-lettering, custom retry settings) I sometimes create the subscription manually and configure subscription-level settings (ack deadline, dead-letter topic), then point the Cloud Function to that subscription instead of letting the platform auto-create it. So the flow is: Pub/Sub topic → subscription → Cloud Function invoked for each message (function gets the message payload and attributes in the event). 12. What kind of payload does a Cloud Function receive from a Pub/Sub message? For a Pub/Sub-triggered Cloud Function you receive a small JSON event object and a context object (language-specific), where the important piece is the data field. The data field is the message payload encoded in base64, and there’s also an attributes map for optional message attributes (strings) and metadata fields like messageId and publishTime. Concretely you typically decode base64(data) to get the original message bytes (e.g., JSON text, CSV pointer, or plain string), and then parse that payload. So in simple terms: the function gets a wrapped message where data is base64-encoded payload and attributes are key/value strings you can use for routing or metadata. Always check both, because producers often put routing keys or file paths in attributes and the main content in data. Also remember Pub/Sub delivers messages at-least-once, so your handler should be idempotent. 13. How can Cloud Functions preprocess messages before writing to BigQuery? I treat Cloud Functions as a lightweight preprocessing layer: validate, enrich, filter, and then hand off to BigQuery (or to another pipeline). Typical steps I implement:",
+                "Avoid duplicate side-effects: ensure the function’s processing is idempotent or that the system records which files were successfully processed so reprocessing the fixed file doesn’t double-insert data. In short: detect → isolate → notify → record → repair/reprocess. This keeps production clean while preserving raw artifacts for root-cause analysis and recovery. 11. How can a Cloud Function subscribe to a Pub/Sub topic? You create a Cloud Function that is triggered by a Pub/Sub subscription. Practically I do this by either: creating a function and selecting Pub/Sub as the trigger in the console, or deploying with"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Bash",
+              "code": "gcloud functions deploy and passing --trigger-topic <topic-name>. That creates a subscription",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "for the function under the hood so every published message invokes the function."
+            },
+            {
+              "kind": "paragraph",
+              "text": "When deploying I pay attention to these operational details: the function’s service account needs the right IAM (pubsub.subscriptions.consume or the managed roles), choose the right memory / timeout for message processing, and design the function to be idempotent because Pub/Sub delivers at-least-once. For higher control (ack/nack, dead-lettering, custom retry settings) I sometimes create the subscription manually and configure subscription-level settings (ack deadline, dead-letter topic), then point the Cloud Function to that subscription instead of letting the platform auto-create it."
+            },
+            {
+              "kind": "paragraph",
+              "text": "So the flow is: Pub/Sub topic → subscription → Cloud Function invoked for each message (function gets the message payload and attributes in the event)."
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "12. What kind of payload does a Cloud Function receive from a Pub/Sub message?",
+          "type": "interview_question",
+          "badge": "Q12",
+          "sourcePages": [
+            8
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "For a Pub/Sub-triggered Cloud Function you receive a small JSON event object and a context object (language-specific), where the important piece is the data field. The data field is the message payload encoded in base64, and there’s also an attributes map for optional message attributes (strings) and metadata fields like messageId and publishTime. Concretely you typically decode base64(data) to get the original message bytes (e.g., JSON text, CSV pointer, or plain string), and then parse that payload."
+            },
+            {
+              "kind": "paragraph",
+              "text": "So in simple terms: the function gets a wrapped message where data is base64-encoded payload and attributes are key/value strings you can use for routing or metadata. Always check both, because producers often put routing keys or file paths in attributes and the main content in data. Also remember Pub/Sub delivers messages at-least-once, so your handler should be idempotent."
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "13. How can Cloud Functions preprocess messages before writing to BigQuery?",
+          "type": "interview_question",
+          "badge": "Q13",
+          "sourcePages": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "I treat Cloud Functions as a lightweight preprocessing layer: validate, enrich, filter, and then hand off to BigQuery (or to another pipeline). Typical steps I implement:"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Decode and parse: base64-decode data, parse JSON (or CSV/NDJSON), and validate required fields. If parse fails, send to dead-letter (quarantine) and log.",
                 "Lightweight validation & schema checks: check presence of required keys, types, timestamp formats, basic value ranges. Reject or tag messages that fail validation.",
                 "Enrichment: add metadata (ingestion timestamp, event source, processing run id), normalize fields (lowercase, trim), or resolve small lookups (e.g., map small code→name from an in-memory dict or a tiny cache). Keep lookups tiny heavy joins belong in batch/streaming processors.",
@@ -1278,8 +1243,8 @@
               ]
             },
             {
-              "kind": "subheading",
-              "text": "Operational notes I emphasize in interviews"
+              "kind": "paragraph",
+              "text": "Operational notes I emphasize in interviews:"
             },
             {
               "kind": "list",
@@ -1344,8 +1309,8 @@
           ]
         },
         {
-          "id": "sec-2",
-          "title": "Why might you use Cloud Functions for pre- or post-processing around BigQuery ETL?",
+          "id": "sec-4",
+          "title": "18. Why might you use Cloud Functions for pre- or post-processing around BigQuery ETL?",
           "type": "interview_question",
           "badge": "Q18",
           "sourcePages": [
@@ -1426,7 +1391,7 @@
           ]
         },
         {
-          "id": "sec-3",
+          "id": "sec-5",
           "title": "Dataflow pipeline?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -1447,8 +1412,8 @@
           ]
         },
         {
-          "id": "sec-4",
-          "title": "How should failures in Dataflow jobs be handled when triggered by Cloud Functions?",
+          "id": "sec-6",
+          "title": "25. How should failures in Dataflow jobs be handled when triggered by Cloud Functions?",
           "type": "interview_question",
           "badge": "Q25",
           "sourcePages": [
@@ -1486,7 +1451,7 @@
           ]
         },
         {
-          "id": "sec-5",
+          "id": "sec-7",
           "title": "Cloud Functions?",
           "type": "interview_question",
           "badge": "Q&A",
@@ -1545,7 +1510,19 @@
                 "Range checks: numeric/date fields fall within expected ranges (e.g., amount >= 0, event_time <= now + grace_period).",
                 "Format / pattern matching: regex checks for emails, UUIDs, phone numbers, or other structured strings.",
                 "Enum / domain checks: ensure a column value belongs to a known set (status in {NEW, PROCESSED, FAILED}).",
-                "Uniqueness hints (best-effort): for small batches, check duplicates within the batch using an in-memory set and flag duplicates. For global uniqueness use BigQuery MERGE or dedupe logic later.",
+                "Uniqueness hints (best-effort): for small batches, check duplicates within the batch using an in-memory set and flag duplicates. For global uniqueness use BigQuery"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "Text",
+              "code": "MERGE or dedupe logic later.",
+              "origin": "text"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
                 "Cardinality / length limits: string length not exceeding a safe limit, lists not too large, etc.",
                 "Referential hints: optionally check small reference lookups (cached mapping) for valid foreign keys; heavier referential integrity checks belong in BigQuery SQL.",
                 "Nullability rules with defaults: for fields allowed to be null, optionally substitute defaults (e.g., empty string or sentinel) when safe and documented. I avoid heavyweight cross-row or global checks in functions (those belong in staging tables + BigQuery SQL). Cloud Functions are for fast per-row, deterministic checks and routing. 33. How would you log invalid rows into a separate GCS bucket? I implement a clear quarantine pattern so invalid data is preserved for debugging and reprocessing:",
@@ -1616,25 +1593,8 @@
           ]
         },
         {
-          "id": "sec-6",
-          "title": "2. Create log-based metrics: For example, I can count how many ERROR logs a function",
-          "type": "coding-problem",
-          "badge": "Q2",
-          "sourcePages": [
-            25
-          ],
-          "origin": "text",
-          "reviewFlags": [],
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "generates per minute. These metrics can be charted on dashboards."
-            }
-          ]
-        },
-        {
-          "id": "sec-7",
-          "title": "3. Set up alerts in Cloud Monitoring: I connect the log-based metric to an alert policy e.g.,",
+          "id": "sec-8",
+          "title": "3. Set up alerts in Cloud Monitoring: I connect the log-based metric to an alert policy e.g., “send Slack/email if more than 5 errors occur in 10 minutes.” That way I’m notified proactively when something is wrong.",
           "type": "coding-problem",
           "badge": "Q3",
           "sourcePages": [
@@ -1643,10 +1603,6 @@
           "origin": "text",
           "reviewFlags": [],
           "blocks": [
-            {
-              "kind": "paragraph",
-              "text": "“send Slack/email if more than 5 errors occur in 10 minutes.” That way I’m notified proactively when something is wrong."
-            },
             {
               "kind": "paragraph",
               "text": "I also add custom structured logs (like JSON with file_name, row_count, error_reason) inside my functions. These show up as fields in Cloud Logging, so I can query and build dashboards around them."
@@ -1658,8 +1614,8 @@
           ]
         },
         {
-          "id": "sec-8",
-          "title": "How can failed messages be routed to a Pub/Sub DLQ from a Cloud Function?",
+          "id": "sec-9",
+          "title": "44. How can failed messages be routed to a Pub/Sub DLQ from a Cloud Function?",
           "type": "interview_question",
           "badge": "Q44",
           "sourcePages": [
@@ -1687,8 +1643,8 @@
           ]
         },
         {
-          "id": "sec-9",
-          "title": "What execution metrics (latency, failures) should be monitored in Cloud Functions?",
+          "id": "sec-10",
+          "title": "45. What execution metrics (latency, failures) should be monitored in Cloud Functions?",
           "type": "interview_question",
           "badge": "Q45",
           "sourcePages": [
@@ -1739,8 +1695,8 @@
           ]
         },
         {
-          "id": "sec-10",
-          "title": "How can legacy Python ETL scripts be migrated into Cloud Functions?",
+          "id": "sec-11",
+          "title": "50. How can legacy Python ETL scripts be migrated into Cloud Functions?",
           "type": "interview_question",
           "badge": "Q50",
           "sourcePages": [
