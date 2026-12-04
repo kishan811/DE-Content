@@ -1,1 +1,340 @@
-{"id":"linux","folder":"LINUX","title":"Linux Commands","badge":"Shell & Ops","desc":"Essential Linux filesystem, process, text-processing, networking, and pipeline shell commands.","totalDocs":1,"totalPages":9,"subfolders":[{"id":"guides","name":"Core Guides","rawName":"LINUX","docs":[{"id":"linux-commands","title":"LINUX COMMANDS","kind":"pdf-text","pageCount":9,"pages":[{"page":1,"text":"Linux Commands Cheat Sheet"},{"page":2,"text":"1. Basic Commands:\nCommand Description ls List contents in the directory cd Change the current working directory pwd Prints current working directory cp Copy files or directories mv Move or rename files or directories rm Remove files or directories mkdir Create a new directory rmdir Remove empty directories rm -rf Force removes a directory touch Create an empty file or update timestamp clear Clear the terminal screen 2. User Management:\nCommand Description useradd Add a new user groupadd Create a new user group adduser Interactive script to add a new user passwd Change a user's password usermod Modify a user account deluser Delete a user userdel Delete a user, home directory and mail spool groupdel Delete an existing user group groups Show groups of a user usermod -aG Add user to a group Example\nls -l\ncd /home/user\npwd\ncp file.txt backup.txt\nmv oldname.txt newname.txt\nrm file.txt\nmkdir new_folder\nrmdir empty_folder\nrm -rf directory_name\ntouch newfile.txt\nclear\nExample (sudo for elevated\npriviliges)\nsudo useradd testusr\nsudo groupadd testgrp\nsudo adduser testusr\npasswd testusr\nsudo usermod -aG sudo\ntestusr\nsudo deluser testusr\nsudo userdel -r testusr\nsudo groupdel testgrp\ngroups testusrgrp\nsudo usermod -aG sudo\ntestusrgrp"},{"page":3,"text":"whoami Show current logged-in user whoami\nchage Change user account aging information sudo chage -l testusr\nwho Show who is logged on who\nw Show who is logged in and what they’re\ndoing\nw\nid Show user ID (UID), group ID (GID), and\ngroups\nid testusr\n3. File and Directory Management:\nCommand Description Example\nfind Search for files in a directory hierarchy find /home/testusr -name \"*.txt\"\nlocate Find files by name locate notes.txt\ntree Display directories in a tree-like format tree directory_name\nstat Display detailed info about a file stat file.txt\nbasename Extract filename from a path basename /home/testusr/file.txt\ndirname Extract directory from a path dirname /home/testusr/file.txt\nrsync Remote file and directory\nsynchronization\nrsync -avz source/ destination\nrsync -avz -e ssh source/\nuser@remote:/destination/\n4. File Permission & Ownership:\nCommand Description Example\nchmod Change file permissions for User, Group,\nand Others using numeric values: read\n(4), write (2), execute (1).\nchmod 755 script.sh\nchown Change file owner sudo chown testusr:testusr file.txt\nchgrp Change group ownership sudo chgrp testgrp file.txt\numask Set default permissions for new files umask 022"},{"page":4,"text":"5. Process Management:\nCommand Description Example\nps Display currently running processes ps aux\nsystemctl Control the systemd system and service\nmanager\nsystemctl start service_name\nsystemctl stop service_name\nsystemctl restart service_name\nsystemctl enable service_name\nsystemctl disable service_name\nsystemctl status service_name\ntop Show real-time process activity top\nkill Terminate a process by PID kill -9 [PID]\nkill all Terminate processes by name kill all firefox\nhtop Interactive process viewer htop\njobs List background jobs jobs\nbg Resume a job in the background bg %1\nfg Bring a background job to the foreground fg %1\nshutdown Shut down the system shutdown -h now\nreboot Reboot the system sudo reboot\npoweroff Power off the system poweroff\ninit Change the runlevel init 0 – shutdown\ninit 6 – reboot\n6. Package Management:\nCommand Description Example\napt Debian package manager tool apt update\napt-get APT package handling utility apt-get install package_name\napt-get update\napt-get upgrade\napt-get remove\nyum Red Hat package manager tool yum install package_name\nyum update\nyum upgrade\nyum remove"},{"page":5,"text":"7. Network Commands:\nCommand Description Example\nping Test connectivity to a host ping google.com\nifconfig Configure network interfaces\n(deprecated)\nifconfig eth0\nip Show/manipulate routing, devices,\ninterfaces\nip a\nnetstat Display network connections\n(deprecated)\nnetstat -tuln\ntraceroute Trace the route packets take to a\nnetwork host\ntraceroute google.com\nnslookup Query Internet name servers\ninteractively\nnslookup example.com\ndig DNS lookup utility dig example.com\nss Display socket statistics ss -tuln\ncurl Transfer data from or to a server curl http://example.com\nwget Download files from the internet wget http://example.com/file.zip\nscp Securely copy files between hosts scp file.txt testusr@host:/tmp/\nssh Secure shell access to remote machines ssh testusr@192.168.1.10\nftp File Transfer Protocol client ftp ftp.example.com\nnc Network utility for reading and writing\nfrom network connections\nnc -l -p 844\n8. Disk Management:\nCommand Description Example\ndf Show disk space usage df -h\ndu Show directory space usage du -sh /home/testusr\nfdisk Partition table manipulator sudo fdisk /dev/sda\nmount Mount a filesystem mount /dev/sdb1 /mnt\numount Unmount a filesystem umount /mnt\nfstab File system table (configuration file for\nmounting file systems)\n/etc/fstab"},{"page":6,"text":"lsblk List block devices lsblk\nblkid Display block device attributes blkid\nparted Manipulate disk partitions sudo parted /dev/sda\nmkfs Create a file system on a device or\npartition\nsudo mkfs.ext4 /dev/sdb1\nfsck Check and repair a Linux file system sudo fsck /dev/sdb1\n9. System Monitoring & Performance:\nCommand Description Example\ntop Real-time system monitoring top\nhtop Interactive system monitor htop\nvmstat Report virtual memory stats vmstat 1\niostat CPU and I/O statistics iostat\nfree Show memory usage free -h\ntime Measure program running time time\nuptime Show how long the system has been running uptime\nuname Print system information uname -a\nhostname Show or set the system's hostname hostname\ndmesg Display boot and system messages dmesg\nlscpu Display CPU architecture info lscpu\n10. Security & Permissions:\nCommand Description Example\nsudo Execute a command as root user sudo apt install nginx\nsu Switch to another user su - testusr\nvisudo Edit the sudoers file safely sudo visudo\nsudoers Manage sudo access for users sudo visudo -f /etc/sudoers\ngpasswd Administer group password gpasswd -a testusr testgrp\nufw Simple firewall utility sudo ufw enable\nsudo ufw status"},{"page":7,"text":"sudo ufw allow [port]\nsudo ufw deny [port/service]\niptables Configure packet filtering rules sudo iptables -L\n11. Help and Documentation:\nCommand Description Example\nman Display manual pages man ls\ninfo Display command info in GNU format info coreutils\n--help Show usage/help for a command ls --help\nwhatis Brief description of a command whatis grep\napropos Search the manual pages apropos copy\n12. Text Processing:\nCommand Description Example\ncat Conc\natenate and display files\ncat file.txt\nless View file content one screen at a time less file.txt\nmore Basic pager to view file content more file.txt\nhead Show beginning lines of a file head file.txt\ntail Show ending lines of a file tail file.txt\ngrep Search text using patterns grep 'hello' file.txt\nvi or vim Advanced text editors vi script.sh\nsed Stream editor for filtering and transforming text sed 's/old/new/g' file.txt\nawk Pattern scanning and processing language awk '{print $1}' file.txt\ncut Remove sections from each line of a file cut -d ':' -f1 /etc/passwd\nsort Sort lines of text sort names.txt\nuniq Filter duplicate lines uniq sorted.txt\ntr Translate or delete characters tr 'a-z' 'A-Z' < file.txt\nwc By default, wc prints the number of lines, words\nand bytes in each file.\nwc file.txt"},{"page":8,"text":"13. Compression & Archiving\nCommand Description Example\ntar Used to create or extract archive files,\nCommon flags include -c (create), -x\n(extract), -v (verbose), -z (gzip\ncompression), and -f (specify archive\nfile).\ntar -cvzf archive.tar file.txt\ntar -xvzf archive.tar.gz\ngzip Compress files gzip file.txt\ngunzip Decompress .gz files gunzip file.txt.gz\nbzip2 Compress files using bzip2 bzip2 file.txt\nzip Compress files into a zip archive zip archive.zip file.txt\nunzip Extract files from a zip archive unzip archive.zip\n14. Scheduling & Automation\nCommand Description Example\ncron Daemon to execute scheduled\ncommands\n(Runs automatically in the\nbackground)\ncrontab Manage cron jobs crontab -e\nat Schedule a one-time job echo 'shutdown now' | at 10:00\nbatch Run commands when system load is\necho './script.sh' | batch\nlow\nsleep Delay for a specified time sleep 10s\n15. System Monitoring:\nCommand Description Example\ntop Real-time system monitoring top\nhtop Interactive system monitor htop\nvmstat Report virtual memory stats vmstat 1\niostat CPU and I/O statistics iostat\nfree Show memory usage free -h\nuptime Shows how long the system has been\nrunning\nuptime"},{"page":9,"text":"lscpu Display information about the CPU\narchitecture\nlscpu\nlsusb List USB devices lsusb\nlspci List PCI devices lspci\nlshw List hardware configuration sudo lshw\ndmesg Boot and system messages dmesg | less\njournalctl View logs collected by systemd journal journalctl -xe\nwatch Execute a command periodically, showing\noutput in real-time\nwatch -n 1 free\n16. Shell & Scripting:\nCommand Description Example\nbash GNU Bourne Again SHell bash script.sh\nsh Basic shell interpreter sh script.sh\nsource Run a script in the current\nshell\nsource ~/.bashrc\n./ Shortcut for 'source' ./script.sh\nexport Set environment variables export PATH=$PATH:/home/testusr/bin\nalias Create command shortcuts alias ll='ls -la'\nread Read user input read name\necho Display a line of text echo 'Hello, testusr!'"}]}]}]}
+{
+  "id": "linux",
+  "folder": "LINUX",
+  "title": "Linux Commands",
+  "badge": "Shell & Ops",
+  "desc": "Essential Linux filesystem, process, text-processing, networking, and pipeline shell commands.",
+  "totalDocs": 1,
+  "totalPages": 9,
+  "subfolders": [
+    {
+      "id": "guides",
+      "name": "Core Guides",
+      "rawName": "LINUX",
+      "docs": [
+        {
+          "id": "linux-commands",
+          "title": "LINUX COMMANDS",
+          "category": "Linux Commands",
+          "kind": "pdf-text",
+          "pageCount": 9,
+          "sectionCount": 15,
+          "source": {
+            "document": "CORE TOPICS/LINUX/LINUX COMMANDS.pdf",
+            "pageCount": 9,
+            "extraction": "pdf-geometry",
+            "ocrPages": [],
+            "reviewFlags": []
+          },
+          "sections": [
+            {
+              "id": "sec-1",
+              "title": "1. Basic Commands:",
+              "type": "coding-problem",
+              "badge": "Q1",
+              "sourcePages": [
+                2,
+                3
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description ls List contents in the directory cd Change the current working directory pwd Prints current working directory cp Copy files or directories mv Move or rename files or directories rm Remove files or directories mkdir Create a new directory rmdir Remove empty directories rm -rf Force removes a directory touch Create an empty file or update timestamp clear Clear the terminal screen 2. User Management:"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "ls -l cd /home/user pwd cp file.txt backup.txt mv oldname.txt newname.txt rm file.txt mkdir new_folder rmdir empty_folder rm -rf directory_name touch newfile.txt clear"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description useradd Add a new user groupadd Create a new user group adduser Interactive script to add a new user passwd Change a user's password usermod Modify a user account deluser Delete a user userdel Delete a user, home directory and mail spool groupdel Delete an existing user group groups Show groups of a user usermod -aG Add user to a group Example (sudo for elevated priviliges) sudo useradd testusr sudo groupadd testgrp sudo adduser testusr passwd testusr sudo usermod -aG sudo testusr sudo deluser testusr sudo userdel -r testusr sudo groupdel testgrp groups testusrgrp sudo usermod -aG sudo testusrgrp whoami Show current logged-in user whoami chage Change user account aging information sudo chage -l testusr who Show who is logged on who w Show who is logged in and what they’re w doing id Show user ID (UID), group ID (GID), and id testusr groups"
+                }
+              ]
+            },
+            {
+              "id": "sec-2",
+              "title": "3. File and Directory Management:",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                3
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example find Search for files in a directory hierarchy find /home/testusr -name \"*.txt\" locate Find files by name locate notes.txt tree Display directories in a tree-like format tree directory_name stat Display detailed info about a file stat file.txt basename Extract filename from a path basename /home/testusr/file.txt dirname Extract directory from a path dirname /home/testusr/file.txt rsync Remote file and directory rsync -avz source/ destination synchronization rsync -avz -e ssh source/ user@remote:/destination/"
+                }
+              ]
+            },
+            {
+              "id": "sec-3",
+              "title": "4. File Permission & Ownership:",
+              "type": "coding-problem",
+              "badge": "Q4",
+              "sourcePages": [
+                3
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example chmod Change file permissions for User, Group, chmod 755 script.sh and Others using numeric values: read (4), write (2), execute (1)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "chown Change file owner sudo chown testusr:testusr file.txt chgrp Change group ownership sudo chgrp testgrp file.txt umask Set default permissions for new files umask 022"
+                }
+              ]
+            },
+            {
+              "id": "sec-4",
+              "title": "5. Process Management:",
+              "type": "coding-problem",
+              "badge": "Q5",
+              "sourcePages": [
+                4
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example ps Display currently running processes ps aux systemctl Control the systemd system and service systemctl start service_name"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "manager | systemctl stop service_name"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "systemctl restart service_name systemctl enable service_name systemctl disable service_name systemctl status service_name top Show real-time process activity top kill Terminate a process by PID kill -9 [PID] kill all Terminate processes by name kill all firefox htop Interactive process viewer htop jobs List background jobs bg Resume a job in the background bg %1 fg Bring a background job to the foreground fg %1 shutdown Shut down the system shutdown -h now reboot Reboot the system sudo reboot poweroff Power off the system poweroff init Change the runlevel init 0 – shutdown init 6 – reboot"
+                }
+              ]
+            },
+            {
+              "id": "sec-5",
+              "title": "6. Package Management:",
+              "type": "coding-problem",
+              "badge": "Q6",
+              "sourcePages": [
+                4
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example apt Debian package manager tool apt update apt-get APT package handling utility apt-get install package_name apt-get update apt-get upgrade apt-get remove yum Red Hat package manager tool yum install package_name yum update yum upgrade yum remove"
+                }
+              ]
+            },
+            {
+              "id": "sec-6",
+              "title": "7. Network Commands:",
+              "type": "coding-problem",
+              "badge": "Q7",
+              "sourcePages": [
+                5
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example ping Test connectivity to a host ping google.com ifconfig Configure network interfaces ifconfig eth0 (deprecated) ip Show/manipulate routing, devices, ip a interfaces netstat Display network connections netstat -tuln (deprecated) traceroute Trace the route packets take to a traceroute google.com network host nslookup Query Internet name servers nslookup example.com interactively dig DNS lookup utility dig example.com ss Display socket statistics ss -tuln curl Transfer data from or to a server curl http://example.com wget Download files from the internet wget http://example.com/file.zip scp Securely copy files between hosts scp file.txt testusr@host:/tmp/ ssh Secure shell access to remote machines ssh testusr@192.168.1.10 ftp File Transfer Protocol client ftp.example.com nc Network utility for reading and writing nc -l -p 844"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "from network connections",
+                  "origin": "text"
+                }
+              ]
+            },
+            {
+              "id": "sec-7",
+              "title": "8. Disk Management:",
+              "type": "coding-problem",
+              "badge": "Q8",
+              "sourcePages": [
+                5,
+                6
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example df Show disk space usage df -h du Show directory space usage du -sh /home/testusr fdisk Partition table manipulator sudo fdisk /dev/sda mount Mount a filesystem mount /dev/sdb1 /mnt umount Unmount a filesystem umount /mnt fstab File system table (configuration file for /etc/fstab mounting file systems) lsblk List block devices lsblk blkid Display block device attributes blkid parted Manipulate disk partitions sudo parted /dev/sda mkfs Create a file system on a device or sudo mkfs.ext4 /dev/sdb1 partition fsck Check and repair a Linux file system sudo fsck /dev/sdb1"
+                }
+              ]
+            },
+            {
+              "id": "sec-8",
+              "title": "9. System Monitoring & Performance:",
+              "type": "coding-problem",
+              "badge": "Q9",
+              "sourcePages": [
+                6
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example top Real-time system monitoring top htop Interactive system monitor htop vmstat Report virtual memory stats vmstat 1 iostat CPU and I/O statistics iostat free Show memory usage free -h time Measure program running time uptime Show how long the system has been running uptime uname Print system information uname -a hostname Show or set the system's hostname dmesg Display boot and system messages dmesg lscpu Display CPU architecture info lscpu"
+                }
+              ]
+            },
+            {
+              "id": "sec-9",
+              "title": "10. Security & Permissions:",
+              "type": "coding-problem",
+              "badge": "Q10",
+              "sourcePages": [
+                6,
+                7
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example sudo Execute a command as root user sudo apt install nginx su Switch to another user su - testusr visudo Edit the sudoers file safely sudo visudo sudoers Manage sudo access for users sudo visudo -f /etc/sudoers gpasswd Administer group password gpasswd -a testusr testgrp ufw Simple firewall utility sudo ufw enable sudo ufw status sudo ufw allow [port] sudo ufw deny [port/service] iptables Configure packet filtering rules sudo iptables -L"
+                }
+              ]
+            },
+            {
+              "id": "sec-10",
+              "title": "11. Help and Documentation:",
+              "type": "coding-problem",
+              "badge": "Q11",
+              "sourcePages": [
+                7
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example man Display manual pages man ls info Display command info in GNU format info coreutils --help Show usage/help for a command ls --help whatis Brief description of a command whatis grep apropos Search the manual pages apropos copy"
+                }
+              ]
+            },
+            {
+              "id": "sec-11",
+              "title": "12. Text Processing:",
+              "type": "coding-problem",
+              "badge": "Q12",
+              "sourcePages": [
+                7
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "cat Conc | cat file.txt"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "atenate and display files less View file content one screen at a time less file.txt more Basic pager to view file content more file.txt head Show beginning lines of a file head file.txt tail Show ending lines of a file tail file.txt grep Search text using patterns grep 'hello' file.txt vi or vim Advanced text editors vi script.sh sed Stream editor for filtering and transforming text sed 's/old/new/g' file.txt awk Pattern scanning and processing language awk '{print $1}' file.txt cut Remove sections from each line of a file cut -d ':' -f1 /etc/passwd sort Sort lines of text sort names.txt uniq Filter duplicate lines uniq sorted.txt tr Translate or delete characters tr 'a-z' 'A-Z' < file.txt wc By default, wc prints the number of lines, words wc file.txt and bytes in each file."
+                }
+              ]
+            },
+            {
+              "id": "sec-12",
+              "title": "13. Compression & Archiving",
+              "type": "coding-problem",
+              "badge": "Q13",
+              "sourcePages": [
+                8
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example tar Used to create or extract archive files, tar -cvzf archive.tar file.txt Common flags include -c (create), -x tar -xvzf archive.tar.gz (extract), -v (verbose), -z (gzip compression), and -f (specify archive file)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "gzip Compress files gzip file.txt gunzip Decompress .gz files gunzip file.txt.gz bzip2 Compress files using bzip2 file.txt zip Compress files into a zip archive zip archive.zip file.txt unzip Extract files from a zip archive unzip archive.zip"
+                }
+              ]
+            },
+            {
+              "id": "sec-13",
+              "title": "14. Scheduling & Automation",
+              "type": "coding-problem",
+              "badge": "Q14",
+              "sourcePages": [
+                8
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "cron Daemon to execute scheduled | (Runs automatically in the"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "commands background) crontab Manage cron jobs crontab -e at Schedule a one-time job echo 'shutdown now' | at 10:00 batch Run commands when system load is echo './script.sh' | batch low sleep Delay for a specified time sleep 10s"
+                }
+              ]
+            },
+            {
+              "id": "sec-14",
+              "title": "15. System Monitoring:",
+              "type": "coding-problem",
+              "badge": "Q15",
+              "sourcePages": [
+                8,
+                9
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example top Real-time system monitoring top htop Interactive system monitor htop vmstat Report virtual memory stats vmstat 1 iostat CPU and I/O statistics iostat free Show memory usage free -h uptime Shows how long the system has been uptime running lscpu Display information about the CPU lscpu architecture lsusb List USB devices lsusb lspci List PCI devices lspci lshw List hardware configuration sudo lshw dmesg Boot and system messages dmesg | less journalctl View logs collected by systemd journal journalctl -xe watch Execute a command periodically, showing watch -n 1 free output in real-time"
+                }
+              ]
+            },
+            {
+              "id": "sec-15",
+              "title": "16. Shell & Scripting:",
+              "type": "coding-problem",
+              "badge": "Q16",
+              "sourcePages": [
+                9
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Command Description Example bash GNU Bourne Again SHell bash script.sh sh Basic shell interpreter sh script.sh source Run a script in the current source ~/.bashrc shell ./ Shortcut for 'source' ./script.sh export Set environment variables export PATH=$PATH:/home/testusr/bin alias Create command shortcuts alias ll='ls -la' read Read user input read name echo Display a line of text echo 'Hello, testusr!'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

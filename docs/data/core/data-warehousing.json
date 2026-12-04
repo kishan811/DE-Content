@@ -1,1 +1,1199 @@
-{"id":"data-warehousing","folder":"DATA WAREHOSUING","title":"Data Warehousing","badge":"OLAP & Warehouses","desc":"Data warehouse architecture, Kimball vs Inmon, OLTP vs OLAP, partitioning, clustering, and ETL/ELT.","totalDocs":1,"totalPages":28,"subfolders":[{"id":"guides","name":"Core Guides","rawName":"DATA WAREHOSUING","docs":[{"id":"data-warehosuing","title":"DATA WAREHOSUING","kind":"pdf-text","pageCount":28,"pages":[{"page":1,"text":"not guaranteed. No job outcome is promised."},{"page":2,"text":"1. What is a Data Warehouse?\nA data warehouse is a large, centralized repository of data that is used to support data-driven\ndecision-making and business intelligence (BI) activities. It is designed to provide a single,\ncomprehensive view of all the data in an organization, and to allow users to easily analyze and\nreport on that data.\nData warehouses are typically used to store historical data and are optimized for fast query and\nanalysis performance. They often contain data from multiple sources and may include both\nstructured and unstructured data. Data in a data warehouse is imported from operational\nsystems and external sources, rather than being created within the warehouse itself.\nImportantly, data is copied into the warehouse, not moved, so it remains in the source systems\nas well.\nData warehouses follow a set of rules proposed by Bill Inmon in 1990. These rules are:\n1. Integrated: They combine data from different source systems into a unified environment.\n2. Subject-oriented: Data is reorganized by subjects, making it easier to analyze specific topics\nor areas of interest.\n3. Time-variant: They store historical data, not just current data, allowing for trend analysis and\ntracking changes over time.\n4. Non-volatile: Data warehouses remain stable between refreshes, with new and updated data\nloaded periodically in batches. This ensures that the data does not change during analysis,\nallowing for consistent strategic planning and decision-making.\nAs data is imported into the data warehouse, it is often restructured and reorganized to make it\nmore useful for analysis. This process helps to optimize the data for querying and reporting,\nmaking it easier for users to extract valuable insights from the data.\n2. Why do we need a Data Warehouse?\nPrimary reasons for investing time, resources, and money into building a data warehouse:\n1. Data-driven decision-making: Data warehouses enable organizations to make decisions\nbased on data, rather than solely relying on experience, intuition, or hunches.\n2. One-stop shopping: A data warehouse consolidates data from various transactional and\noperational applications into a single location, making it easier to access and analyze the data.\nData warehouses provide a comprehensive view of an organization's past, present, and\npotential future/forecast data. They also offer insights into unknown patterns or trends through\nadvanced analytics and Business Intelligence (BI). In conclusion, Business Intelligence and\ndata warehousing are closely related disciplines that provide immense value to organizations\nby facilitating data-driven decision-making and offering a centralized data repository for\nanalysis."},{"page":3,"text":"3. Data Warehouse vs Data Lake\nFeature Data Warehouse Let’s discuss the similarities and differences between data warehouses and data lakes, two\nvaluable tools in data management.\nA data warehouse is often built on top of a relational database, such as Microsoft SQL Server,\nOracle, or IBM DB2. These databases are used for both transactional systems and data\nwarehousing, making them versatile data management tools. Sometimes, data warehouses are\nbuilt on multidimensional databases called \"cubes,\" which are specialized databases.\nIn contrast, a data lake is built on top of a big data environment rather than a traditional\nrelational database. Big data environments allow for the management of extremely large\nvolumes of data, rapid intake of new and changing data, and support a variety of data types\n(structured, semi-structured, and unstructured).\nThe lines between the two are increasingly blurred, as SQL, the standard relational database\nlanguage, can be used on both data warehouses and data lakes. From a user perspective,\ntraditional Business Intelligence (BI) can be performed against either a data warehouse or a\ndata lake.\nData Lake\nStructured (schema-on-write) Business intelligence, reporting,\nRaw (structured, semi-structured,\nunstructured)\nBig data, ML, advanced analytics\nProcessed/cleaned before storage Fixed schema (rigid) Higher (processed data) Performance Data Quality Data\nStructure Purpose Users Data scientists, engineers\nProcessing Stored raw, processed when needed\nSchema Flexible schema (schema-on-read)\nLower (raw data)\nOptimized for SQL queries Optimized for big data processing\nHigh (cleaned, validated) Variable (may include raw, dirty data)\nBest For Structured reporting, dashboards AI/ML, IoT, exploratory analysis\nExample\nTools Snowflake, Redshift, BigQuery Hadoop, Spark, Azure Data Lake"},{"page":4,"text":"4. Simple End-to-End Data Warehouse Environment\nA simple end-to-end data warehousing environment consists of data sources, a data\nwarehouse, and sometimes, smaller environments called data marts. The process connecting\ndata sources to the data warehouse is known as ETL (Extract, Transform, and Load), a critical\naspect of data warehousing.\nAn analogy to understand this relationship is to think of data sources as suppliers, the data\nwarehouse as a wholesaler that collects data from various suppliers, and data marts as data\nretailers. Data marts store specific subsets of data tailored for different user groups or business\nfunctions. Users typically access data from these data marts for their data-driven decision-\nmaking processes.\nData Mart is referred to as a pattern to get client data in a data warehouse environment. It's a\ndata warehouse-specific structure that's employed by the team's business domain. Every\ncompany has its own data mart, which is kept in the data warehouse repository. Dependent,\nindependent, and hybrid data marts are the three types of data marts. Independent data marts\ncollect data from external sources and data warehouses, whereas dependent data marts take\ndata that has already been developed. Data marts can be thought of as logical subsets of a data\nwarehouse.\n6. What are the different types of data marts in the context of data warehousing?\nDependent Data Mart: A dependent data mart can be developed using data from operational,\nexternal, or both sources. It enables the data of the source company to be accessed from a\nsingle data warehouse. All data is centralized, which can aid in the development of further data\nmarts.\nIndependent Data Mart: There is no need for a central data warehouse with this data mart. This\nis typically established for smaller groups that exist within a company. It has no connection to\nEnterprise Data Warehouse or any other data warehouse. Each piece of information is self-\ncontained and can be used independently. The analysis can also be carried out independently.\nIt's critical to maintain a consistent and centralized data repository that numerous users can\naccess.\n5. Data Mart"},{"page":5,"text":"Hybrid Data Mart: A hybrid data mart is utilized when a data warehouse contains inputs from\nmultiple sources, as the name implies. When a user requires an ad hoc integration, this feature\ncomes in handy. This solution can be utilized if an organization requires various database\nenvironments and quick implementation. It necessitates the least amount of data purification,\nand the data mart may accommodate huge storage structures. When smaller data-centric\napplications are employed, a data mart is most effective.\n7. What do you mean by data mining? Differentiate between data mining and data\nwarehousing.\nFeature Data Warehousing Data mining is the process of collecting information in order to find patterns, trends, and usable\ndata that will help a company to make data-driven decisions from large amounts of data. In\nother words, Data Mining is the method of analysing hidden patterns of data from various\nperspectives for categorization into useful data, which is gathered and assembled in specific\nareas such as data warehouses, efficient analysis, data mining algorithm, assisting decision\nmaking, and other data requirements, ultimately resulting in cost-cutting and revenue\ngeneration. Data mining is the process of automatically examining enormous amounts of data\nfor patterns and trends that go beyond simple analysis. Data mining estimates the probability of\nfuture events by utilising advanced mathematical algorithms for data segments.\nFollowing are the differences between data warehousing and data mining –\nA centralized repository for\nstructured, historical data\nanalysis\nData Mining\nThe process of discovering patterns\nin large datasets\nData storage and organization for\nData integration and management ETL (Extract, Transform, Load) Data Type Definition Primary\nExtracting insights and knowledge\nPurpose\nfrom data\nFocus Pattern recognition and prediction\nProcess Statistical analysis, machine\nlearning\nStructured, cleaned, and processed Raw or processed data\nUsers Business analysts, executives Data scientists, analysts\nOutput Reports, dashboards, visualizations Predictive models, trends,\ncorrelations\nTechnologies SQL, OLAP, ETL tools Machine learning, clustering,\nclassification"},{"page":6,"text":"Feature Data Warehousing Data Mining\nTime\nOrientation Historical data storage Future predictions and trends\nExample Use\nSales reporting, financial\nCustomer segmentation, fraud\nCase\nconsolidation\ndetection\n8. OLTP VS OLAP\nFeature OLTP (Online Transaction Processing) Purpose Handles real-time operational\ntransactions (e.g., orders, payments).\nData Type Design Database\nOLAP (Online Analytical Processing)\nCurrent, detailed, and frequently\nupdated (short-term).\nNormalized (3NF) to avoid redundancy. Query\nComplexity\nSimple, frequent, and fast\n(e.g., INSERT, UPDATE, DELETE).\nPerformance\nFocus\ntransactions.\nUser Base Example\nSystems\nSupports complex analytics &\nreporting (e.g., trends, forecasts).\nHistorical, aggregated, and read-\nonly (long-term).\nDenormalized (star/snowflake schema)\nfor fast queries.\nHigh-speed writes, low latency for\nFront-line staff (e.g., cashiers, clerks). POS systems, banking transactions, e-\ncommerce orders.\nBackup Needs Critical (daily/hourly backups due to live\ndata).\nComplex, read-heavy, and slow (e.g.,\nmulti-table joins, aggregations).\nOptimized for reads, handles large\ndatasets efficiently.\nAnalysts, executives, data scientists.\nData warehouses, BI tools (Power BI,\nTableau), dashboards.\nLess frequent (historical data changes\nrarely).\nStorage Size Smaller (stores only current operational\ndata). Larger (retains years of historical data)."},{"page":7,"text":"9. What are the advantages of a data warehouse?\nFollowing are the advantages of using a data warehouse:\nHelps you save time:\n• To stay ahead of your competitors in today's fast-paced world of cutthroat competition,\nyour company's ability to make smart judgments quickly is critical.\n• A Data warehouse gives you instant access to all of your essential data, so you and your\nstaff don't have to worry about missing a deadline. All you have to do now is deploy your\ndata model to start collecting data in a matter of seconds. You can do this with most\nwarehousing solutions without utilising a sophisticated query or machine learning.\n• With data warehousing, your company won't have to rely on a technical professional to\ntroubleshoot data retrieval issues 24 hours a day, seven days a week. You will save a lot\nof time this way.\nEnhances the quality of data:\n• The high-quality data ensures that your company's policies are founded on accurate\ninformation about your operations.\n• You can turn data from numerous sources into a shared structure using data\nwarehousing. You can assure the consistency and integrity of your company's data this\nway. This allows you to spot and eliminate duplicate data, inaccurately reported data\nand disinformation.\n• For your firm, implementing a data quality management program may be both costly\nand time-consuming. You can easily use a data warehouse to reduce the number of\nthese annoyances while saving money and increasing the general productivity of your\ncompany.\nEnhances Business Intelligence (BI):\n• Throughout your commercial endeavours, you can use a data warehouse to gather,\nabsorb, and derive data from any source. As a result of the capacity to easily\nconsolidate data from several sources, your BI will improve by leaps and bounds.\nData standardization and Consistency are achieved:\n• The uniformity of huge data is another key benefit of having central data repositories. In\na similar manner, a data storage or data mart might benefit your company. Because\ndata warehousing stores data from various sources in a consistent manner, such as a\ntransactional system, each source will produce results that are synchronized with other\nsources. This ensures that data is of higher quality and homogeneous. As a result, you\nand your team can rest assured that your data is accurate, resulting in more informed\ncorporate decisions.\nEnhances Data Security:\n• A data warehouse improves security by incorporating cutting-edge security features into\nits design. For any business, consumer data is a vital resource. You can keep all of your\ndata sources integrated and properly protected by adopting a warehousing solution. The\nrisk of a data breach will be greatly reduced as a result of this."},{"page":8,"text":"Ability to store historical data:\n• Because a data warehouse can hold enormous amounts of historical data from\noperational systems, you can readily study different time periods and inclinations that\ncould be game-changing for your business. You can make better corporate judgments\nabout your business plans if you have the correct facts in your hands.\n10. What are the disadvantages of using a data warehouse?\nFollowing are the disadvantages of using a data warehouse: -\nLoading time of data resources is undervalued\n• We frequently underestimate the time it will take to gather, sanitize, and post data to\nthe warehouse. Although some resources are in place to minimize the time and effort\nspent on the process, it may require a significant amount of the overall production time.\nSource system flaws that go unnoticed\n• After years of non-discovery, hidden flaws linked with the source networks that provide\nthe data warehouse may be discovered. Some fields, for example, may accept nulls\nwhen entering new property information, resulting in workers inputting incomplete\nproperty data, even if it was available and relevant.\nHomogenization of data\n• Data warehousing also deals with data formats that are comparable across diverse data\nsources. It's possible that some important data will be lost as a result.\n11. What are the different types of data warehouse?\nEnterprise Data Warehouse:\nAn enterprise database is a database that brings together the various functional areas of an\norganisation in a cohesive manner. It's a centralised location where all corporate data from\nvarious sources and apps can be accessed. They can be utilised for analytics and by everyone\nin the organisation once they've been saved. The data can be categorised by subject, and\naccess is granted according to the necessary division. The tasks of extracting, converting, and\nconforming are taken care of in an Enterprise Datawarehouse.\nEnterprise Datawarehouse's purpose is to provide a comprehensive overview of any object in\nthe data model. This is performed by finding and wrangling the data from different systems. This\nis then loaded into a model that is consistent and conformed. The data is acquired by\nEnterprise Datawarehouse, which can provide access to a single site where various tools can\nbe used to execute analytical functions and generate various predictions. New trends or\npatterns can be identified by research teams, which can then be focused on to help the\ncompany expand."},{"page":9,"text":"Operational Data Store (ODS):\nAn operational data store is utilised instead of having an operational decision support system\napplication. It facilitates data access directly from the database, as well as transaction\nprocessing. By checking the associated business rules, the data in the Operational Data Store\nmay be cleansed, and any redundancy found can be checked and rectified. It also aids in the\nintegration of disparate data from many sources so that business activities, analysis, and\nreporting may be carried out quickly and effectively while the process is still ongoing.\nThe majority of current operations are stored here before being migrated to the data warehouse\nfor a longer period of time. It is particularly useful for simple searches and little amounts of\ndata. It functions as short-term or temporary memory, storing recent data. The data warehouse\nkeeps data for a long time and also keeps information that is generally permanent.\nData Mart:\nData Mart is referred to as a pattern to get client data in a data warehouse environment. It's a\ndata warehouse-specific structure that's employed by the team's business domain. Every\ncompany has its own data mart, which is kept in the data warehouse repository. Dependent,\nindependent, and hybrid data marts are the three types of data marts. Independent data marts\ncollect data from external sources and data warehouses, whereas dependent data marts take\ndata that has already been developed. Data marts can be thought of as logical subsets of a data\nwarehouse.\nAnalytical processing (OLAP) Historical, aggregated data Optimized for complex queries Data Volume 12. Datawarehouse vs database\nFeature Data Warehouse Database\nPurpose Transactional processing (OLTP)\nData Type Current, operational data\nOptimized for fast transactions\nDenormalized (star/snowflake schema) Normalized (3NF or higher)\nLarge (TB-PB scale) Small-Medium (GB-TB scale)\nWrite Operations Batch loads (ETL processes) Continuous real-time updates\nRead Operations Complex analytical queries Simple, frequent record lookups\nUsers Business analysts, data scientists Application users, clerks"},{"page":10,"text":"Feature Data Warehouse Database\nQuery Performance Optimized for read-heavy workloads Optimized for write-heavy workloads\nData Timeframe Years of historical data Days/weeks of current data\nExample Systems Snowflake, Redshift, BigQuery MySQL, PostgreSQL, Oracle\n13. What are the characteristics of a data warehouse?\nSubject-oriented: Because it distributes information about a theme rather than an\norganization's actual operations, a data warehouse is always subject-oriented. It is possible to\ndo so with a certain theme. That is to say, the data warehousing procedure is intended to deal\nwith a more defined theme. These themes could include sales, distribution, and marketing, for\nexample. The focus of a data warehouse is never solely on present activities. Instead, it\nconcentrates on demonstrating and analyzing evidence in order to reach diverse conclusions. It\nalso provides a simple and precise demonstration around a specific theme by removing info\nthat isn't needed to make conclusions.\nIntegrated: It is similar to subject orientation in that it is created in a dependable format.\nIntegration entails the creation of a single entity to scale all related data from several\ndatabases. The data has to be stored in several data warehouses in a shared and widely\naccessible manner. A data warehouse is created by combining information from a variety of\nsources, such as a mainframe and a relational database. It must also have dependable naming\nconventions, formats, and codes. The utilization of a data warehouse allows for more effective\ndata analysis. The consistency of name conventions, column scaling, and encoding structure,\namong other things, should be validated. The data warehouse integration handles a variety of\nsubject-related warehouses.\nTime-Variant: Data is kept in this system at various time intervals, such as weekly, monthly, or\nannually. It discovers a number of time limits that are structured between massive datasets\nand held in the online transaction process (OLTP). Data warehouse time limitations are more\nflexible than those of operational systems. The data in the data warehouse is predictable over a\nset period of time and provides information from a historical standpoint. It contains explicit or\nimplicit time elements. Another property of time-variance is that data cannot be edited, altered,\nor updated once it has been placed in the data warehouse.\nNon-volatile: The data in a data warehouse is permanent, as the name implies. It also means\nthat when new data is put, it is not erased or removed. It incorporates a massive amount of data\nthat is placed into logical business alteration between the designated quantity. It assesses the\nanalysis in the context of warehousing technologies. Data is read-only and refreshed at\nscheduled intervals. This is useful for analyzing historical data and understanding how things\nwork. It is not required to have a transaction process, a recapture mechanism, or a concurrency\ncontrol mechanism. In a data warehouse environment, operations like delete, update, and\ninsert that are performed in an operational application are lost"},{"page":11,"text":"14. Enlist a few data warehouse solutions that are currently being used in the\nindustry.\nSome of the major data warehouse solutions currently being used in the industry are as follows\n• Snowflakes\n• Oracle Exadata\n• Apache Hadoop\n• SAP BW4HANA\n• Microfocus Vertica\n• Teradata\n• AWS Redshift\n• GCP Big Query\n15. Enlist some of the renowned ETL tools currently used in the industry.\nSome of the renowned ETL tools currently used in the industry are as follows\n• Informatica\n• Talend\n• Pentaho\n• Abnitio\n• Oracle Data Integrator\n• Xplenty\n• Skyvia\n• Microsoft – SQL Server Integrated Services (SSIS)\n16. What do you understand about a data cube in the context of data warehousing?\nA data cube is a multidimensional data model that stores optimized, summarized, or\naggregated data for quick and easy analysis using OLAP technologies. The precomputed data is\nstored in a data cube, which makes online analytical processing easier. We all think of a cube\nas a three-dimensional structure, however in data warehousing, an n-dimensional data cube\ncan be implemented. A data cube stores information in terms of dimensions and facts.\nData Cubes have two categories. They are as follows:\nMultidimensional Data Cube: Data is stored in multidimensional arrays, which allows for a\nmultidimensional view of the data. A multidimensional data cube aids in the storage of vast\namounts of information. A multidimensional data cube uses indexing to represent each\ndimension of the data cube, making it easier to access, retrieve, and store data.\nRelational Data Cube: The relational data cube can be thought of as an \"expanded version of\nrelational DBMS.\" Data is stored in relational tables, and each relational table represents a data\ncube's dimension. The relational data cube uses SQL to produce aggregated data, although it is\nslower than the multidimensional data cube in terms of performance. The relational data cube,\non the other hand, is scalable for data that grows over time."},{"page":12,"text":"17. ETL VS ELT\nFeature ETL (Extract, Transform, Load) ELT (Extract, Load, Transform)\nOrder Processing\nTransform before loading Load raw data first, then\ntransform\nTransformation Happens in a separate processing\nengine\nsystem\nData Volume Best for small/medium datasets Flexibility Less flexible (schema-on-write) Implementation Requires staging area Latency Higher latency (transforms first) Cost Happens within the target data\nHandles large/big data efficiently\nMore flexible (schema-on-read)\nNo staging area needed\nLower latency (loads first)\nLower (leverages target system\npower)\nModern data lakes/cloud\nwarehouses\nEnsures clean data before loading Complex to maintain Use Cases Tools Snowflake, BigQuery, Databricks\nData Quality May contain raw/uncleaned data\nMaintenance Easier to maintain"},{"page":13,"text":"18. Data warehousing data loads –\nData loading is the process of moving data from source systems into a data warehouse. The\napproach you choose impacts performance, storage costs, and data freshness. Here's a\ndetailed breakdown:\n1. Full Load\nDefinition: Complete replacement of all existing data in the target table with fresh data from\nthe source.\nHow it Works:\n1. Truncates the target table\n2. Extracts ALL records from source\n3. Loads entire dataset into target\nCharacteristics:\n• Simple to implement\n• Guarantees data consistency\n• Resource-intensive (processes all data every time)\n• No tracking of changes needed\nWhen to Use:\n✔ Small datasets\n✔ Initial load\n✔ When source doesn't track changes\n✔ When data changes completely between loads\nExample:\nTRUNCATE TABLE customers;\nINSERT INTO customers SELECT * FROM source_customers\n2. Upsert (Merge Load)\nDefinition: Combination of update existing records and insert new records (UPDATE + INSERT =\nUPSERT).\nHow it Works:\n1. Compares source and target using key fields\n2. Updates matching records\n3. Inserts non-matching records"},{"page":14,"text":"Characteristics:\n• Maintains data history\n• More complex than full load\n• Requires unique key for matching\n• Efficient for slowly changing dimensions\nWhen to Use:\n✔ When you need to maintain history\n✔ For slowly changing dimensions\n✔ When only some records change\nExample (SQL MERGE):\nMERGE INTO target_table t\nUSING source_table s\nON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.col1 = s.col1, t.col2 = s.col2\nWHEN NOT MATCHED THEN INSERT (id, col1, col2) VALUES (s.id, s.col1, s.col2);\n3. Incremental Load (Delta Load)\nDefinition: Only loads new or changed records since last load.\nHow it Works:\n1. Identifies changed records using:\n• Log-based tracking\n2. Extracts only delta (changes)\nCharacteristics:\n• Timestamps (last_modified_date)\n• Change Data Capture (CDC)\n3. Applies changes to target\n• Most efficient for large datasets\n• Requires robust change tracking\n• Complex to implement\n• Risk of missing changes if not properly tracked\nWhen to Use:\n✔ Large datasets\n✔ Frequent loads\n✔ When source tracks changes"},{"page":15,"text":"Example:\nINSERT INTO sales\nSELECT * FROM source_sales\nWHERE sale_date > (SELECT MAX(sale_date) FROM sales);\nFeature Full Load Upsert Incremental Load\nData Volume Processes all data Processes changed\ndata\nProcesses only\nPerformance Slowest Moderate Fastest\nComplexity Simplest Moderate Storage Replaces all data Updates existing Risk Data loss if failed Complex logic Best For new/changed data\nMost complex\nAdds new records\nMissed changes if tracking\nfails\nSlowly changing\nSmall/static\ndatasets\nLarge/dynamic datasets"},{"page":16,"text":"19. Data Warehousing Storage Layouts: Row vs. Column vs. Hybrid Stores\n1. Row-Store (Row-Oriented Storage)\nHow It Works\n• Stores data row by row (all columns of a record are stored together)\n• Traditional approach used in OLTP databases (e.g., MySQL, PostgreSQL)\nCharacteristics\nFast for transactional operations (INSERT/UPDATE/DELETE)\nEfficient for retrieving full rows (e.g., fetching a customer's complete record)\nInefficient for analytical queries (scans entire rows even if only a few columns are needed)\nPoor compression (redundant data in columns isn't optimized)\nWhen to Use?\nOLTP systems (transaction-heavy workloads)\nQueries fetching entire rows (e.g., SELECT * FROM customers WHERE id = 100)\n1 1001 Alice 30 New York\n2 1002 Bob 25 London\nExample Storage Layout\nRowID CustomerID Name Age City"},{"page":17,"text":"2. Column-Store (Column-Oriented Storage)\nHow It Works\n• Stores data column by column (all values of a single column are stored together)\n• Optimized for OLAP workloads (e.g., Snowflake, Redshift, BigQuery)\nExample Storage Layout\nCustomerID 1001 1002 1003\nCharacteristics\nSuperior compression (similar data values in columns compress well)\nFast for analytical queries (only reads required columns)\nEfficient aggregations (e.g., SUM(sales), AVG(price))\nSlower for row-level updates (modifying a single record requires rewriting columns)\nWhen to Use?\n✔ Data warehousing & analytics\n✔ Queries scanning large datasets but few columns (e.g., SELECT SUM(revenue) FROM sales)\nCity NY London Paris\nName Alice Bob Carol\nAge 30 25 28"},{"page":18,"text":"3. Hybrid Store (Row + Column Storage)\nHow It Works\n• Combines row-store and column-store in a single system\n• Example: SQL Server (with columnstore indexes), Oracle (In-Memory Column Store)\nCharacteristics\nBalances transactional & analytical performance\nSupports both OLTP & OLAP workloads\nMore complex to manage\nHigher storage overhead\nWhen to Use?\n✔ Mixed workloads (both transactions and analytics)\n✔ Real-time analytics on transactional data\nExample Implementation\n• Transactional queries use row-store for fast updates.\n• Analytical queries use column-store for fast scans."},{"page":19,"text":"20. ACID Properties in Databases\nThe ACID (Atomicity, Consistency, Isolation, Durability) properties are fundamental principles\nthat ensure reliable transaction processing in databases. These properties collectively\nguarantee that database transactions are processed securely, even in cases of system failures\nor concurrent operations.\n1. Atomicity\nAtomicity ensures that a database transaction is treated as an indivisible unit. This means that\neither all operations within the transaction are completed successfully, or none are applied at\nall. If any part of the transaction fails, the entire transaction is rolled back to its original state,\nleaving no partial updates.\nFor example, in a bank transfer transaction, where money is debited from one account and\ncredited to another, atomicity ensures that both operations succeed together. If the credit\noperation fails after the debit has occurred, the entire transaction is reversed, preventing data\ninconsistency. Databases achieve atomicity using transaction logs, which record changes so\nthey can be undone (rolled back) in case of failure.\n2. Consistency\nConsistency ensures that a transaction brings the database from one valid state to another,\nadhering to all defined rules, constraints, and schemas. This means that any data written to the\ndatabase must comply with integrity constraints, such as foreign keys, unique constraints, and\ncheck conditions.\nFor instance, if a database enforces a rule that an employee’s salary cannot be negative, any\nchecks before and after transactions.\n3. Isolation\nreads.\ntransaction attempting to insert a negative salary will be aborted, keeping the database in a\nvalid state. Consistency is maintained through constraints, triggers, and validation\nIsolation ensures that concurrent transactions (multiple transactions happening\nsimultaneously) do not interfere with each other. Each transaction executes as if it were\nthe only one running, preventing issues like dirty reads, non-repeatable reads, and phantom\nDatabases implement isolation using locking mechanisms or Multi-Version Concurrency\nControl (MVCC). Different isolation levels (Read Uncommitted, Read Committed, Repeatable\nRead, Serializable) control the degree of strictness in isolating transactions. For example,\nthe Serializable level ensures complete isolation by executing transactions sequentially,\nwhile Read Committed allows higher concurrency but may permit some anomalies.\n4. Durability\nDurability guarantees that once a transaction is committed, its effects remain permanent even\nin the event of system crashes, power failures, or other disruptions. This is achieved by writing\ntransaction logs to non-volatile storage (e.g., disk) before acknowledging the commit.\nFor example, if a customer places an online order, durability ensures that the order remains\nrecorded even if the database crashes immediately afterward. Techniques like write-ahead\nlogging (WAL) and replication enhance durability by ensuring data is safely stored before\nconfirming the transaction."},{"page":20,"text":"Why ACID Matters\nACID properties are crucial for applications requiring data integrity and reliability, such as:\n• Banking systems (transfers must be atomic and durable).\n• E-commerce (inventory updates must be consistent).\n• Healthcare records (transactions must be isolated to prevent errors).\nWhile ACID is essential for traditional relational databases (e.g., MySQL, PostgreSQL), some\nNoSQL systems (e.g., MongoDB, Cassandra) relax these properties for scalability, opting\nfor BASE (Basically Available, Soft state, Eventual consistency) in distributed environments.\n21. Normalization vs Denormalization\nNormalization\nNormalization is a systematic approach to organizing data in a relational database by breaking\ndown large tables into smaller, related tables while minimizing redundancy. The primary goal is\nto structure data logically to reduce data duplication and improve data integrity. This is\nachieved by ensuring that each piece of data is stored in only one place, with relationships\nbetween tables established through foreign keys. Normalization follows a series of rules called\nnormal forms (such as 1NF, 2NF, 3NF) that progressively refine the database structure to\neliminate anomalies like insertion, update, and deletion inconsistencies. By decomposing\ntables into well-defined structures, normalization helps maintain accuracy and consistency\nwhile optimizing storage efficiency.\nDenormalization\nDenormalization is the intentional process of combining tables or adding redundant data to a\ndatabase to improve read performance, often at the expense of increased storage and potential\ndata inconsistency. Unlike normalization, which prioritizes data integrity and minimal\nredundancy, denormalization deliberately introduces duplication to speed up query execution,\nparticularly in analytical or reporting systems where complex joins can slow down\nperformance. This technique is commonly used in data warehouses, OLAP systems, and read-\nheavy applications where fast retrieval is more critical than storage efficiency. While\ndenormalization reduces the need for joins and simplifies queries, it requires careful\nmanagement to ensure data consistency, often through triggers or application logic"},{"page":21,"text":"Category Normalization Denormalization\n1. Definition Process of structuring data to\nminimize redundancy\nProcess of intentionally\nintroducing redundancy\n2. Primary Purpose Ensure data integrity and\neliminate anomalies Optimize query performance\n3. Data\nData split into multiple related\ntables Data combined into fewer tables\nHigh (no duplicate data) 5. Query\nComplexity\nComplex queries with multiple\njoins 6. Read\nPerformance Slower (due to joins) 7. Write\nPerformance Organization\n4. Storage\nEfficiency Low (contains redundant data)\nSimple queries with fewer joins\nFaster (single-point updates) High (ACID compliant) 9. Maintenance Easier to maintain Efficient 12. Update\nFaster (reduced join operations)\nSlower (multiple updates needed)\nPotential inconsistencies\nHarder to maintain\nInefficient\nOLTP systems (transaction\nprocessing)\nOLAP systems\n(analytics/reporting)\nPrevents anomalies 13. Join Operations Frequent joins required 8. Data\nConsistency 10. Space Usage 11. Best For May introduce anomalies\nMinimal joins needed\n14.\nImplementation Follows normal forms (1NF-5NF) No strict rules\n15. Data\nRedundancy Eliminated Introduced"},{"page":22,"text":"Category Normalization Denormalization\n16. Example\nSystems\nMySQL, PostgreSQL\n(transactional) Data warehouses, BI tools\n17. Scalability Vertical scaling preferred Horizontal scaling possible\n18. Flexibility More flexible for schema\nchanges Less flexible for modifications\n19.\nBackup/Restore Faster and smaller backups 20. Typical Use\nCase Banking systems, ERP software Business intelligence,\ndashboards\nTypes of Normalisations - 1NF, 2NF, 3NF, BCNF\nSlower and larger backups\nDifferent stages or levels of normalization are termed as ‘Normal Forms.’ The progression from\none form to the next involves applying specific rules and making design modifications:\n• 1NF (First Normal Form): Every column contains atomic, indivisible values, and each\nentry in the table has a unique identifier or primary key.\n• 2NF (Second Normal Form): Meets all 1NF criteria and ensures that non-key attributes\nattributes.\nreceive in those courses:\nInitial Table:\nare functionally dependent on the entire primary key in case of composite primary keys.\n• 3NF (Third Normal Form): Satisfies both 1NF and 2NF, and also ensures that non-key\nattributes are functionally dependent only on the primary key, not on other non-key\n• BCNF (Boyce-Codd Normal Form): A more stringent form than 3NF, BCNF ensures that\nfor every non-trivial functional dependency, the left-hand side is a superkey.\nImagine we have a table storing information about students, courses, and the grades students"},{"page":23,"text":"1. 1NF (First Normal Form):\nEnsure atomic values and have a unique identifier for each entry.\nThe table is already in 1NF because:\n• Each column contains atomic (indivisible) values.\n• The combination of StudentID and Course can serve as a unique identifier.\n2. 2NF (Second Normal Form):\nRemove partial dependencies of any column on the primary key.\nWe’ll break down the table to remove columns that are dependent only on a part of the primary\nkey:\n3. 3NF (Third Normal Form):\nRemove transitive dependencies of non-key attributes.\nIn our 2NF tables, there’s no transitive dependency. If, however, our Courses Table included a\ncolumn like “InstructorOffice,” which is dependent on the Instructor (and not on the course), it\nwould be a transitive dependency, and we would need to remove it to another table to achieve\n3NF."},{"page":24,"text":"4. BCNF (Boyce-Codd Normal Form):\nFor every non-trivial functional dependency, the left-hand side is a superkey.\nIn the current design, our tables already meet BCNF. However, suppose there was a scenario\nwhere a course could be taught by multiple instructors. The course alone would no longer\ndetermine the instructor, and we would need further normalization to satisfy BCNF.These are\nsimplistic examples, and actual normalization in a real-world scenario would consider many\nmore attributes and complexities."},{"page":25,"text":"22. Data Warehouse Architecture\nThe single-tier Data Warehouse architecture is composed of a single hardware layer. This\nhardware layer is composed of a single hardware layer. There are three approaches to creating\na data warehouse layer: Single-tier, two-tier, and three-tier.\nSingle-tier architecture: A single-layer structure aimed at keeping data space minimal. This\nstructure is rarely used in real life.\nTwo-tier architecture: Data warehouse is the aggregation of data in a format that is easy to\ntransform and load into a database. Data warehouses can be implemented in a number of\ndifferent ways, and it is important to pick the right one for your business needs. The most\nimportant thing to consider is scalability. If you want to store large amounts of data in a small\namount of space, then you should consider using a data warehouse.\nThree-Tier Data Warehouse Architecture: The Top, Middle, and Bottom Tiers of this\nArchitecture of Data Warehouse are collectively referred to as the Top Tier.\n1. The bottom tier of the Datawarehouse is a relational database system. This database\nsystem typically contains a relational database system. Back-end tools clean,\ntransform, and load data into this layer.\n2. A middle tier OLAP server is either ROLAP or MOLAP-based. It abstracts OLAP from the\nend user by serving as a middle tier OLAP server. Data warehouses that facilitate end-\nuser interaction with the database and middle tier OLAP servers that abstract OLAP\nfrom the end user are known as middle tier OLAP servers.\nThe front-end client layer of the top-tier is important because it is the first point of\ninteraction with the data. It is where data is presented to the end user, and decisions\nare made with the data. The front-end client layer of top-tier must work with real-time\ndata and must be able to process data quickly. It is also important to work with data\nthat is in a format that top-tier can understand and use. Typically, top-tier data is in a\nrelational database format, but it could be a file or a stream. Top-tier data must be well-\nstructured, must be validated, and must be structured in a way that allows for easier\ndata profiling and analytics."},{"page":26,"text":"Data Warehouse Architecture Properties\n• We sometimes wish to keep analytical and transactional processing as far away as\npossible.\n• The scalability of the solution should be demonstrated by the ability to process a huge\nvolume of data and stream it to different destinations, at high speed, in various formats.\nThe data stream should be processed and presented in the required format, at the right\ntime and location, with the minimum impact to the existing infrastructure. The data\nstream must be protected and managed with the highest level of confidentiality and\nintegrity. The size of the data stream and the rate at which the data is being generated\nmust be determined by the business requirements, and the available hardware and\nsoftware resources must be utilized to the fullest extent possible.\n• The architecture should be extensible; new functionality can be implemented in an\nexisting service by extending the service’s APIs. For example, an insurance company\ncould extend their customer service platform to provide a new feature that allows\ncustomers to obtain a personalized quote based on their preferences. Newer\ntechnologies, such as artificial intelligence, can be implemented in an existing service\nby extending the service’s APIs. For example, an insurance company could extend their\ncustomer service platform to provide a new feature that allows customers to obtain a\npersonalized quote based on their preferences. Newer technologies, such as artificial\nintelligence, should be implemented in the core services; the core services can be\nextended for new business functions, such as customer relationship management.\n• Data security is a critical aspect of the data governance strategy. Data security controls\nat the source include establishing data access controls and data encryption. Data\nsecurity controls at the perimeter include data security policies and monitoring access\nto the data.\n• It should be simple and straightforward, and users should be able to work with the data\nin an efficient and effective manner. Data Warehouse management should be easy to\nunderstand and implement. Data Warehouse management should not be complicated\nand difficult for beginners should not find their way into data warehouse management.\nIt should be simple to use and easy to understand."},{"page":27,"text":"23. Types of Data Warehouse Architectures\nThere are basically three different data warehouse architectures.\nSingle-Tier Architecture\nSingle-tier architectures are not implemented in real-time systems. They are used for batch and\nreal-time processing. The data is first transferred to a single-tier architecture where it is\nconverted into a format that is suitable for real-time processing. This architecture is known as\n“single-threaded”. After this, the data is transferred to a real-time system. Single-tier\narchitectures are currently the most preferred way to process operational data. It is important\nto note that single-tier architectures are not implemented in real time systems.\nThe data storage and processing middleware should be able to determine the quality of the\ndata before the data is accepted by the analytical engine and transformed into relevant\ninformation. If these steps are not performed, then the middleware can be penetrated by\nmalicious or faulty code. As an example, consider a credit score calculation. If a malicious\nhacker controls the middleware, then the hacker can modify the score and extract valuable\ndata.\nTwo-Tier Architecture\nIn a two-tier data warehouse, an analytical process is separated from a business process. This\nallows for greater levels of control and efficiency. A two-tier system also provides a better\nunderstanding of the data and allows for more informed decisions.\nTwo-layer architecture describes a four-stage data flow in which physical sources are\nseparated from data warehouses by a two-layered architecture.\n• The source of the data is critical to the data warehouse’s integrity. The integrity of the\ndata stored in the data warehouse must be guaranteed. Data integrity is the degree to\nwhich data values in a database record are true or accurate. A data warehouse is a\nsystem that stores information in a database so that it can be searched and analyzed.\n• Data staging is a key process in the ETL process, and one that can significantly reduce\nthe time it takes to extract, transform, and load (ETL) a large data set. ETL tools can\nextract data from various storage sources, transform the data with corporate-specific\nfunctions, and load the data into a data warehouse. Data warehouse functions such as\nmonitoring the system, provisioning new data, and making decisions on the basis of the\ndata are all done through data warehouse functions such as ETL. Data warehouse\nfunctions such as ETL can be implemented through a data warehouse.\n• Data warehouse metadata is a critical component of the data warehouse. It is the\ninformation that helps a data warehouse administrator decide which data to delete,\nwhich data to retain, and which data to use in future reports. It is also important to\nmaintain data warehouse consistency. Data warehouse administrators must determine\nwhich data should be updated or deleted when new data arrives, and which data should\nbe left untouched. When data warehouse consistency is not guaranteed, application\ndevelopers and users must be careful about which tables and reports they create."},{"page":28,"text":"• Data profiling is also very important for this level as it helps in validating data integrity\nand presentation standards. It also comes with advanced analytics such as real-time\nand batch reporting, data profiling and visualizations, and rating functions. It is\nimportant to keep in mind that this is not just a data warehouse but a live data platform\nthat receives and analyzes massive amounts of data. This is why it is important to keep\ntrack of data changes, scalability, and performance of the system.\nThree-Tier Architecture\nA three-tier structure is employed in the source layer, the reconciled layer, and the data\nwarehouse layer. The reconciled layer sits between the source data and data warehouse. The\nmain disadvantage of the reconciled layer is the fact that it is not possible to completely ignore\nthe problems of the data before it is reconciled. Therefore, the main focus of the reconciler\nshould be on data integrity, accuracy, and consistency. For example, assume that the data\nwarehouse contains a collection of company data elements that are updated frequently, such\nas order book information. In such a case, the best approach would be to use a web-based data\nwarehouse refresh tool, which extracts the latest data from the data warehouse and refreshes\nthe data in the corporate application. This architecture is appropriate for systems with a long-\nlife cycle. Whenever a change occurs in the data, an extra layer of data review and analysis is\ndone to ensure that no erroneous data was entered. This architecture is also known as data-\ndriven architecture. This structure is mainly used for large-scale systems. It is important to note\nthat the extra layers of data review and analysis created by this structure does not consume any\nextra space in the storage device.\n24. What are the advantages of a cloud-based data warehouse?\nTotal cost of ownership is low: The low cost of cloud data warehouses is one of the reasons\nthey are becoming more popular. On-premises data warehouses necessitate high-cost\ntechnology, lengthy upgrades, ongoing maintenance, and outage management.\nIncreased performance and speed: To keep up with the expanding number of data sources,\ncloud data warehouses are crucial. Cloud data warehouses can easily and quickly integrate\nwith additional data sources as needed, and deploy the updated solution to production. Cloud\ndata warehouses significantly improve speed and performance, allowing IT to focus on more\ninnovative projects.\nEnhanced Security: Cloud security engineers can create and iterate on precise data-protection\nmeasures. Furthermore, cloud encryption technologies such as multi-factor authentication\nmake data transfer between regions and resources extremely safe.\nImproved Disaster Recovery: Physical assets are not required to prepare cloud data\nwarehouses for disasters. Instead, almost all cloud data warehouses offer asynchronous data\nduplication and execute automatic snapshots and backups. This data is kept across multiple\nnodes, allowing duplicate data to be accessed at any time without stopping present activity."}]}]}]}
+{
+  "id": "data-warehousing",
+  "folder": "DATA WAREHOSUING",
+  "title": "Data Warehousing",
+  "badge": "OLAP & Warehouses",
+  "desc": "Data warehouse architecture, Kimball vs Inmon, OLTP vs OLAP, partitioning, clustering, and ETL/ELT.",
+  "totalDocs": 1,
+  "totalPages": 28,
+  "subfolders": [
+    {
+      "id": "guides",
+      "name": "Core Guides",
+      "rawName": "DATA WAREHOSUING",
+      "docs": [
+        {
+          "id": "data-warehosuing",
+          "title": "DATA WAREHOSUING",
+          "category": "Data Warehousing",
+          "kind": "pdf-text",
+          "pageCount": 28,
+          "sectionCount": 30,
+          "source": {
+            "document": "CORE TOPICS/DATA WAREHOSUING/DATA WAREHOSUING.pdf",
+            "pageCount": 28,
+            "extraction": "pdf-geometry",
+            "ocrPages": [],
+            "reviewFlags": []
+          },
+          "sections": [
+            {
+              "id": "sec-1",
+              "title": "What is a Data Warehouse?",
+              "type": "interview_question",
+              "badge": "Q1",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "A data warehouse is a large, centralized repository of data that is used to support data-driven decision-making and business intelligence (BI) activities. It is designed to provide a single, comprehensive view of all the data in an organization, and to allow users to easily analyze and report on that data."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data warehouses are typically used to store historical data and are optimized for fast query and analysis performance. They often contain data from multiple sources and may include both structured and unstructured data. Data in a data warehouse is imported from operational systems and external sources, rather than being created within the warehouse itself. Importantly, data is copied into the warehouse, not moved, so it remains in the source systems as well."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data warehouses follow a set of rules proposed by Bill Inmon in 1990. These rules are:"
+                }
+              ]
+            },
+            {
+              "id": "sec-2",
+              "title": "2. Subject-oriented: Data is reorganized by subjects, making it easier to analyze specific topics",
+              "type": "coding-problem",
+              "badge": "Q2",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "or areas of interest."
+                }
+              ]
+            },
+            {
+              "id": "sec-3",
+              "title": "3. Time-variant: They store historical data, not just current data, allowing for trend analysis and",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "tracking changes over time."
+                }
+              ]
+            },
+            {
+              "id": "sec-4",
+              "title": "4. Non-volatile: Data warehouses remain stable between refreshes, with new and updated data",
+              "type": "coding-problem",
+              "badge": "Q4",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "loaded periodically in batches. This ensures that the data does not change during analysis, allowing for consistent strategic planning and decision-making."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "As data is imported into the data warehouse, it is often restructured and reorganized to make it more useful for analysis. This process helps to optimize the data for querying and reporting, making it easier for users to extract valuable insights from the data."
+                }
+              ]
+            },
+            {
+              "id": "sec-5",
+              "title": "Why do we need a Data Warehouse?",
+              "type": "interview_question",
+              "badge": "Q2",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Primary reasons for investing time, resources, and money into building a data warehouse:"
+                }
+              ]
+            },
+            {
+              "id": "sec-6",
+              "title": "1. Data-driven decision-making: Data warehouses enable organizations to make decisions",
+              "type": "coding-problem",
+              "badge": "Q1",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "based on data, rather than solely relying on experience, intuition, or hunches."
+                }
+              ]
+            },
+            {
+              "id": "sec-7",
+              "title": "2. One-stop shopping: A data warehouse consolidates data from various transactional and",
+              "type": "coding-problem",
+              "badge": "Q2",
+              "sourcePages": [
+                2
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "operational applications into a single location, making it easier to access and analyze the data."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data warehouses provide a comprehensive view of an organization's past, present, and potential future/forecast data. They also offer insights into unknown patterns or trends through advanced analytics and Business Intelligence (BI). In conclusion, Business Intelligence and data warehousing are closely related disciplines that provide immense value to organizations by facilitating data-driven decision-making and offering a centralized data repository for analysis."
+                }
+              ]
+            },
+            {
+              "id": "sec-8",
+              "title": "3. Data Warehouse vs Data Lake",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                3
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "valuable tools in data management."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "A data warehouse is often built on top of a relational database, such as Microsoft SQL Server, Oracle, or IBM DB2. These databases are used for both transactional systems and data warehousing, making them versatile data management tools. Sometimes, data warehouses are built on multidimensional databases called \"cubes,\" which are specialized databases."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "In contrast, a data lake is built on top of a big data environment rather than a traditional relational database. Big data environments allow for the management of extremely large volumes of data, rapid intake of new and changing data, and support a variety of data types (structured, semi-structured, and unstructured)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "The lines between the two are increasingly blurred, as SQL, the standard relational database language, can be used on both data warehouses and data lakes. From a user perspective, traditional Business Intelligence (BI) can be performed against either a data warehouse or a data lake."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Feature Data Warehouse Let’s discuss the similarities and differences between data warehouses and data lakes, two Data Lake"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Structure Purpose Users Data scientists, engineers Structured (schema-on-write) Business intelligence, reporting, Raw (structured, semi-structured, unstructured)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "analytics Business analysts, executives Storage Cost Big data, ML, advanced analytics"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Processing Stored raw, processed when needed Processed/cleaned before storage Fixed schema (rigid) Higher (processed data) Performance Data Quality Data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Schema Flexible schema (schema-on-read)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Lower (raw data)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Optimized for SQL queries Optimized for big data processing"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "High (cleaned, validated) Variable (may include raw, dirty data)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Best For Structured reporting, dashboards AI/ML, IoT, exploratory analysis"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Example"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Tools Snowflake, Redshift, BigQuery Hadoop, Spark, Azure Data Lake"
+                }
+              ]
+            },
+            {
+              "id": "sec-9",
+              "title": "4. Simple End-to-End Data Warehouse Environment",
+              "type": "coding-problem",
+              "badge": "Q4",
+              "sourcePages": [
+                4
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "A simple end-to-end data warehousing environment consists of data sources, a data warehouse, and sometimes, smaller environments called data marts. The process connecting data sources to the data warehouse is known as ETL (Extract, Transform, and Load), a critical aspect of data warehousing."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "An analogy to understand this relationship is to think of data sources as suppliers, the data warehouse as a wholesaler that collects data from various suppliers, and data marts as data retailers. Data marts store specific subsets of data tailored for different user groups or business functions. Users typically access data from these data marts for their data-driven decisionmaking processes."
+                }
+              ]
+            },
+            {
+              "id": "sec-10",
+              "title": "5. Data Mart",
+              "type": "coding-problem",
+              "badge": "Q5",
+              "sourcePages": [
+                4
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Data Mart is referred to as a pattern to get client data in a data warehouse environment. It's a data warehouse-specific structure that's employed by the team's business domain. Every company has its own data mart, which is kept in the data warehouse repository. Dependent, independent, and hybrid data marts are the three types of data marts. Independent data marts collect data from external sources and data warehouses, whereas dependent data marts take data that has already been developed. Data marts can be thought of as logical subsets of a data warehouse."
+                }
+              ]
+            },
+            {
+              "id": "sec-11",
+              "title": "What are the different types of data marts in the context of data warehousing?",
+              "type": "interview_question",
+              "badge": "Q6",
+              "sourcePages": [
+                4,
+                5
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Dependent Data Mart: A dependent data mart can be developed using data from operational, external, or both sources. It enables the data of the source company to be accessed from a single data warehouse. All data is centralized, which can aid in the development of further data marts."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Independent Data Mart: There is no need for a central data warehouse with this data mart. This is typically established for smaller groups that exist within a company. It has no connection to Enterprise Data Warehouse or any other data warehouse. Each piece of information is selfcontained and can be used independently. The analysis can also be carried out independently. It's critical to maintain a consistent and centralized data repository that numerous users can access. Hybrid Data Mart: A hybrid data mart is utilized when a data warehouse contains inputs from multiple sources, as the name implies. When a user requires an ad hoc integration, this feature comes in handy. This solution can be utilized if an organization requires various database environments and quick implementation. It necessitates the least amount of data purification, and the data mart may accommodate huge storage structures. When smaller data-centric applications are employed, a data mart is most effective."
+                }
+              ]
+            },
+            {
+              "id": "sec-12",
+              "title": "7. What do you mean by data mining? Differentiate between data mining and data",
+              "type": "coding-problem",
+              "badge": "Q7",
+              "sourcePages": [
+                5,
+                6
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "warehousing."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "data that will help a company to make data-driven decisions from large amounts of data. In other words, Data Mining is the method of analysing hidden patterns of data from various perspectives for categorization into useful data, which is gathered and assembled in specific areas such as data warehouses, efficient analysis, data mining algorithm, assisting decision making, and other data requirements, ultimately resulting in cost-cutting and revenue generation. Data mining is the process of automatically examining enormous amounts of data for patterns and trends that go beyond simple analysis. Data mining estimates the probability of future events by utilising advanced mathematical algorithms for data segments."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Following are the differences between data warehousing and data mining –"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Feature Data Warehousing Data mining is the process of collecting information in order to find patterns, trends, and usable Data Mining"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "The process of discovering patterns A centralized repository for structured, historical data in large datasets"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data storage and organization for Extracting insights and knowledge"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Purpose analysis | from data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Focus Pattern recognition and prediction Data integration and management ETL (Extract, Transform, Load) Data Type Definition Primary"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Process Statistical analysis, machine learning"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Structured, cleaned, and processed Raw or processed data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Users Business analysts, executives Data scientists, analysts"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Output Reports, dashboards, visualizations Predictive models, trends, correlations"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Technologies SQL, OLAP, ETL tools Machine learning, clustering, classification Feature Data Warehousing Data Mining"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Time Orientation Historical data storage Future predictions and trends"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Example Use Sales reporting, financial Customer segmentation, fraud Case consolidation detection"
+                }
+              ]
+            },
+            {
+              "id": "sec-13",
+              "title": "8. OLTP VS OLAP",
+              "type": "coding-problem",
+              "badge": "Q8",
+              "sourcePages": [
+                6
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Feature OLTP (Online Transaction Processing) Purpose Handles real-time operational OLAP (Online Analytical Processing)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Supports complex analytics & transactions (e.g., orders, payments). reporting (e.g., trends, forecasts)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Historical, aggregated, and read- Data Type Design Database Current, detailed, and frequently updated (short-term). only (long-term)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Normalized (3NF) to avoid redundancy. Query Denormalized (star/snowflake schema) for fast queries."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Simple, frequent, and fast Complex, read-heavy, and slow (e.g., Complexity (e.g., INSERT, UPDATE, DELETE). multi-table joins, aggregations)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Performance High-speed writes, low latency for Optimized for reads, handles large Focus transactions. datasets efficiently."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "User Base Example Front-line staff (e.g., cashiers, clerks). POS systems, banking transactions, e- Analysts, executives, data scientists."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data warehouses, BI tools (Power BI, Systems commerce orders. Tableau), dashboards."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Less frequent (historical data changes Backup Needs Critical (daily/hourly backups due to live"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "data). | rarely)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Storage Size Smaller (stores only current operational data). Larger (retains years of historical data)."
+                }
+              ]
+            },
+            {
+              "id": "sec-14",
+              "title": "What are the advantages of a data warehouse?",
+              "type": "interview_question",
+              "badge": "Q9",
+              "sourcePages": [
+                7,
+                8,
+                9,
+                10
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "subheading",
+                  "text": "Following are the advantages of using a data warehouse"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Helps you save time"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "To stay ahead of your competitors in today's fast-paced world of cutthroat competition, your company's ability to make smart judgments quickly is critical.",
+                    "A Data warehouse gives you instant access to all of your essential data, so you and your staff don't have to worry about missing a deadline. All you have to do now is deploy your data model to start collecting data in a matter of seconds. You can do this with most warehousing solutions without utilising a sophisticated query or machine learning.",
+                    "With data warehousing, your company won't have to rely on a technical professional to troubleshoot data retrieval issues 24 hours a day, seven days a week. You will save a lot of time this way."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Enhances the quality of data"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "The high-quality data ensures that your company's policies are founded on accurate information about your operations.",
+                    "You can turn data from numerous sources into a shared structure using data warehousing. You can assure the consistency and integrity of your company's data this way. This allows you to spot and eliminate duplicate data, inaccurately reported data and disinformation.",
+                    "For your firm, implementing a data quality management program may be both costly and time-consuming. You can easily use a data warehouse to reduce the number of these annoyances while saving money and increasing the general productivity of your company. Enhances Business Intelligence (BI):",
+                    "Throughout your commercial endeavours, you can use a data warehouse to gather, absorb, and derive data from any source. As a result of the capacity to easily consolidate data from several sources, your BI will improve by leaps and bounds."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Data standardization and Consistency are achieved"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "The uniformity of huge data is another key benefit of having central data repositories. In a similar manner, a data storage or data mart might benefit your company. Because data warehousing stores data from various sources in a consistent manner, such as a transactional system, each source will produce results that are synchronized with other sources. This ensures that data is of higher quality and homogeneous. As a result, you and your team can rest assured that your data is accurate, resulting in more informed corporate decisions."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Enhances Data Security"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "A data warehouse improves security by incorporating cutting-edge security features into its design. For any business, consumer data is a vital resource. You can keep all of your data sources integrated and properly protected by adopting a warehousing solution. The risk of a data breach will be greatly reduced as a result of this."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Ability to store historical data"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Because a data warehouse can hold enormous amounts of historical data from operational systems, you can readily study different time periods and inclinations that could be game-changing for your business. You can make better corporate judgments about your business plans if you have the correct facts in your hands."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "10. What are the disadvantages of using a data warehouse?"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Following are the disadvantages of using a data warehouse: - Loading time of data resources is undervalued"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "We frequently underestimate the time it will take to gather, sanitize, and post data to the warehouse. Although some resources are in place to minimize the time and effort spent on the process, it may require a significant amount of the overall production time. Source system flaws that go unnoticed",
+                    "After years of non-discovery, hidden flaws linked with the source networks that provide the data warehouse may be discovered. Some fields, for example, may accept nulls when entering new property information, resulting in workers inputting incomplete property data, even if it was available and relevant. Homogenization of data",
+                    "Data warehousing also deals with data formats that are comparable across diverse data sources. It's possible that some important data will be lost as a result. 11. What are the different types of data warehouse?"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Enterprise Data Warehouse"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "An enterprise database is a database that brings together the various functional areas of an organisation in a cohesive manner. It's a centralised location where all corporate data from various sources and apps can be accessed. They can be utilised for analytics and by everyone in the organisation once they've been saved. The data can be categorised by subject, and access is granted according to the necessary division. The tasks of extracting, converting, and conforming are taken care of in an Enterprise Datawarehouse."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Enterprise Datawarehouse's purpose is to provide a comprehensive overview of any object in the data model. This is performed by finding and wrangling the data from different systems. This is then loaded into a model that is consistent and conformed. The data is acquired by"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Operational Data Store (ODS)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "An operational data store is utilised instead of having an operational decision support system application. It facilitates data access directly from the database, as well as transaction processing. By checking the associated business rules, the data in the Operational Data Store may be cleansed, and any redundancy found can be checked and rectified. It also aids in the integration of disparate data from many sources so that business activities, analysis, and reporting may be carried out quickly and effectively while the process is still ongoing."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "The majority of current operations are stored here before being migrated to the data warehouse for a longer period of time. It is particularly useful for simple searches and little amounts of data. It functions as short-term or temporary memory, storing recent data. The data warehouse keeps data for a long time and also keeps information that is generally permanent."
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Data Mart"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data Mart is referred to as a pattern to get client data in a data warehouse environment. It's a data warehouse-specific structure that's employed by the team's business domain. Every company has its own data mart, which is kept in the data warehouse repository. Dependent, independent, and hybrid data marts are the three types of data marts. Independent data marts collect data from external sources and data warehouses, whereas dependent data marts take data that has already been developed. Data marts can be thought of as logical subsets of a data warehouse."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Feature Data Warehouse Database"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Purpose Transactional processing (OLTP) Analytical processing (OLAP) Historical, aggregated data Optimized for complex queries Data Volume 12. Datawarehouse vs database"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data Type Current, operational data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data Structure Schema Design | Optimized for fast transactions"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Denormalized (star/snowflake schema) Normalized (3NF or higher)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Large (TB-PB scale) Small-Medium (GB-TB scale)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Write Operations Batch loads (ETL processes) Continuous real-time updates"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Read Operations Complex analytical queries Simple, frequent record lookups"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Users Business analysts, data scientists Application users, clerks Feature Data Warehouse Database"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Query Performance Optimized for read-heavy workloads Optimized for write-heavy workloads"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Data Timeframe Years of historical data Days/weeks of current data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Example Systems Snowflake, Redshift, BigQuery MySQL, PostgreSQL, Oracle"
+                }
+              ]
+            },
+            {
+              "id": "sec-15",
+              "title": "What are the characteristics of a data warehouse?",
+              "type": "interview_question",
+              "badge": "Q13",
+              "sourcePages": [
+                10
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Subject-oriented: Because it distributes information about a theme rather than an organization's actual operations, a data warehouse is always subject-oriented. It is possible to do so with a certain theme. That is to say, the data warehousing procedure is intended to deal with a more defined theme. These themes could include sales, distribution, and marketing, for example. The focus of a data warehouse is never solely on present activities. Instead, it concentrates on demonstrating and analyzing evidence in order to reach diverse conclusions. It also provides a simple and precise demonstration around a specific theme by removing info that isn't needed to make conclusions."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Integrated: It is similar to subject orientation in that it is created in a dependable format. Integration entails the creation of a single entity to scale all related data from several databases. The data has to be stored in several data warehouses in a shared and widely accessible manner. A data warehouse is created by combining information from a variety of sources, such as a mainframe and a relational database. It must also have dependable naming conventions, formats, and codes. The utilization of a data warehouse allows for more effective data analysis. The consistency of name conventions, column scaling, and encoding structure, among other things, should be validated. The data warehouse integration handles a variety of subject-related warehouses."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Time-Variant: Data is kept in this system at various time intervals, such as weekly, monthly, or annually. It discovers a number of time limits that are structured between massive datasets and held in the online transaction process (OLTP). Data warehouse time limitations are more flexible than those of operational systems. The data in the data warehouse is predictable over a set period of time and provides information from a historical standpoint. It contains explicit or implicit time elements. Another property of time-variance is that data cannot be edited, altered, or updated once it has been placed in the data warehouse."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Non-volatile: The data in a data warehouse is permanent, as the name implies. It also means that when new data is put, it is not erased or removed. It incorporates a massive amount of data that is placed into logical business alteration between the designated quantity. It assesses the analysis in the context of warehousing technologies. Data is read-only and refreshed at scheduled intervals. This is useful for analyzing historical data and understanding how things work. It is not required to have a transaction process, a recapture mechanism, or a concurrency control mechanism. In a data warehouse environment, operations like delete, update, and insert that are performed in an operational application are lost"
+                }
+              ]
+            },
+            {
+              "id": "sec-16",
+              "title": "14. Enlist a few data warehouse solutions that are currently being used in the",
+              "type": "coding-problem",
+              "badge": "Q14",
+              "sourcePages": [
+                11,
+                12,
+                13
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "industry."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Some of the major data warehouse solutions currently being used in the industry are as follows"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Snowflakes",
+                    "Oracle Exadata",
+                    "Apache Hadoop",
+                    "SAP BW4HANA",
+                    "Microfocus Vertica",
+                    "Teradata",
+                    "AWS Redshift",
+                    "GCP Big Query 15. Enlist some of the renowned ETL tools currently used in the industry. Some of the renowned ETL tools currently used in the industry are as follows",
+                    "Informatica",
+                    "Talend",
+                    "Pentaho",
+                    "Abnitio",
+                    "Oracle Data Integrator",
+                    "Xplenty",
+                    "Skyvia",
+                    "Microsoft – SQL Server Integrated Services (SSIS) 16. What do you understand about a data cube in the context of data warehousing? A data cube is a multidimensional data model that stores optimized, summarized, or aggregated data for quick and easy analysis using OLAP technologies. The precomputed data is stored in a data cube, which makes online analytical processing easier. We all think of a cube as a three-dimensional structure, however in data warehousing, an n-dimensional data cube can be implemented. A data cube stores information in terms of dimensions and facts. Data Cubes have two categories. They are as follows: Multidimensional Data Cube: Data is stored in multidimensional arrays, which allows for a multidimensional view of the data. A amounts of information. A multidimensional data cube uses indexing to represent each dimension of the data cube, making it easier to access, retrieve, and store data. Relational Data Cube: The relational data cube can be thought of as an \"expanded version of relational DBMS.\" Data is stored in relational tables, and each relational table represents a data cube's dimension. The relational data cube uses SQL to produce aggregated data, although it is slower than the multidimensional data cube in terms of performance. The relational data cube, on the other hand, is scalable for data that grows over time. 17. ETL VS ELT Feature ETL (Extract, Transform, Load) ELT (Extract, Load, Transform) Order Processing Transform before loading Load raw data first, then transform Transformation Happens in a separate processing engine | system Data Volume Best for small/medium datasets Flexibility Less flexible (schema-on-write) Implementation Requires staging area Latency Higher latency (transforms first) Cost Happens within the target data Handles large/big data efficiently More flexible (schema-on-read) No staging area needed Lower latency (loads first) Higher (requires processing power) Traditional data warehousing Informatica, SSIS, Talend Lower (leverages target system power) Modern data lakes/cloud warehouses Data Quality May contain raw/uncleaned data Ensures clean data before loading Complex to maintain Use Cases Tools Snowflake, BigQuery, Databricks Maintenance Easier to maintain 18. Data warehousing data loads – Data loading is the process of moving data from source systems into a data warehouse. The approach you choose impacts performance, storage costs, and data freshness. Here's a detailed breakdown: 1. Full Load Definition: Complete replacement of all existing data in the target table with fresh data from the source."
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "How it Works"
+                }
+              ]
+            },
+            {
+              "id": "sec-17",
+              "title": "3. Loads entire dataset into target",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                13
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "subheading",
+                  "text": "Characteristics"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Simple to implement",
+                    "Guarantees data consistency",
+                    "Resource-intensive (processes all data every time)",
+                    "No tracking of changes needed"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "When to Use"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "✔ Small datasets ✔ Initial load ✔ When source doesn't track changes ✔ When data changes completely between loads"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Example"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "TRUNCATE TABLE customers;\nINSERT INTO customers SELECT * FROM source_customers",
+                  "origin": "text"
+                }
+              ]
+            },
+            {
+              "id": "sec-18",
+              "title": "2. Upsert (Merge Load)",
+              "type": "coding-problem",
+              "badge": "Q2",
+              "sourcePages": [
+                13
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Definition: Combination of update existing records and insert new records (UPDATE + INSERT = UPSERT)."
+                },
+                {
+                  "kind": "subheading",
+                  "text": "How it Works"
+                }
+              ]
+            },
+            {
+              "id": "sec-19",
+              "title": "3. Inserts non-matching records",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                13,
+                14
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "subheading",
+                  "text": "Characteristics"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Maintains data history",
+                    "More complex than full load",
+                    "Requires unique key for matching",
+                    "Efficient for slowly changing dimensions"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "When to Use"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "✔ When you need to maintain history ✔ For slowly changing dimensions ✔ When only some records change"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Example (SQL MERGE)"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "MERGE INTO target_table t",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "USING source_table s"
+                },
+                {
+                  "kind": "code",
+                  "language": "Text",
+                  "code": "ON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.col1 = s.col1, t.col2 = s.col2\nWHEN NOT MATCHED THEN INSERT (id, col1, col2) VALUES (s.id, s.col1, s.col2);",
+                  "origin": "text"
+                }
+              ]
+            },
+            {
+              "id": "sec-20",
+              "title": "3. Incremental Load (Delta Load)",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                14
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Definition: Only loads new or changed records since last load."
+                },
+                {
+                  "kind": "subheading",
+                  "text": "How it Works"
+                }
+              ]
+            },
+            {
+              "id": "sec-21",
+              "title": "1. Identifies changed records using:",
+              "type": "coding-problem",
+              "badge": "Q1",
+              "sourcePages": [
+                14,
+                15
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Timestamps (last_modified_date)",
+                    "Change Data Capture (CDC)",
+                    "Log-based tracking 2. Extracts only delta (changes) 3. Applies changes to target"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Characteristics"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Most efficient for large datasets",
+                    "Requires robust change tracking",
+                    "Complex to implement",
+                    "Risk of missing changes if not properly tracked"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "When to Use"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "✔ Large datasets ✔ Frequent loads ✔ When source tracks changes"
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Example"
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "INSERT INTO sales\nSELECT * FROM source_sales\nWHERE sale_date > (SELECT MAX(sale_date) FROM sales);",
+                  "origin": "text"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Feature Full Load Upsert Incremental Load"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Processes only Data Volume Processes all data Processes changed data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Performance Slowest Moderate Fastest"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Complexity Simplest Moderate Storage Replaces all data Updates existing Risk Data loss if failed Complex logic Best For new/changed data Most complex"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Adds new records"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Missed changes if tracking fails"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Slowly changing Small/static datasets dimensions Large/dynamic datasets"
+                }
+              ]
+            },
+            {
+              "id": "sec-22",
+              "title": "1. Row-Store (Row-Oriented Storage)",
+              "type": "coding-problem",
+              "badge": "Q1",
+              "sourcePages": [
+                16
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "How It Works"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Stores data row by row (all columns of a record are stored together)",
+                    "Traditional approach used in OLTP databases (e.g., MySQL, PostgreSQL) Characteristics Fast for transactional operations (INSERT/UPDATE/DELETE) Efficient for retrieving full rows (e.g., fetching a customer's complete record) Inefficient for analytical queries (scans entire rows even if only a few columns are needed) Poor compression (redundant data in columns isn't optimized)"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec-23",
+              "title": "When to Use?",
+              "type": "interview_question",
+              "badge": "Q&A",
+              "sourcePages": [
+                16
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "OLTP systems (transaction-heavy workloads) Queries fetching entire rows (e.g., SELECT * FROM customers WHERE id = 100)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Example Storage Layout"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "RowID CustomerID Name Age City"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "1 1001 Alice 30 New York"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "2 1002 Bob 25 London"
+                }
+              ]
+            },
+            {
+              "id": "sec-24",
+              "title": "2. Column-Store (Column-Oriented Storage)",
+              "type": "coding-problem",
+              "badge": "Q2",
+              "sourcePages": [
+                17
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "How It Works"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Stores data column by column (all values of a single column are stored together)",
+                    "Optimized for OLAP workloads (e.g., Snowflake, Redshift, BigQuery) Characteristics Superior compression (similar data values in columns compress well) Fast for analytical queries (only reads required columns) Efficient aggregations (e.g., SUM(sales), AVG(price)) Slower for row-level updates (modifying a single record requires rewriting columns)"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec-25",
+              "title": "When to Use?",
+              "type": "interview_question",
+              "badge": "Q&A",
+              "sourcePages": [
+                17
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "✔ Data warehousing & analytics ✔ Queries scanning large datasets but few columns (e.g., SELECT SUM(revenue) FROM sales)"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Example Storage Layout"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "CustomerID 1001 1002 1003"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Name Alice Bob Carol"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Age 30 25 28"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "City NY London Paris"
+                }
+              ]
+            },
+            {
+              "id": "sec-26",
+              "title": "3. Hybrid Store (Row + Column Storage)",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                18
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "How It Works"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Combines row-store and column-store in a single system",
+                    "Example: SQL Server (with columnstore indexes), Oracle (In-Memory Column Store) Characteristics Balances transactional & analytical performance Supports both OLTP & OLAP workloads More complex to manage Higher storage overhead"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec-27",
+              "title": "When to Use?",
+              "type": "interview_question",
+              "badge": "Q&A",
+              "sourcePages": [
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "✔ Mixed workloads (both transactions and analytics) ✔ Real-time analytics on transactional data"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Example Implementation"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Transactional queries use row-store for fast updates.",
+                    "Analytical queries use column-store for fast scans. 20. ACID Properties in Databases The ACID (Atomicity, Consistency, Isolation, Durability) properties are fundamental principles that ensure reliable transaction processing in databases. These properties collectively guarantee that database transactions are processed securely, even in cases of system failures or concurrent operations. 1. Atomicity Atomicity ensures that a database transaction is treated as an indivisible unit. This means that either all operations within the transaction are completed successfully, or none are applied at all. If any part of the transaction fails, the entire transaction is rolled back to its original state, leaving no partial updates. For example, in a bank transfer transaction, where money is debited from one account and credited to another, atomicity ensures that both operations succeed together. If the credit operation fails after the debit has occurred, the entire transaction is reversed, preventing data inconsistency. Databases achieve atomicity using transaction logs, which record changes so they can be undone (rolled back) in case of failure. 2. Consistency Consistency ensures that a transaction brings the database from one valid state to another, adhering to all defined rules, constraints, and schemas. This means that any data written to the database must comply with integrity constraints, such as foreign keys, unique constraints, and check conditions. For instance, if a database enforces a rule that an employee’s salary cannot be negative, any transaction attempting to insert a negative salary will be aborted, keeping the database in a valid state. Consistency is maintained through constraints, triggers, and validation checks before and after transactions. 3. Isolation Isolation ensures that concurrent transactions (multiple transactions happening simultaneously) do not interfere with each other. Each transaction executes as if it were the only one running, preventing issues like dirty reads, non-repeatable reads, and phantom reads. Databases implement isolation using locking mechanisms or Multi-Version Concurrency Control (MVCC). Different isolation levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable) control the degree of strictness in isolating transactions. For example, the Serializable level ensures complete isolation by executing transactions sequentially, while Read Committed allows higher concurrency but may permit some anomalies. 4. Durability Durability guarantees that once a transaction is committed, its effects remain permanent even in the event of system crashes, power failures, or other disruptions. This is achieved by writing transaction logs to non-volatile storage (e.g., disk) before acknowledging the commit. For example, if a customer places an online order, durability ensures that the order remains recorded even if the database crashes immediately afterward. Techniques like write-ahead logging (WAL) and replication enhance durability by ensuring data is safely stored before confirming the transaction. Why ACID Matters ACID properties are crucial for applications requiring data integrity and reliability, such as:",
+                    "Banking systems (transfers must be atomic and durable).",
+                    "E-commerce (inventory updates must be consistent).",
+                    "Healthcare records (transactions must be isolated to prevent errors). While ACID is essential for traditional relational databases (e.g., MySQL, PostgreSQL), some NoSQL systems (e.g., MongoDB, Cassandra) relax these properties for scalability, opting for BASE (Basically Available, Soft state, Eventual consistency) in distributed environments. 21. Normalization vs Denormalization Normalization Normalization is a systematic approach to organizing data in a relational database by breaking down large tables into smaller, related tables while minimizing redundancy. The primary goal is to structure data logically to reduce data duplication and improve data integrity. This is achieved by ensuring that each piece of data is stored in only one place, with relationships between tables established through foreign keys. Normalization follows a series of rules called normal forms (such as 1NF, 2NF, 3NF) that progressively refine the database structure to eliminate anomalies like insertion, update, and deletion inconsistencies. By decomposing tables into well-defined structures, normalization helps maintain accuracy and consistency while optimizing storage efficiency. Denormalization Denormalization is the intentional process of combining tables or adding redundant data to a database to improve read performance, often at the expense of increased storage and potential data inconsistency. Unlike normalization, which prioritizes data integrity and minimal redundancy, denormalization deliberately introduces duplication to speed up query execution, particularly in analytical or reporting systems where complex joins can slow down performance. This technique is commonly used in data warehouses, OLAP systems, and read- heavy applications where fast retrieval is more critical than storage efficiency. While denormalization reduces the need for joins and simplifies queries, it requires careful management to ensure data consistency, often through triggers or application logic Category Normalization Denormalization Process of intentionally 1. Definition Process of structuring data to minimize redundancy introducing redundancy 2. Primary Purpose Ensure data integrity and eliminate anomalies Optimize query performance 3. Data Data split into multiple related tables Data combined into fewer tables 4. Storage Efficiency Low (contains redundant data) High (no duplicate data) 5. Query Complex queries with multiple Complexity joins 6. Read Simple queries with fewer joins Performance Slower (due to joins) 7. Write Faster (reduced join operations) Performance Organization Faster (single-point updates) High (ACID compliant) 9. Maintenance Easier to maintain Efficient 12. Update Slower (multiple updates needed) Consistency 10. Space Usage 11. Best For May introduce anomalies Potential inconsistencies Harder to maintain Inefficient OLAP systems OLTP systems (transaction processing) (analytics/reporting) Anomalies Prevents anomalies 13. Join Operations Frequent joins required 8. Data Minimal joins needed 14. Implementation Follows normal forms (1NF-5NF) No strict rules 15. Data Redundancy Eliminated Introduced Category Normalization Denormalization 16. Example MySQL, PostgreSQL Systems (transactional) Data warehouses, BI tools 17. Scalability Vertical scaling preferred Horizontal scaling possible 18. Flexibility More flexible for schema changes Less flexible for modifications 19. Backup/Restore Faster and smaller backups 20. Typical Use Slower and larger backups Case Banking systems, ERP software Business intelligence, dashboards"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec-28",
+              "title": "Types of Normalisations - 1NF, 2NF, 3NF, BCNF",
+              "type": "concept",
+              "badge": "Topic",
+              "sourcePages": [
+                22
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Different stages or levels of normalization are termed as ‘Normal Forms.’ The progression from one form to the next involves applying specific rules and making design modifications:"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "1NF (First Normal Form): Every column contains atomic, indivisible values, and each entry in the table has a unique identifier or primary key.",
+                    "2NF (Second Normal Form): Meets all 1NF criteria and ensures that non-key attributes are functionally dependent on the entire primary key in case of composite primary keys.",
+                    "3NF (Third Normal Form): Satisfies both 1NF and 2NF, and also ensures that non-key attributes are functionally dependent only on the primary key, not on other non-key attributes.",
+                    "BCNF (Boyce-Codd Normal Form): A more stringent form than 3NF, BCNF ensures that for every non-trivial functional dependency, the left-hand side is a superkey. Imagine we have a table storing information about students, courses, and the grades students receive in those courses:"
+                  ]
+                },
+                {
+                  "kind": "subheading",
+                  "text": "Initial Table"
+                }
+              ]
+            },
+            {
+              "id": "sec-29",
+              "title": "1. 1NF (First Normal Form):",
+              "type": "coding-problem",
+              "badge": "Q1",
+              "sourcePages": [
+                23,
+                24,
+                25
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Ensure atomic values and have a unique identifier for each entry."
+                },
+                {
+                  "kind": "subheading",
+                  "text": "The table is already in 1NF because"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "Each column contains atomic (indivisible) values.",
+                    "The combination of StudentID and Course can serve as a unique identifier. 2. 2NF (Second Normal Form): Remove partial dependencies of any column on the primary key. We’ll break down the table to remove columns that are dependent only on a part of the primary key: 3. 3NF (Third Normal Form): Remove transitive dependencies of non-key attributes. In our 2NF tables, there’s no transitive dependency. If, however, our Courses Table included a column like “InstructorOffice,” which is dependent on the Instructor (and not on the course), it would be a transitive dependency, and we would need to remove it to another table to achieve 3NF. 4. BCNF (Boyce-Codd Normal Form): For every non-trivial functional dependency, the left-hand side is a superkey. In the current design, our tables already meet BCNF. However, suppose there was a scenario where a course could be taught by multiple instructors. The course alone would no longer determine the instructor, and we would need further normalization to satisfy BCNF.These are simplistic examples, and actual normalization in a real-world scenario would consider many more attributes and complexities. 22. Data Warehouse Architecture The single-tier Data Warehouse architecture is composed of a single hardware layer. This hardware layer is composed of a single hardware layer. There are three approaches to creating a data warehouse layer: Single-tier, two-tier, and three-tier. Single-tier architecture: A single-layer structure aimed at keeping data space minimal. This structure is rarely used in real life. Two-tier architecture: Data warehouse is the aggregation of data in a format that is easy to transform and load into a database. Data warehouses can be implemented in a number of different ways, and it is important to pick the right one for your business needs. The most important thing to consider is scalability. If you want to store large amounts of data in a small amount of space, then you should consider using a data warehouse. Three-Tier Data Warehouse Architecture: The Top, Middle, and Bottom Tiers of this Architecture of Data Warehouse are collectively referred to as the Top Tier. 1. The bottom tier of the Datawarehouse is a relational database system. This database system typically contains a relational database system. Back-end tools clean, transform, and load data into this layer. 2. A middle tier OLAP server is either ROLAP or MOLAP-based. It abstracts OLAP from the end user by serving as a middle tier OLAP server. Data warehouses that facilitate end- user interaction with the database and middle tier OLAP servers that abstract OLAP"
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "SQL",
+                  "code": "from the end user are known as middle tier OLAP servers.",
+                  "origin": "text"
+                }
+              ]
+            },
+            {
+              "id": "sec-30",
+              "title": "3. The front-end client layer of the top-tier is important because it is the first point of",
+              "type": "coding-problem",
+              "badge": "Q3",
+              "sourcePages": [
+                25,
+                26,
+                27,
+                28
+              ],
+              "origin": "text",
+              "reviewFlags": [],
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "interaction with the data. It is where data is presented to the end user, and decisions are made with the data. The front-end client layer of top-tier must work with real-time data and must be able to process data quickly. It is also important to work with data that is in a format that top-tier can understand and use. Typically, top-tier data is in a relational database format, but it could be a file or a stream. Top-tier data must be wellstructured, must be validated, and must be structured in a way that allows for easier data profiling and analytics. Data Warehouse Architecture Properties"
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    "We sometimes wish to keep analytical and transactional processing as far away as possible.",
+                    "The scalability of the solution should be demonstrated by the ability to process a huge volume of data and stream it to different destinations, at high speed, in various formats. The data stream should be processed and presented in the required format, at the right time and location, with the minimum impact to the existing infrastructure. The data stream must be protected and managed with the highest level of confidentiality and integrity. The size of the data stream and the rate at which the data is being generated must be determined by the business requirements, and the available hardware and software resources must be utilized to the fullest extent possible.",
+                    "The architecture should be extensible; new functionality can be implemented in an existing service by extending the service’s APIs. For example, an insurance company could extend their customer service platform to provide a new feature that allows customers to obtain a personalized quote based on their preferences. Newer technologies, such as artificial intelligence, can be implemented in an existing service by extending the service’s APIs. For example, an insurance company could extend their customer service platform to provide a new feature that allows customers to obtain a personalized quote based on their preferences. Newer technologies, such as artificial intelligence, should be implemented in the core services; the core services can be extended for new business functions, such as customer relationship management.",
+                    "Data security is a critical aspect of the data governance strategy. Data security controls at the source include establishing data access controls and data encryption. Data security controls at the perimeter include data security policies and monitoring access to the data.",
+                    "It should be simple and straightforward, and users should be able to work with the data in an efficient and effective manner. Data Warehouse management should be easy to understand and implement. Data Warehouse management should not be complicated and difficult for beginners should not find their way into data warehouse management. It should be simple to use and easy to understand. 23. Types of Data Warehouse Architectures There are basically three different data warehouse architectures. Single-Tier Architecture Single-tier architectures are not implemented in real-time systems. They are used for batch and real-time processing. The data is first transferred to a single-tier architecture where it is converted into a format that is suitable for real-time processing. This architecture is known as “single-threaded”. After this, the data is transferred to a real-time system. Single-tier architectures are currently the most preferred way to process operational data. It is important to note that single-tier architectures are not implemented in real time systems. The data storage and processing middleware should be able to determine the quality of the data before the data is accepted by the analytical engine and transformed into relevant information. If these steps are not performed, then the middleware can be penetrated by malicious or faulty code. As an example, consider a credit score calculation. If a malicious hacker controls the middleware, then the hacker can modify the score and extract valuable data. Two-Tier Architecture In a two-tier data warehouse, an analytical process is separated from a business process. This allows for greater levels of control and efficiency. A two-tier system also provides a better understanding of the data and allows for more informed decisions. Two-layer architecture describes a four-stage data flow in which physical sources are separated from data warehouses by a two-layered architecture.",
+                    "The source of the data is critical to the data warehouse’s integrity. The integrity of the data stored in the data warehouse must be guaranteed. Data integrity is the degree to which data values in a database record are true or accurate. A data warehouse is a system that stores information in a database so that it can be searched and analyzed.",
+                    "Data staging is a key process in the ETL process, and one that can significantly reduce the time it takes to extract, transform, and load (ETL) a large data set. ETL tools can extract data from various storage sources, transform the data with corporate-specific functions, and load the data into a data warehouse. Data warehouse functions such as monitoring the system, provisioning new data, and making decisions on the basis of the data are all done through data warehouse functions such as ETL. Data warehouse functions such as ETL can be implemented through a data warehouse.",
+                    "Data warehouse metadata is a critical component of the data warehouse. It is the information that helps a data warehouse administrator decide which data to delete, which data to retain, and which data to use in future reports. It is also important to maintain data warehouse consistency. Data warehouse administrators must determine which data should be updated or deleted when new data arrives, and be left untouched. When data warehouse consistency is not guaranteed, application developers and users must be careful about which tables and reports they create.",
+                    "Data profiling is also very important for this level as it helps in validating data integrity and presentation standards. It also comes with advanced analytics such as real-time and batch reporting, data profiling and visualizations, and rating functions. It is important to keep in mind that this is not just a data warehouse but a live data platform that receives and analyzes massive amounts of data. This is why it is important to keep track of data changes, scalability, and performance of the system. Three-Tier Architecture A three-tier structure is employed in the source layer, the reconciled layer, and the data warehouse layer. The reconciled layer sits between the source data and data warehouse. The main disadvantage of the reconciled layer is the fact that it is not possible to completely ignore the problems of the data before it is reconciled. Therefore, the main focus of the reconciler should be on data integrity, accuracy, and consistency. For example, assume that the data warehouse contains a collection of company data elements that are updated frequently, such as order book information. In such a case, the best approach would be to use a web-based data warehouse refresh tool, which extracts the latest data from the data warehouse and refreshes the data in the corporate application. This architecture is appropriate for systems with a long- life cycle. Whenever a change occurs in the data, an extra layer of data review and analysis is done to ensure that no erroneous data was entered. This architecture is also known as data- driven architecture. This structure is mainly used for large-scale systems. It is important to note that the extra layers of data review and analysis created by this structure does not consume any extra space in the storage device. 24. What are the advantages of a cloud-based data warehouse? Total cost of ownership is low: The low cost of cloud data warehouses is one of the reasons they are becoming more popular. On-premises data warehouses necessitate high-cost technology, lengthy upgrades, ongoing maintenance, and outage management. Increased performance and speed: To keep up with the expanding number of data sources, cloud data warehouses are crucial. Cloud data warehouses can easily and quickly integrate with additional data sources as needed, and deploy the updated solution to production. Cloud data warehouses significantly improve speed and performance, allowing IT to focus on more innovative projects. Enhanced Security: Cloud security engineers can create and iterate on precise data-protection measures. Furthermore, cloud encryption technologies such as multi-factor authentication make data transfer between regions and resources extremely safe. Improved Disaster Recovery: Physical assets are not required to prepare cloud data warehouses for disasters. Instead, almost all cloud data warehouses offer asynchronous data duplication and execute automatic snapshots and backups. This data is kept across multiple nodes, allowing duplicate data to be accessed at any time without stopping present activity."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

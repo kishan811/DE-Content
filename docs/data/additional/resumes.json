@@ -1,1 +1,1087 @@
-{"guides":[{"id":"prompt-to-create-pointers","title":"PROMPT TO CREATE POINTERS","pageCount":1,"pages":[{"page":1,"text":"ChatGPT prompt to create pointers for your experience section, project section.\nI want to create resume bullet points using the following format based on my project\nexperience:\nTool Used:\nQuantifiable Impact (not just % - can include data volume, time saved, frequency,\nautomation count, etc.):\nImpact Made (what value it created - e.g., improved performance, reduced latency,\nenabled real-time analytics, etc.):\nPlease use this structure to generate action-oriented bullet points for my experience\nsection, just like the example below:\nExample I like:\nImproved data processing efficiency by 30% through Spark-Hive and Spark-HBase\nintegrations, reducing latency in real-time and batch processing scenarios.\nDo, consider my project as well, provide your project brief here = explain in 5-6 lines\nwhat your project is.\nand Tools you want to get points for = example - databricks/adf/sql/python"}]},{"id":"resume-de-theory","title":"RESUME DE THEORY","pageCount":12,"pages":[{"page":1,"text":"outcome is promised."},{"page":2,"text":"DATA ENGINEERING – RESUME\nStructuring Your Resume:\nBefore diving into the content of a resume, it’s essential to understand the structure of a\ncompelling data engineering resume. Recruiters and hiring managers spend seconds, not\nminutes reviewing resumes, so it must be clear, and immediately highlight that you have the\nright skills for the role. Generally, you’d incorporate the following sections:\n• Contact Information\n• Profile Summary\n• Professional Experience\n• Skills\n• Education\n• Certifications\nEnsure your name stands out, followed by a crisp, impactful profile summary that sets the\nstage. Professional experience and skills usually form the heart of your resume, shedding light\non your technical acumen and hands-on experiences. If you are just entering or relatively new\nto the data engineering space, use your summary to tie your past experience to a data\nengineering role. If you are experienced in space, use the summary to highlight your vast\nexperience.\nCrafting a Cohesive Narrative:\nYour resume should emphasize one clear message: “I am a proficient data engineer.” While it’s\ntempting to show a multifaceted image, clarity of expertise and focus is the key. Even if you’ve\ndabbled in roles like data analysis or software engineering, when applying for a data engineering\nrole always adjust your resume to tie them back to a core data engineering perspective. When\ndetailing projects or roles, underscore aspects that align with data engineering, such as setting\nup data pipelines, ensuring data quality, or optimizing storage solutions.\nHighlighting Key Data Engineering Skills:\nRegardless of previous titles, make your expertise in data engineering evident. Prioritize tasks\nthat align with this role and integrate industry-specific terms. It’s essential to quantify\nachievements. Statements like “Optimized data pipeline efficiency by 25% using Apache\nSpark” hold weight. List out tools, platforms, and methodologies pertinent to data engineering,\nsuch as Airflow, Spark, or Kafka."},{"page":3,"text":"Structuring Your Resume\nA well-structured resume not only communicates the breadth and depth of your experience but\nalso facilitates the reader’s comprehension of your professional journey. Each section of the\nresume should be meticulously curated to underscore the facets of your expertise. When\ncrafting the structure, consider the following key sections:\n• Contact Information: This fundamental section is the gateway for potential employers\nto reach out to you. Position it at the top, ensuring clarity. Your name should be the\nmost prominent element, followed by your phone number, a professional email\naddress, and links to any pertinent online profiles, such as LinkedIn or GitHub.\nOptionally you may wish to include your city and state, which can be relevant for roles\nwith location-specific requirements.\n• Professional Summary: A strategic summary acts as the lens through which the rest of\nyour resume is viewed. Tailor it to encapsulate your cumulative experience, core\ncompetencies, and your unique value proposition in relation to data engineering. It\nshould give readers an instant insight into who you are as a professional and what you\nbring to the table.\n• Professional Experience: This section is the keystone of your resume, offering a deep\ndive into your work journey. List your roles in reverse chronological order. For each\nposition, provide the company’s name, your tenure and succinct bullet points detailing\nyour responsibilities and achievements.We will dive into these bullets more in a\nmoment. Emphasize projects, tools, and methodologies that are particularly relevant to\ndata engineering. For roles that may not be directly related, extract and focus on tasks\nor projects that had elements of data handling or optimization.\n• Skills: This is where you present a catalog of your technical and soft competencies.\nRather than a plain list, consider categorizing them: for instance, “Data Processing\nTools”, “Database Systems”, and “Programming Languages”. By segmenting your skills,\nyou make it easier for hiring managers to quickly identify areas of relevance.\n• Education and Certifications: Academic credentials and professional certifications\nfortify your resume by vouching for your foundational knowledge and specialized\nexpertise. List degrees, with majors or specializations, from the most recent to the\noldest. Under a separate sub-heading, enumerate certifications that resonate with data\nengineering, giving details about the certifying authority and the date of attainment.\n• Additional Sections: Depending on your experiences, you may want to incorporate\nother sections like “Publications,” “Conferences,” or “Projects.” For instance, if you’ve\nundertaken significant data engineering projects outside of formal employment —\nperhaps during your academic tenure or as freelance assignments — dedicate a section\nto detail these, underscoring challenges tackled, methodologies employed, and the\noutcomes.\nThe structure of your resume should facilitate a logical flow, guiding the reader through the\nvarious stages of your professional evolution, while consistently emphasizing your proficiency\nand passion for data engineering."},{"page":4,"text":"Crafting a Cohesive Narrative\nIn an era characterized by multifaceted roles and diverse technological responsibilities,\nprofessionals often wear many hats, acquiring a myriad of skills across various domains. While\nthis versatility is an asset, when targeting a specific role like data engineering, it’s vital to frame\nyour narrative with pinpointed clarity. A diluted or ambiguous narrative might make you seem\nmore like a jack-of-all-trades and less of the data engineering specialist that organizations\ndesire. I have seen many resumes attempt to demonstrate data science skills, software\nengineering skills and data engineers skills, leading to a fuzzy narrative, and ultimately being\novershadowed by other applicants with a more clear data engineering focus.\nCentering Your Story on Data Engineering: Regardless of your prior titles or roles, the spotlight\nshould be on experiences, projects, and skills that resonate with data engineering. Did you\nundertake data migration while working as a software developer? Or maybe you designed a\ndata architecture solution in a project management role? Highlight these instances\nprominently. Your goal is to extract and magnify all elements of your journey that align with the\ndomain of data engineering.\nBalancing Breadth with Depth: While it’s essential to showcase the range of your experiences,\ndelving deep into the intricacies of your most pertinent data engineering projects can set you\napart. Instead of listing ten tools you’ve dabbled in, perhaps focus on the five with which you’ve\nachieved significant milestones or resolved complex challenges. Even better, if you are applying\nto a role that you consider your first choice, adjust your resume to tailor to the tools and\nsystems that they use.\nAvoiding Role Confusion: If your experience spans across roles like data analyst, data\nscientist, or software engineer, it’s crucial to demarcate the boundaries. For example, while\ndata analysis involves extracting insights from data, data engineering is about building robust,\nscalable infrastructure to store, process, and manage that data. By drawing clear lines between\nthese roles in your narrative, you reaffirm your understanding of the data engineering landscape\nand its unique demands.\nStrategic Use of Keywords: While tailoring your resume, remain cognizant of industry-specific\nterminologies and buzzwords. Using recognized data engineering terminologies not only\nshowcases your familiarity with the domain but also ensures that your resume passes through\nApplicant Tracking Systems (ATS), which often scans for such keywords. A great way to find\nthese keywords, is review multiple job descriptions in depth, and pull out common keywords\nand themes. Data Modeling, ETL, and Spark will likely be at the top of your list.\nHighlighting Continuous Learning: The world of data engineering is dynamic, with evolving\ntools, best practices, and methodologies. Thus, your commitment to continuous learning, be it\nthrough certifications, workshops, or courses, becomes an integral part of your narrative. It\nsignals to potential employers your proactive approach towards staying updated and relevant.\nYou can use learning and side projects to augment your skillsets. For example if you have deep\nSQL experience, but lack experience with spark, consider a data bricks certification and\nbuilding a spark side project. This will not hold as much weight as using Spark in a full time role,\nhowever it may give you the edge you need to land a hiring management interview where you\ncan communicate your other strengths."},{"page":5,"text":"In essence, the narrative you craft should unambiguously echo the message, “I am a strong\ndata engineer.” By meticulously curating your experiences and aligning them with the core\ntenets of data engineering, you not only fortify your candidacy but also assure prospective\nemployers of your specialized expertise.\nHighlighting Key Data Engineering Skills\nThe art of spotlighting skills on a resume, especially for a data engineer, goes far beyond\nenumerating tools and technologies. It requires a fusion of strategy and storytelling, positioning\neach skill within the narrative of your professional journey and emphasizing its relevance to the\nrole you’re vying for.\nContextualizing Skills: When you present a skill, it shouldn’t hang in isolation; it needs a\nbackdrop. This backdrop is the context — where did you apply it? What challenges did it help\nyou overcome? How did it contribute to the broader goals of the project or organization? For\ninstance, instead of merely listing “Kafka” as a skill, you could mention how you implemented\nKafka in a large-scale data migration project, ensuring seamless implementation with sub\nsecond latency.\nZeroing in on Core Competencies: In the vast realm of data management and processing, it’s\ncrucial to cherry-pick skills that resonate most with the data engineering role. Highlighting your\nadeptness at ETL processes showcases your capability to extract, transform, and load data —\ncentral to any data engineering task. Similarly, emphasizing your hands-on experience with\nindustry-standard tools like Kafka, Spark, or Airflow not only validates your technical prowess\nbut also underscores your familiarity with the tools that power modern data infrastructures.\nSpend some time reviewing open roles in order to frame a picture of the skills the market is\nlooking for, then adjust your resume to show how you can offer said skills.\nQuantification: The Game-Changer: Quantifying your achievements offers a dual advantage.\nFirst, it provides a tangible measure of your impact, offering a concrete perspective to hiring\nmanagers. Second, it naturally lends itself to storytelling. Instead of a bland statement like\n“Experienced with Apache Spark”, a quantified statement such as “Leveraged Apache Spark to\noptimize data processing workflows, achieving a 30% boost in processing speed” paints a vivid\npicture. It tells the reader about your problem-solving capabilities, your hands-on approach,\nand the tangible benefits you bring to the table.\nMarrying Breadth with Depth: While it’s essential to showcase a broad spectrum of skills,\ndiving deep into certain pivotal areas can set you apart. For instance, if you’ve delved deep into\ndata warehousing methodologies, discuss specific architectures you’ve worked with,\nchallenges you’ve navigated, or innovative solutions you’ve devised.\nIn essence, skill representation for a data engineer is a blend of precision, context, and impact.\nBy strategically spotlighting your skills, you not only highlight your technical acumen but also\nweave a compelling story of how you’ve harnessed those skills to drive results, making your\nresume stand out in a sea of generics."},{"page":6,"text":"The bullets under the “Professional Experience” section of a data engineer’s resume are critical\nto conveying competence, achievements, and value. Here’s a concise guide to writing effective\nbullets:\n1. Start with Action Verbs:\n• Begin each bullet with a strong action verb to convey your direct impact. For data\nengineers, verbs like “Developed,” “Optimized,” “Implemented,” and “Architected” can\nbe powerful starters.\n2. Quantify Achievements:\n• Numbers provide context and magnitude. Instead of “Improved data processing\nspeeds,” write “Boosted data processing speeds by 35% by optimizing Spark\nconfigurations.”\n3. Highlight Relevant Tools/Technologies:\n• Mention specific tools, platforms, or languages you utilized to achieve a task, e.g.,\n“Designed a real-time data pipeline using Kafka and Apache Beam to stream 2TB of\ndata daily.”\n4. Address Challenges & Solutions:\n• Showcase problems you’ve tackled. “Addressed data inconsistencies by implementing\nadvanced data validation techniques, ensuring 99.9% data accuracy.”\n5. Be Concise and Clear:\n• Eliminate fluff. Each bullet should be impactful and to the point. Avoid vague\nstatements.\n6. Align with Job Posting:\n7. Show Progression and Impact:\n8. Incorporate Soft Skills:\n• Tailor bullets to mirror the requirements and language in the job description,\nhighlighting experiences that best match the prospective role.\n• If you’ve been promoted or took on increased responsibilities, make it evident.\n“Elevated to lead data engineer role within a year, overseeing a team of 5 and managing\nend-to-end data operations.”\n• Where relevant, integrate soft skills, such as collaboration or problem-solving.\n“Collaborated with cross-functional teams, streamlining data integration processes to\nenhance data availability.”\n9. Avoid Repetition:\n• Ensure each bullet offers unique information. Don’t be redundant in your verbs or\nachievements.\n10. Proofread:\n• Ensure there are no grammatical or spelling errors. They can undermine your credibility."},{"page":7,"text":"Crafting effective bullets requires a mix of specificity, clarity, and relevance. Always keep the\nreader (hiring manager or recruiter) in mind and structure your bullets to quickly and\nconvincingly convey your value as a data engineer.\nIn the crowded data engineering space, merely listing qualifications and experiences won’t cut\nit. A standout resume goes beyond just detailing expertise; it weaves together a candidate’s\nskills, experiences, and achievements into a compelling story that underscores their fit and\nvalue to a potential employer. As a data engineering aspirant, it is imperative to craft your\nresume with precision, ensuring they paint a holistic, consistent, and engaging portrait of your\nprofessional journey. These aren’t mere documents but strategic tools that, when employed\neffectively, can unlock doors to coveted roles and opportunities in the dynamic world of data\nengineering.\nData engineers typically don’t start their career as data engineers. For anyone looking to\nimprove their resume to reflect their recent entry into the data engineering space, or looking to\nmake the leap, it’s important to build and reflect the necessary skills via the appropriate\nkeywords. In addition, there are ways to position past non-data-engineering experience in an\noptimal manner. In this article we will cover 4 topics:\nKeyword Optimization\nWith the rise of Applicant Tracking Systems (ATS), embedding relevant keywords is crucial.\nExtract terms from job descriptions, ensuring they appear organically in your resume. Blend\nboth hard and soft skills; while tools like Apache Kafka matter, so do phrases like “collaborative\ndata infrastructure development.”\nResume Pitfalls to Avoid\nBe sure to avoid long paragraphs: Conciseness is the key. Opt for bullet points that capture\nachievements and responsibilities. Recruiters and hiring managers have limited time, avoid\nmultiple pages A concise, one page resume, is ideal for most candidates. Ensure only the most\npertinent information is present.Avoid Confusing Formats/Colors: A clean, professional layout\nworks best. Avoid excessive colors or intricate designs which can detract from the content.\nHandling A Transition in Roles\nIf you’re transitioning from a different role, such as software engineering, to data engineering,\nyour approach needs finesse. Focus on tasks that align closely with data engineering. For\ninstance, if you worked on data migration or optimization in a non-data role, these should be\nfront and center. Courses, certifications, or projects undertaken to bridge your knowledge gap\ncan also be pivotal.\nFor Those New to Data Engineering\nIf you’re just beginning your journey, emphasize relevant education, projects, or internships.\nShowcase any hands-on experience, even if it’s academic. Highlight coursework, capstone\nprojects, or any relevant certifications. Your narrative should underscore your passion and\nfoundational knowledge in the domain."},{"page":8,"text":"Keyword Optimization\nAs the recruitment landscape becomes increasingly digitized, it’s no longer enough to have a\nresume that appeals only to human eyes. A significant portion of resumes today are first\nscreened by Applicant Tracking Systems (ATS) before they ever land in front of a hiring manager.\nThese systems rely heavily on keywords to sort and rank applicants. For a data engineer,\nunderstanding and integrating the right keywords becomes a potent strategy, not just for\nvisibility but also for emphasizing proficiency.\nUnderstanding ATS: At its core, an ATS is designed to filter out resumes that don’t meet certain\ncriteria, allowing recruiters to manage the high volume of applications. The system matches\nresumes against job descriptions based on keywords. As such, missing out on key\nterminologies can mean your resume gets overlooked, irrespective of how qualified you might\nbe.\nIdentifying the Right Keywords: To ensure your resume resonates with both ATS and hiring\nmanagers, you need to incorporate terms and phrases that are central to the data engineering\ndomain. Start by analyzing job descriptions for positions you’re interested in. Common terms\nmight include “data pipeline”, “ETL processing”, “AWS”, “GCP”, “Azure”, “data modeling”,\n“Spark”, “data warehousing”, and specific languages or tools like “Python”, “Scala”, “Kafka”,\nor “Apache Airflow”. The best way to find these keywords is to review a number of job postings\nto identify the keywords in their requirements section.\nBalancing Quantity with Quality: While it’s tempting to stuff your resume with as many\nkeywords as possible, it’s essential to prioritize relevance and context. Using a term out of\ncontext or mentioning a skill you aren’t proficient in can backfire during interviews. The goal is\ngenuine representation; every keyword on your resume should correlate with an experience or\nskill you genuinely possess.\nKeywords Beyond the Skills Section: While the skills section is an obvious place to list key\ntechnologies and methodologies, integrating keywords organically throughout your resume\nadds depth. For instance, in the professional experience section, rather than simply stating,\n“Developed data pipelines”, you could elaborate with, “Developed robust ETL data pipelines\nusing Apache Spark, leading to a 30% increase in data processing speed.”\nLinkedIn and Beyond: Your digital presence isn’t limited to your resume. Platforms like\nLinkedIn play a pivotal role in recruitment. Ensuring keyword consistency across your resume\nand LinkedIn profile can reinforce your expertise. Moreover, engaging in discussions, publishing\nposts, or sharing articles related to these keywords can further amplify your visibility and\nposition you as an active participant in the data engineering community.\nIn a world driven by algorithms and digital scans, optimizing your resume with the right\nkeywords is not just strategic but necessary. However, it’s imperative to strike a balance,\nensuring that every keyword used paints an authentic picture of your skills and experiences,\nreadying you for the subsequent human interactions in the hiring process."},{"page":9,"text":"Resume Pitfalls to Avoid\nI’ve reviewed hundreds of resumes, and I can speak from experience that if your resume is 6\npages long, with 4 paragraphs per role and uses wild colors, Its not going to be reviewed in\ndepth. In my experience there are three sins to avoid if you want to ensure your resume has the\nbest chance of being reviewed.\n1. The Peril of Long Paragraphs:\nIn the digital age, with hiring managers sifting through numerous resumes daily, attention spans\nare limited. Long, dense paragraphs can be daunting and often result in your resume being\nskimmed, rather than thoroughly read. The solution? Embrace bullets and conciseness. Instead\nof verbose descriptions, use crisp bullet points that succinctly capture your roles,\nachievements, and responsibilities. Each bullet should convey a standalone achievement or\nresponsibility, making it easier for the reader to absorb information and discern your\ncontributions.\n2. The Multiple Page Dilemma:\nWhile it might be tempting to craft an exhaustive multi-page resume detailing every project and\nrole, this can be counterproductive. A stretched resume can dilute the impact of your\nsignificant achievements. For most candidates, especially those not in senior executive roles, a\none page resume is ideal. The goal is to prioritize and highlight. Focus on experiences and\nachievements that align most closely with the data engineering role you’re targeting.\nRemember, every line on your resume should serve a purpose, reinforcing your suitability for\nthe role.\n3. Navigating the Format Maze:\nIn an era where personal branding is emphasized, some professionals lean towards over-\nstylized resumes, thinking they’ll stand out. Using excessive colors or intricate designs can\ndistract from the content and be difficult to read. Additionally, unconventional formats might\nnot always be compatible with Applicant Tracking Systems (ATS), leading to parsing errors. Your\nbest bet is a clean, professional layout with a clear hierarchy and logical flow. If you wish to add\na splash of color, use it sparingly, perhaps for headings or separators. Stick to standard fonts\nlike Arial, Calibri, or Times New Roman to ensure readability across devices and platforms.\nCreating an effective resume is as much about avoiding pitfalls as it is about showcasing\nachievements. By sidestepping these common errors, you ensure that your resume remains\nfocused, readable, and geared towards making a compelling case for your candidacy in the\nworld of data engineering."},{"page":10,"text":"Handling A Transition in Roles\nHere’s a guide to ensure your resume tells a compelling story of your evolution towards a data\nengineering role.\n1. Emphasize Overlapping Tasks and Responsibilities:\nOften, adjacent roles share responsibilities that dovetail into data engineering. For a software\nengineer, it could be designing and implementing a database architecture, or for a systems\nanalyst, it might be ensuring the efficient flow and storage of data. If you’ve been involved in\ntasks like data migration, data pipeline construction, database management, or optimization,\nregardless of your official title, make sure these experiences are spotlighted. This establishes a\nfoundation that indicates familiarity with core data engineering concepts.\n2. Highlight Relevant Projects:\nData-centric projects undertaken in other roles can be goldmines. If you’ve led or been a part of\nprojects that revolved around data — like enhancing a CRM’s data architecture, building a\nrecommendation engine, or streamlining data extraction processes — describe them in detail.\nHighlight the challenges faced, the tools and methodologies used, and most importantly, the\nimpact of the project, preferably quantified.\n3. Trainings and Certifications:\nWhen shifting lanes from another domain to data engineering, continuous learning becomes\ncrucial. Whether it’s formal postgraduate programs, short-term courses, workshops, or online\ncertifications, any educational endeavor that bridges the knowledge gap should be prominently\ndisplayed. This not only demonstrates your commitment to the field but also reassures\npotential employers of your foundational knowledge in data engineering.\n4. Tailored Skill Set:\nWhile it’s essential to showcase a broad spectrum of skills, ensure that those relevant to data\nengineering are prioritized. For instance, proficiency in ETL tools, knowledge of big data\nplatforms such as Spark, or familiarity with data warehousing concepts should take\nprecedence over generic programming skills.\n5. Craft a Narrative in Your Profile Summary:\nBegin your resume with a profile summary that encapsulates your journey. It should touch upon\nyour original domain, your accomplishments there, and then pivot to your transition. A narrative\nlike “Software developer turned data engineer with a penchant for designing efficient data\npipelines…” can set the stage, providing context to your subsequent listings.\nTransitioning to data engineering from an adjacent role is not just about acquiring new skills but\nalso about reframing and leveraging your past experiences. A tailored resume, focused on\nbridging experiences, can be instrumental in ensuring that your professional journey is viewed\nnot as a shift, but as a strategic evolution towards data engineering."},{"page":11,"text":"For Those New to Data Engineering\nIf you have already made the leap into a data engineer role, but have limited data engineering\nprofessional experience the challenge lies in showcasing budding expertise and a solid\nfoundation. The right strategy, however, can turn what seems like an empty canvas into a\ncompelling portrait of potential. If you already have significant data engineering experience in a\nprofessional capacity, you can skip this section.\n1. Leading with Education:\nIf your education is directly aligned with the data engineering role and your professional\nexperience is limited, leading with education is likely the best option. Start by detailing your\ndegree, emphasizing courses that are most pertinent to data engineering — such as data\nstructures, database management, or big data analytics.\n2. The Power of Projects:\nWhile classroom knowledge is vital, it’s the practical application that often resonates with\nemployers. Highlight capstone projects, thesis work, or any other academic endeavors where\nyou’ve had hands-on data engineering experience. Describe the problem statement, the tools\nand methodologies you employed, challenges encountered, and the solutions or optimizations\nyou proposed. This provides a window into your problem-solving skills and your ability to apply\ntheoretical knowledge.\n3. Internships and Workshops:\nEven if your internships weren’t strictly in data engineering, any exposure to data-centric roles\ncan be leveraged. Detail your roles, tasks, and contributions during these internships, drawing\nparallels to data engineering wherever possible. Similarly, participation in workshops,\nhackathons, or seminars centered around data can showcase your initiative and commitment\nto the field.\n4. Certifications and Continuous Learning:\nThe tech world evolves rapidly, and data engineering is no exception. Showcase any\ncertifications, online courses, or workshops you’ve pursued outside of your formal education.\nThis not only indicates your foundational understanding but also underscores your proactive\napproach to staying updated in the domain."},{"page":12,"text":"5. Crafting a Passionate Narrative:\nYour profile or objective statement should radiate enthusiasm for data engineering. It should\nintertwine your academic achievements with your aspirations. A narrative like “A recent\ncomputer science graduate with a specialization in data structures, eager to apply theoretical\nknowledge to real-world data challenges…” can convey both competence and eagerness.\nFor data engineers, crafting a compelling resume is paramount in an increasingly competitive\nfield. It’s essential to contextualize these skills within the framework of past roles, emphasizing\nmeasurable achievements and the use of recognized industry tools and methodologies. For\nthose transitioning or new to data engineering, a strategic approach highlighting aligned tasks\nfrom previous roles or emphasizing relevant education and projects can make a significant\ndifference. Conversely, pitfalls like lengthy paragraphs, convoluted formats, and excessive\npages can undermine one’s application."}]},{"id":"resume-explaination","title":"RESUME EXPLAINATION","pageCount":5,"pages":[{"page":1,"text":"is promised."},{"page":2,"text":"This is the only resume I would recommend you to follow, I have also created my resume from\nthis one - https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs\nHere are some strategies I followed while creating this:\n• Removed my photograph and personal details.\n• Kept the resume to one page since my experience is less than 4-5 years.\n• Used readable fonts like Arial and Calibri.\n• Eliminated all spelling and grammatical errors.\n• Avoided partitioning the resume for a smoother read.\n• Used bullet points in the work experience section instead of paragraphs.\n• Added relevant keywords based on the job description.\n• My mobile number, email address, LinkedIn, and GitHub are at the top.\n• Used metrics and numbers to quantify the impact of my work.\n• Focused on 4 key sections: Technical Skills, Work Experience, Education, and\nPersonal Projects/Certifications.\nFormatting:\n• Name\n• number, email id, LinkedIn link, GitHub link\nThen -\nOption 1:\n• Profile Summary\n• Professional Experience\n• Skills\n• Education\n• Certifications\nOption 2:\n• Professional Experience\n• Skills\n• Projects\n• Education\n• Certification\nOption 3: (If you have more experience and it is going beyond page 1, then no need to add\npersonal projects)\n• Professional Experience\n• Skills\n• Education\n• Certifications"},{"page":3,"text":"Up-to 4 years’ experience, resume should be of one page only.\nLet’s understand how to design the resume section by section:\nProfile Summary\nIt should give readers an instant insight into who you are as a professional and what you bring to\nthe table (maximum 2-4 lines)\nExample –\nResults-driven Data Engineer with strong expertise in building scalable data pipelines and\nstreamlining real-time and batch processing using Spark, Kafka, Airflow, and BigQuery. Proven\ntrack record of optimizing data workflows, reducing latency, and driving up to 5x improvements\nin processing speed across diverse environments.\nProfessional Experience\nImproved data processing efficiency by 30% through Spark-Hive and Spark-HBase integrations,\nreducing latency in real-time and batch processing scenarios.\n- Create pointers like this – (Use metrics and numbers to quantify your work.)\n- For every important skill there should be one pointer like in this case it is mainly for\nspark, likewise create for databricks, sql, python, kafka and so on\nI will be providing the prompt to create pointers in different pdf, do check that out.\nTechnical Skills\nExample – change them according to your cloud and expertise\nLanguages: Python, SQL\nScheduling: Airflow\nBig Data Technologies: Hadoop, Spark, Hive, Sqoop, PySpark, HBase, Airflow\nCloud Technologies: Google Cloud Platform - BigQuery, Data Fusion, Cloud Composer, Data\nProc, Cloud Storage, Cloud SQL, Pub/Sub, Compute Engine, Cloud Spanner\nDatabases and Tools: Oracle, MySQL, HBase\nPlatforms: Windows, Linux.\nEducation, Certifications are straight forward\nProjects:\nFor projects as well follow the same strategy as Professional Experience. Create pointer\nshowing impact for each skill that you used in the project."},{"page":4,"text":"Pointers to keep in mind while creating resume -\n1. Stick to One Page (Unless You Have 5+ Years of Experience)\nLess is more. Hiring managers spend just a few seconds on each resume — so keep it focused\nand relevant.\n2. Make It Easy to Read\nUse clean formatting, consistent bullet points, proper spacing, and a modern font (like Calibri\nor Helvetica). Avoid clutter.\n3. Aim for a Resume Score Above 80\nUse tools like Resume Worded to check your resume. It helps you identify missing keywords\nand improve structure.\n4. Show the Impact with Numbers\nDon’t just say what you did — show how well you did it. Use metrics like:\n“Improved Kafka ingestion speed by 40%, reducing overall processing time by 25%.”\n5. Use Different Action Verbs\nAvoid repeating words like “Designed” or “Built.” Use variety:\nOptimized, Engineered, Automated, Streamlined, Spearheaded...\nThis keeps your resume dynamic and engaging.\n6. Watch Out for Grammar Errors\nSounds basic, but it's a big deal. Use tools like Grammarly to catch those small but costly\nmistakes.\n7. Use Bullet Points (Not Paragraphs)\nBullets make it easier to scan. Keep each point crisp and focused — ideally 1–2 lines long.\n8. Skip the Fluff\nNo photo. No declaration. No personal details like DOB, gender, or father’s name. It’s outdated\nand irrelevant."},{"page":5,"text":"9. Include Only the Key Sections\nYour resume should include:\n• Profile Summary (optional, but great if you have room)\n• Experience\n• Technical Skills\n• Education\n• Certifications (if any)\n10. Tailor It for Each Job\nDon’t use a one-size-fits-all resume. Read the job description, then adjust your resume to\nhighlight what that company is looking for.\n11. Have Role-Specific Resumes Ready\nIf you’re applying for different types of roles (like Data Engineer vs. Analyst), make separate\nresumes for each. Highlight the right tools and projects for that role"}]},{"id":"websites-for-resumes","title":"WEBSITES FOR RESUMEs","pageCount":1,"pages":[{"page":1,"text":"9 Websites to make your resume better and to check your ATS Score\n1. JobScan - https://www.jobscan.co/\n2. Resumeworded - https://resumeworded.com/\n3. Kickresume - https://lnkd.in/dZxmaKPb\n4. Beamjobs- https://www.beamjobs.com/\n5. Overleaf - https://www.overleaf.com/\n6. Wonsulting - https://lnkd.in/d_wvDvXE\n7. Zety - https://zety.com/\n8. Teal - www.tealhq.com\n9. Rezi - www.rezi.ai\n10. Nodeflair: https://nodeflair.com/resume-checker\n11. ResumeGo: https://www.resumego.net/resume-checker/"}]}],"templates":[{"id":"template-1","title":"TEMPLATE 1 (ATS Structure)","pageCount":1,"pages":[{"page":1,"text":"youremail@gmail.com | +91-000000000 | https://www.yourlinkedinprofilelink.com\n\nEXPERIENCE\n\nData Engineer | Company Name | India | December 2021 – Present\n\n\t•\tDesigned and implemented a comprehensive data pipeline integrating diverse data sources and leveraging technologies such as Apache Spark, Hive, Kafka, MySQL, HBase.\n\t•\tImproved data processing efficiency by 30% through Spark-Hive and Spark-HBase integrations, reducing latency in real-time and batch processing scenarios.\n\t•\tAutomated data transfers using Sqoop and Airflow, resulting in a 2x reduction in data transfer time between Mysql and Hive.\n\t•\tDeveloped Spark Streaming applications to enforce fraud detection rules, reducing false positives by 15% and enhancing the system's accuracy.\n\t•\tAchieved a 40% increase in Kafka data ingestion speed, optimizing the streaming pipeline, and reducing overall processing time by 25% across various data pipeline components.\n\t•\tLed performance tuning initiatives that optimized queries to yield a 5x improvement in data processing speed.\n\t•\tAchieved and maintained an impressive 99.8% data pipeline up-time by leveraging Spark and Python to ingest streaming and transactional data from 8 primary sources; ensured seamless data flow and minimized disruptions\nData Engineer | Company Name | India | December 2021 – Present\n\n\t•\tUsed Airflow to build ETL solutions that helped improve conversion rates by 16%\n\t•\tOrchestrated the development and continuous maintenance of a robust data pipeline, leveraging Google BigQuery, Google Cloud Storage, and Python to ingest and transform data from 5-6 disparate sources; achieved a 30% reduction in data ingestion time and enhanced data integrity.\n\t•\tCommunicated with business departments to understand needs and requests to build 20+ data pipelines for analyzing technical issues.\n\t•\tLed the migration from Oracle and SQL to BigQuery resulting in an annual cost savings of $678,000 and an increase in performance of 14%\n\t•\tDeveloped scalable data pipelines and ETL processes, using Python to process large datasets with a daily volume of 10 TB and improving ingestion and speed by 67%\n\t•\tAnalysed large datasets with SQL to identify trends and draw insights, resulting in a 29% increase in operational efficiency.\n\t•\tIntegrated Data Proc for Spark job submission, achieving an average data loading speed of 1 GB per minute into BigQuery Data Warehouse. This optimization led to a 10% improvement in overall data loading performance.\n\nTECHNICAL SKILLS \n\nBig Data Technologies: Hadoop, Spark, Hive, Sqoop, PySpark, HBase, Airflow\nCloud Technologies: Google Cloud Platform - BigQuery, Data Fusion, Cloud Composer, Data Proc, Cloud Storage, Cloud SQL, Pub/Sub, Compute Engine, Cloud Spanner\nLanguages: Python, SQL\nDatabases and Tools: Oracle, MySQL, HBase\nScheduling: Airflow\nPlatforms: Windows, Linux.\n\nEDUCATION\n\nEngineering college Name, Bachelor of Technology in Mechanical Engineering, Pune, India | August 2017 – August 2020\nDiploma College Name, Diploma in Mechanical Engineering, Amravati, India | August 2014 - August 2017\n\nCERTIFICATIONS\n\nAssociate Cloud Engineer, Google | September 2023 – September 2026"}]},{"id":"template-2","title":"TEMPLATE 2 (ATS Structure)","pageCount":1,"pages":[{"page":1,"text":"First Last\n+91-0123456789  |  rmishra.connect@gmail.com  |  portfolio  |  github  |  linkedin.com/in/rishabhnmishra/\nPROFILE\nDetail-oriented Data Analyst with Bachelors/Masters in jo bhi and Google certified... (max 2 lines)\nEDUCATION\nVisvesvaraya Technological University\t\t\t\t\t\t\t\t\t     Bangalore, India \nBachelor of Engineering in Mechanical Engineering   \t        \t \t   \t\t   \t\t            2014 – 2018 \n\t•\tAmong the top 5% of the batch\n\t•\tRelevant coursework in [Relevant Subjects: Data Science, ML, etc.]\n\nSKILLS\nTechnical: SQL, Python, Statistics, ETL, Data Visualization, AI Automation, Machine Learning, NLP \nTools: GCP, AWS (S3, Athena, EC2), dbt, Tableau, Power BI, Excel, GA4\nCERTIFICATIONS \n(optional – can combine with above Skills section)\n\t•\tGoogle Data Analytics Specialization – Jan’24 (link)\n\t•\tApplied Data Science with Python Specialization by University of Michigan – Nov’24 (link)\n\nEXPERIENCE\nCompany_NameB\t\t\t\t\t\t\t\t\t\t\t     Bangalore, India\nSenior Data Analyst \t\t\t\t\t\t\t\t\t\t\t  start_dt – Present\n\t•\tDeveloped interactive Power BI dashboard using automated reporting data in GCP, reducing reporting time by 50%.\n\t•\tForged strong stakeholder relationships by driving new initiatives, achieved project goals and annual renewals \n\t•\tShow qualities like problem solving, collaboration, planning, agile, productivity and communication (Max 5-7 points)\nCompany_NameA\t\t\t\t\t\t\t\t\t\t\t     Bangalore, India \nData Analyst\t\t\t\t\t\t\t\t\t\t                     \t   start_dt – end_dt\n\t•\tBuilt multiple predictive models to forecast weekly sales demand, leading to a 10% reduction in inventory costs.\n\t•\tOptimized Tableau dashboards for 10+ products, improving efficiency and cutting turnaround time by 15%. \n\t•\tMentored new teammates and created SOPs to streamline the reporting process. (Max 5-7 points) \nPROJECTS\nProj_NameA\t\t\t\t\t\t\t\t\t\t\t      \t   start_dt – end_dt\n\t•\tWhat and how you solved.\n\t•\tTools/methods/frameworks used \n\t•\tResult/Impact… (Max 3 points) \nMusic Store Database Analysis\t\t\t\t\t\t\t\t\t      \t         04/24 – 05/24\n\t•\tAnalyzed customer behavior and revenue trends using complex SQL queries to optimize sales and marketing.\n\t•\tProvided actionable insights on product performance to drive business decisions. (Max 3 points)\nACHIEVEMENTS\n\t•\tEstablished a 2500+ member community – GitHub \n\t•\t‘ABC Awrad’ for abc outstanding task using abc, achieving 50% reduction in manual work – company/org\n\t•\tRunner-up in xyz_ coding competition among 2000+ participants – xyz_ (Max 3 points)"}]},{"id":"template-3","title":"TEMPLATE 3 (ATS Structure)","pageCount":1,"pages":[{"page":1,"text":"Senior Product Analyst @ Target\nSenior Product Analyst @ Target\nhttps://www.linkedin.com/in/mazher-khan/\nhttps://www.linkedin.com/in/mazher-khan/\n(+91) 79698vh4206 / (+91) 9984kbkdb5\n(+91) 79698vh4206 / (+91) 9984kbkdb5\nabcnlnlnln@gmail.com\nabcnlnlnln@gmail.com\nAn IIT graduate with over 6 years of experience in data science and analytics. I have an experience of working in Retail, \nE-commerce (C2B, B2C) & Healthcare domain. Expert in SQL, Tableau, Python, Excel, Statistics and Machine Learning. Mentoring experience of 2 years and helped 20+ candidates in career guidance\nAn IIT graduate with over 6 years of experience in data science and analytics. I have an experience of working in Retail, \nE-commerce (C2B, B2C) & Healthcare domain. Expert in SQL, Tableau, Python, Excel, Statistics and Machine Learning. Mentoring experience of 2 years and helped 20+ candidates in career guidance\nFIRST LAST\nFIRST LAST\nProfessional Summary\nProfessional Summary\n\nIndian Institute of Technology (BHU), B. Tech and M. Tech (Dual Degree) \t\t\t\t2013-2018\nGraduated with a GPA of 8.3/10, ranked 2nd in the course\n\t•\tIndian Institute of Technology (BHU), B. Tech and M. Tech (Dual Degree) \t\t\t\t2013-2018\nGraduated with a GPA of 8.3/10, ranked 2nd in the course\nEducation\nEducation\nSenior Product Analyst, Target – Bengaluru, India (Hybrid)\t\t\t\t\t       Jul’23 – Present\n\n\t•\tEvaluated import shipment performance by constructing a dashboard tracking On-Time Ship metrics across various levels: vendor, division, department, and brand. This initiative resulted in a 10% reduction in lead times and a 7% increase in On-Time Delivery (OTD) rates, thereby enhancing customer satisfaction and reducing inventory holding costs.\n\t•\tCreated a comprehensive dashboard of the Owned Brands' sourcing order lifecycle by merging Commit, Purchase Order, Inspection, and Shipment data. This initiative flags potential order delays and reasons from vendors, enabling visibility into item production milestones and leading to reduced order fulfilment cycle times and enhanced vendor performance.\n\t•\tDeveloped a dashboard providing visibility into factory information across different stages, including Negotiations (PCN), Factorial, Inspection, and Shipment. This initiative ensures compliance with regulatory standards, reduces defects, and improves product quality.\n\t•\tParticipated in an Ideation & advanced to the final round by proposing ideas for enhancing the current Vendor Selection \n\nSenior Product Analyst, OLX Autos - Gurgaon, India (Hybrid) \t\t\t\t\t   Mar’22 – June’23\n\n\t•\tIn the C2B business of OLX autos, handled full ownership from designing, deploying, defining, and monitoring funnel KPIs to track performance and give insights for roadmap decisions by building Tableau/Clever tap Dashboards for different markets & business verticals; RCAs to identify reasons for unusual metrics drop. \n\t•\tImplemented ETL processes for C2B user data, resulting in a more streamlined & efficient data pipeline.\n\t•\tReduced avg. inspection time of second handcars (5%-20%) and inspectors’ efficiency up to 10% based on released new/ changed UI features; by collaborating with different teams & crunching data to produce key insights for PMs.\n\t•\tReduced the team efforts by 30% by standardizing the existing process in C2B seller business.\n\t•\tImproved the dealers’ journey by (8%-15%) and leading to additional 2,000 procurement of cars by creating the survey APIs & analyzing the pain points of customers in selling/buying the cars.\n\t•\tConducted various statistical A/B Experiments in different geographies, build hypotheses, and provided recommendations.\n\t•\tLead the data tribe by collaborating with different teams globally for alignment on 96 KPIs of dealer and C2B business.\n\t•\tAnalyzed Clickstream data to identify user behavior patterns and optimize user experience for secondhand cars by 10%\n\nSenior Business Analyst, Axtria - Noida, India\t\t\t\t\t\t\t     Apr'21 – Feb’22\n\n• \tOwned end-to-end clients’ deliveries of different reports or ad-hoc analysis for US pharma markets by working with multiple stakeholders; achieving target revenues ($750M) and increasing new patients by 1.75x\n• \tUtilized Google Analytics to track and identify trends in user engagement & retention, 20% rise in conversions.\n• \tVolunteered for additional responsibilities, including mentoring new hires and process automation etc.\n• \tAnalyzed structured and unstructured data, storyboarded, and presented the analysis to clients\n• \tAssessed the effectiveness and accuracy of new data sources and data-gathering techniques\n\nAssociate, Axtria - Noida, India\t\t\t\t\t\t\t\t\t        Apr’19-Mar’21\n\n• \tBuilt and updated dashboards on Tableau to drive actionable insights and self-service for stakeholders\n•     Built Market Mix models using advanced statistical methods to estimate ROI of promotions\n• \tReduced the errors to zero by building a well-structured process to ensure data quality and process documentation\n• \tIncreased the tasks’ efficiency by 200% by identifying opportunities for automation of repeated tasks\n\nAnalyst, Axtria - Noida, India\t\t\t\t\t\t\t\t\t      Jul’18 – Mar’19\n\n• \tMonitored performance of all key growth metrics on a daily/weekly basis and presented to client periodically\n• \tDeveloped Excel standardized reporting templates, resulting in efficient data collection and processing by 10x\n• \tCreation and maintenance of business-related documents (SOP, BRD, Checklist, Data Management, etc.)\nSenior Product Analyst, Target – Bengaluru, India (Hybrid)\t\t\t\t\t       Jul’23 – Present\n\n\t•\tEvaluated import shipment performance by constructing a dashboard tracking On-Time Ship metrics across various levels: vendor, division, department, and brand. This initiative resulted in a 10% reduction in lead times and a 7% increase in On-Time Delivery (OTD) rates, thereby enhancing customer satisfaction and reducing inventory holding costs.\n\t•\tCreated a comprehensive dashboard of the Owned Brands' sourcing order lifecycle by merging Commit, Purchase Order, Inspection, and Shipment data. This initiative flags potential order delays and reasons from vendors, enabling visibility into item production milestones and leading to reduced order fulfilment cycle times and enhanced vendor performance.\n\t•\tDeveloped a dashboard providing visibility into factory information across different stages, including Negotiations (PCN), Factorial, Inspection, and Shipment. This initiative ensures compliance with regulatory standards, reduces defects, and improves product quality.\n\t•\tParticipated in an Ideation & advanced to the final round by proposing ideas for enhancing the current Vendor Selection \n\nSenior Product Analyst, OLX Autos - Gurgaon, India (Hybrid) \t\t\t\t\t   Mar’22 – June’23\n\n\t•\tIn the C2B business of OLX autos, handled full ownership from designing, deploying, defining, and monitoring funnel KPIs to track performance and give insights for roadmap decisions by building Tableau/Clever tap Dashboards for different markets & business verticals; RCAs to identify reasons for unusual metrics drop. \n\t•\tImplemented ETL processes for C2B user data, resulting in a more streamlined & efficient data pipeline.\n\t•\tReduced avg. inspection time of second handcars (5%-20%) and inspectors’ efficiency up to 10% based on released new/ changed UI features; by collaborating with different teams & crunching data to produce key insights for PMs.\n\t•\tReduced the team efforts by 30% by standardizing the existing process in C2B seller business.\n\t•\tImproved the dealers’ journey by (8%-15%) and leading to additional 2,000 procurement of cars by creating the survey APIs & analyzing the pain points of customers in selling/buying the cars.\n\t•\tConducted various statistical A/B Experiments in different geographies, build hypotheses, and provided recommendations.\n\t•\tLead the data tribe by collaborating with different teams globally for alignment on 96 KPIs of dealer and C2B business.\n\t•\tAnalyzed Clickstream data to identify user behavior patterns and optimize user experience for secondhand cars by 10%\n\nSenior Business Analyst, Axtria - Noida, India\t\t\t\t\t\t\t     Apr'21 – Feb’22\n\n• \tOwned end-to-end clients’ deliveries of different reports or ad-hoc analysis for US pharma markets by working with multiple stakeholders; achieving target revenues ($750M) and increasing new patients by 1.75x\n• \tUtilized Google Analytics to track and identify trends in user engagement & retention, 20% rise in conversions.\n• \tVolunteered for additional responsibilities, including mentoring new hires and process automation etc.\n• \tAnalyzed structured and unstructured data, storyboarded, and presented the analysis to clients\n• \tAssessed the effectiveness and accuracy of new data sources and data-gathering techniques\n\nAssociate, Axtria - Noida, India\t\t\t\t\t\t\t\t\t        Apr’19-Mar’21\n\n• \tBuilt and updated dashboards on Tableau to drive actionable insights and self-service for stakeholders\n•     Built Market Mix models using advanced statistical methods to estimate ROI of promotions\n• \tReduced the errors to zero by building a well-structured process to ensure data quality and process documentation\n• \tIncreased the tasks’ efficiency by 200% by identifying opportunities for automation of repeated tasks\n\nAnalyst, Axtria - Noida, India\t\t\t\t\t\t\t\t\t      Jul’18 – Mar’19\n\n• \tMonitored performance of all key growth metrics on a daily/weekly basis and presented to client periodically\n• \tDeveloped Excel standardized reporting templates, resulting in efficient data collection and processing by 10x\n• \tCreation and maintenance of business-related documents (SOP, BRD, Checklist, Data Management, etc.)\nWork Experience\nWork Experience\nData Analysis Tools & Languages: SQL, Tableau, Python, Advanced Excel, JIRA, Clever tap, Postgre, Jenkins, Github\n\t•\tSpecialties: Data Analytics, Business Intelligence, Reporting, Automation, A/B testing, Hypothesis Building and Validation,\nFunnel Optimization, Web Analytics, Market Mix Modelling, Project Management, Documentation, Communication,\nProblem-solving, Critical thinking, Logical Reasoning, Decision Making\n\t•\tDatasets: Click stream data, Promotional, Car data, IQVIA/SHS (claims), Healthcare data\n\t•\tCourse Work: Machine learning (supervised & unsupervised), Data Mining, Data Visualization, Clustering & Classification,\n\t•\tDatabases, Predictive analytics, Linear/Logistic Regression, Neural Networks, and Statistical Modelling\n\t•\tCloud Platforms: Teradata, Snowflake, Redshift\n\n\t•\tData Analysis Tools & Languages: SQL, Tableau, Python, Advanced Excel, JIRA, Clever tap, Postgre, Jenkins, Github\n\t•\tSpecialties: Data Analytics, Business Intelligence, Reporting, Automation, A/B testing, Hypothesis Building and Validation,\nFunnel Optimization, Web Analytics, Market Mix Modelling, Project Management, Documentation, Communication,\nProblem-solving, Critical thinking, Logical Reasoning, Decision Making\n\t•\tDatasets: Click stream data, Promotional, Car data, IQVIA/SHS (claims), Healthcare data\n\t•\tCourse Work: Machine learning (supervised & unsupervised), Data Mining, Data Visualization, Clustering & Classification,\n\t•\tDatabases, Predictive analytics, Linear/Logistic Regression, Neural Networks, and Statistical Modelling\n\t•\tCloud Platforms: Teradata, Snowflake, Redshift\n\nSenior Product Analyst @ Target\nSenior Product Analyst @ Target\nhttps://www.linkedin.com/in/mazher-khan/\nhttps://www.linkedin.com/in/mazher-khan/\n(+91) 79698vh4206 / (+91) 9984kbkdb5\n\n(+91) 79698vh4206 / (+91) 9984kbkdb5\n\nabcnlnlnln@gmail.com\n\nabcnlnlnln@gmail.com\n\n\t•\tBuilt a professional network of 15,000+ followers on LinkedIn and 3,200+ on YouTube, showcasing online presence & industry influence.\n\t•\tMentored over 20+ candidates on Top Mate, Conducted 30+ interviews, Top rated (5%) in Data Category\n\t•\tAwarded “Bravo” twice (4 received out of 2,000 associates) for exemplary contributions across the Decision Science vertical.\n\t•\tSupported Oncology Brand since inception for commercializing the drug in achieving sales goal of ~$220M and played a\ncrucial role in in multiple extensions of the project; received appreciation from India head and CEO.\n\t•\tRanked 2nd in the engineering course (B.Tech and MTech); Merit-cum-Means & IBGAA (Top 1%) Scholarship holder.\n\t•\tHonored by Former Coal Minister twice for topping the state boards and being gold medalist for consecutive 4 years.\n\t•\tBuilt a professional network of 15,000+ followers on LinkedIn and 3,200+ on YouTube, showcasing online presence & industry influence.\n\t•\tMentored over 20+ candidates on Top Mate, Conducted 30+ interviews, Top rated (5%) in Data Category\n\t•\tAwarded “Bravo” twice (4 received out of 2,000 associates) for exemplary contributions across the Decision Science vertical.\n\t•\tSupported Oncology Brand since inception for commercializing the drug in achieving sales goal of ~$220M and played a\ncrucial role in in multiple extensions of the project; received appreciation from India head and CEO.\n\t•\tRanked 2nd in the engineering course (B.Tech and MTech); Merit-cum-Means & IBGAA (Top 1%) Scholarship holder.\n\t•\tHonored by Former Coal Minister twice for topping the state boards and being gold medalist for consecutive 4 years.\nSkills\nSkills\nFIRST LAST\nFIRST LAST\nKey Achievements\nKey Achievements"}]},{"id":"template-4","title":"TEMPLATE 4 (ATS Structure)","pageCount":1,"pages":[{"page":1,"text":"FIRST LAST\n 914XXXXXXX  shakraXXXXXX@gmail.com     linkedin.com/in/shakra-shamim/\n\nTechnical Skills\n\nLanguages and DataBases: Python, Pandas, Numpy, SQL, MySQL, Hive SQL\nVisualization Tools: Tableau, Power BI\nOther Skills: Advanced Excel, Business Analysis, Data Analysis, Customer Acquisition\nExperience/Projects\n\nABC Company\t       January 2023 – Present\nData Analyst\t  Bengaluru, India\n\t•\tStrategized and analyzed market trends for over 50 diverse brands, successfully leading to a substantial increase in GMV by 35 CR through targeted initiatives and data insights.\n\t•\tConducted in-depth inventory analysis, utilizing advanced Excel techniques, which resulted in a notable 12% revenue growth by optimizing stock levels and minimizing overstock.\n\t•\tEffectively reduced product return rates by 23% for key brands like “Abc” and “def”, by identifying and addressing major factors contributing to returns through detailed data analysis.\n\t•\tDeveloped and implemented sophisticated customer segmentation strategies using SQL & Excel, markedly accelerating stock clearance rates and enhancing sales efficiency for brands including “ghi” and “jkl”.\n\t•\tInnovated and automated critical performance tracking dashboards using Python, substantially improving reporting processes and aiding a 17% increase in revenue through strategic inventory management insights.\n\t•\tPerformed optimal TD discount analysis for both regular (BAU) and event days, significantly enhancing inventory liquidation across various brands, leading to a 27% increase in overall inventory movement.\nPQR Company\t        July 2022 – December 2022\nData Analyst\t  Bengaluru, India\n\t•\tEnhanced the effectiveness and reach of various political and product ad campaigns, leveraging SQL and Excel for data analysis, directly leading to a significant 9% boost in campaign ROI and revenue growth.\n\t•\tStreamlined and optimized SQL query operations, successfully reducing processing times by over 50%, thus enhancing overall database efficiency and response times for business-critical operations.\n\t•\tPlayed a pivotal role in managing and fine-tuning advertising campaigns across several major platforms (Appnexus, Trader Desk, Google DBM), directly contributing to increased campaign ROI and efficiency.\n\t•\tUsed statistical analysis and predictive modeling in ad targeting, segmentation to enhance campaign precision.\nDEF Company\t        October 2021 – July 2022\nAnalyst\t   Kolkata, India\n\t•\tUtilized SQL, advanced Excel, and Python for data processing and analysis, successfully deploying a quality project for clients, focusing on efficiency and accuracy in data handling.\n\t•\tAnalyzed, reviewed, and revised programs to increase operating efficiency by up to 30%, significantly enhancing system performance and user satisfaction.\n\t•\tEmployed Advanced Excel functions (VLOOKUP, Pivot Tables) for in-depth data analysis and report creation,\nreducing manual work by 2 hours and increasing workflow efficiency.\nPersonal Projects/Awards & Achievements\n\nMaple Hardware: Interactive Tableau Dashboard | Tableau, Data Modelling and Cleaning                               April 2022 - May 2022\n\t•\tDeveloped an interactive Tableau dashboard for Brunox Electronics, enhancing strategic decision-making with dynamic visualizations that reduced data trend identification time by 40% and improved decision accuracy by 30%.\n\t•\tStreamlined data modeling and cleaning processes, reducing preparation time by 25% and boosting data accuracy by 15%.\n\n  Education\n\nRanchi University\t        Aug 2018 – Sep 2021\nBachelor of Science in Information Technology\t  Ranchi, Jharkhand"}]},{"id":"template-5","title":"TEMPLATE 5 (ATS Structure)","pageCount":1,"pages":[{"page":1,"text":"https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"}]},{"id":"template-6","title":"TEMPLATE 6","pageCount":2,"pages":[{"page":1,"text":"Ashish Pratap Singh\nxxx@gmail.com | XXX-XXX-XXX\ngithub.com/ashishps1 | linkedin.com/in/ashishps1\nSkills\nLanguages: C/C++, Java, Python, JavaScript, TypeScript, SQL\nTechnologies & Tools: AWS, EC2, DynamoDB, S3, SQS, Lambda, Athena, Elasticsearch, Spark, Hive, Presto, Kuber-\nnetes, Docker, Splunk, Kafka, Spring, Angular, ReactJS\nWork Experience\nAdobe, Bangalore Mar 2021 - Present\nComputer Scientist\n• Led the migration of Hive and Presto jobs from Qubole to AWS EMR, enhancing availability and significantly reducing\noperational costs.\n• Reduced the cost involved in running custom reports service by more than 80% by devising an automated system that\nidentified and disabled reports with no usage or empty data.\n• Led a cost-saving initiative by identifying unused AWS resources and establishing S3 bucket expiration policies, leading\nto an annual cost reduction exceeding $50,000 in AWS expenditures.\n• AWS, EC2, S3, EMR, Hive, Presto, Qubole, Kafka, Druid, Zookeeper, MySQL, Kubernetes, Docker, Bazel\nAmazon, Bangalore Sept 2019 - Mar 2021\nSoftware Development Engineer\n• Worked on migrating ML workflows to Native AWS, enabling automated scalability based on workload demands and\nimproving the logging and troubleshooting capabilities.\n• Developed a customized batch workflow plugin for an external team to help them save upto $6MM in human labelling\ncost for their ML experiments. This was achieved by auto labelling high confidence records using our ML models.\n• Java, Python, TypeScript, AWS Step Functions, AWS Batch, Lambda, S3, DynamoDB, EC2, SQS, SNS, AWS CDK,\nAWS Athena, Elastic Search, LightGBM, TensorFlow\nMorgan Stanley, Bangalore Aug 2017 - Aug 2019\nTechnology Assosciate\n• Built a visualization tool to group contextually related infrastructure alerts (issues) to reduce the Mean Time to Resolu-\ntion. Modeled the infrastructure dependencies as a graph problem and used graph algorithms like BFS, Union-Find to\nshow the visualization and identify the root cause for a bunch of alerts.\n• Developed a Machine Learning powered solution to predict the likelihood of a production deployment resulting in an\nemergency reversion.\n• Python, Flask, ReactJS, Redux, Angular, d3, Kafka, DB2, scikit-learn\nEducation\nBITS Hyderabad Aug 2013 - Jun 2017\nB.E. in Computer Science and Engineering CGPA: 7.96/10\nRelevant Coursework: Object Oriented Programming, Databases, Discrete Maths, Data Structures and Algorithms, Oper-\nating Systems, Computer Networks, Machine Learning, Data Mining, Advance Data Structures and Algorithms, Information\nRetrieval, Image Processing\nProject Work\n• Word Lookup Dictionary (2015): Developed a desktop software for online lookup of English words. Implemented\nefficient search of valid words using Trie data structure. Implemented spelling correction and auto-suggestion using\nedit distance algorithm. Used web scraping to get the data for online lookup. Python, BeautifulSoup.\n• Alternative-Routes in Road Networks (2016): Applied Dijkstra’s shortest path algorithm to find the route which takes\nthe shortest time to travel from source to destination in a given road network with randomly generated traffic. Imple-\nmented methods to avoid collisions between vehicles by dynamically changing their speeds. Used C++ and OpenGL\nlibrary for simulation. C++, OpenGL\n• Clustering SSH Attacks (2016): Applied KMeans clustering algorithm to segregate different kind of attacks during a\nSecure Shell (SSH) session by making use of network packet files(pcap). It involved finding the best value of K and\ngrouping the similar files on the basis of cluster assignments. Java, WEKA"},{"page":2,"text":"Awards and Certificates\n• Mentor at Scaler Academy: Helping students and working professionals to get better at problem solving, coding and\nsystem design\n• Data Engineering Nanodegree on Udacity\n• Machine Learning and Deep Learning Specialization on Coursera"}]}]}
+{
+  "guides": [
+    {
+      "id": "prompt-to-create-pointers",
+      "title": "PROMPT TO CREATE POINTERS",
+      "category": "Resumes & Guides",
+      "kind": "resume-guide",
+      "pageCount": 1,
+      "sectionCount": 1,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/PROMPT TO CREATE POINTERS.pdf",
+        "pageCount": 1,
+        "extraction": "pdf-geometry",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "PROMPT TO CREATE POINTERS",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "ChatGPT prompt to create pointers for your experience section, project section."
+            },
+            {
+              "kind": "paragraph",
+              "text": "I want to create resume bullet points using the following format based on my project"
+            },
+            {
+              "kind": "subheading",
+              "text": "experience"
+            },
+            {
+              "kind": "subheading",
+              "text": "Tool Used"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Quantifiable Impact (not just % - can include data volume, time saved, frequency,"
+            },
+            {
+              "kind": "subheading",
+              "text": "automation count, etc.)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Impact Made (what value it created - e.g., improved performance, reduced latency,"
+            },
+            {
+              "kind": "subheading",
+              "text": "enabled real-time analytics, etc.)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Please use this structure to generate action-oriented bullet points for my experience"
+            },
+            {
+              "kind": "subheading",
+              "text": "section, just like the example below"
+            },
+            {
+              "kind": "subheading",
+              "text": "Example I like"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Improved data processing efficiency by 30% through Spark-Hive and Spark-HBase integrations, reducing latency in real-time and batch processing scenarios."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Do, consider my project as well, provide your project brief here = explain in 5-6 lines what your project is."
+            },
+            {
+              "kind": "paragraph",
+              "text": "and Tools you want to get points for = example - databricks/adf/sql/python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resume-de-theory",
+      "title": "RESUME DE THEORY",
+      "category": "Resumes & Guides",
+      "kind": "resume-guide",
+      "pageCount": 12,
+      "sectionCount": 1,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME DE THEORY.pdf",
+        "pageCount": 12,
+        "extraction": "pdf-geometry",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "DATA ENGINEERING – RESUME",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "subheading",
+              "text": "Structuring Your Resume"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Before diving into the content of a resume, it’s essential to understand the structure of a compelling data engineering resume. Recruiters and hiring managers spend seconds, not minutes reviewing resumes, so it must be clear, and immediately highlight that you have the right skills for the role. Generally, you’d incorporate the following sections:"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Contact Information",
+                "Profile Summary",
+                "Professional Experience",
+                "Skills",
+                "Education",
+                "Certifications Ensure your name stands out, followed by a crisp, impactful profile summary that sets the stage. Professional experience and skills usually form the heart of your resume, shedding light on your technical acumen and hands-on experiences. If you are just entering or relatively new to the data engineering space, use your summary to tie your past experience to a data engineering role. If you are experienced in space, use the summary to highlight your vast experience."
+              ]
+            },
+            {
+              "kind": "subheading",
+              "text": "Crafting a Cohesive Narrative"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Your resume should emphasize one clear message: “I am a proficient data engineer.” While it’s tempting to show a multifaceted image, clarity of expertise and focus is the key. Even if you’ve dabbled in roles like data analysis or software engineering, when applying for a data engineering role always adjust your resume to tie them back to a core data engineering perspective. When detailing projects or roles, underscore aspects that align with data engineering, such as setting up data pipelines, ensuring data quality, or optimizing storage solutions."
+            },
+            {
+              "kind": "subheading",
+              "text": "Highlighting Key Data Engineering Skills"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Regardless of previous titles, make your expertise in data engineering evident. Prioritize tasks that align with this role and integrate industry-specific terms. It’s essential to quantify achievements. Statements like “Optimized data pipeline efficiency by 25% using Apache Spark” hold weight. List out tools, platforms, and methodologies pertinent to data engineering, such as Airflow, Spark, or Kafka. Structuring Your Resume A well-structured resume not only communicates the breadth and depth of your experience but also facilitates the reader’s comprehension of your professional journey. Each section of the resume should be meticulously curated to underscore the facets of your expertise. When"
+            },
+            {
+              "kind": "subheading",
+              "text": "crafting the structure, consider the following key sections"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Contact Information: This fundamental section is the gateway for potential employers to reach out to you. Position it at the top, ensuring clarity. Your name should be the most prominent element, followed by your phone number, a professional email address, and links to any pertinent online profiles, such as LinkedIn or GitHub. Optionally you may wish to include your city and state, which can be relevant for roles with location-specific requirements.",
+                "Professional Summary: A strategic summary acts as the lens through which the rest of your resume is viewed. Tailor it to encapsulate your cumulative experience, core competencies, and your unique value proposition in relation to data engineering. It should give readers an instant insight into who you are as a professional and what you bring to the table.",
+                "Professional Experience: This section is the keystone of your resume, offering a deep dive into your work journey. List your roles in reverse chronological order. For each position, provide the company’s name, your tenure and succinct bullet points detailing your responsibilities and achievements.We will dive into these bullets more in a moment. Emphasize projects, tools, and methodologies that are particularly relevant to data engineering. For roles that may not be directly related, extract and focus on tasks or projects that had elements of data handling or optimization.",
+                "Skills: This is where you present a catalog of your technical and soft competencies. Rather than a plain list, consider categorizing them: for instance, “Data Processing Tools”, “Database Systems”, and “Programming Languages”. By segmenting your skills, you make it easier for hiring managers to quickly identify areas of relevance.",
+                "Education and Certifications: Academic credentials and professional certifications fortify your resume by vouching for your foundational knowledge and specialized expertise. List degrees, with majors or specializations, from the most recent to the oldest. Under a separate sub-heading, enumerate certifications that resonate with data engineering, giving details about the certifying authority and the date of attainment.",
+                "Additional Sections: Depending on your experiences, you may want to incorporate other sections like “Publications,” “Conferences,” or “Projects.” For instance, if you’ve undertaken significant data engineering projects outside of formal employment — perhaps during your academic tenure or as freelance assignments — dedicate a section to detail these, underscoring challenges tackled, methodologies employed, and the outcomes. The structure of your resume should facilitate a logical flow, guiding the reader through the various stages of your professional evolution, while consistently emphasizing your proficiency and passion for data engineering. Crafting a Cohesive Narrative In an era characterized by multifaceted roles and diverse technological responsibilities, professionals often wear many hats, acquiring a myriad of skills across various domains. While this versatility is an asset, when targeting a specific role like data engineering, it’s vital to frame your narrative with pinpointed clarity. A diluted or ambiguous narrative might make you seem more like a jack-of-all-trades and less of the data engineering specialist that organizations desire. I have seen many resumes attempt to demonstrate data science skills, software engineering skills and data engineers skills, leading to a fuzzy narrative, and ultimately being overshadowed by other applicants with a more clear data engineering focus. Centering Your Story on Data Engineering: Regardless of your prior titles or roles, the spotlight should be on experiences, projects, and skills that resonate with data engineering. Did you undertake data migration while working as a software developer? Or maybe you designed a data architecture solution in a project management role? Highlight these instances prominently. Your goal is to extract and magnify all elements of your journey that align with the domain of data engineering. Balancing Breadth with Depth: While it’s essential to showcase the range of your experiences, delving deep into the intricacies of your most pertinent data engineering projects can set you apart. Instead of listing ten tools you’ve dabbled in, perhaps focus on the five with which you’ve achieved significant milestones or resolved complex challenges. Even better, if you are applying to a role that you consider your first choice, adjust your resume to tailor to the tools and systems that they use. Avoiding Role Confusion: If your experience spans across roles like data analyst, data scientist, or software engineer, it’s crucial to demarcate the boundaries. For example, while data analysis involves extracting insights from data, data engineering is about building robust, scalable infrastructure to store, process, and manage that data. By drawing clear lines between these roles in your narrative, you reaffirm your understanding of the data engineering landscape and its unique demands. Strategic Use of Keywords: While tailoring your resume, remain cognizant of industry-specific terminologies and buzzwords. Using recognized data engineering terminologies not only showcases your familiarity with the domain but also ensures that your resume passes through Applicant Tracking Systems (ATS), which often scans for such keywords. A great way to find these keywords, is review multiple job descriptions in depth, and pull out common keywords and themes. Data Modeling, ETL, and Spark will likely be at the top of your list. Highlighting Continuous Learning: The world of data engineering is dynamic, with evolving tools, best practices, and methodologies. Thus, your commitment to continuous learning, be it through certifications, workshops, or courses, becomes an integral part of your narrative. It signals to potential employers your proactive approach towards staying updated and relevant. You can use learning and side projects to augment your skillsets. For example if you have deep SQL experience, but lack experience with spark, consider a data bricks certification and building a spark side project. This will not hold as much weight as using Spark in a full time role, however it may give you the edge you need to land a hiring management interview where you can communicate your other strengths. In essence, the narrative you craft should unambiguously echo the message, “I am a strong data engineer.” By meticulously curating your experiences and aligning them with the core tenets of data engineering, you not only fortify your candidacy but also assure prospective employers of your specialized expertise. Highlighting Key Data Engineering Skills The art of spotlighting skills on a resume, especially for a data engineer, goes far beyond enumerating tools and technologies. It requires a fusion of strategy and storytelling, positioning each skill within the narrative of your professional journey and emphasizing its relevance to the role you’re vying for. Contextualizing Skills: When you present a skill, it shouldn’t hang in isolation; it needs a backdrop. This backdrop is the context — where did you apply it? What challenges did it help you overcome? How did it contribute to the broader goals of the project or organization? For instance, instead of merely listing “Kafka” as a skill, you could mention how you implemented Kafka in a large-scale data migration project, ensuring seamless implementation with sub second latency. Zeroing in on Core Competencies: In the vast realm of data management and processing, it’s crucial to cherry-pick skills that resonate most with the data engineering role. Highlighting your adeptness at ETL processes showcases your capability to extract, transform, and load data — central to any data engineering task. Similarly, emphasizing your hands-on experience with industry-standard tools like Kafka, Spark, or Airflow not only validates your technical prowess but also underscores your familiarity with the tools that power modern data infrastructures. Spend some time reviewing open roles in order to frame a picture of the skills the market is looking for, then adjust your resume to show how you can offer said skills. Quantification: The Game-Changer: Quantifying your achievements offers a dual advantage. First, it provides a tangible measure of your impact, offering a concrete perspective to hiring managers. Second, it naturally lends itself to storytelling. Instead of a bland statement like “Experienced with Apache Spark”, a quantified statement such as “Leveraged Apache Spark to optimize data processing workflows, achieving a 30% boost in processing speed” paints a vivid picture. It tells the reader about your problem-solving capabilities, your hands-on approach, and the tangible benefits you bring to the table. Marrying Breadth with Depth: While it’s essential to showcase a broad spectrum of skills, diving deep into certain pivotal areas can set you apart. For instance, if you’ve delved deep into data warehousing methodologies, discuss specific architectures you’ve worked with, challenges you’ve navigated, or innovative solutions you’ve devised. In essence, skill representation for a data engineer is a blend of precision, context, and impact. By strategically spotlighting your skills, you not only highlight your technical acumen but also weave a compelling story of how you’ve harnessed those skills to drive results, making your resume stand out in a sea of generics. The bullets under the “Professional Experience” section of a data engineer’s resume are critical to conveying competence, achievements, and value. Here’s a concise guide to writing effective bullets: 1. Start with Action Verbs:",
+                "Begin each bullet with a strong action verb to convey your direct impact. For data engineers, verbs like “Developed,” “Optimized,” “Implemented,” and “Architected” can be powerful starters. 2. Quantify Achievements:",
+                "Numbers provide context and magnitude. Instead of “Improved data processing speeds,” write “Boosted data processing speeds by 35% by optimizing Spark configurations.” 3. Highlight Relevant Tools/Technologies:",
+                "Mention specific tools, platforms, or languages you utilized to achieve a task, e.g., “Designed a real-time data pipeline using Kafka and Apache Beam to stream 2TB of data daily.” 4. Address Challenges & Solutions:",
+                "Showcase problems you’ve tackled. “Addressed data inconsistencies by implementing advanced data validation techniques, ensuring 99.9% data accuracy.” 5. Be Concise and Clear:",
+                "Eliminate fluff. Each bullet should be impactful and to the point. Avoid vague statements. 6. Align with Job Posting:",
+                "Tailor bullets to mirror the requirements and language in the job description, highlighting experiences that best match the prospective role. 7. Show Progression and Impact:",
+                "If you’ve been promoted or took on increased responsibilities, make it evident. “Elevated to lead data engineer role within a year, overseeing a team of 5 and managing end-to-end data operations.” 8. Incorporate Soft Skills:",
+                "Where relevant, integrate soft skills, such as collaboration or problem-solving. “Collaborated with cross-functional teams, streamlining data integration processes to enhance data availability.” 9. Avoid Repetition:",
+                "Ensure each bullet offers unique information. Don’t be redundant in your verbs or achievements. 10. Proofread:",
+                "Ensure there are no grammatical or spelling errors. They can undermine your credibility. Crafting effective bullets requires a mix of specificity, clarity, and relevance. Always keep the reader (hiring manager or recruiter) in mind and structure your bullets to quickly and convincingly convey your value as a data engineer. In the crowded data engineering space, merely listing qualifications and experiences won’t cut it. A standout resume goes beyond just detailing expertise; it weaves together a candidate’s skills, experiences, and achievements into a compelling story that underscores their fit and value to a potential employer. As a data engineering aspirant, it is imperative to craft your resume with precision, ensuring they paint a holistic, consistent, and engaging portrait of your professional journey. These aren’t mere documents but strategic tools that, when employed effectively, can unlock doors to coveted roles and opportunities in the dynamic world of data engineering. Data engineers typically don’t start their career as data engineers. For anyone looking to improve their resume to reflect their recent entry into the data engineering space, or looking to make the leap, it’s important to build and reflect the necessary skills via the appropriate keywords. In addition, there are ways to position past non-data-engineering experience in an optimal manner. In this article we will cover 4 topics: Keyword Optimization With the rise of Applicant Tracking Systems (ATS), embedding relevant keywords is crucial. Extract terms from job descriptions, ensuring they appear organically in your resume. Blend both hard and soft skills; while tools like Apache Kafka matter, so do phrases like “collaborative data infrastructure development.” Resume Pitfalls to Avoid Be sure to avoid long paragraphs: Conciseness is the key. Opt for bullet points that capture achievements and responsibilities. Recruiters and hiring managers have limited time, avoid multiple pages A concise, one page resume, is ideal for most candidates. Ensure only the most pertinent information is present.Avoid Confusing Formats/Colors: A clean, professional layout works best. Avoid excessive colors or intricate designs which can detract from the content. Handling A Transition in Roles If you’re transitioning from a different role, such as software engineering, to data engineering, your approach needs finesse. Focus on tasks that align closely with data engineering. For instance, if you worked on data migration or optimization in a non-data role, these should be front and center. Courses, certifications, or projects undertaken to bridge your knowledge gap can also be pivotal. For Those New to Data Engineering If you’re just beginning your journey, emphasize relevant education, projects, or internships. Showcase any hands-on experience, even if it’s academic. Highlight coursework, capstone projects, or any relevant certifications. Your narrative should underscore your passion and foundational knowledge in the domain. Keyword Optimization As the recruitment landscape becomes increasingly digitized, it’s no longer enough to have a resume that appeals only to human eyes. A significant portion of resumes today are first screened by Applicant Tracking Systems (ATS) before they ever land in front of a hiring manager. These systems rely heavily on keywords to sort and rank applicants. For a data engineer, understanding and integrating the right keywords becomes a potent strategy, not just for visibility but also for emphasizing proficiency. Understanding ATS: At its core, an ATS is designed to filter out resumes that don’t meet certain criteria, allowing recruiters to manage the high volume of applications. The system matches resumes against job descriptions based on keywords. As such, missing out on key terminologies can mean your resume gets overlooked, irrespective of how qualified you might be. Identifying the Right Keywords: To ensure your resume resonates with both ATS and hiring managers, you need to incorporate terms and phrases that are central to the data engineering domain. Start by analyzing job descriptions for positions you’re interested in. Common terms might include “data pipeline”, “ETL processing”, “AWS”, “GCP”, “Azure”, “data modeling”, “Spark”, “data warehousing”, and specific languages or tools like “Python”, “Scala”, “Kafka”, or “Apache Airflow”. The best way to find these keywords is to review a number of job postings to identify the keywords in their requirements section. Balancing Quantity with Quality: While it’s tempting to stuff your resume with as many keywords as possible, it’s essential to prioritize relevance and context. Using a term out of context or mentioning a skill you aren’t proficient in can backfire during interviews. The goal is genuine representation; every keyword on your resume should correlate with an experience or skill you genuinely possess. Keywords Beyond the Skills Section: While the skills section is an obvious place to list key technologies and methodologies, integrating keywords organically throughout your resume adds depth. For instance, in the professional experience section, rather than simply stating, “Developed data pipelines”, you could elaborate with, “Developed robust ETL data pipelines using Apache Spark, leading to a 30% increase in data processing speed.” LinkedIn and Beyond: Your digital presence isn’t limited to your resume. Platforms like LinkedIn play a pivotal role in recruitment. Ensuring keyword consistency across your resume and LinkedIn profile can reinforce your expertise. Moreover, engaging in discussions, publishing posts, or sharing articles related to these keywords can further amplify your visibility and position you as an active participant in the data engineering community. In a world driven by algorithms and digital scans, optimizing your resume with the right keywords is not just strategic but necessary. However, it’s imperative to strike a balance, ensuring that every keyword used paints an authentic picture of your skills and experiences, readying you for the subsequent human interactions in the hiring process. Resume Pitfalls to Avoid I’ve reviewed hundreds of resumes, and I can speak from experience that if your resume is 6 pages long, with 4 paragraphs per role and uses wild colors, Its not going to be reviewed in depth. In my experience there are three sins to avoid if you want to ensure your resume has the best chance of being reviewed. 1. The Peril of Long Paragraphs: In the digital age, with hiring managers sifting through numerous resumes daily, attention spans are limited. Long, dense paragraphs can be daunting and often result in your resume being skimmed, rather than thoroughly read. The solution? Embrace bullets and conciseness. Instead of verbose descriptions, use crisp bullet points that succinctly capture your roles, achievements, and responsibilities. Each bullet should convey a standalone achievement or responsibility, making it easier for the reader to absorb information and discern your contributions. 2. The Multiple Page Dilemma: While it might be tempting to craft an exhaustive multi-page resume detailing every project and role, this can be counterproductive. A stretched resume can dilute the impact of your significant achievements. For most candidates, especially those not in senior executive roles, a one page resume is ideal. The goal is to prioritize and highlight. Focus on experiences and achievements that align most closely with the data engineering role you’re targeting. Remember, every line on your resume should serve a purpose, reinforcing your suitability for the role. 3. Navigating the Format Maze: In an era where personal branding is emphasized, some professionals lean towards over- stylized resumes, thinking they’ll stand out. Using excessive colors or intricate designs can distract from the content and be difficult to read. Additionally, unconventional formats might not always be compatible with Applicant Tracking Systems (ATS), leading to parsing errors. Your best bet is a clean, professional layout with a clear hierarchy and logical flow. If you wish to add a splash of color, use it sparingly, perhaps for headings or separators. Stick to standard fonts like Arial, Calibri, or Times New Roman to ensure readability across devices and platforms. Creating an effective resume is as much about avoiding pitfalls as it is about showcasing achievements. By sidestepping these common errors, you ensure that your resume remains focused, readable, and geared towards making a compelling case for your candidacy in the world of data engineering. Handling A Transition in Roles Here’s a guide to ensure your resume tells a compelling story of your evolution towards a data engineering role. 1. Emphasize Overlapping Tasks and Responsibilities: Often, adjacent roles share responsibilities that dovetail into data engineering. For a software engineer, it could be designing and implementing a database architecture, or for a systems analyst, it might be ensuring the efficient flow and storage of data. If you’ve been involved in tasks like data migration, data pipeline construction, database management, or optimization, regardless of your official title, make sure these experiences are spotlighted. This establishes a foundation that indicates familiarity with core data engineering concepts. 2. Highlight Relevant Projects: Data-centric projects undertaken in other roles can be goldmines. If you’ve led or been a part of projects that revolved around data — like enhancing a CRM’s data architecture, building a recommendation engine, or streamlining data extraction processes — describe them in detail. Highlight the challenges faced, the tools and methodologies used, and most importantly, the impact of the project, preferably quantified. 3. Trainings and Certifications: When shifting lanes from another domain to data engineering, continuous learning becomes crucial. Whether it’s formal postgraduate programs, short-term courses, workshops, or online certifications, any educational endeavor that bridges the knowledge gap should be prominently displayed. This not only demonstrates your commitment to the field but also reassures potential employers of your foundational knowledge in data engineering. 4. Tailored Skill Set: While it’s essential to showcase a broad spectrum of skills, ensure that those relevant to data engineering are prioritized. For instance, proficiency in ETL tools, knowledge of big data platforms such as Spark, or familiarity with data warehousing concepts should take precedence over generic programming skills. 5. Craft a Narrative in Your Profile Summary: Begin your resume with a profile summary that encapsulates your journey. It should touch upon your original domain, your accomplishments there, and then pivot to your transition. A narrative like “Software developer turned data engineer with a penchant for designing efficient data pipelines…” can set the stage, providing context to your subsequent listings. Transitioning to data engineering from an adjacent role is not just about acquiring new skills but also about reframing and leveraging your past experiences. A tailored resume, focused on bridging experiences, can be instrumental in ensuring that your professional journey is viewed not as a shift, but as a strategic evolution towards data engineering. For Those New to Data Engineering If you have already made the leap into a data engineer role, but have limited data engineering professional experience the challenge lies in showcasing budding expertise and a solid foundation. The right strategy, however, can turn what seems like an empty canvas into a compelling portrait of potential. If you already have significant data engineering experience in a professional capacity, you can skip this section. 1. Leading with Education: If your education is directly aligned with the data engineering role and your professional experience is limited, leading with education is likely the best option. Start by detailing your degree, emphasizing courses that are most pertinent to data engineering — such as data structures, database management, or big data analytics. 2. The Power of Projects: While classroom knowledge is vital, it’s the practical application that often resonates with employers. Highlight capstone projects, thesis work, or any other academic endeavors where you’ve had hands-on data engineering experience. Describe the problem statement, the tools and methodologies you employed, challenges encountered, and the solutions or optimizations you proposed. This provides a window into your problem-solving skills and your ability to apply theoretical knowledge. 3. Internships and Workshops: Even if your internships weren’t strictly in data engineering, any exposure to data-centric roles can be leveraged. Detail your roles, tasks, and contributions during these internships, drawing parallels to data engineering wherever possible. Similarly, participation in workshops, hackathons, or seminars centered around data can showcase your initiative and commitment to the field. 4. Certifications and Continuous Learning: The tech world evolves rapidly, and data engineering is no exception. Showcase any certifications, online courses, or workshops you’ve pursued outside of your formal education. This not only indicates your foundational understanding but also underscores your proactive approach to staying updated in the domain. 5. Crafting a Passionate Narrative: Your profile or objective statement should radiate enthusiasm for data engineering. It should intertwine your academic achievements with your aspirations. A narrative like “A recent computer science graduate with a specialization in data structures, eager to apply theoretical knowledge to real-world data challenges…” can convey both competence and eagerness. For data engineers, crafting a compelling resume is paramount in an increasingly competitive field. It’s essential to contextualize these skills within the framework of past roles, emphasizing measurable achievements and the use of recognized industry tools and methodologies. For those transitioning or new to data engineering, a strategic approach highlighting aligned tasks"
+              ]
+            },
+            {
+              "kind": "code",
+              "language": "SQL",
+              "code": "from previous roles or emphasizing relevant education and projects can make a significant",
+              "origin": "text"
+            },
+            {
+              "kind": "paragraph",
+              "text": "difference. Conversely, pitfalls like lengthy paragraphs, convoluted formats, and excessive pages can undermine one’s application."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resume-explaination",
+      "title": "RESUME EXPLAINATION",
+      "category": "Resumes & Guides",
+      "kind": "resume-guide",
+      "pageCount": 5,
+      "sectionCount": 10,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME EXPLAINATION.pdf",
+        "pageCount": 5,
+        "extraction": "pdf-geometry",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "RESUME EXPLAINATION",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "This is the only resume I would recommend you to follow, I have also created my resume from this one - https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"
+            },
+            {
+              "kind": "subheading",
+              "text": "Here are some strategies I followed while creating this"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Removed my photograph and personal details.",
+                "Kept the resume to one page since my experience is less than 4-5 years.",
+                "Used readable fonts like Arial and Calibri.",
+                "Eliminated all spelling and grammatical errors.",
+                "Avoided partitioning the resume for a smoother read.",
+                "Used bullet points in the work experience section instead of paragraphs.",
+                "Added relevant keywords based on the job description.",
+                "My mobile number, email address, LinkedIn, and GitHub are at the top.",
+                "Used metrics and numbers to quantify the impact of my work.",
+                "Focused on 4 key sections: Technical Skills, Work Experience, Education, and Personal Projects/Certifications."
+              ]
+            },
+            {
+              "kind": "subheading",
+              "text": "Formatting"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Name",
+                "number, email id, LinkedIn link, GitHub link Then - Option 1:",
+                "Profile Summary",
+                "Professional Experience",
+                "Skills",
+                "Education",
+                "Certifications Option 2:",
+                "Professional Experience",
+                "Skills",
+                "Projects",
+                "Education",
+                "Certification Option 3: (If you have more experience and it is going beyond page 1, then no need to add personal projects)",
+                "Professional Experience",
+                "Skills",
+                "Education",
+                "Certifications Up-to 4 years’ experience, resume should be of one page only. Let’s understand how to design the resume section by section: Profile Summary It should give readers an instant insight into who you are as a professional and what you bring to the table (maximum 2-4 lines) Example – Results-driven Data Engineer with strong expertise in building scalable data pipelines and streamlining real-time and batch processing using Spark, Kafka, Airflow, and BigQuery. Proven track record of optimizing data workflows, reducing latency, and driving up to 5x improvements in processing speed across diverse environments. Professional Experience Improved data processing efficiency by 30% through Spark-Hive and Spark-HBase integrations, reducing latency in real-time and batch processing scenarios.",
+                "Create pointers like this – (Use metrics and numbers to quantify your work.)",
+                "For every important skill there should be one pointer like in this case it is mainly for spark, likewise create for databricks, sql, python, kafka and so on I will be providing the prompt to create pointers in different pdf, do check that out. Technical Skills Example – change them according to your cloud and expertise Big Data Technologies: Hadoop, Spark, Hive, Sqoop, PySpark, HBase, Airflow Cloud Technologies: Google Cloud Platform - BigQuery, Data Fusion, Cloud Composer, Data Proc, Cloud Storage, Cloud SQL, Pub/Sub, Compute Engine, Cloud Spanner Languages: Python, SQL Databases and Tools: Oracle, MySQL, HBase Scheduling: Airflow Platforms: Windows, Linux. Education, Certifications are straight forward"
+              ]
+            },
+            {
+              "kind": "subheading",
+              "text": "Projects"
+            },
+            {
+              "kind": "paragraph",
+              "text": "For projects as well follow the same strategy as Professional Experience. Create pointer showing impact for each skill that you used in the project. Pointers to keep in mind while creating resume -"
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "1. Stick to One Page (Unless You Have 5+ Years of Experience)",
+          "type": "coding-problem",
+          "badge": "Q1",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Less is more. Hiring managers spend just a few seconds on each resume — so keep it focused and relevant."
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "2. Make It Easy to Read",
+          "type": "coding-problem",
+          "badge": "Q2",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Use clean formatting, consistent bullet points, proper spacing, and a modern font (like Calibri or Helvetica). Avoid clutter."
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "3. Aim for a Resume Score Above 80",
+          "type": "coding-problem",
+          "badge": "Q3",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Use tools like Resume Worded to check your resume. It helps you identify missing keywords and improve structure."
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "4. Show the Impact with Numbers",
+          "type": "coding-problem",
+          "badge": "Q4",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Don’t just say what you did — show how well you did it. Use metrics like:"
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Improved Kafka ingestion speed by 40%, reducing overall processing time by 25%.”"
+            }
+          ]
+        },
+        {
+          "id": "sec-6",
+          "title": "5. Use Different Action Verbs",
+          "type": "coding-problem",
+          "badge": "Q5",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "subheading",
+              "text": "Avoid repeating words like “Designed” or “Built.” Use variety"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Optimized, Engineered, Automated, Streamlined, Spearheaded..."
+            },
+            {
+              "kind": "paragraph",
+              "text": "This keeps your resume dynamic and engaging."
+            }
+          ]
+        },
+        {
+          "id": "sec-7",
+          "title": "6. Watch Out for Grammar Errors",
+          "type": "coding-problem",
+          "badge": "Q6",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Sounds basic, but it's a big deal. Use tools like Grammarly to catch those small but costly mistakes."
+            }
+          ]
+        },
+        {
+          "id": "sec-8",
+          "title": "7. Use Bullet Points (Not Paragraphs)",
+          "type": "coding-problem",
+          "badge": "Q7",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Bullets make it easier to scan. Keep each point crisp and focused — ideally 1–2 lines long."
+            }
+          ]
+        },
+        {
+          "id": "sec-9",
+          "title": "8. Skip the Fluff",
+          "type": "coding-problem",
+          "badge": "Q8",
+          "sourcePages": [
+            4
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "No photo. No declaration. No personal details like DOB, gender, or father’s name. It’s outdated and irrelevant."
+            }
+          ]
+        },
+        {
+          "id": "sec-10",
+          "title": "9. Include Only the Key Sections",
+          "type": "coding-problem",
+          "badge": "Q9",
+          "sourcePages": [
+            5
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "subheading",
+              "text": "Your resume should include"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Profile Summary (optional, but great if you have room)",
+                "Experience",
+                "Technical Skills",
+                "Education",
+                "Certifications (if any) 10. Tailor It for Each Job Don’t use a one-size-fits-all resume. Read the job description, then adjust your resume to highlight what that company is looking for. 11. Have Role-Specific Resumes Ready If you’re applying for different types of roles (like Data Engineer vs. Analyst), make separate resumes for each. Highlight the right tools and projects for that role"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websites-for-resumes",
+      "title": "WEBSITES FOR RESUMEs",
+      "category": "Resumes & Guides",
+      "kind": "resume-guide",
+      "pageCount": 1,
+      "sectionCount": 1,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/WEBSITES FOR RESUMEs.pdf",
+        "pageCount": 1,
+        "extraction": "pdf-geometry",
+        "ocrPages": [],
+        "reviewFlags": [
+          "Empty section fallback triggered."
+        ]
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "WEBSITES FOR RESUMEs",
+          "type": "reference",
+          "badge": "Note",
+          "sourcePages": [
+            1
+          ],
+          "origin": "pdf-geometry",
+          "reviewFlags": [
+            "No extractable body text after boilerplate filtering; verify source document."
+          ],
+          "blocks": [
+            {
+              "kind": "callout",
+              "tone": "review",
+              "title": "Empty Extract",
+              "text": "No text blocks extracted from source document."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "template-1",
+      "title": "TEMPLATE 1 (ATS Structure)",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 1,
+      "sectionCount": 5,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 1.docx",
+        "pageCount": 1,
+        "extraction": "docx",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "TEMPLATE 1 (ATS Structure)",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "youremail@gmail.com | +91-000000000 | https://www.yourlinkedinprofilelink.com"
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "EXPERIENCE",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Data Engineer | Company Name | India | December 2021 – Present Designed and implemented a comprehensive data pipeline integrating diverse data sources and leveraging technologies such as Apache Spark, Hive, Kafka, MySQL, HBase. Improved data processing efficiency by 30% through Spark-Hive and Spark-HBase integrations, reducing latency in real-time and batch processing scenarios. Automated data transfers using Sqoop and Airflow, resulting in a 2x reduction in data transfer time between Mysql and Hive. Developed Spark Streaming applications to enforce fraud detection rules, reducing false positives by 15% and enhancing the system's accuracy. Achieved a 40% increase in Kafka data ingestion speed, optimizing the streaming pipeline, and reducing overall processing time by 25% across various data pipeline components. Led performance tuning initiatives that optimized queries to yield a 5x improvement in data processing speed. Achieved and maintained an impressive 99.8% data pipeline up-time by leveraging Spark and Python to ingest streaming and transactional data from 8 primary sources; ensured seamless data flow and minimized disruptions"
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "TECHNICAL SKILLS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Big Data Technologies: Hadoop, Spark, Hive, Sqoop, PySpark, HBase, Airflow Cloud Technologies: Google Cloud Platform - BigQuery, Data Fusion, Cloud Composer, Data Proc, Cloud Storage, Cloud SQL, Pub/Sub, Compute Engine, Cloud Spanner Languages: Python, SQL Databases and Tools: Oracle, MySQL, HBase Scheduling: Airflow Platforms: Windows, Linux."
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "EDUCATION",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Engineering college Name, Bachelor of Technology in Mechanical Engineering, Pune, India | August 2017 – August 2020 Diploma College Name, Diploma in Mechanical Engineering, Amravati, India | August 2014 - August 2017"
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "CERTIFICATIONS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Associate Cloud Engineer, Google | September 2023 – September 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template-2",
+      "title": "TEMPLATE 2 (ATS Structure)",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 1,
+      "sectionCount": 8,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 2.docx",
+        "pageCount": 1,
+        "extraction": "docx",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "TEMPLATE 2 (ATS Structure)",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "First Last +91-0123456789 | rmishra.connect@gmail.com | portfolio | github | linkedin.com/in/rishabhnmishra/"
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "PROFILE",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Detail-oriented Data Analyst with Bachelors/Masters in jo bhi and Google certified... (max 2 lines)"
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "EDUCATION",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Visvesvaraya Technological University Bangalore, India Bachelor of Engineering in Mechanical Engineering 2014 – 2018 Among the top 5% of the batch Relevant coursework in [Relevant Subjects: Data Science, ML, etc.]"
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "SKILLS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Technical: SQL, Python, Statistics, ETL, Data Visualization, AI Automation, Machine Learning, NLP Tools: GCP, AWS (S3, Athena, EC2), dbt, Tableau, Power BI, Excel, GA4"
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "CERTIFICATIONS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "(optional – can combine with above Skills section) Google Data Analytics Specialization – Jan’24 (link) Applied Data Science with Python Specialization by University of Michigan – Nov’24 (link)"
+            }
+          ]
+        },
+        {
+          "id": "sec-6",
+          "title": "EXPERIENCE",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Company_NameB Bangalore, India Senior Data Analyst start_dt – Present Developed interactive Power BI dashboard using automated reporting data in GCP, reducing reporting time by 50%. Forged strong stakeholder relationships by driving new initiatives, achieved project goals and annual renewals Show qualities like problem solving, collaboration, planning, agile, productivity and communication (Max 5-7 points) Company_NameA Bangalore, India Data Analyst start_dt – end_dt Built multiple predictive models to forecast weekly sales demand, leading to a 10% reduction in inventory costs. Optimized Tableau dashboards for 10+ products, improving efficiency and cutting turnaround time by 15%. Mentored new teammates and created SOPs to streamline the reporting process. (Max 5-7 points)"
+            }
+          ]
+        },
+        {
+          "id": "sec-7",
+          "title": "PROJECTS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Proj_NameA start_dt – end_dt What and how you solved. Tools/methods/frameworks used Result/Impact… (Max 3 points) Music Store Database Analysis 04/24 – 05/24 Analyzed customer behavior and revenue trends using complex SQL queries to optimize sales and marketing. Provided actionable insights on product performance to drive business decisions. (Max 3 points)"
+            }
+          ]
+        },
+        {
+          "id": "sec-8",
+          "title": "ACHIEVEMENTS",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Established a 2500+ member community – GitHub ‘ABC Awrad’ for abc outstanding task using abc, achieving 50% reduction in manual work – company/org Runner-up in xyz_ coding competition among 2000+ participants – xyz_ (Max 3 points)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template-3",
+      "title": "TEMPLATE 3 (ATS Structure)",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 1,
+      "sectionCount": 3,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 3.docx",
+        "pageCount": 1,
+        "extraction": "docx",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "TEMPLATE 3 (ATS Structure)",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Senior Product Analyst @ Target"
+            },
+            {
+              "kind": "paragraph",
+              "text": "https://www.linkedin.com/in/mazher-khan/"
+            },
+            {
+              "kind": "paragraph",
+              "text": "https://www.linkedin.com/in/mazher-khan/ (+91) 79698vh4206 / (+91) 9984kbkdb5 (+91) 79698vh4206 / (+91) 9984kbkdb5 abcnlnlnln@gmail.com abcnlnlnln@gmail.com An IIT graduate with over 6 years of experience in data science and analytics. I have an experience of working in Retail, E-commerce (C2B, B2C) & Healthcare domain. Expert in SQL, Tableau, Python, Excel, Statistics and Machine Learning. Mentoring experience of 2 years and helped 20+ candidates in career guidance An IIT graduate with over 6 years of experience in data science and analytics. I have an experience of working in Retail, E-commerce (C2B, B2C) & Healthcare domain. Expert in SQL, Tableau, Python, Excel, Statistics and Machine Learning. Mentoring experience of 2 years and helped 20+ candidates in career guidance"
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "FIRST LAST",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Professional Summary Indian Institute of Technology (BHU), B. Tech and M. Tech (Dual Degree) 2013-2018Graduated with a GPA of 8.3/10, ranked 2nd in the course Indian Institute of Technology (BHU), B. Tech and M. Tech (Dual Degree) 2013-2018 Graduated with a GPA of 8.3/10, ranked 2nd in the course Indian Institute of Technology (BHU), B. Tech and M. Tech (Dual Degree) 2013-2018 Graduated with a GPA of 8.3/10, ranked 2nd in the course Education Senior Product Analyst, Target – Bengaluru, India (Hybrid) Jul’23 – Present Evaluated import shipment performance by constructing a dashboard tracking On-Time Ship metrics across various levels: vendor, division, department, and brand. This initiative resulted in a 10% reduction in lead times and a 7% increase in On-Time Delivery (OTD) rates, thereby enhancing customer satisfaction and reducing inventory holding costs. Created a comprehensive dashboard of the Owned Brands' sourcing order lifecycle by merging Commit, Purchase Order, Inspection, and Shipment data. This initiative flags potential order delays and reasons from vendors, enabling visibility into item production milestones and leading to reduced order fulfilment cycle times and enhanced vendor performance. Developed a dashboard providing visibility into factory information across different stages, including Negotiations (PCN), Factorial, Inspection, and Shipment. This initiative ensures compliance with regulatory standards, reduces defects, and improves product quality. Participated in an Ideation & advanced to the final round by proposing ideas for enhancing the current Vendor Selection Senior Product Analyst, OLX Autos - Gurgaon, India (Hybrid) Mar’22 – June’23 In the C2B business of OLX autos, handled full ownership from designing, deploying, defining, and monitoring funnel KPIs to track performance and give insights for roadmap decisions by building Tableau/Clever tap Dashboards for different markets & business verticals; RCAs to identify reasons for unusual metrics drop. Implemented ETL processes for C2B user data, resulting in a more streamlined & efficient data pipeline. Reduced avg. inspection time of second handcars (5%-20%) and inspectors’ efficiency up to 10% based on released new/ changed UI features; by collaborating with different teams & crunching data to produce key insights for PMs. Reduced the team efforts by 30% by standardizing the existing process in C2B seller business. Improved the dealers’ journey by (8%-15%) and leading to additional 2,000 procurement of cars by creating the survey APIs & analyzing the pain points of customers in selling/buying the cars. Conducted various statistical A/B Experiments in different geographies, build hypotheses, and provided recommendations. Lead the data tribe by collaborating with different teams globally for alignment on 96 KPIs of dealer and C2B business. Analyzed Clickstream data to identify user behavior patterns and optimize user experience for secondhand cars by 10% Senior Business Analyst, Axtria - Noida, India Apr'21 – Feb’22"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Owned end-to-end clients’ deliveries of different reports or ad-hoc analysis for US pharma markets by working with multiple stakeholders; achieving target revenues ($750M) and increasing new patients by 1.75x",
+                "Utilized Google Analytics to track and identify trends in user engagement & retention, 20% rise in conversions.",
+                "Volunteered for additional responsibilities, including mentoring new hires and process automation etc.",
+                "Analyzed structured and unstructured data, storyboarded, and presented the analysis to clients",
+                "Assessed the effectiveness and accuracy of new data sources and data-gathering techniques Associate, Axtria - Noida, India Apr’19-Mar’21",
+                "Built and updated dashboards on Tableau to drive actionable insights and self-service for stakeholders",
+                "Built Market Mix models using advanced statistical methods to estimate ROI of promotions",
+                "Reduced the errors to zero by building a well-structured process to ensure data quality and process documentation",
+                "Increased the tasks’ efficiency by 200% by identifying opportunities for automation of repeated tasks Analyst, Axtria - Noida, India Jul’18 – Mar’19",
+                "Monitored performance of all key growth metrics on a daily/weekly basis and presented to client periodically",
+                "Developed Excel standardized reporting templates, resulting in efficient data collection and processing by 10x",
+                "Creation and maintenance of business-related documents (SOP, BRD, Checklist, Data Management, etc.) Senior Product Analyst, Target – Bengaluru, India (Hybrid) Jul’23 – Present Evaluated import shipment performance by constructing a dashboard tracking On-Time Ship metrics across various levels: vendor, division, department, and brand. This initiative resulted in a 10% reduction in lead times and a 7% increase in On-Time Delivery (OTD) rates, thereby enhancing customer satisfaction and reducing inventory holding costs. Created a comprehensive dashboard of the Owned Brands' sourcing order lifecycle by merging Commit, Purchase Order, Inspection, and Shipment data. This initiative flags potential order delays and reasons from vendors, enabling visibility into item production milestones and leading to reduced order fulfilment cycle times and enhanced vendor performance. Developed a dashboard providing visibility into factory information across different stages, including Negotiations (PCN), Factorial, Inspection, and Shipment. This initiative ensures compliance with regulatory standards, reduces defects, and improves product quality. Participated in an Ideation & advanced to the final round by proposing ideas for enhancing the current Vendor Selection Senior Product Analyst, OLX Autos - Gurgaon, India (Hybrid) Mar’22 – June’23 In the C2B business of OLX autos, handled full ownership from designing, deploying, defining, and monitoring funnel KPIs to track performance and give insights for roadmap decisions by building Tableau/Clever tap Dashboards for different markets & business verticals; RCAs to identify reasons for unusual metrics drop. Implemented ETL processes for C2B user data, resulting in a more streamlined & efficient data pipeline. Reduced avg. inspection time of second handcars (5%-20%) and inspectors’ efficiency up to 10% based on released new/ changed UI features; by collaborating with different teams & crunching data to produce key insights for PMs. Reduced the team efforts by 30% by standardizing the existing process in C2B seller business. Improved the dealers’ journey by (8%-15%) and leading to additional 2,000 procurement of cars by creating the survey APIs & analyzing the pain points of customers in selling/buying the cars. Conducted various statistical A/B Experiments in different geographies, build hypotheses, and provided recommendations. Lead the data tribe by collaborating with different teams globally for alignment on 96 KPIs of dealer and C2B business. Analyzed Clickstream data to identify user behavior patterns and optimize user experience for secondhand cars by 10% Senior Business Analyst, Axtria - Noida, India Apr'21 – Feb’22",
+                "Owned end-to-end clients’ deliveries of different reports or ad-hoc analysis for US pharma markets by working with multiple stakeholders; achieving target revenues ($750M) and increasing new patients by 1.75x",
+                "Utilized Google Analytics to track and identify trends in user engagement & retention, 20% rise in conversions.",
+                "Volunteered for additional responsibilities, including mentoring new hires and process automation etc.",
+                "Analyzed structured and unstructured data, storyboarded, and presented the analysis to clients",
+                "Assessed the effectiveness and accuracy of new data sources and data-gathering techniques Associate, Axtria - Noida, India Apr’19-Mar’21",
+                "Built and updated dashboards on Tableau to drive actionable insights and self-service for stakeholders",
+                "Built Market Mix models using advanced statistical methods to estimate ROI of promotions",
+                "Reduced the errors to zero by building a well-structured process to ensure data quality and process documentation",
+                "Increased the tasks’ efficiency by 200% by identifying opportunities for automation of repeated tasks Analyst, Axtria - Noida, India Jul’18 – Mar’19",
+                "Monitored performance of all key growth metrics on a daily/weekly basis and presented to client periodically",
+                "Developed Excel standardized reporting templates, resulting in efficient data collection and processing by 10x",
+                "Creation and maintenance of business-related documents (SOP, BRD, Checklist, Data Management, etc.) Work Experience Work Experience Data Analysis Tools & Languages: SQL, Tableau, Python, Advanced Excel, JIRA, Clever tap, Postgre, Jenkins, GithubSpecialties: Data Analytics, Business Intelligence, Reporting, Automation, A/B testing, Hypothesis Building and Validation,Funnel Optimization, Web Analytics, Market Mix Modelling, Project Management, Documentation, Communication,Problem-solving, Critical thinking, Logical Reasoning, Decision MakingDatasets: Click stream data, Promotional, Car data, IQVIA/SHS (claims), Healthcare dataCourse Work: Machine learning (supervised & unsupervised), Data Mining, Data Visualization, Clustering & Classification,Databases, Predictive analytics, Linear/Logistic Regression, Neural Networks, and Statistical ModellingCloud Platforms: Teradata, Snowflake, Redshift Data Analysis Tools & Languages: SQL, Tableau, Python, Advanced Excel, JIRA, Clever tap, Postgre, Jenkins, Github Specialties: Data Analytics, Business Intelligence, Reporting, Automation, A/B testing, Hypothesis Building and Validation, Funnel Optimization, Web Analytics, Market Mix Modelling, Project Management, Documentation, Communication, Problem-solving, Critical thinking, Logical Reasoning, Decision Making Datasets: Click stream data, Promotional, Car data, IQVIA/SHS (claims), Healthcare data Course Work: Machine learning (supervised & unsupervised), Data Mining, Data Visualization, Clustering & Classification, Databases, Predictive analytics, Linear/Logistic Regression, Neural Networks, and Statistical Modelling Cloud Platforms: Teradata, Snowflake, Redshift Data Analysis Tools & Languages: SQL, Tableau, Python, Advanced Excel, JIRA, Clever tap, Postgre, Jenkins, Github Specialties: Data Analytics, Business Intelligence, Reporting, Automation, A/B testing, Hypothesis Building and Validation, Funnel Optimization, Web Analytics, Market Mix Modelling, Project Management, Documentation, Communication, Problem-solving, Critical thinking, Logical Reasoning, Decision Making Datasets: Click stream data, Promotional, Car data, IQVIA/SHS (claims), Healthcare data Course Work: Machine learning (supervised & unsupervised), Data Mining, Data Visualization, Clustering & Classification, Databases, Predictive analytics, Linear/Logistic Regression, Neural Networks, and Statistical Modelling Cloud Platforms: Teradata, Snowflake, Redshift Senior Product Analyst @ Target Senior Product Analyst @ Target https://www.linkedin.com/in/mazher-khan/ https://www.linkedin.com/in/mazher-khan/ (+91) 79698vh4206 / (+91) 9984kbkdb5 (+91) 79698vh4206 / (+91) 9984kbkdb5 abcnlnlnln@gmail.com abcnlnlnln@gmail.com Built a professional network of 15,000+ followers on LinkedIn and 3,200+ on YouTube, showcasing online presence & industry influence. Mentored over 20+ candidates on Top Mate, Conducted 30+ interviews, Top rated (5%) in Data Category Awarded “Bravo” twice (4 received out of 2,000 associates) for exemplary contributions across the Decision Science vertical. Supported Oncology Brand since inception for commercializing the drug in achieving sales goal of ~$220M and played a crucial role in in multiple extensions of the project; received appreciation from India head and CEO. Ranked 2nd in the engineering course (B.Tech and MTech); Merit-cum-Means & IBGAA (Top 1%) Scholarship holder. Honored by Former Coal Minister twice for topping the state boards and being gold medalist for consecutive 4 years. Built a professional network of 15,000+ followers on LinkedIn and 3,200+ on YouTube, showcasing online presence & industry influence. Mentored over 20+ candidates on Top Mate, Conducted 30+ interviews, Top rated (5%) in Data Category Awarded “Bravo” twice (4 received out of 2,000 associates) for exemplary contributions across the Decision Science vertical. Supported Oncology Brand since inception for commercializing the drug in achieving sales goal of ~$220M and played a crucial role in in multiple extensions of the project; received appreciation from India head and CEO. Ranked 2nd in the engineering course (B.Tech and MTech); Merit-cum-Means & IBGAA (Top 1%) Scholarship holder. Honored by Former Coal Minister twice for topping the state boards and being gold medalist for consecutive 4 years. Skills Skills"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "FIRST LAST",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Key Achievements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template-4",
+      "title": "TEMPLATE 4 (ATS Structure)",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 1,
+      "sectionCount": 1,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 4.docx",
+        "pageCount": 1,
+        "extraction": "docx",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "FIRST LAST",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "914XXXXXXX shakraXXXXXX@gmail.com linkedin.com/in/shakra-shamim/ Technical Skills Languages and DataBases: Python, Pandas, Numpy, SQL, MySQL, Hive SQL Visualization Tools: Tableau, Power BI Other Skills: Advanced Excel, Business Analysis, Data Analysis, Customer Acquisition Experience/Projects ABC Company January 2023 – Present Data Analyst Bengaluru, India Strategized and analyzed market trends for over 50 diverse brands, successfully leading to a substantial increase in GMV by 35 CR through targeted initiatives and data insights. Conducted in-depth inventory analysis, utilizing advanced Excel techniques, which resulted in a notable 12% revenue growth by optimizing stock levels and minimizing overstock. Effectively reduced product return rates by 23% for key brands like “Abc” and “def”, by identifying and addressing major factors contributing to returns through detailed data analysis. Developed and implemented sophisticated customer segmentation strategies using SQL & Excel, markedly accelerating stock clearance rates and enhancing sales efficiency for brands including “ghi” and “jkl”. Innovated and automated critical performance tracking dashboards using Python, substantially improving reporting processes and aiding a 17% increase in revenue through strategic inventory management insights. Performed optimal TD discount analysis for both regular (BAU) and event days, significantly enhancing inventory liquidation across various brands, leading to a 27% increase in overall inventory movement. PQR Company July 2022 – December 2022 Data Analyst Bengaluru, India Enhanced the effectiveness and reach of various political and product ad campaigns, leveraging SQL and Excel for data analysis, directly leading to a significant 9% boost in campaign ROI and revenue growth. Streamlined and optimized SQL query operations, successfully reducing processing times by over 50%, thus enhancing overall database efficiency and response times for business-critical operations. Played a pivotal role in managing and fine-tuning advertising campaigns across several major platforms (Appnexus, Trader Desk, Google DBM), directly contributing to increased campaign ROI and efficiency. Used statistical analysis and predictive modeling in ad targeting, segmentation to enhance campaign precision. DEF Company October 2021 – July 2022 Analyst Kolkata, India Utilized SQL, advanced Excel, and Python for data processing and analysis, successfully deploying a quality project for clients, focusing on efficiency and accuracy in data handling. Analyzed, reviewed, and revised programs to increase operating efficiency by up to 30%, significantly enhancing system performance and user satisfaction. Employed Advanced Excel functions (VLOOKUP, Pivot Tables) for in-depth data analysis and report creation, reducing manual work by 2 hours and increasing workflow efficiency. Personal Projects/Awards & Achievements Maple Hardware: Interactive Tableau Dashboard | Tableau, Data Modelling and Cleaning April 2022 - May 2022 Developed an interactive Tableau dashboard for Brunox Electronics, enhancing strategic decision-making with dynamic visualizations that reduced data trend identification time by 40% and improved decision accuracy by 30%. Streamlined data modeling and cleaning processes, reducing preparation time by 25% and boosting data accuracy by 15%. Education Ranchi University Aug 2018 – Sep 2021 Bachelor of Science in Information Technology Ranchi, Jharkhand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template-5",
+      "title": "TEMPLATE 5 (ATS Structure)",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 1,
+      "sectionCount": 1,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 5.docx",
+        "pageCount": 1,
+        "extraction": "docx",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "TEMPLATE 5 (ATS Structure)",
+          "type": "concept",
+          "badge": "Overview",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "template-6",
+      "title": "TEMPLATE 6",
+      "category": "Resume Templates",
+      "kind": "resume-template",
+      "pageCount": 2,
+      "sectionCount": 6,
+      "source": {
+        "document": "ADDITIONAL/RESUMEs/RESUME TEMPLATEs/TEMPLATE 6.pdf",
+        "pageCount": 2,
+        "extraction": "pdf-geometry",
+        "ocrPages": [],
+        "reviewFlags": []
+      },
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "Ashish Pratap Singh",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "xxx@gmail.com | XXX-XXX-XXX github.com/ashishps1 | linkedin.com/in/ashishps1"
+            }
+          ]
+        },
+        {
+          "id": "sec-2",
+          "title": "Skills",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Languages: C/C++, Java, Python, JavaScript, TypeScript, SQL Technologies & Tools: AWS, EC2, DynamoDB, S3, SQS, Lambda, Athena, Elasticsearch, Spark, Hive, Presto, Kubernetes, Docker, Splunk, Kafka, Spring, Angular, ReactJS"
+            }
+          ]
+        },
+        {
+          "id": "sec-3",
+          "title": "Work Experience",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Adobe, Bangalore Mar 2021 - Present Computer Scientist"
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Led the migration of Hive and Presto jobs from Qubole to AWS EMR, enhancing availability and significantly reducing operational costs.",
+                "Reduced the cost involved in running custom reports service by more than 80% by devising an automated system that identified and disabled reports with no usage or empty data.",
+                "Led a cost-saving initiative by identifying unused AWS resources and establishing S3 bucket expiration policies, leading to an annual cost reduction exceeding $50,000 in AWS expenditures.",
+                "AWS, EC2, S3, EMR, Hive, Presto, Qubole, Kafka, Druid, Zookeeper, MySQL, Kubernetes, Docker, Bazel Amazon, Bangalore Sept 2019 - Mar 2021 Software Development Engineer",
+                "Worked on migrating ML workflows to Native AWS, enabling automated scalability based on workload demands and improving the logging and troubleshooting capabilities.",
+                "Developed a customized batch workflow plugin for an external team to help them save upto $6MM in human labelling cost for their ML experiments. This was achieved by auto labelling high confidence records using our ML models.",
+                "Java, Python, TypeScript, AWS Step Functions, AWS Batch, Lambda, S3, DynamoDB, EC2, SQS, SNS, AWS CDK, AWS Athena, Elastic Search, LightGBM, TensorFlow Morgan Stanley, Bangalore Aug 2017 - Aug 2019 Technology Assosciate",
+                "Built a visualization tool to group contextually related infrastructure alerts (issues) to reduce the Mean Time to Resolu- tion. Modeled the infrastructure dependencies as a graph problem and used graph algorithms like BFS, Union-Find to show the visualization and identify the root cause for a bunch of alerts.",
+                "Developed a Machine Learning powered solution to predict the likelihood of a production deployment resulting in an emergency reversion.",
+                "Python, Flask, ReactJS, Redux, Angular, d3, Kafka, DB2, scikit-learn"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-4",
+          "title": "Education",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "BITS Hyderabad Aug 2013 - Jun 2017 B.E. in Computer Science and Engineering CGPA: 7.96/10 Relevant Coursework: Object Oriented Programming, Databases, Discrete Maths, Data Structures and Algorithms, Operating Systems, Computer Networks, Machine Learning, Data Mining, Advance Data Structures and Algorithms, Information Retrieval, Image Processing"
+            }
+          ]
+        },
+        {
+          "id": "sec-5",
+          "title": "Project Work",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            1
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Word Lookup Dictionary (2015): Developed a desktop software for online lookup of English words. Implemented efficient search of valid words using Trie data structure. Implemented spelling correction and auto-suggestion using edit distance algorithm. Used web scraping to get the data for online lookup. Python, BeautifulSoup.",
+                "Alternative-Routes in Road Networks (2016): Applied Dijkstra’s shortest path algorithm to find the route which takes the shortest time to travel from source to destination in a given road network with randomly generated traffic. Imple- mented methods to avoid collisions between vehicles by dynamically changing their speeds. Used C++ and OpenGL library for simulation. C++, OpenGL",
+                "Clustering SSH Attacks (2016): Applied KMeans clustering algorithm to segregate different kind of attacks during a Secure Shell (SSH) session by making use of network packet files(pcap). It involved finding the best value of K and grouping the similar files on the basis of cluster assignments. Java, WEKA"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec-6",
+          "title": "Awards and Certificates",
+          "type": "concept",
+          "badge": "Topic",
+          "sourcePages": [
+            2
+          ],
+          "origin": "text",
+          "reviewFlags": [],
+          "blocks": [
+            {
+              "kind": "list",
+              "ordered": false,
+              "items": [
+                "Mentor at Scaler Academy: Helping students and working professionals to get better at problem solving, coding and system design",
+                "Data Engineering Nanodegree on Udacity",
+                "Machine Learning and Deep Learning Specialization on Coursera"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

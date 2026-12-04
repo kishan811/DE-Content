@@ -307,9 +307,29 @@ function detectCodeLanguage(code) {
   return 'Code';
 }
 
-function highlightCode(rawCode) {
+function highlightCode(rawCode, lang = 'Text') {
   const tokenRe =
-    /(--[^\n]*|#[^\n]*|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+)?)\b|\b(SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|AS|ON|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|CROSS|GROUP\s+BY|ORDER\s+BY|HAVING|LIMIT|OFFSET|UNION|ALL|EXCEPT|INTERSECT|WITH|CASE|WHEN|THEN|ELSE|END|OVER|PARTITION\s+BY|ASC|DESC|BETWEEN|LIKE|EXISTS|CREATE|TABLE|VIEW|DATABASE|FUNCTION|PROCEDURE|TRIGGER|INDEX|INSERT|INTO|VALUES|UPDATE|SET|DELETE|DROP|ALTER|TRUNCATE|GRANT|REVOKE|COMMIT|ROLLBACK|BEGIN|RETURNS|RETURN|IF|ELIF|DEF|CLASS|IMPORT|FROM|LAMBDA|YIELD|FOR|WHILE|TRY|EXCEPT|FINALLY|PASS|BREAK|CONTINUE|TRUE|FALSE|NONE|VAL|VAR|OBJECT|GIT|DOCKER|GCLOUD|BQ|GSUTIL|KUBECTL|SQOOP)\b|\b(SUM|AVG|COUNT|MIN|MAX|ROUND|COALESCE|IFNULL|NULLIF|ABS|SQRT|CONCAT|EXTRACT|DATEDIFF|DATE_ADD|DATE_SUB|DENSE_RANK|RANK|ROW_NUMBER|LEAD|LAG|FIRST_VALUE|LAST_VALUE|PRINT|LEN|RANGE|MAP|FILTER|REDUCE|COL|LIT|WHEN|OTHERWISE|BROADCAST|STRUCTTYPE|STRUCTFIELD|STRINGTYPE|INTEGERTYPE|ARRAYTYPE|SHOW|SELECT|GROUPBY|ORDERBY|WITHCOLUMN|WITHCOLUMNRENAMED|DROP|FILTER|DISTINCT|CACHE|UNPERSIST|EXPLAIN|CREATEORREPLACETEMPVIEW|PARALLELIZE|TEXTFILE|COLLECT|FLATMAP|REDUCEBYKEY|READ|WRITE|PARQUET|CSV|JSON|AVRO|LOAD|SAVE|FORMAT|OPTION)\b/gi;
+    /(--[^\n]*|#[^\n]*|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+)?)\b|\b(SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|AS|ON|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|CROSS|GROUP\s+BY|ORDER\s+BY|GROUPING\s+SETS|HAVING|LIMIT|OFFSET|UNION|ALL|EXCEPT|INTERSECT|WITH|CASE|WHEN|THEN|ELSE|END|OVER|PARTITION\s+BY|ASC|DESC|BETWEEN|LIKE|EXISTS|CREATE|MATERIALIZED|TABLE|VIEW|DATABASE|FUNCTION|PROCEDURE|TRIGGER|INDEX|INSERT|INTO|VALUES|UPDATE|SET|DELETE|DROP|ALTER|TRUNCATE|REFRESH|MERGE|GRANT|REVOKE|COMMIT|ROLLBACK|BEGIN|RETURNS|RETURN|IF|ELIF|DEF|CLASS|IMPORT|FROM|LAMBDA|YIELD|FOR|WHILE|TRY|EXCEPT|FINALLY|PASS|BREAK|CONTINUE|TRUE|FALSE|NONE|VAL|VAR|OBJECT|TRAIT|CASE|MATCH|CONST|LET|ASYNC|AWAIT|PUBLIC|PRIVATE|STATIC|VOID|EXTENDS|IMPLEMENTS|NEW|THIS|SUPER|GIT|DOCKER|GCLOUD|BQ|GSUTIL|KUBECTL|SQOOP)\b|\b(SUM|AVG|COUNT|MIN|MAX|ROUND|COALESCE|IFNULL|NULLIF|ABS|SQRT|CONCAT|EXTRACT|DATEDIFF|DATE_ADD|DATE_SUB|DENSE_RANK|RANK|ROW_NUMBER|LEAD|LAG|FIRST_VALUE|LAST_VALUE|NTH_VALUE|PRINT|LEN|RANGE|MAP|FILTER|REDUCE|COL|LIT|WHEN|OTHERWISE|BROADCAST|STRUCTTYPE|STRUCTFIELD|STRINGTYPE|INTEGERTYPE|ARRAYTYPE|SHOW|SELECT|GROUPBY|ORDERBY|WITHCOLUMN|WITHCOLUMNRENAMED|DROP|FILTER|DISTINCT|CACHE|UNPERSIST|EXPLAIN|CREATEORREPLACETEMPVIEW|PARALLELIZE|TEXTFILE|COLLECT|FLATMAP|REDUCEBYKEY|READ|WRITE|PARQUET|CSV|JSON|AVRO|LOAD|SAVE|FORMAT|OPTION|OPTIONS|PRINTLN|SYSTEM\.OUT\.PRINTLN|CONSOLE\.LOG)\b/gi;
+
+  // For YAML / JSON, add clean property key coloring while keeping strings & literals
+  if (lang === 'JSON' || lang === 'YAML') {
+    const kvRe = /("(?:\\.|[^"\\])*"\s*:|^[ \t-]*[a-zA-Z_][\w.-]*\s*:)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|(#[^\n]*)|\b(true|false|null|\d+(?:\.\d+)?)\b/gm;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = kvRe.exec(rawCode)) !== null) {
+      out += escapeHtml(rawCode.slice(last, m.index));
+      const tok = m[0];
+      if (m[1]) out += `<span class="tok-fn">${escapeHtml(tok)}</span>`;
+      else if (m[2]) out += `<span class="tok-string">${escapeHtml(tok)}</span>`;
+      else if (m[3]) out += `<span class="tok-comment">${escapeHtml(tok)}</span>`;
+      else if (m[4]) out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+      else out += escapeHtml(tok);
+      last = m.index + tok.length;
+    }
+    out += escapeHtml(rawCode.slice(last));
+    return out;
+  }
 
   let out = '';
   let last = 0;
@@ -568,11 +588,45 @@ function reflowDocumentText(rawPages) {
   return reflowedLines;
 }
 
+function sectionPlainText(sec) {
+  const parts = [sec.title || ''];
+  (sec.blocks || []).forEach((b) => {
+    if (b.kind === 'paragraph' || b.kind === 'subheading') parts.push(b.text || '');
+    else if (b.kind === 'list') parts.push((b.items || []).map((x) => `• ${x}`).join('\n'));
+    else if (b.kind === 'steps') parts.push((b.items || []).map((x) => `${x.label}: ${x.text}`).join('\n'));
+    else if (b.kind === 'code') parts.push(b.code || '');
+    else if (b.kind === 'output') parts.push(`${b.label || 'Output'}:\n${b.text || ''}`);
+    else if (b.kind === 'table') {
+      if (b.caption) parts.push(b.caption);
+      parts.push((b.headers || []).join(' | '));
+      (b.rows || []).forEach((r) => parts.push(r.join(' | ')));
+    } else if (b.kind === 'callout') parts.push(`${b.title || 'Note'}: ${b.text || ''}`);
+  });
+  return parts.filter(Boolean).join('\n\n');
+}
+
 export function extractBookIndex(logicalPages) {
   const entries = [];
   const seen = new Set();
 
   (logicalPages || []).forEach((p, idx) => {
+    if (Array.isArray(p.sections) && p.sections.length) {
+      p.sections.forEach((sec) => {
+        const cleanTitle = String(sec.title || '').trim();
+        const key = `${idx}:${cleanTitle.toLowerCase()}`;
+        if (cleanTitle.length >= 2 && !seen.has(key)) {
+          seen.add(key);
+          entries.push({
+            title: cleanTitle.length > 78 ? cleanTitle.slice(0, 75) + '...' : cleanTitle,
+            pageIdx: idx,
+            displayPage: idx + 1,
+            kind: sec.type === 'question' || sec.type === 'coding-problem' ? 'question' : 'section'
+          });
+        }
+      });
+      return;
+    }
+
     const lines = String(p.text || '').split('\n');
     let perPageCount = 0;
 
@@ -619,7 +673,40 @@ export function extractBookIndex(logicalPages) {
   return entries;
 }
 
-export function buildLogicalPages(doc, targetChars = 2200) {
+export function buildLogicalPages(doc, targetChars = 2600) {
+  // Primary path: semantic whole-section pagination (never splits explanations, code, or tables mid-unit)
+  if (Array.isArray(doc?.sections) && doc.sections.length) {
+    const pages = [];
+    let bucket = [];
+    let charCount = 0;
+
+    for (const sec of doc.sections) {
+      const txt = sectionPlainText(sec);
+      const secLen = txt.length;
+      if (bucket.length > 0 && charCount + secLen > targetChars) {
+        pages.push({
+          page: pages.length + 1,
+          sections: bucket,
+          text: bucket.map(sectionPlainText).join('\n\n---\n\n')
+        });
+        bucket = [];
+        charCount = 0;
+      }
+      bucket.push(sec);
+      charCount += secLen;
+    }
+
+    if (bucket.length) {
+      pages.push({
+        page: pages.length + 1,
+        sections: bucket,
+        text: bucket.map(sectionPlainText).join('\n\n---\n\n')
+      });
+    }
+    return pages;
+  }
+
+  // Fallback path for legacy docs with raw .pages
   const lines = reflowDocumentText(doc?.pages || []);
   if (!lines.length) return [];
 
@@ -665,7 +752,172 @@ export function buildLogicalPages(doc, targetChars = 2200) {
   return pages;
 }
 
-export function formatPageContent(rawText, codeBlocksCollector = null) {
+function formatSourcePagesLabel(pages) {
+  if (!Array.isArray(pages) || !pages.length) return '';
+  if (pages.length === 1) return `PDF p.${pages[0]}`;
+  return `PDF pp.${pages[0]}–${pages[pages.length - 1]}`;
+}
+
+function renderCodeWindow(code, lang, origin = 'text', codeBlocksCollector = null) {
+  const codeId = codeBlocksCollector ? codeBlocksCollector.length : -1;
+  if (codeBlocksCollector) codeBlocksCollector.push(code);
+
+  return `
+    <div class="mac-code-window">
+      <div class="mac-code-bar">
+        <div class="mac-traffic-lights" aria-hidden="true">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <span class="mac-code-lang">${escapeHtml(lang || 'Text')}</span>
+        ${origin === 'ocr' ? '<span class="doc-ocr-chip" title="Extracted from source PDF image">OCR</span>' : ''}
+        <button type="button" class="mac-copy-btn" data-copy-code-idx="${codeId}" aria-label="Copy code snippet">
+          ${icons.copy(12)}
+          <span>Copy</span>
+        </button>
+      </div>
+      <pre class="mac-code-pre"><code>${highlightCode(code, lang)}</code></pre>
+    </div>
+  `;
+}
+
+function renderSemanticSections(sections, codeBlocksCollector = null) {
+  return (sections || [])
+    .map((sec) => {
+      const pageLabel = formatSourcePagesLabel(sec.sourcePages);
+      const isInterviewQ =
+        sec.type === 'interview_question' ||
+        sec.type === 'certification_question' ||
+        sec.type === 'question';
+      const isQ = isInterviewQ || sec.type === 'coding-problem' || sec.type === 'scenario';
+      const badgeText = sec.badge || (isInterviewQ ? 'Q&A' : sec.type === 'coding-problem' ? 'Code' : sec.type === 'scenario' ? 'Scenario' : 'Topic');
+      const kindLabel =
+        sec.type === 'certification_question'
+          ? 'Exam Q'
+          : isInterviewQ
+          ? 'Interview Q&A'
+          : sec.type === 'coding-problem'
+          ? 'Problem'
+          : sec.type === 'scenario'
+          ? 'Scenario'
+          : '';
+
+      const blocksHtml = (sec.blocks || [])
+        .map((b) => {
+          if (b.kind === 'subheading') {
+            return `<h5 class="doc-subheading">${escapeHtml(b.text)}</h5>`;
+          }
+          if (b.kind === 'paragraph') {
+            return `<div class="doc-para"><div>${linkifyText(b.text || '')}</div></div>`;
+          }
+          if (b.kind === 'list') {
+            const tag = b.ordered ? 'ol' : 'ul';
+            return `<${tag} class="doc-list">${(b.items || [])
+              .map((item) => `<li>${linkifyText(item)}</li>`)
+              .join('')}</${tag}>`;
+          }
+          if (b.kind === 'steps') {
+            return `<div class="doc-para">${(b.items || [])
+              .map(
+                (st) =>
+                  `<div class="doc-step-line"><span class="doc-step-tag">${escapeHtml(
+                    st.label
+                  )}</span><span>${linkifyText(st.text)}</span></div>`
+              )
+              .join('')}</div>`;
+          }
+          if (b.kind === 'code') {
+            return renderCodeWindow(b.code || '', b.language || 'Text', b.origin || 'text', codeBlocksCollector);
+          }
+          if (b.kind === 'output') {
+            return `
+              <div class="doc-output-box">
+                <div class="doc-output-label">${escapeHtml(b.label || 'Expected Output')}</div>
+                <pre class="doc-output-pre">${escapeHtml(b.text || '')}</pre>
+              </div>
+            `;
+          }
+          if (b.kind === 'table') {
+            return `
+              <div class="doc-table-wrap">
+                ${b.caption ? `<div class="doc-table-caption">${escapeHtml(b.caption)}</div>` : ''}
+                <table class="doc-data-table">
+                  ${
+                    b.headers && b.headers.length
+                      ? `<thead><tr>${b.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>`
+                      : ''
+                  }
+                  <tbody>
+                    ${(b.rows || [])
+                      .map(
+                        (row) =>
+                          `<tr>${row
+                            .map((cell) => {
+                              const s = String(cell || '');
+                              return s.includes('\n')
+                                ? `<td><pre class="doc-cell-code">${escapeHtml(s)}</pre></td>`
+                                : `<td>${linkifyText(s)}</td>`;
+                            })
+                            .join('')}</tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+          if (b.kind === 'callout') {
+            return `
+              <div class="doc-callout">
+                <strong>${escapeHtml(b.title || 'Note')}</strong>
+                <span>${linkifyText(b.text || '')}</span>
+              </div>
+            `;
+          }
+          return '';
+        })
+        .join('');
+
+      const reviewHtml =
+        Array.isArray(sec.reviewFlags) && sec.reviewFlags.length
+          ? `<div class="doc-callout"><strong>Source Review Note</strong><span>${escapeHtml(
+              sec.reviewFlags.join(' ')
+            )}</span></div>`
+          : '';
+
+      const bodyHtml = isInterviewQ
+        ? `<details class="doc-answer-details" open>
+             <summary class="doc-answer-summary">Answer &amp; Explanation</summary>
+             <div class="doc-answer-body">${blocksHtml}${reviewHtml}</div>
+           </details>`
+        : `${blocksHtml}${reviewHtml}`;
+
+      return `
+        <section class="doc-section-block ${isInterviewQ ? 'is-question-card' : ''}">
+          <div class="doc-section-head">
+            <div class="doc-section-title-row">
+              <span class="doc-q-badge">${escapeHtml(badgeText)}</span>
+              <h4 class="doc-section-title">${linkifyText(sec.title || '')}</h4>
+            </div>
+            <div class="doc-section-meta">
+              ${kindLabel ? `<span class="doc-type-chip">${escapeHtml(kindLabel)}</span>` : ''}
+              ${sec.origin === 'ocr' || sec.origin === 'hybrid' ? '<span class="doc-ocr-chip">OCR</span>' : ''}
+              ${pageLabel ? `<span class="doc-source-chip">${escapeHtml(pageLabel)}</span>` : ''}
+            </div>
+          </div>
+          ${bodyHtml}
+        </section>
+      `;
+    })
+    .join('');
+}
+
+export function formatPageContent(rawTextOrPage, codeBlocksCollector = null) {
+  if (rawTextOrPage && typeof rawTextOrPage === 'object' && Array.isArray(rawTextOrPage.sections)) {
+    return renderSemanticSections(rawTextOrPage.sections, codeBlocksCollector);
+  }
+  const rawText = typeof rawTextOrPage === 'object' ? rawTextOrPage?.text || '' : rawTextOrPage;
   const lines = String(rawText || '').split('\n');
   const outHtml = [];
   let answerHtml = [];
@@ -913,7 +1165,7 @@ export function renderDocumentReader({
         }
       </div>
       <div class="doc-page-body">
-        ${formatPageContent(pageObj.text, collectCode ? codeBlocksCollector : null)}
+        ${formatPageContent(pageObj, collectCode ? codeBlocksCollector : null)}
       </div>
       <div class="book-folio-footer">
         <span>${displayNum}</span>
